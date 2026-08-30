@@ -276,13 +276,13 @@ export function initToolsPage() {
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
                         ${filteredTools.map(tool => `
-                            <div class="tool-card group rounded-xl border border-slate-800 bg-slate-900/60 p-3.5 hover:bg-slate-900/90 cursor-pointer flex items-center gap-3.5">
+                            <div data-tool-name="${escapeHtml(tool.name)}" class="tool-card group rounded-xl border border-slate-800 bg-slate-900/60 p-3.5 hover:bg-slate-900/90 cursor-pointer flex items-center gap-3.5">
                                 <div class="h-12 w-12 shrink-0 rounded-lg bg-slate-800/90 border border-slate-700/60 flex items-center justify-center text-indigo-400 group-hover:text-indigo-300 group-hover:scale-110 transition-all text-xl">
                                     <i class="fas ${tool.icon || 'fa-cog'}"></i>
                                 </div>
                                 <div class="min-w-0 flex-1">
-                                    <h3 class="text-sm font-semibold text-gray-200 group-hover:text-white truncate transition-colors">${tool.name}</h3>
-                                    <p class="text-xs text-gray-400 mt-0.5 line-clamp-2 leading-relaxed">${tool.desc}</p>
+                                    <h3 class="text-sm font-semibold text-gray-200 group-hover:text-white truncate transition-colors">${escapeHtml(tool.name)}</h3>
+                                    <p class="text-xs text-gray-400 mt-0.5 line-clamp-2 leading-relaxed">${escapeHtml(tool.desc)}</p>
                                 </div>
                                 <i class="fas fa-chevron-right text-xs text-gray-600 group-hover:text-indigo-400 group-hover:translate-x-0.5 transition-all"></i>
                             </div>
@@ -307,6 +307,19 @@ export function initToolsPage() {
         const catCountBadge = document.getElementById('visibleCategoryCount');
         if (toolCountBadge) toolCountBadge.textContent = `${totalVisibleTools}`;
         if (catCountBadge) catCountBadge.textContent = `${totalVisibleCategories}`;
+    }
+
+    const container = document.getElementById('toolsContainer');
+    if (container) {
+        container.addEventListener('click', (e) => {
+            const card = e.target.closest('.tool-card');
+            if (card) {
+                const toolName = card.getAttribute('data-tool-name') || 'Tool';
+                if (typeof window.showToast === 'function') {
+                    window.showToast(`${toolName} launched in interactive runner`, 'success');
+                }
+            }
+        });
     }
 
     renderTools();
@@ -334,3 +347,14 @@ export function initToolsPage() {
         });
     }
 }
+
+function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+

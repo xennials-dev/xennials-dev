@@ -4,8 +4,9 @@ node_modules/
 # Production build
 dist/
 
-# Local Netlify folder
+# Local deployment folders
 .netlify/
+.vercel/
 
 # OS / Editor
 .DS_Store

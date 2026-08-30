@@ -127,13 +127,13 @@ export function initPlaygroundPage() {
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
                         ${filtered.map(tool => `
-                            <div onclick="window.showToast ? window.showToast('${tool.name} ready to run', 'success') : alert('${tool.name} ready to run')" class="tool-card group rounded-xl border border-slate-800/90 bg-slate-900/80 p-3.5 hover:bg-slate-900 cursor-pointer flex items-center gap-3.5">
+                            <div data-tool-name="${escapeHtml(tool.name)}" class="tool-card group rounded-xl border border-slate-800/90 bg-slate-900/80 p-3.5 hover:bg-slate-900 cursor-pointer flex items-center gap-3.5">
                                 <div class="h-11 w-11 shrink-0 rounded-lg bg-slate-800/90 border border-slate-700/60 flex items-center justify-center text-indigo-400 group-hover:text-indigo-300 group-hover:scale-110 transition-all text-lg">
                                     <i class="fas ${tool.icon || 'fa-cog'}"></i>
                                 </div>
                                 <div class="min-w-0 flex-1">
-                                    <h4 class="text-xs font-semibold text-gray-200 group-hover:text-white truncate">${tool.name}</h4>
-                                    <p class="text-[11px] text-gray-400 mt-0.5 line-clamp-2 leading-tight">${tool.desc}</p>
+                                    <h4 class="text-xs font-semibold text-gray-200 group-hover:text-white truncate">${escapeHtml(tool.name)}</h4>
+                                    <p class="text-[11px] text-gray-400 mt-0.5 line-clamp-2 leading-tight">${escapeHtml(tool.desc)}</p>
                                 </div>
                                 <i class="fas fa-play text-[10px] text-gray-600 group-hover:text-indigo-400 transition-colors"></i>
                             </div>
@@ -141,6 +141,19 @@ export function initPlaygroundPage() {
                     </div>
                 `;
                 container.appendChild(sectionEl);
+            }
+        });
+    }
+
+    const toolContainer = document.getElementById('playgroundToolContainer');
+    if (toolContainer) {
+        toolContainer.addEventListener('click', (e) => {
+            const card = e.target.closest('.tool-card');
+            if (card) {
+                const toolName = card.getAttribute('data-tool-name') || 'Tool';
+                if (typeof window.showToast === 'function') {
+                    window.showToast(`${toolName} ready to launch in sandbox`, 'success');
+                }
             }
         });
     }
@@ -167,12 +180,27 @@ export function initPlaygroundPage() {
             renderPlaygroundTools();
         });
     });
+
+    const simBtn = document.getElementById('runProposalSimulatorBtn');
+    if (simBtn) {
+        simBtn.addEventListener('click', runProposalSimulator);
+    }
+}
+
+function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
 }
 
 export function runProposalSimulator() {
     const client = document.getElementById('sim-client')?.value || 'Target Enterprise';
     const industry = document.getElementById('sim-industry')?.value || 'Tech';
-    const mrr = parseInt(document.getElementById('sim-mrr')?.value) || 15000;
+    const mrr = parseInt(document.getElementById('sim-mrr')?.value, 10) || 15000;
     const status = document.getElementById('sim-status');
     const output = document.getElementById('sim-output');
 
@@ -214,8 +242,7 @@ Generated on: ${new Date().toLocaleDateString()}
     }, 300);
 }
 
-// Make sure it's accessible to inline onclick handlers if they still exist, or we can bind it in initPlaygroundPage if we remove the inline onclick.
-// Wait, the button has `onclick="runProposalSimulator()"`. We should attach the event listener instead of using inline onclick, but for now we'll expose it to window.
 if (typeof window !== 'undefined') {
     window.runProposalSimulator = runProposalSimulator;
 }
+
