@@ -1,3 +1,4 @@
+<img width="1376" height="768" alt="xennials_tech_commercial_poster" src="https://github.com/user-attachments/assets/f4ed18d7-e9cb-47ca-9854-42b915cab9e7" />
 # Xennials Web Platform
 
 > Official portal for **Xennials** — Autonomous AI Agents, Enterprise Automation & Intelligence.
