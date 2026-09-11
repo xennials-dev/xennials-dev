@@ -1,0 +1,67 @@
+:root {
+  /* Dark Theme (Default) */
+  --bg-primary: #0f1419;
+  --bg-secondary: #192028;
+  --bg-tertiary: #1e2731;
+  --bg-card: #192028;
+  --bg-card-hover: #1e2731;
+  --accent-primary: #4a9a8e;
+  --accent-secondary: #3d8277;
+  --accent-glow: rgba(74, 154, 142, 0.15);
+  --accent-glow-strong: rgba(74, 154, 142, 0.3);
+  --text-primary: #a8b2c1;
+  --text-secondary: #7a8594;
+  --text-heading: #d4dce8;
+  --text-white: #e8ecf1;
+  --border-color: #2a3441;
+  --border-light: #354050;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(74, 154, 142, 0.2);
+
+  /* Typography */
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing */
+  --section-padding: 100px 0;
+  --container-max: 1200px;
+  --container-padding: 0 24px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Navbar */
+  --navbar-height: 72px;
+}
+
+[data-theme="light"] {
+  --bg-primary: #f0f2f5;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e8ecf1;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f5f7fa;
+  --accent-primary: #2d7a70;
+  --accent-secondary: #246359;
+  --accent-glow: rgba(45, 122, 112, 0.1);
+  --accent-glow-strong: rgba(45, 122, 112, 0.2);
+  --text-primary: #3a4553;
+  --text-secondary: #5a6577;
+  --text-heading: #1a2332;
+  --text-white: #0f1419;
+  --border-color: #d4dce8;
+  --border-light: #e0e6ed;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 0 20px rgba(45, 122, 112, 0.15);
+}

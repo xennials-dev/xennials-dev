@@ -1,0 +1,33 @@
+.wrapper {
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fadeUp {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.fadeDown {
+  opacity: 0;
+  transform: translateY(-40px);
+}
+
+.fadeLeft {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+.fadeRight {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+.fadeScale {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0) translateX(0) scale(1);
+}
