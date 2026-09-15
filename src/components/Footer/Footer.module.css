@@ -19,9 +19,22 @@
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: 12px;
+  margin-bottom: 18px;
   text-decoration: none;
+}
+
+.logoImg {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+}
+
+.logo:hover .logoImg {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.45));
 }
 
 .logoIcon {

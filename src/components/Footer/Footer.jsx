@@ -42,11 +42,8 @@ const Footer = () => {
       <div className="container">
         <div className={styles.top}>
           <div className={styles.brand}>
-            <Link to="/" className={styles.logo}>
-              <span className={styles.logoIcon}>
-                <i className="fas fa-microchip"></i>
-              </span>
-              <span className={styles.logoText}>xennials</span>
+            <Link to="/" className={styles.logo} aria-label="Xennials home">
+              <img src="/assets/images/xennials_logo_gold.png" alt="Xennials" className={styles.logoImg} />
             </Link>
             <p className={styles.tagline}>
               AI Automation Agency — Building intelligent systems that transform how businesses operate, scale, and innovate.

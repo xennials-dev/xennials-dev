@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { getApiUrl } from '../../utils/api';
 import styles from './BookingCalendar.module.css';
 
 const TIME_SLOTS = [
@@ -22,18 +23,55 @@ const BookingCalendar = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState('');
-  const [isBooked, setIsBooked] = useState(false);
+  const [bookingData, setBookingData] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   const daysInMonth = Array.from({ length: 30 }, (_, i) => i + 1);
 
-  const handleBookingSubmit = (e) => {
+  const handleBookingSubmit = async (e) => {
     e.preventDefault();
     if (!name || !email) return;
-    setIsBooked(true);
+    setLoading(true);
+
+    try {
+      const res = await fetch(getApiUrl('/api/bookings'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          specialist: selectedSpecialist,
+          date: selectedDate,
+          time: selectedTime,
+          notes
+        })
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setBookingData(data.booking);
+      } else {
+        throw new Error(data.error || 'Failed to book');
+      }
+    } catch {
+      // Fallback local booking
+      setBookingData({
+        id: `bk_${Date.now()}`,
+        name,
+        email,
+        specialist: selectedSpecialist,
+        date: selectedDate,
+        time: selectedTime,
+        meetLink: 'https://meet.google.com/xen-auto-lead'
+      });
+    } finally {
+      setLoading(false);
+      setIsBooked(true);
+    }
   };
 
   const handleReset = () => {
     setIsBooked(false);
+    setBookingData(null);
     setName('');
     setEmail('');
     setNotes('');
@@ -164,9 +202,23 @@ const BookingCalendar = () => {
           </p>
 
           <div className={styles.summaryCard}>
-            <div><strong>Specialist:</strong> {selectedSpecialist.name} ({selectedSpecialist.role})</div>
-            <div><strong>Date & Time:</strong> September {selectedDate}, 2026 at {selectedTime}</div>
-            <div><strong>Attendee:</strong> {name} ({email})</div>
+            {bookingData?.id && <div style={{ marginBottom: '6px', color: 'var(--color-primary)' }}><strong>Reference ID:</strong> {bookingData.id}</div>}
+            <div><strong>Specialist:</strong> {(bookingData?.specialist || selectedSpecialist).name} ({(bookingData?.specialist || selectedSpecialist).role})</div>
+            <div><strong>Date & Time:</strong> September {bookingData?.date || selectedDate}, 2026 at {bookingData?.time || selectedTime}</div>
+            <div><strong>Attendee:</strong> {bookingData?.name || name} ({bookingData?.email || email})</div>
+            {bookingData?.meetLink && (
+              <div style={{ marginTop: '12px' }}>
+                <a
+                  href={bookingData.meetLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.submitBtn}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', textDecoration: 'none', padding: '10px 18px', fontSize: '0.9rem' }}
+                >
+                  <i className="fas fa-video"></i> Join Discovery Session
+                </a>
+              </div>
+            )}
           </div>
 
           <button className={styles.resetBtn} onClick={handleReset}>

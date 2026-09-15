@@ -5,10 +5,10 @@ import styles from './StatsSection.module.css';
 
 const StatsSection = () => {
   const stats = [
-    { end: 500, suffix: '+', label: 'Automations Deployed', icon: 'fas fa-robot', decimals: 0 },
-    { end: 99.8, suffix: '%', label: 'Client Satisfaction', icon: 'fas fa-heart', decimals: 1 },
-    { end: 4.8, suffix: 'x', label: 'Average ROI Multiplier', icon: 'fas fa-chart-line', decimals: 1 },
-    { end: 12.4, prefix: '$', suffix: 'M', label: 'Client Operational Savings', icon: 'fas fa-piggy-bank', decimals: 1 },
+    { type: 'automations', end: 500, suffix: '+', label: 'Automations Deployed', icon: 'fas fa-robot', decimals: 0 },
+    { type: 'satisfaction', end: 99.8, suffix: '%', label: 'Client Satisfaction', icon: 'fas fa-heart', decimals: 1 },
+    { type: 'roi', end: 4.8, suffix: 'x', label: 'Average ROI Multiplier', icon: 'fas fa-chart-line', decimals: 1 },
+    { type: 'savings', end: 12.4, prefix: '$', suffix: 'M', label: 'Client Operational Savings', icon: 'fas fa-piggy-bank', decimals: 1 },
   ];
 
   return (
@@ -19,6 +19,7 @@ const StatsSection = () => {
             {stats.map((stat, index) => (
               <Counter
                 key={index}
+                type={stat.type}
                 end={stat.end}
                 decimals={stat.decimals}
                 prefix={stat.prefix}

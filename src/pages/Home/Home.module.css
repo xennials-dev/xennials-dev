@@ -119,9 +119,13 @@
 
 .altRow {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 48px;
   align-items: center;
+}
+
+.infographicWrapper {
+  width: 100%;
 }
 
 .altRowReverse {

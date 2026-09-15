@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
+import StatInfographic from '../StatInfographic/StatInfographic';
 import styles from './Counter.module.css';
 
-const Counter = ({ end, duration = 2200, decimals = 0, suffix = '', prefix = '', label, icon }) => {
+const Counter = ({ end, duration = 2200, decimals = 0, suffix = '', prefix = '', label, icon, type }) => {
   const [count, setCount] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef(null);
@@ -55,6 +56,7 @@ const Counter = ({ end, duration = 2200, decimals = 0, suffix = '', prefix = '',
         </span>
       </div>
       <span className={styles.label}>{label}</span>
+      {type && <StatInfographic type={type} />}
     </div>
   );
 };

@@ -45,8 +45,7 @@ const Navbar = () => {
     <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`} role="navigation" aria-label="Main navigation">
       <div className={styles.container}>
         <Link to="/" className={styles.logo} aria-label="Xennials home">
-          <span className={styles.logoIcon}><i className="fas fa-microchip" aria-hidden="true"></i></span>
-          <span className={styles.logoText}>xennials</span>
+          <img src="/assets/images/xennials_logo_gold.png" alt="Xennials" className={styles.logoImg} />
           <span className={styles.logoTag}>// AI AUTOMATION</span>
         </Link>
 

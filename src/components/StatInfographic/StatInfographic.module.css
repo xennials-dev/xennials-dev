@@ -1,0 +1,219 @@
+.statInfoContainer {
+  margin-top: 14px;
+  width: 100%;
+  padding: 10px 12px;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-mono, monospace);
+  transition: all 0.3s ease;
+}
+
+.statInfoContainer:hover {
+  background: rgba(15, 23, 42, 0.8);
+  border-color: rgba(0, 229, 255, 0.25);
+}
+
+/* 1. Automations Distribution */
+.swarmBarTrack {
+  display: flex;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.segAgents {
+  width: 48%;
+  background: #00e5ff;
+}
+
+.segOcr {
+  width: 32%;
+  background: #10b981;
+}
+
+.segPipelines {
+  width: 20%;
+  background: #a855f7;
+}
+
+.legendRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.62rem;
+  color: #94a3b8;
+}
+
+.legItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dotCyan {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00e5ff;
+}
+
+.dotGreen {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.dotPurple {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a855f7;
+}
+
+/* 2. Satisfaction Stars & Gauge */
+.starsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #fbbf24;
+  font-size: 0.75rem;
+}
+
+.ratingScore {
+  margin-left: 6px;
+  color: #f8fafc;
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+
+.gaugeTrack {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.gaugeFill {
+  width: 99.8%;
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #00e5ff);
+}
+
+/* 3. ROI Comparison */
+.roiCompare {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.roiBarRow {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.62rem;
+}
+
+.roiLbl {
+  color: #64748b;
+}
+
+.roiLblAi {
+  color: #00e5ff;
+  font-weight: 700;
+}
+
+.roiTrack {
+  width: 100%;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.roiTradFill {
+  width: 25%;
+  height: 100%;
+  background: #475569;
+  color: #cbd5e1;
+  font-size: 0.58rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 4px;
+}
+
+.roiAiFill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7, #00e5ff);
+  color: #0b111a;
+  font-weight: 700;
+  font-size: 0.58rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 6px;
+}
+
+/* 4. Savings Sparkline */
+.sparklineContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.sparklineSvg {
+  width: 80px;
+  height: 20px;
+}
+
+.sparklineLabel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.dropDelta {
+  color: #10b981;
+  font-weight: 800;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.dropSub {
+  font-size: 0.55rem;
+  color: #64748b;
+}
+
+/* Shared Stat Pill */
+.statPill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.58rem;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 6px;
+  text-align: center;
+}
+
+.livePulseDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 6px #10b981;
+}

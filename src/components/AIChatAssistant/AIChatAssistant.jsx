@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { getApiUrl } from '../../utils/api';
 import styles from './AIChatAssistant.module.css';
 
 const INITIAL_MESSAGES = [
@@ -38,7 +39,7 @@ const AIChatAssistant = () => {
     }
   }, [messages, isTyping]);
 
-  const handleSendMessage = (textToSend) => {
+  const handleSendMessage = async (textToSend) => {
     const text = textToSend || inputText;
     if (!text.trim()) return;
 
@@ -49,12 +50,30 @@ const AIChatAssistant = () => {
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
 
-    setMessages(prev => [...prev, userMsg]);
+    const currentHistory = [...messages, userMsg];
+    setMessages(currentHistory);
     if (!textToSend) setInputText('');
     setIsTyping(true);
 
-    // Simulate AI Response
-    setTimeout(() => {
+    try {
+      const res = await fetch(getApiUrl('/api/chat'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, history: currentHistory })
+      });
+
+      if (!res.ok) throw new Error('API unavailable');
+      const data = await res.json();
+      
+      const botMsg = {
+        sender: 'bot',
+        text: data.reply || KNOWLEDGE_RESPONSES.default,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        source: data.source || 'gemini'
+      };
+      setMessages(prev => [...prev, botMsg]);
+    } catch {
+      // Graceful offline knowledge fallback
       let botReplyText = KNOWLEDGE_RESPONSES.default;
       const lower = text.toLowerCase();
 
@@ -71,12 +90,13 @@ const AIChatAssistant = () => {
       const botMsg = {
         sender: 'bot',
         text: botReplyText,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        source: 'knowledge-base'
       };
-
       setMessages(prev => [...prev, botMsg]);
+    } finally {
       setIsTyping(false);
-    }, 800);
+    }
   };
 
   return (
@@ -97,7 +117,7 @@ const AIChatAssistant = () => {
           <div className={styles.chatHeader}>
             <div className={styles.headerInfo}>
               <div className={styles.avatarBox}>
-                <i className="fas fa-microchip"></i>
+                <img src="/assets/images/xennials_logo_gold.png" alt="Xennials" className={styles.botAvatarImg} />
                 <span className={styles.statusDot}></span>
               </div>
               <div>

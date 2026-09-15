@@ -8,6 +8,7 @@ import Carousel from '../../components/Carousel/Carousel';
 import Newsletter from '../../components/Newsletter/Newsletter';
 import AutomationPlayground from '../../components/AutomationPlayground/AutomationPlayground';
 import CaseStudies from '../../components/CaseStudies/CaseStudies';
+import AIComparisonInfographic from '../../components/AIComparisonInfographic/AIComparisonInfographic';
 import styles from './Home.module.css';
 
 const Home = () => {
@@ -174,30 +175,29 @@ const Home = () => {
         <div className="container">
           <div className={styles.altRow}>
             <ScrollAnimation direction="left">
-              <div className={styles.altImage}>
-                <img
-                  src="https://picsum.photos/600/400?random=20"
-                  alt="AI Dashboard"
-                  loading="lazy"
-                />
-                <div className={styles.imageOverlay}>
-                  <span className={styles.imageBadge}>LIVE DASHBOARD</span>
-                </div>
+              <div className={styles.infographicWrapper}>
+                <AIComparisonInfographic />
               </div>
             </ScrollAnimation>
             <ScrollAnimation direction="right">
               <div className={styles.altContent}>
-                <span className={styles.altLabel}>Real-Time Intelligence</span>
-                <h2 className={styles.altTitle}>Monitor Everything. Miss Nothing.</h2>
+                <span className={styles.altLabel}>Strategic Paradigm Shift</span>
+                <h2 className={styles.altTitle}>Tool Execution vs. Outcome Delivery</h2>
                 <p className={styles.altDesc}>
-                  Our custom-built monitoring dashboards give you complete visibility into every automated process. Track performance metrics, identify anomalies, and make data-driven decisions in real-time.
+                  The fundamental difference between these two approaches lies in their deliverables: traditional software provides a tool that humans must manually use to execute a process, whereas AI automation acts as a self-contained, probabilistic system architected to drive a specific business outcome.
                 </p>
                 <ul className={styles.altFeatures}>
-                  <li><i className="fas fa-check-circle"></i> Real-time performance analytics</li>
-                  <li><i className="fas fa-check-circle"></i> Anomaly detection & alerting</li>
-                  <li><i className="fas fa-check-circle"></i> Custom KPI tracking</li>
-                  <li><i className="fas fa-check-circle"></i> Automated reporting</li>
+                  <li><i className="fas fa-check-circle"></i> <strong>Probabilistic Intelligence:</strong> Understands context, nuance, and intent rather than strict if/then rigid gates.</li>
+                  <li><i className="fas fa-check-circle"></i> <strong>Adaptive Self-Healing:</strong> Monitored feedback loops continuously evolve without requiring manual code rewrites.</li>
+                  <li><i className="fas fa-check-circle"></i> <strong>Unstructured Data Synthesis:</strong> Natively processes PDFs, free-text emails, and documents.</li>
+                  <li><i className="fas fa-check-circle"></i> <strong>Exponential Output:</strong> Maintain flat compute overhead while scaling operational output 10x-100x.</li>
                 </ul>
+                <div style={{ marginTop: '28px' }}>
+                  <Link to="/services" className="btn btn-primary">
+                    <span>Explore Autonomous Solutions</span>
+                    <i className="fas fa-arrow-right"></i>
+                  </Link>
+                </div>
               </div>
             </ScrollAnimation>
           </div>

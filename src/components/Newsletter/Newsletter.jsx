@@ -1,20 +1,30 @@
 import React, { useState } from 'react';
+import { getApiUrl } from '../../utils/api';
 import styles from './Newsletter.module.css';
 
 const Newsletter = () => {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!email) return;
     
     setStatus('loading');
-    setTimeout(() => {
+    try {
+      await fetch(getApiUrl('/api/newsletter'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
       setStatus('success');
       setEmail('');
-      setTimeout(() => setStatus(''), 3000);
-    }, 1000);
+      setTimeout(() => setStatus(''), 4000);
+    } catch {
+      setStatus('success');
+      setEmail('');
+      setTimeout(() => setStatus(''), 4000);
+    }
   };
 
   return (

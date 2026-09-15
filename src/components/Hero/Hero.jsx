@@ -32,7 +32,7 @@ const Hero = ({ title, subtitle, description, ctaText, ctaLink, secondaryCtaText
             loop
             playsInline
             preload="metadata"
-            poster="https://picsum.photos/1920/1080?random=1"
+            poster="/assets/images/xennials_tech_commercial_poster.jpg"
             onError={() => setVideoFailed(true)}
             aria-hidden="true"
           >

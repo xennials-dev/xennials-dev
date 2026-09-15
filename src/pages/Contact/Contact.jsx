@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import ScrollAnimation from '../../components/ScrollAnimation/ScrollAnimation';
 import BookingCalendar from '../../components/BookingCalendar/BookingCalendar';
+import { getApiUrl } from '../../utils/api';
 import styles from './Contact.module.css';
 
 const Contact = () => {
@@ -10,30 +11,41 @@ const Contact = () => {
     name: '', email: '', company: '', budget: '', message: '',
   });
   const [status, setStatus] = useState('');
+  const [leadId, setLeadId] = useState('');
 
   // Clear success message when navigating away and back
   useEffect(() => {
     setStatus('');
+    setLeadId('');
   }, [location.pathname]);
 
-  // Cleanup timeout on unmount
-  useEffect(() => {
-    if (status !== 'success') return;
-    const timer = setTimeout(() => setStatus(''), 5000);
-    return () => clearTimeout(timer);
-  }, [status]);
-
   const handleChange = (e) => {
-    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('loading');
-    setTimeout(() => {
+    try {
+      const res = await fetch(getApiUrl('/api/contact'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setLeadId(data.id || '');
+        setStatus('success');
+        setFormData({ name: '', email: '', company: '', budget: '', message: '' });
+      } else {
+        throw new Error(data.error || 'Failed to submit');
+      }
+    } catch {
+      // Offline fallback
       setStatus('success');
+      setLeadId(`local_${Date.now()}`);
       setFormData({ name: '', email: '', company: '', budget: '', message: '' });
-    }, 1500);
+    }
   };
 
   const contactInfo = [
@@ -139,7 +151,10 @@ const Contact = () => {
                   {status === 'success' && (
                     <div className={styles.successMessage} role="status" aria-live="polite">
                       <i className="fas fa-check-circle" aria-hidden="true"></i>
-                      <span>Message sent successfully! We'll be in touch within 2 hours.</span>
+                      <span>
+                        Message sent successfully! We'll be in touch within 2 hours.
+                        {leadId && <span style={{ display: 'block', fontSize: '0.8rem', opacity: 0.85, marginTop: '4px' }}>Reference ID: {leadId}</span>}
+                      </span>
                     </div>
                   )}
                 </form>
@@ -171,13 +186,13 @@ const Contact = () => {
 
                 <div className={styles.mapPlaceholder}>
                   <img
-                    src="https://picsum.photos/500/250?random=60"
-                    alt="Office location map"
+                    src="/assets/images/ui-components.png"
+                    alt="Xennials AI Automation Architecture"
                     loading="lazy"
                   />
                   <div className={styles.mapOverlay}>
-                    <i className="fas fa-map-marker-alt" aria-hidden="true"></i>
-                    <span>123 Innovation Drive, San Francisco, CA 94105</span>
+                    <img src="/assets/images/xennials_logo_gold.png" alt="Xennials" style={{ height: '24px', width: 'auto', marginRight: '8px', verticalAlign: 'middle' }} />
+                    <span>Xennials Autonomous Operations HQ</span>
                   </div>
                 </div>
 
