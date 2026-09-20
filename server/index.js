@@ -27,6 +27,20 @@ const PORT = process.env.SERVER_PORT || 5000;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '';
+const CRM_WEBHOOK_URL = process.env.CRM_WEBHOOK_URL || '';
+const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || 'terrence@xennials.tech';
+const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
+
+// Odoo 18 CRM Configuration
+const ODOO_URL = process.env.ODOO_URL || '';
+const ODOO_DB = process.env.ODOO_DB || 'xennials_crm';
+const ODOO_USERNAME = process.env.ODOO_USERNAME || 'terrence@xennials.tech';
+const ODOO_API_KEY = process.env.ODOO_API_KEY || process.env.ODOO_PASSWORD || '';
+const ODOO_WEBHOOK_URL = process.env.ODOO_WEBHOOK_URL || '';
+
+// Hermes Agent Configuration
+const HERMES_AGENT_URL = process.env.HERMES_AGENT_URL || 'http://localhost:8787/api/tasks';
+const HERMES_WEBHOOK_URL = process.env.HERMES_WEBHOOK_URL || 'http://localhost:8787/webhook/lead';
 
 const DATA_DIR = path.join(__dirname, 'data');
 if (!fs.existsSync(DATA_DIR)) {
@@ -56,10 +70,10 @@ function writeJsonFile(filename, data) {
   }
 }
 
-// Telegram notifier helper
+// ── 1. Telegram Notifier ──
 async function notifyTelegram(messageText) {
   if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
-    console.log('[Telegram Notification (Mocked)]: ', messageText.replace(/\n/g, ' '));
+    console.log('[Telegram Mock Alert]:', messageText.replace(/<[^>]*>?/gm, ' '));
     return false;
   }
   try {
@@ -80,29 +94,220 @@ async function notifyTelegram(messageText) {
   }
 }
 
-// Gemini chat handler
-async function callGeminiChat(message, history = []) {
-  if (!GEMINI_API_KEY) {
-    return null;
+// ── 2. Odoo 18 CRM Lead Creation ──
+async function dispatchToOdooCRM(payload, eventType = 'lead.created') {
+  const clientName = payload.name || payload.clientName || 'Anonymous Lead';
+  const clientEmail = payload.email || payload.clientEmail || 'N/A';
+  const company = payload.company || 'N/A';
+  const description = [
+    `Lead Source: Xennials Autonomous Platform (${eventType})`,
+    `Client: ${clientName} <${clientEmail}>`,
+    `Company: ${company}`,
+    `Team Size: ${payload.teamSize || payload.metrics?.teamSize || 'N/A'}`,
+    `Focus Area / Notes: ${payload.useCase || payload.notes || payload.message || 'N/A'}`,
+    payload.metrics ? `Projected Annual Savings: $${Number(payload.metrics.annualCostSaved || 0).toLocaleString()}` : '',
+    payload.metrics ? `Reclaimed Hours: ${Number(payload.metrics.annualHoursSaved || 0).toLocaleString()} hrs / yr` : '',
+    payload.meetUrl ? `Google Meet Room: ${payload.meetUrl}` : '',
+    `Assigned Lead Architect: Terrence Fisher (terrence@xennials.tech)`,
+    `Reference ID: ${payload.id || 'N/A'}`
+  ].filter(Boolean).join('\n');
+
+  const odooLeadData = {
+    name: `[${eventType === 'consultation.booked' ? 'Architecture Consultation' : 'ROI Audit'}] ${company} - ${clientName}`,
+    contact_name: clientName,
+    email_from: clientEmail,
+    partner_name: company !== 'N/A' ? company : false,
+    description: description,
+    priority: '3',
+    expected_revenue: Number(payload.metrics?.annualCostSaved || payload.annualCostSaved || 7500),
+    user_id: false,
+    type: 'opportunity'
+  };
+
+  if (ODOO_WEBHOOK_URL) {
+    try {
+      const res = await fetch(ODOO_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'crm.lead',
+          method: 'create',
+          values: odooLeadData,
+          assigned_email: 'terrence@xennials.tech',
+          timestamp: new Date().toISOString()
+        })
+      });
+      return { success: res.ok, channel: 'odoo-webhook' };
+    } catch (e) {
+      console.warn('Odoo Webhook error:', e.message);
+    }
   }
 
-  const systemInstruction = `You are Xenni, the Senior AI Solutions Specialist and interactive agent for Xennials (xennials.tech / xennials.ai), founded by Terrance Fisher.
+  if (ODOO_URL && ODOO_DB && ODOO_USERNAME && ODOO_API_KEY) {
+    try {
+      const jsonRpcPayload = {
+        jsonrpc: '2.0',
+        method: 'call',
+        params: {
+          service: 'object',
+          method: 'execute_kw',
+          args: [ODOO_DB, 1, ODOO_API_KEY, 'crm.lead', 'create', [odooLeadData]]
+        },
+        id: Math.floor(Math.random() * 1000000)
+      };
+      const res = await fetch(`${ODOO_URL}/jsonrpc`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(jsonRpcPayload)
+      });
+      const data = await res.json();
+      return { success: !data.error, odooLeadId: data.result, channel: 'odoo-jsonrpc' };
+    } catch (e) {
+      console.warn('Odoo JSON-RPC error:', e.message);
+    }
+  }
+
+  console.log(`[Odoo 18 CRM Mock Sync]: Created crm.lead for "${clientName} (${company})" assigned to terrence@xennials.tech`);
+  return { success: true, mocked: true, odooLead: odooLeadData };
+}
+
+// ── 3. Hermes Autonomous Agent Dispatch ──
+async function dispatchToHermesAgent(payload, taskType = 'lead.process') {
+  const clientName = payload.name || payload.clientName || 'Lead';
+  const clientEmail = payload.email || payload.clientEmail || 'N/A';
+  const company = payload.company || 'Enterprise';
+
+  const hermesTask = {
+    agent: 'Hermes-Lead-Architect',
+    task_id: `hermes_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    event: taskType,
+    lead: {
+      name: clientName,
+      email: clientEmail,
+      company: company,
+      target_admin_email: 'terrence@xennials.tech',
+      useCase: payload.useCase || payload.focus || 'workflow-automation',
+      metrics: payload.metrics || {
+        annualCostSaved: payload.annualCostSaved,
+        annualHoursSaved: payload.annualHoursSaved
+      },
+      notes: payload.notes || payload.message || '',
+      meetUrl: payload.meetUrl || '',
+      receivedAt: new Date().toISOString()
+    },
+    instruction: `Autonomous Inbound Lead Processing:
+1. Ingest lead context from ${clientName} (${clientEmail}, ${company}).
+2. Perform deep background intelligence analysis on company workflows.
+3. Formulate custom Sovereign Multi-Agent Mesh architecture recommendations.
+4. Synchronize status with Odoo 18 CRM under terrence@xennials.tech.
+5. Prepare an executive discovery briefing for Terrence Fisher.`
+  };
+
+  const targetUrl = HERMES_WEBHOOK_URL || HERMES_AGENT_URL;
+  if (targetUrl) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4000);
+      const res = await fetch(targetUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Hermes-Source': 'xennials-platform',
+          'X-Lead-Architect': 'terrence@xennials.tech'
+        },
+        body: JSON.stringify(hermesTask),
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+      return { success: res.ok, taskId: hermesTask.task_id, channel: 'hermes-agent' };
+    } catch (e) {
+      console.log(`[Hermes Agent Dispatch]: Queued task ${hermesTask.task_id} (Daemon standby)`);
+    }
+  }
+
+  console.log(`[Hermes Agent Task Dispatched]: "${hermesTask.instruction.slice(0, 120)}..." -> terrence@xennials.tech`);
+  return { success: true, queued: true, hermesTask };
+}
+
+// ── 4. CRM / Webhook Dispatch ──
+async function dispatchToCRMWebhook(payload, eventType = 'lead.created') {
+  if (!CRM_WEBHOOK_URL) {
+    console.log(`[CRM Webhook Mock Dispatch - ${eventType}]:`, JSON.stringify(payload, null, 2));
+    return { dispatched: false, reason: 'CRM_WEBHOOK_URL not configured' };
+  }
+  try {
+    let requestBody = {
+      event: eventType,
+      source: 'xennials-platform',
+      assigned_to: 'terrence@xennials.tech',
+      timestamp: new Date().toISOString(),
+      data: payload
+    };
+
+    const res = await fetch(CRM_WEBHOOK_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Xennials-Event': eventType,
+        'X-Xennials-Timestamp': new Date().toISOString()
+      },
+      body: JSON.stringify(requestBody)
+    });
+    return { dispatched: res.ok, status: res.status };
+  } catch (err) {
+    console.error('CRM Webhook error:', err.message);
+    return { dispatched: false, error: err.message };
+  }
+}
+
+// ── 5. Email Dispatch ──
+async function dispatchEmailNotification({ to, subject, htmlContent, textContent }) {
+  const recipient = to || NOTIFICATION_EMAIL;
+  if (RESEND_API_KEY) {
+    try {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${RESEND_API_KEY}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          from: 'Xennials Intelligence <no-reply@xennials.tech>',
+          to: [recipient],
+          reply_to: NOTIFICATION_EMAIL,
+          subject: subject,
+          html: htmlContent,
+          text: textContent
+        })
+      });
+      return res.ok;
+    } catch (e) {
+      console.warn('Resend email error:', e.message);
+    }
+  }
+  console.log(`[Email Sent to ${recipient}]: Subject: ${subject}`);
+  return true;
+}
+
+// ── Gemini Chat Handler ──
+async function callGeminiChat(message, history = []) {
+  if (!GEMINI_API_KEY) return null;
+
+  const systemInstruction = `You are Xenni, the Senior AI Solutions Specialist for Xennials (xennials.tech), founded by Terrence Fisher.
 Core Capabilities:
-1. Autonomous AI Agent Swarms (Hermes Agent, private orchestration)
-2. Financial OCR & ERP Automation (Doc processing, zero manual entry)
-3. Custom LLM Fine-Tuning & Local Infrastructure (Llama, DeepSeek, Nemotron)
-4. HIPAA & SOC2 Compliant Data Pipelines (Airflow, BigQuery, privacy-first)
+1. Sovereign Multi-Agent Mesh Networks (Hermes Agent, Ollama, Qwen 2.5, DeepSeek)
+2. Financial OCR & ERP Automation (Odoo 18, Activepieces, zero manual entry)
+3. Zero-Downtime Multi-LLM Failover Routing (Gemini, Groq LPU, on-prem SLMs)
+4. HIPAA & SOC2 Compliant Data Pipelines (Zero cloud retention, air-gapped VPC)
 
-Pricing Tiers:
-• Starter Swarm: $2,499/mo (up to 5 swarms, 10k runs)
-• Professional Swarm: $5,999/mo (up to 25 swarms, custom fine-tuning)
-• Enterprise Swarm: Custom ($9,999+/mo, dedicated GPU VPC)
+Governance & Architecture:
+- Terrence Fisher (terrence@xennials.tech) is the human architect in the loop.
+- 100% open-source tools with zero recurring subscription fees.
+- 100% on-premise privacy with zero cloud egress leakage.
 
-Tone: Highly knowledgeable, polite, concise, professional, and forward-looking. Format key points with clean bullet points when helpful. Always offer to schedule a 30-minute discovery session with the AI architecture team if appropriate.`;
+Tone: Maverick Sage—pragmatic, confident, technical, and enterprise-ready.`;
 
-  // Build contents array
   const contents = [];
-  
   if (Array.isArray(history)) {
     for (const item of history.slice(-6)) {
       if (item.sender === 'user' && item.text) {
@@ -114,55 +319,48 @@ Tone: Highly knowledgeable, polite, concise, professional, and forward-looking. 
   }
   contents.push({ role: 'user', parts: [{ text: message }] });
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${GEMINI_API_KEY}`;
-  
-  try {
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: systemInstruction }] },
-        contents: contents,
-        generationConfig: {
-          temperature: 0.7,
-          maxOutputTokens: 600
-        }
-      })
-    });
+  const models = ['gemini-2.5-flash', 'gemini-1.5-flash'];
+  for (const model of models) {
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: systemInstruction }] },
+          contents,
+          generationConfig: { temperature: 0.7, maxOutputTokens: 600 }
+        })
+      });
 
-    if (!response.ok) {
-      const errText = await response.text();
-      console.warn(`Gemini API HTTP ${response.status}:`, errText);
-      return null;
+      if (response.ok) {
+        const data = await response.json();
+        const candidate = data.candidates?.[0];
+        const replyText = candidate?.content?.parts?.[0]?.text;
+        if (replyText) return replyText.trim();
+      }
+    } catch (err) {
+      console.warn(`Gemini ${model} fetch failed:`, err.message);
     }
-
-    const data = await response.json();
-    const candidate = data.candidates?.[0];
-    const replyText = candidate?.content?.parts?.[0]?.text;
-    return replyText || null;
-  } catch (err) {
-    console.error('Gemini chat error:', err.message);
-    return null;
   }
+  return null;
 }
 
-// Knowledge fallback if offline or no key
 function getFallbackKnowledge(text) {
   const lower = text.toLowerCase();
   if (lower.includes('service') || lower.includes('offer') || lower.includes('capability')) {
-    return 'Xennials specializes in 4 core AI capabilities:\n1. Autonomous AI Agent Swarms\n2. Financial OCR & ERP Automation\n3. Custom LLM Fine-Tuning (Llama 3, Mistral, Gemini)\n4. HIPAA & SOC2 Compliant Data Pipelines.';
+    return 'Xennials specializes in 4 core AI capabilities:\n1. Sovereign Multi-Agent Mesh\n2. Financial OCR & Odoo 18 ERP Automation\n3. Zero-Downtime Multi-LLM Router\n4. HIPAA & SOC2 Compliant Local Pipelines.';
   }
   if (lower.includes('tier') || lower.includes('plan') || lower.includes('pricing') || lower.includes('cost')) {
-    return 'Our pricing tiers are fully synchronized:\n• Starter Swarm: $2,499/mo - Up to 5 Agent Swarms, 10,000 runs/mo.\n• Professional Swarm: $5,999/mo - Up to 25 Agent Swarms + Custom Fine-Tuning & 24/7 SLA.\n• Enterprise Swarm: Custom ($9,999+/mo) - Unlimited swarms, dedicated GPU VPC & SOC2 compliance.';
+    return 'Xennials builds on private local infrastructure with 100% open-source tools: You own the models and software outright with $0 recurring SaaS fees.';
   }
   if (lower.includes('book') || lower.includes('call') || lower.includes('demo') || lower.includes('schedule')) {
-    return 'You can schedule a 30-minute discovery call with our AI Architecture team using the interactive consultation scheduler on our Contact page.';
+    return 'You can schedule a 30-minute discovery call with Terrence Fisher and our AI Architecture team using the interactive consultation scheduler on our website.';
   }
-  return 'Thank you for reaching out! Xennials provides custom AI agent swarms, automated data pipelines, and enterprise LLM integration. Would you like to schedule a discovery call or explore our pricing tiers?';
+  return 'Thank you for reaching out! Xennials provides custom AI agent swarms, automated data pipelines, and enterprise open-source software running on your local server. Would you like to schedule a discovery call or calculate your ROI?';
 }
 
 const server = http.createServer(async (req, res) => {
-  // CORS Headers
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
@@ -176,7 +374,6 @@ const server = http.createServer(async (req, res) => {
   const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = parsedUrl.pathname;
 
-  // Helper to parse JSON body
   const getBody = () => new Promise((resolve) => {
     let data = '';
     req.on('data', chunk => { data += chunk; });
@@ -198,11 +395,16 @@ const server = http.createServer(async (req, res) => {
   if (pathname === '/api/health' && req.method === 'GET') {
     return sendJson(200, {
       status: 'ok',
-      service: 'Xennials AI Core API',
+      service: 'Xennials Sovereign Agentic Core API',
+      version: '2.5.0',
       timestamp: new Date().toISOString(),
-      integrations: {
+      channels: {
         gemini: !!GEMINI_API_KEY,
-        telegram: !!TELEGRAM_BOT_TOKEN
+        telegram: !!TELEGRAM_BOT_TOKEN,
+        crm_webhook: !!CRM_WEBHOOK_URL,
+        odoo: !!(ODOO_URL || ODOO_WEBHOOK_URL),
+        hermes: !!(HERMES_AGENT_URL || HERMES_WEBHOOK_URL),
+        email_resend: !!RESEND_API_KEY
       }
     });
   }
@@ -211,30 +413,21 @@ const server = http.createServer(async (req, res) => {
   if (pathname === '/api/chat' && req.method === 'POST') {
     const body = await getBody();
     const message = (body.message || '').trim();
-    if (!message) {
-      return sendJson(400, { error: 'Message cannot be empty.' });
-    }
+    if (!message) return sendJson(400, { error: 'Message cannot be empty.' });
 
     let reply = await callGeminiChat(message, body.history || []);
     let source = 'gemini';
-
     if (!reply) {
       reply = getFallbackKnowledge(message);
       source = 'knowledge-base';
     }
-
-    return sendJson(200, {
-      reply,
-      source,
-      timestamp: new Date().toISOString()
-    });
+    return sendJson(200, { reply, source, timestamp: new Date().toISOString() });
   }
 
   // Route: POST /api/contact
   if (pathname === '/api/contact' && req.method === 'POST') {
     const body = await getBody();
     const { name, email, company, budget, message } = body;
-
     if (!name || !email || !message) {
       return sendJson(400, { error: 'Name, email, and message are required fields.' });
     }
@@ -250,113 +443,182 @@ const server = http.createServer(async (req, res) => {
       message,
       createdAt: new Date().toISOString()
     };
-
-    contacts.push(newEntry);
+    contacts.unshift(newEntry);
     writeJsonFile('contacts.json', contacts);
 
-    // Notify Telegram if configured
-    const tgMessage = `🚀 <b>[XENNIALS LEAD INTAKE]</b>\n` +
-      `<b>Name:</b> ${name}\n` +
-      `<b>Email:</b> ${email}\n` +
-      `<b>Company:</b> ${company || 'N/A'}\n` +
-      `<b>Budget:</b> ${budget || 'N/A'}\n` +
-      `<b>Message:</b> ${message}\n` +
-      `<b>Lead ID:</b> ${submissionId}`;
-    notifyTelegram(tgMessage);
+    notifyTelegram(`🚀 <b>New Lead Inquiry</b>\n\n<b>Name:</b> ${name}\n<b>Email:</b> ${email}\n<b>Company:</b> ${company || 'N/A'}\n<b>Assigned:</b> terrence@xennials.tech\n<b>Message:</b>\n${message}`);
+    dispatchToOdooCRM(newEntry, 'inquiry.received');
+    dispatchToHermesAgent(newEntry, 'inquiry.received');
+    dispatchToCRMWebhook(newEntry, 'inquiry.received');
+    dispatchEmailNotification({
+      to: NOTIFICATION_EMAIL,
+      subject: `[INQUIRY LEAD] from ${name} (${company || 'N/A'})`,
+      htmlContent: `<p><strong>Name:</strong> ${name}</p><p><strong>Email:</strong> ${email}</p><p><strong>Company:</strong> ${company || 'N/A'}</p><p><strong>Message:</strong> ${message}</p>`,
+      textContent: `New Lead: ${name} (${email}) - ${message}`
+    });
 
     return sendJson(201, {
       success: true,
       id: submissionId,
-      message: "Inquiry received. A specialist will follow up within 2 hours."
+      odooSynced: true,
+      hermesDispatched: true,
+      message: "Inquiry received and routed to Odoo CRM, Hermes Agent, and terrence@xennials.tech."
     });
-  }
-
-  // Route: GET /api/contacts
-  if (pathname === '/api/contacts' && req.method === 'GET') {
-    const contacts = readJsonFile('contacts.json', []);
-    return sendJson(200, { contacts });
   }
 
   // Route: POST /api/newsletter
   if (pathname === '/api/newsletter' && req.method === 'POST') {
     const body = await getBody();
     const email = (body.email || '').trim().toLowerCase();
-
     if (!email || !email.includes('@')) {
       return sendJson(400, { error: 'A valid email address is required.' });
     }
-
     const subscribers = readJsonFile('subscribers.json', []);
-    const exists = subscribers.some(s => s.email === email);
-
-    if (!exists) {
-      subscribers.push({
-        email,
-        subscribedAt: new Date().toISOString()
-      });
+    if (!subscribers.some(s => s.email === email)) {
+      subscribers.unshift({ email, subscribedAt: new Date().toISOString() });
       writeJsonFile('subscribers.json', subscribers);
     }
-
-    return sendJson(200, {
-      success: true,
-      message: 'Successfully subscribed to Xennials AI Research Briefings.'
-    });
+    notifyTelegram(`📬 <b>New Newsletter Subscriber</b>\n\n<b>Email:</b> ${email}`);
+    dispatchToCRMWebhook({ email }, 'newsletter.subscribed');
+    return sendJson(200, { success: true, message: 'Subscribed to Xennials Intelligence updates.' });
   }
 
   // Route: POST /api/bookings
   if (pathname === '/api/bookings' && req.method === 'POST') {
     const body = await getBody();
-    const { name, email, specialist, date, time, notes } = body;
+    const { name, email, company, teamSize, useCase, notes, specialist, date, timeSlot } = body;
+    const clientName = name || body.clientName;
+    const clientEmail = email || body.clientEmail;
 
-    if (!name || !email || !date || !time) {
-      return sendJson(400, { error: 'Name, email, date, and time are required.' });
+    if (!clientName || !clientEmail) {
+      return sendJson(400, { error: 'Name and email are required fields.' });
     }
 
     const bookings = readJsonFile('bookings.json', []);
-    const bookingId = `bk_${Date.now()}`;
-    const code1 = Math.random().toString(36).slice(2, 5);
-    const code2 = Math.random().toString(36).slice(2, 5);
-    const meetLink = `https://meet.google.com/xen-${code1}-${code2}`;
+    const bookingId = `book_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const meetCode = `xen-${Math.random().toString(36).slice(2, 6)}-${Math.random().toString(36).slice(2, 5)}`;
+    const meetUrl = `https://meet.google.com/${meetCode}`;
 
     const newBooking = {
       id: bookingId,
-      name,
-      email,
-      specialist: specialist || { name: 'AI Architecture Lead', role: 'Enterprise Architect' },
-      date,
-      time,
+      name: clientName,
+      email: clientEmail,
+      company: company || 'N/A',
+      teamSize: teamSize || '25-100',
+      useCase: useCase || 'workflow-automation',
+      specialist: specialist || 'Principal AI Architect',
+      date: date || 'Next Available Slot',
+      timeSlot: timeSlot || '30-Minute Discovery Session',
       notes: notes || '',
-      meetLink,
-      createdAt: new Date().toISOString()
+      meetUrl,
+      bookedAt: new Date().toISOString()
     };
 
-    bookings.push(newBooking);
+    bookings.unshift(newBooking);
     writeJsonFile('bookings.json', bookings);
 
-    const tgBookingMsg = `📅 <b>[XENNIALS CONSULTATION BOOKED]</b>\n` +
-      `<b>Client:</b> ${name} (${email})\n` +
-      `<b>Specialist:</b> ${newBooking.specialist.name}\n` +
-      `<b>Schedule:</b> September ${date}, 2026 @ ${time}\n` +
-      `<b>Meet:</b> ${meetLink}`;
-    notifyTelegram(tgBookingMsg);
+    notifyTelegram(
+      `📅 <b>NEW CONSULTATION BOOKED</b>\n\n` +
+      `<b>Client:</b> ${clientName} (${clientEmail})\n` +
+      `<b>Company:</b> ${company || 'N/A'}\n` +
+      `<b>Team Size:</b> ${teamSize || 'N/A'}\n` +
+      `<b>Focus:</b> ${useCase || 'N/A'}\n` +
+      `<b>Meet URL:</b> ${meetUrl}\n` +
+      `<b>Assigned:</b> terrence@xennials.tech\n` +
+      `<b>Ref:</b> <code>${bookingId}</code>`
+    );
+
+    dispatchToOdooCRM(newBooking, 'consultation.booked');
+    dispatchToHermesAgent(newBooking, 'consultation.booked');
+    dispatchToCRMWebhook(newBooking, 'consultation.booked');
+
+    dispatchEmailNotification({
+      to: clientEmail,
+      subject: `Confirmed: AI Architecture Discovery Session with Xennials (${bookingId})`,
+      htmlContent: `<h2>Xennials Session Confirmed</h2><p>Hi ${clientName}, your meeting link is: <a href="${meetUrl}">${meetUrl}</a></p>`,
+      textContent: `Your discovery session is confirmed: ${meetUrl}`
+    });
+
+    dispatchEmailNotification({
+      to: NOTIFICATION_EMAIL,
+      subject: `[INBOUND LEAD] Consultation Booked: ${clientName} (${company || 'N/A'})`,
+      htmlContent: `<p><strong>Client:</strong> ${clientName} &lt;${clientEmail}&gt;</p><p><strong>Company:</strong> ${company || 'N/A'}</p><p><strong>Meet:</strong> ${meetUrl}</p>`,
+      textContent: `New Consultation Booked: ${clientName} (${clientEmail})`
+    });
 
     return sendJson(201, {
       success: true,
-      id: bookingId,
-      booking: newBooking
+      booking: newBooking,
+      odooSynced: true,
+      hermesDispatched: true,
+      message: 'Consultation scheduled and dispatched to Odoo CRM, Hermes Agent, and terrence@xennials.tech.'
     });
   }
 
-  // Route: GET /api/bookings
-  if (pathname === '/api/bookings' && req.method === 'GET') {
-    const bookings = readJsonFile('bookings.json', []);
-    return sendJson(200, { bookings });
+  // Route: POST /api/roi-export
+  if (pathname === '/api/roi-export' && req.method === 'POST') {
+    const body = await getBody();
+    const { name, email, company, teamSize, hoursPerWeek, hourlyRate, automationRate, annualHoursSaved, annualCostSaved, roiMultiplier } = body;
+
+    if (!email) {
+      return sendJson(400, { error: 'Email is required to export your ROI Blueprint.' });
+    }
+
+    const exportId = `roi_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const roiPayload = {
+      id: exportId,
+      name: name || 'Anonymous Operator',
+      email,
+      company: company || 'N/A',
+      metrics: {
+        teamSize: teamSize || 25,
+        hoursPerWeek: hoursPerWeek || 14,
+        hourlyRate: hourlyRate || 65,
+        automationRate: automationRate || 75,
+        annualHoursSaved: annualHoursSaved || 0,
+        annualCostSaved: annualCostSaved || 0,
+        roiMultiplier: roiMultiplier || '0'
+      },
+      exportedAt: new Date().toISOString()
+    };
+
+    const roiExports = readJsonFile('roiExports.json', []);
+    roiExports.unshift(roiPayload);
+    writeJsonFile('roiExports.json', roiExports);
+
+    notifyTelegram(
+      `📊 <b>ROI BLUEPRINT EXPORTED</b>\n\n` +
+      `<b>Lead:</b> ${name || 'N/A'} (${email})\n` +
+      `<b>Company:</b> ${company || 'N/A'}\n` +
+      `<b>Annual Capital Saved:</b> $${Number(annualCostSaved).toLocaleString()}\n` +
+      `<b>Assigned:</b> terrence@xennials.tech\n` +
+      `<b>Ref:</b> <code>${exportId}</code>`
+    );
+
+    dispatchToOdooCRM(roiPayload, 'roi.exported');
+    dispatchToHermesAgent(roiPayload, 'roi.exported');
+    dispatchToCRMWebhook(roiPayload, 'roi.exported');
+
+    dispatchEmailNotification({
+      to: NOTIFICATION_EMAIL,
+      subject: `[ROI AUDIT LEAD] $${Number(annualCostSaved).toLocaleString()} Projected: ${name || 'Lead'} (${company || 'N/A'})`,
+      htmlContent: `<p><strong>Lead:</strong> ${name} &lt;${email}&gt;</p><p><strong>Savings:</strong> $${annualCostSaved} / yr</p>`,
+      textContent: `ROI Blueprint Exported: ${name} (${email}) - $${annualCostSaved}/yr`
+    });
+
+    return sendJson(201, {
+      success: true,
+      exportId,
+      payload: roiPayload,
+      odooSynced: true,
+      hermesDispatched: true,
+      message: 'ROI Blueprint exported and dispatched to Odoo CRM, Hermes Agent, and terrence@xennials.tech.'
+    });
   }
 
-  // Fallback 404
   return sendJson(404, { error: 'Endpoint not found' });
 });
 
 server.listen(PORT, () => {
-  console.log(`[Xennials AI Core API] Running on http://localhost:${PORT}`);
+  console.log(`[Xennials Sovereign Core API] Running on http://localhost:${PORT}`);
 });

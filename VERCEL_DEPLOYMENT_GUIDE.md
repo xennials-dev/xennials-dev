@@ -67,10 +67,17 @@ In your Vercel Dashboard, navigate to **Project Settings &rarr; Environment Vari
 
 | Variable Name | Description | Example / Instructions |
 | :--- | :--- | :--- |
+| `NOTIFICATION_EMAIL` | Destination email for all inbound lead alerts | `terrence@xennials.tech` |
+| `ODOO_URL` | Base URL of your Odoo 18 ERP instance | `http://localhost:8069` or `https://crm.xennials.tech` |
+| `ODOO_DB` | Database name of your Odoo 18 CRM instance | `xennials_crm` |
+| `ODOO_USERNAME` | Odoo login username / email | `terrence@xennials.tech` |
+| `ODOO_API_KEY` | Odoo user API Key or password | `your_odoo_api_key_here` |
+| `ODOO_WEBHOOK_URL` | Direct Odoo Lead Webhook (or Activepieces/n8n) | `https://crm.xennials.tech/api/crm/lead` |
+| `HERMES_AGENT_URL` | Local / Remote Hermes Agent daemon endpoint | `http://localhost:8787/api/tasks` |
+| `HERMES_WEBHOOK_URL` | Direct Hermes Inbound Webhook listener | `http://localhost:8787/webhook/lead` |
 | `TELEGRAM_BOT_TOKEN` | Bot API token from Telegram | `123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ` (from [@BotFather](https://t.me/botfather)) |
 | `TELEGRAM_CHAT_ID` | Telegram chat or channel ID | `987654321` or `-100123456789` (from [@userinfobot](https://t.me/userinfobot)) |
-| `CRM_WEBHOOK_URL` | Endpoint for CRM / Discord / Slack / n8n | `https://your-crm.com/api/v1/webhook` or Discord/Slack incoming webhook URL |
-| `NOTIFICATION_EMAIL` | Destination email for admin notifications | `terrence@xennials.tech` |
+| `CRM_WEBHOOK_URL` | Generic CRM / Discord / Slack / n8n Webhook | `https://your-crm.com/api/v1/webhook` |
 | `RESEND_API_KEY` | Resend API key for outbound transactional emails | `re_123456789abcdef` (from [resend.com](https://resend.com)) |
 | `GEMINI_API_KEY` | Google Gemini API key for live AI chat | `AIzaSy...` (from Google AI Studio) |
 
