@@ -37,7 +37,7 @@ const Hero = ({ title, subtitle, description, ctaText, ctaLink, secondaryCtaText
             aria-hidden="true"
           >
             <source
-              src="https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-futuristic-devices-99786-large.mp4"
+              src="/videos/002_Prompt-Abstract-high-tech-visual-of-an-autonomous-_a.mp4"
               type="video/mp4"
             />
           </video>
