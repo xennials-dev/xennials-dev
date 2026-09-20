@@ -65,7 +65,8 @@ async function notifyTelegram(messageText) {
       body: JSON.stringify({
         chat_id: TELEGRAM_CHAT_ID,
         text: messageText,
-        parse_mode: 'HTML'
+        parse_mode: 'HTML',
+        disable_web_page_preview: false
       })
     });
     return res.ok;
@@ -75,13 +76,50 @@ async function notifyTelegram(messageText) {
   }
 }
 
-// ── 2. CRM Webhook Dispatch (Odoo, HubSpot, Activepieces, n8n, Supabase) ──
+// ── 2. CRM / Slack / Discord / Webhook Dispatch ──
 async function dispatchToCRMWebhook(payload, eventType = 'lead.created') {
   if (!CRM_WEBHOOK_URL) {
     console.log(`[CRM Webhook Mock Dispatch - ${eventType}]:`, JSON.stringify(payload, null, 2));
     return { dispatched: false, reason: 'CRM_WEBHOOK_URL not configured' };
   }
   try {
+    let requestBody = {
+      event: eventType,
+      source: 'xennials-platform',
+      timestamp: new Date().toISOString(),
+      data: payload
+    };
+
+    // Auto-format for Discord Incoming Webhooks
+    if (CRM_WEBHOOK_URL.includes('discord.com/api/webhooks')) {
+      const title = eventType === 'consultation.booked' 
+        ? '📅 New Consultation Booked' 
+        : eventType === 'roi.exported' 
+        ? '📊 ROI Blueprint Exported' 
+        : '🚀 New Lead Inquiry';
+      requestBody = {
+        username: 'Xennials Sovereign Agent',
+        avatar_url: 'https://xennials.tech/assets/images/xennials_logo.jpg',
+        embeds: [{
+          title: `${title}: ${payload.name || payload.clientName || 'Lead'}`,
+          color: 0x4f46e5,
+          fields: [
+            { name: 'Email', value: payload.email || payload.clientEmail || 'N/A', inline: true },
+            { name: 'Company', value: payload.company || 'N/A', inline: true },
+            { name: 'Event', value: eventType, inline: true },
+            { name: 'Details', value: JSON.stringify(payload.metrics || payload.useCase || payload.message || 'N/A', null, 2).slice(0, 1000) }
+          ],
+          timestamp: new Date().toISOString()
+        }]
+      };
+    }
+    // Auto-format for Slack Incoming Webhooks
+    else if (CRM_WEBHOOK_URL.includes('hooks.slack.com/services')) {
+      requestBody = {
+        text: `*Xennials Alert [${eventType}]*\n*Lead:* ${payload.name || payload.email}\n*Company:* ${payload.company || 'N/A'}\n*Ref:* ${payload.id || 'N/A'}`
+      };
+    }
+
     const res = await fetch(CRM_WEBHOOK_URL, {
       method: 'POST',
       headers: {
@@ -89,12 +127,7 @@ async function dispatchToCRMWebhook(payload, eventType = 'lead.created') {
         'X-Xennials-Event': eventType,
         'X-Xennials-Timestamp': new Date().toISOString()
       },
-      body: JSON.stringify({
-        event: eventType,
-        source: 'xennials-platform',
-        timestamp: new Date().toISOString(),
-        data: payload
-      })
+      body: JSON.stringify(requestBody)
     });
     return { dispatched: res.ok, status: res.status };
   } catch (err) {
@@ -116,6 +149,7 @@ async function dispatchEmailNotification({ to, subject, htmlContent, textContent
         body: JSON.stringify({
           from: 'Xennials Intelligence <no-reply@xennials.tech>',
           to: [to || NOTIFICATION_EMAIL],
+          reply_to: NOTIFICATION_EMAIL,
           subject: subject,
           html: htmlContent,
           text: textContent
@@ -126,7 +160,7 @@ async function dispatchEmailNotification({ to, subject, htmlContent, textContent
       console.warn('Resend email error:', e.message);
     }
   }
-  // Console fallback
+  // Console fallback for local development or mock environments
   console.log(`[Email Mock Sent to ${to || NOTIFICATION_EMAIL}]: Subject: ${subject}`);
   return true;
 }

@@ -14,7 +14,9 @@ import {
   Sparkles, 
   X, 
   RefreshCw, 
-  Send 
+  Send,
+  Copy,
+  Check
 } from 'lucide-react';
 import BorderBeam from './BorderBeam';
 
@@ -24,28 +26,37 @@ const ROICalculator = () => {
   const [hourlyRate, setHourlyRate] = useState(65);
   const [automationRate, setAutomationRate] = useState(75);
 
-  // Modal State
+  // Modal State for ROI Export
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
-  const [exportEmail, setExportEmail] = useState('');
   const [exportName, setExportName] = useState('');
+  const [exportEmail, setExportEmail] = useState('');
   const [exportCompany, setExportCompany] = useState('');
   const [exportLoading, setExportLoading] = useState(false);
   const [exportSuccess, setExportSuccess] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  // Calculations
-  const weeklyHoursPerPerson = hoursPerWeek * (automationRate / 100);
-  const totalAnnualHoursSaved = Math.round(weeklyHoursPerPerson * teamSize * 50);
+  // Core Math Calculations
+  const weeklyHoursPerTeam = teamSize * hoursPerWeek;
+  const annualHoursPerTeam = weeklyHoursPerTeam * 52;
+  const totalAnnualHoursSaved = Math.round(annualHoursPerTeam * (automationRate / 100));
   const totalAnnualCostSavings = Math.round(totalAnnualHoursSaved * hourlyRate);
-  const estimatedPlatformCost = Math.round(teamSize * 180 * 12);
-  const netAnnualROI = Math.max(0, totalAnnualCostSavings - estimatedPlatformCost);
-  const roiMultiplier = ((totalAnnualCostSavings / (estimatedPlatformCost || 1))).toFixed(1);
+  
+  // Platform cost estimate (one-time setup + private infrastructure amortization)
+  const estimatedPlatformCost = Math.max(7500, Math.round(totalAnnualCostSavings * 0.12));
+  const netAnnualROI = totalAnnualCostSavings - estimatedPlatformCost;
+  const roiMultiplier = ((totalAnnualCostSavings / estimatedPlatformCost)).toFixed(1);
 
-  // Download local JSON file
+  // Download Report as JSON
   const downloadJSONReport = () => {
     const reportData = {
-      title: 'Xennials Autonomous Operational ROI Blueprint',
+      brand: 'Xennials Sovereign Agentic AI',
       generatedAt: new Date().toISOString(),
-      parameters: {
+      lead: {
+        name: exportName || 'Anonymous',
+        email: exportEmail || 'N/A',
+        company: exportCompany || 'N/A',
+      },
+      inputParameters: {
         teamSize,
         hoursPerWeekPerPerson: hoursPerWeek,
         blendedHourlyRate: hourlyRate,
@@ -75,6 +86,46 @@ const ROICalculator = () => {
     link.download = `xennials-roi-blueprint-${Date.now().toString().slice(-6)}.json`;
     link.click();
     URL.revokeObjectURL(url);
+  };
+
+  // Download Report as CSV
+  const downloadCSVReport = () => {
+    const rows = [
+      ['Metric', 'Value'],
+      ['Brand', 'Xennials Autonomous Mesh'],
+      ['Generated At', new Date().toISOString()],
+      ['Lead Name', exportName || 'Operator'],
+      ['Lead Email', exportEmail || 'N/A'],
+      ['Company', exportCompany || 'N/A'],
+      ['Team Size', teamSize],
+      ['Hours Wasted / Week / Person', hoursPerWeek],
+      ['Blended Hourly Rate ($)', hourlyRate],
+      ['Target Automation Rate (%)', `${automationRate}%`],
+      ['Total Annual Hours Reclaimed', totalAnnualHoursSaved],
+      ['Gross Annual Capital Savings ($)', totalAnnualCostSavings],
+      ['Net Projected Annual ROI ($)', netAnnualROI],
+      ['Capital Efficiency Multiple', `${roiMultiplier}x`],
+    ];
+    const csvContent = rows.map(r => r.map(c => `"${c}"`).join(',')).join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `xennials-roi-audit-${Date.now().toString().slice(-6)}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const copySummaryToClipboard = () => {
+    const summary = `Xennials Autonomous ROI Audit Summary:
+• Annual Projected Savings: $${totalAnnualCostSavings.toLocaleString()}
+• Reclaimed Hours: ${totalAnnualHoursSaved.toLocaleString()} hrs / yr
+• Team Size: ${teamSize} employees
+• Efficiency Multiple: ${roiMultiplier}x Yield
+• Lead Ref: ${exportEmail || 'Confidential'}`;
+    navigator.clipboard.writeText(summary);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
   };
 
   // Submit to Serverless Backend (Tri-Dispatch: Telegram, CRM Webhook, Email)
@@ -441,17 +492,55 @@ const ROICalculator = () => {
                   </div>
                   <h3 className="text-xl font-bold font-space text-white mb-2">ROI Blueprint Dispatched</h3>
                   <p className="text-slate-400 text-xs sm:text-sm max-w-sm mx-auto mb-6">
-                    A personalized report has been sent to <span className="text-amber-400 font-mono">{exportEmail}</span>, and your JSON blueprint was saved to your device.
+                    A personalized report has been dispatched to <span className="text-amber-400 font-mono">{exportEmail}</span>, your Telegram bot, and synchronized with your CRM.
                   </p>
-                  <button
-                    onClick={() => {
-                      setIsExportModalOpen(false);
-                      setExportSuccess(false);
-                    }}
-                    className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono text-xs font-bold transition-colors"
-                  >
-                    Done
-                  </button>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6 text-xs font-mono">
+                    <button
+                      onClick={downloadJSONReport}
+                      className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 transition-colors"
+                    >
+                      <Download className="w-4 h-4 text-amber-400" />
+                      Download JSON
+                    </button>
+
+                    <button
+                      onClick={downloadCSVReport}
+                      className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 transition-colors"
+                    >
+                      <FileText className="w-4 h-4 text-indigo-400" />
+                      Download CSV
+                    </button>
+                  </div>
+
+                  <div className="mb-6">
+                    <button
+                      onClick={copySummaryToClipboard}
+                      className="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono transition-colors"
+                    >
+                      {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                      <span>{copied ? 'Summary Copied to Clipboard!' : 'Copy Summary to Clipboard'}</span>
+                    </button>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row gap-2.5">
+                    <a
+                      href="#booking"
+                      onClick={() => setIsExportModalOpen(false)}
+                      className="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-mono text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
+                    >
+                      Schedule Architecture Call <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
+                    <button
+                      onClick={() => {
+                        setIsExportModalOpen(false);
+                        setExportSuccess(false);
+                      }}
+                      className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-300 font-mono text-xs transition-colors"
+                    >
+                      Close
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleExportSubmit} className="space-y-4">

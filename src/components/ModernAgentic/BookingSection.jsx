@@ -155,21 +155,78 @@ const BookingSection = () => {
                   </p>
 
                   {bookingResult && (
-                    <div className="p-4 rounded-xl bg-slate-900 border border-indigo-500/30 mb-6 text-left font-mono text-xs space-y-2">
-                      <div className="flex justify-between text-slate-400 pb-2 border-b border-slate-800">
-                        <span>BOOKING REFERENCE</span>
-                        <span className="text-amber-400 font-bold">{bookingResult.id}</span>
+                    <div className="space-y-4 mb-6 text-left font-mono text-xs">
+                      <div className="p-4 rounded-xl bg-slate-900 border border-indigo-500/30 space-y-2">
+                        <div className="flex justify-between text-slate-400 pb-2 border-b border-slate-800">
+                          <span>BOOKING REFERENCE</span>
+                          <span className="text-amber-400 font-bold">{bookingResult.id}</span>
+                        </div>
+                        <div className="flex items-center justify-between pt-1">
+                          <span className="text-slate-400">Secure Meeting Room:</span>
+                          <a
+                            href={bookingResult.meetUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-indigo-400 hover:text-indigo-300 font-bold flex items-center gap-1 underline"
+                          >
+                            <Video className="w-3.5 h-3.5" />
+                            Join Google Meet
+                          </a>
+                        </div>
                       </div>
-                      <div className="flex items-center justify-between pt-1">
-                        <span className="text-slate-400">Secure Meeting Room:</span>
+
+                      {/* Calendar Action Buttons */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <a
-                          href={bookingResult.meetUrl}
+                          href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Xennials AI Architecture Discovery Session')}&dates=20261001T150000Z/20261001T153000Z&details=${encodeURIComponent('Xennials AI Architecture & Multi-Agent Mesh Consultation with Terrence Fisher. Meeting Room: ' + bookingResult.meetUrl + ' Ref: ' + bookingResult.id)}&location=${encodeURIComponent(bookingResult.meetUrl)}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-indigo-400 hover:text-indigo-300 font-bold flex items-center gap-1 underline"
+                          className="flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 border border-indigo-500/40 text-indigo-200 text-xs font-mono font-medium transition-colors"
                         >
-                          <Video className="w-3.5 h-3.5" />
-                          Join Meeting Room
+                          <Calendar className="w-3.5 h-3.5" />
+                          Add to Google Calendar
+                        </a>
+
+                        <button
+                          onClick={() => {
+                            const icsData = [
+                              'BEGIN:VCALENDAR',
+                              'VERSION:2.0',
+                              'PRODID:-//Xennials AI//Consultation//EN',
+                              'BEGIN:VEVENT',
+                              `SUMMARY:Xennials AI Architecture Discovery Session`,
+                              `DESCRIPTION:Multi-Agent Mesh Consultation with Terrence Fisher.\\nMeeting Room: ${bookingResult.meetUrl}\\nRef: ${bookingResult.id}`,
+                              `LOCATION:${bookingResult.meetUrl}`,
+                              `URL:${bookingResult.meetUrl}`,
+                              'DTSTART:20261001T150000Z',
+                              'DTEND:20261001T153000Z',
+                              'STATUS:CONFIRMED',
+                              'END:VEVENT',
+                              'END:VCALENDAR'
+                            ].join('\r\n');
+                            const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
+                            const url = URL.createObjectURL(blob);
+                            const link = document.createElement('a');
+                            link.href = url;
+                            link.download = `xennials-session-${bookingResult.id}.ics`;
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                          }}
+                          className="flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-xs font-mono font-medium transition-colors"
+                        >
+                          <Clock className="w-3.5 h-3.5" />
+                          Download .ICS File
+                        </button>
+                      </div>
+
+                      {/* Direct Email Link Fallback */}
+                      <div className="pt-2 text-center">
+                        <a
+                          href={`mailto:terrence@xennials.tech?subject=AI Architecture Session [${bookingResult.id}]&body=Hi Terrence, I booked a discovery session for ${encodeURIComponent(formData.company || formData.name)}. Ref: ${bookingResult.id}`}
+                          className="text-slate-400 hover:text-indigo-300 text-[11px] underline flex items-center justify-center gap-1"
+                        >
+                          <Send className="w-3 h-3" /> Or email Terrence directly: terrence@xennials.tech
                         </a>
                       </div>
                     </div>
@@ -180,7 +237,7 @@ const BookingSection = () => {
                       setSubmitted(false);
                       setBookingResult(null);
                     }}
-                    className="px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-mono text-xs transition-colors"
+                    className="mt-4 px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-mono text-xs transition-colors"
                   >
                     Submit Another Request
                   </button>
