@@ -1,0 +1,186 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Flame, Compass, Shield, Rocket, ArrowRight, CheckCircle2, Terminal, Code2, Lock, Zap } from 'lucide-react';
+import BorderBeam from './BorderBeam';
+
+const personas = [
+  {
+    id: 'rebel',
+    name: 'The Open-Source Rebel',
+    roleTag: 'ANTI-SAAS & DATA FREEDOM',
+    icon: Flame,
+    color: 'emerald',
+    badgeClass: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
+    headline: 'Stop Renting Your Company’s Intelligence.',
+    subtext: 'Why pay top dollar to hand your proprietary workflows over to big tech? Run cutting-edge open-source models (Llama 3.3, Qwen 2.5) locally on your own iron. Zero per-seat SaaS tax. Zero data harvesting.',
+    quote: '"Your data is paying for their next venture round. Run local instead."',
+    metrics: [
+      { label: 'Cloud API Cost', val: '$0 / month' },
+      { label: 'Vendor Lock-in', val: '0%' },
+      { label: 'Data Egress', val: '0 KB' },
+    ],
+    techFocus: ['Ollama Local Engine', 'Air-Gapped SLMs', 'Self-Hosted n8n & Activepieces'],
+  },
+  {
+    id: 'architect',
+    name: 'The Digital Architect',
+    roleTag: 'SYSTEMS & CODE CRAFTSMANSHIP',
+    icon: Compass,
+    color: 'cyan',
+    badgeClass: 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30',
+    headline: 'Precision Multi-Agent Nervous Systems.',
+    subtext: 'No brittle prompt wrappers or generic chatbots. We engineer deterministic, self-healing multi-agent workflows with Hermes Agent orchestration, semantic vector routing, and native Odoo 18 ERP integration.',
+    quote: '"Building custom AI infrastructure that fits your business like a glove."',
+    metrics: [
+      { label: 'Execution Latency', val: '< 38ms' },
+      { label: 'Failover Routing', val: '100% Active' },
+      { label: 'Connector Support', val: 'REST / GraphQL / gRPC' },
+    ],
+    techFocus: ['Hermes Agent Core', 'Odoo 18 Multi-Sync', 'Deterministic JSON Schema'],
+  },
+  {
+    id: 'ciso',
+    name: "The CISO's Secret Weapon",
+    roleTag: 'ZERO-TRUST & REGULATORY COMPLIANCE',
+    icon: Shield,
+    color: 'indigo',
+    badgeClass: 'bg-indigo-500/10 text-indigo-300 border-indigo-500/30',
+    headline: 'Absolute Data Sovereignty. Zero Cloud Leakage.',
+    subtext: 'Eliminate shadow AI risk before it becomes a compliance disaster. We deploy air-gapped, zero-data-retention AI architectures behind your firewall, backed by AES-256 KMS encryption and tamper-proof cryptographic audit trails.',
+    quote: '"True enterprise security begins where the public cloud boundary ends."',
+    metrics: [
+      { label: 'Compliance', val: 'SOC 2 / HIPAA / GDPR' },
+      { label: 'Encryption', val: 'AES-256-GCM' },
+      { label: 'Audit Logging', val: 'SHA-256 Hash Chains' },
+    ],
+    techFocus: ['Air-Gapped Private VPC', 'Zero Data Retention (ZDR)', 'Granular SAML / OIDC RBAC'],
+  },
+  {
+    id: 'futurist',
+    name: 'The Fractional AI Futurist',
+    roleTag: 'HIGH-LEVERAGE OPERATIONAL SCALE',
+    icon: Rocket,
+    color: 'amber',
+    badgeClass: 'bg-amber-500/10 text-amber-300 border-amber-500/30',
+    headline: 'Scale Your Output, Not Your Headcount.',
+    subtext: 'Unlock the operating leverage of a 20-person department with a 3-person agile core. Our autonomous agent mesh handles repetitive administration, document analysis, and triage so your team focuses on high-stakes strategy.',
+    quote: '"The future belongs to lean teams with high operational leverage."',
+    metrics: [
+      { label: 'Productivity Lift', val: '+75% Target' },
+      { label: 'Team Capacity', val: '10x Multiplier' },
+      { label: 'Payback Period', val: '< 30 Days' },
+    ],
+    techFocus: ['Autonomous Fleet Delegation', 'Bayesian ROI Analytics', 'Fractional AI Leadership'],
+  },
+];
+
+const PersonaSelector = () => {
+  const [activePersona, setActivePersona] = useState(personas[0]);
+
+  return (
+    <div className="relative my-16 p-6 sm:p-8 rounded-3xl bg-slate-900/70 backdrop-blur-2xl border border-white/10 shadow-2xl">
+      <BorderBeam color="from-indigo-500 via-cyan-400 to-amber-400" duration={9} />
+
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10 mb-8">
+        <div>
+          <span className="text-xs font-mono uppercase tracking-widest text-indigo-400 font-semibold block mb-1">
+            Brand Persona Matrix • Choose Your Lens
+          </span>
+          <h3 className="text-xl sm:text-2xl font-bold font-space text-white">
+            How Would You Like to Experience Xennials?
+          </h3>
+        </div>
+
+        {/* Persona Pill Selector */}
+        <div className="flex flex-wrap gap-2">
+          {personas.map((p) => {
+            const Icon = p.icon;
+            const isSelected = activePersona.id === p.id;
+            return (
+              <button
+                key={p.id}
+                onClick={() => setActivePersona(p)}
+                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all ${
+                  isSelected
+                    ? `${p.badgeClass} shadow-lg shadow-black/40 scale-102`
+                    : 'bg-slate-950/60 text-slate-400 border border-white/5 hover:text-white hover:border-white/15'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                <span>{p.name.split(' ')[1] || p.name}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Dynamic Persona Content Pane */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activePersona.id}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.3 }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+        >
+          {/* Persona Pitch & Quote */}
+          <div className="lg:col-span-7">
+            <div className="flex items-center gap-3 mb-4">
+              <span className={`text-[10px] font-mono uppercase tracking-wider px-3 py-1 rounded-full border font-bold ${activePersona.badgeClass}`}>
+                {activePersona.roleTag}
+              </span>
+            </div>
+
+            <h4 className="text-2xl sm:text-3xl font-extrabold font-space text-white tracking-tight mb-4">
+              {activePersona.headline}
+            </h4>
+
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 font-sans">
+              {activePersona.subtext}
+            </p>
+
+            <blockquote className="p-4 rounded-xl bg-slate-950/80 border-l-4 border-indigo-500 text-xs sm:text-sm font-mono text-slate-400 italic mb-6">
+              {activePersona.quote}
+            </blockquote>
+
+            <div className="flex flex-wrap gap-2 text-xs font-mono">
+              {activePersona.techFocus.map((tech, idx) => (
+                <span key={idx} className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/5 text-slate-300">
+                  ⚡ {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Persona Quantifiable Impact Card */}
+          <div className="lg:col-span-5 rounded-2xl bg-slate-950 p-6 border border-white/10 flex flex-col justify-between shadow-xl">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4 text-xs font-mono text-slate-400">
+              <span>PERSONA BENCHMARK</span>
+              <span className="text-emerald-400">SOVEREIGN VERIFIED</span>
+            </div>
+
+            <div className="space-y-3 mb-6">
+              {activePersona.metrics.map((m, idx) => (
+                <div key={idx} className="p-3 rounded-xl bg-white/5 border border-white/5 flex items-center justify-between">
+                  <span className="text-xs font-mono text-slate-400">{m.label}</span>
+                  <span className="text-sm font-bold font-mono text-white">{m.val}</span>
+                </div>
+              ))}
+            </div>
+
+            <a
+              href="#booking"
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white font-semibold text-xs font-mono flex items-center justify-center gap-2 transition-all shadow-md shadow-indigo-600/20"
+            >
+              <span>Explore {activePersona.name} Deployment</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+};
+
+export default PersonaSelector;

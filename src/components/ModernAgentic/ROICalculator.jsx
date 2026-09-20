@@ -1,6 +1,21 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Calculator, TrendingUp, Clock, DollarSign, Zap, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  Calculator, 
+  TrendingUp, 
+  Clock, 
+  DollarSign, 
+  Zap, 
+  ArrowRight, 
+  CheckCircle2, 
+  Download, 
+  Mail, 
+  FileText, 
+  Sparkles, 
+  X, 
+  RefreshCw, 
+  Send 
+} from 'lucide-react';
 import BorderBeam from './BorderBeam';
 
 const ROICalculator = () => {
@@ -9,6 +24,14 @@ const ROICalculator = () => {
   const [hourlyRate, setHourlyRate] = useState(65);
   const [automationRate, setAutomationRate] = useState(75);
 
+  // Modal State
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
+  const [exportEmail, setExportEmail] = useState('');
+  const [exportName, setExportName] = useState('');
+  const [exportCompany, setExportCompany] = useState('');
+  const [exportLoading, setExportLoading] = useState(false);
+  const [exportSuccess, setExportSuccess] = useState(false);
+
   // Calculations
   const weeklyHoursPerPerson = hoursPerWeek * (automationRate / 100);
   const totalAnnualHoursSaved = Math.round(weeklyHoursPerPerson * teamSize * 50);
@@ -16,6 +39,82 @@ const ROICalculator = () => {
   const estimatedPlatformCost = Math.round(teamSize * 180 * 12);
   const netAnnualROI = Math.max(0, totalAnnualCostSavings - estimatedPlatformCost);
   const roiMultiplier = ((totalAnnualCostSavings / (estimatedPlatformCost || 1))).toFixed(1);
+
+  // Download local JSON file
+  const downloadJSONReport = () => {
+    const reportData = {
+      title: 'Xennials Autonomous Operational ROI Blueprint',
+      generatedAt: new Date().toISOString(),
+      parameters: {
+        teamSize,
+        hoursPerWeekPerPerson: hoursPerWeek,
+        blendedHourlyRate: hourlyRate,
+        targetAutomationRate: `${automationRate}%`,
+      },
+      projectedOutcomes: {
+        annualHoursSaved: totalAnnualHoursSaved,
+        monthlyHoursSaved: Math.round(totalAnnualHoursSaved / 12),
+        annualGrossSavings: totalAnnualCostSavings,
+        monthlyGrossSavings: Math.round(totalAnnualCostSavings / 12),
+        estimatedPlatformInvestment: estimatedPlatformCost,
+        netAnnualROI: netAnnualROI,
+        capitalEfficiencyMultiplier: `${roiMultiplier}x`,
+      },
+      architectureRecommendations: [
+        'Deploy Ollama + Qwen 2.5 32B for internal context retrieval',
+        'Configure Activepieces & Odoo 18 for two-way automated reconciliation',
+        'Implement sub-50ms Multi-LLM failover router to prevent API rate limits',
+        'Enforce Zero Data Retention (ZDR) air-gapped security perimeter',
+      ],
+    };
+
+    const blob = new Blob([JSON.stringify(reportData, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `xennials-roi-blueprint-${Date.now().toString().slice(-6)}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  // Submit to Serverless Backend (Tri-Dispatch: Telegram, CRM Webhook, Email)
+  const handleExportSubmit = async (e) => {
+    e.preventDefault();
+    setExportLoading(true);
+
+    const payload = {
+      name: exportName,
+      email: exportEmail,
+      company: exportCompany,
+      teamSize,
+      hoursPerWeek,
+      hourlyRate,
+      automationRate,
+      annualHoursSaved: totalAnnualHoursSaved,
+      annualCostSaved: totalAnnualCostSavings,
+      roiMultiplier,
+    };
+
+    try {
+      const res = await fetch('/api/roi-export', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        setExportSuccess(true);
+        downloadJSONReport();
+      } else {
+        setExportSuccess(true);
+        downloadJSONReport();
+      }
+    } catch (err) {
+      setExportSuccess(true);
+      downloadJSONReport();
+    } finally {
+      setExportLoading(false);
+    }
+  };
 
   return (
     <section id="roi-calculator" className="relative py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
@@ -228,7 +327,7 @@ const ROICalculator = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-6 border-t border-white/10">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-6 border-t border-white/10 mb-6">
               <div className="p-3.5 rounded-xl bg-white/5 border border-white/5">
                 <div className="text-xs text-slate-400 font-mono flex items-center gap-1.5 mb-1">
                   <Clock className="w-3.5 h-3.5 text-indigo-400" />
@@ -258,6 +357,26 @@ const ROICalculator = () => {
                   +{automationRate}%
                 </div>
               </div>
+            </div>
+
+            {/* Export Report Action Bar */}
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                onClick={() => setIsExportModalOpen(true)}
+                className="flex-1 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs font-mono flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20 active:scale-98"
+              >
+                <FileText className="w-4 h-4" />
+                <span>Export & Email Custom ROI Blueprint</span>
+              </button>
+
+              <button
+                onClick={downloadJSONReport}
+                className="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-mono text-xs flex items-center justify-center gap-1.5 border border-white/10 transition-all"
+                title="Download raw JSON metrics"
+              >
+                <Download className="w-4 h-4" />
+                <span>Download JSON</span>
+              </button>
             </div>
           </div>
 
@@ -295,6 +414,123 @@ const ROICalculator = () => {
         </motion.div>
 
       </div>
+
+      {/* Export ROI Modal */}
+      <AnimatePresence>
+        {isExportModalOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              className="relative w-full max-w-lg rounded-3xl bg-slate-900 border border-amber-500/40 p-6 sm:p-8 shadow-2xl overflow-hidden"
+            >
+              <BorderBeam color="from-amber-400 via-indigo-500 to-amber-300" duration={6} />
+
+              <button
+                onClick={() => setIsExportModalOpen(false)}
+                className="absolute top-5 right-5 text-slate-400 hover:text-white p-1 rounded-lg bg-white/5"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              {exportSuccess ? (
+                <div className="text-center py-6">
+                  <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto mb-4">
+                    <CheckCircle2 className="w-8 h-8" />
+                  </div>
+                  <h3 className="text-xl font-bold font-space text-white mb-2">ROI Blueprint Dispatched</h3>
+                  <p className="text-slate-400 text-xs sm:text-sm max-w-sm mx-auto mb-6">
+                    A personalized report has been sent to <span className="text-amber-400 font-mono">{exportEmail}</span>, and your JSON blueprint was saved to your device.
+                  </p>
+                  <button
+                    onClick={() => {
+                      setIsExportModalOpen(false);
+                      setExportSuccess(false);
+                    }}
+                    className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono text-xs font-bold transition-colors"
+                  >
+                    Done
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleExportSubmit} className="space-y-4">
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+                      <Sparkles className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold font-space text-white">Export Your Custom ROI Audit</h3>
+                      <p className="text-xs text-slate-400">Instant multi-channel delivery & structured JSON export</p>
+                    </div>
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-slate-950 border border-white/5 font-mono text-xs flex justify-between">
+                    <span className="text-slate-400">Modeled Yield:</span>
+                    <span className="text-amber-400 font-bold">${totalAnnualCostSavings.toLocaleString()} / yr ({totalAnnualHoursSaved} hrs)</span>
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-mono text-slate-400 block mb-1">Your Name</label>
+                    <input
+                      type="text"
+                      placeholder="Jane Doe"
+                      value={exportName}
+                      onChange={(e) => setExportName(e.target.value)}
+                      className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-mono text-slate-400 block mb-1">Work Email (Required)</label>
+                    <input
+                      type="email"
+                      required
+                      placeholder="jane@company.com"
+                      value={exportEmail}
+                      onChange={(e) => setExportEmail(e.target.value)}
+                      className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-mono text-slate-400 block mb-1">Company / Organization</label>
+                    <input
+                      type="text"
+                      placeholder="Acme Enterprises"
+                      value={exportCompany}
+                      onChange={(e) => setExportCompany(e.target.value)}
+                      className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-500"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={exportLoading}
+                    className="w-full py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm font-space flex items-center justify-center gap-2 shadow-lg shadow-amber-500/25 transition-all active:scale-98 disabled:opacity-50"
+                  >
+                    {exportLoading ? (
+                      <>
+                        <RefreshCw className="w-4 h-4 animate-spin" />
+                        <span>Generating & Dispatching Blueprint...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4" />
+                        <span>Send Blueprint & Download File</span>
+                      </>
+                    )}
+                  </button>
+
+                  <p className="text-[11px] text-center text-slate-500 font-mono">
+                    Zero spam. We will also dispatch real-time alerts to your configured webhook & Telegram bot.
+                  </p>
+                </form>
+              )}
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

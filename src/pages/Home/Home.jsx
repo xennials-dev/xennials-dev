@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import Navbar from '../../components/ModernAgentic/Navbar';
 import Hero from '../../components/ModernAgentic/Hero';
 import Marquee from '../../components/ModernAgentic/Marquee';
+import PersonaSelector from '../../components/ModernAgentic/PersonaSelector';
 import BentoFeatures from '../../components/ModernAgentic/BentoFeatures';
 import AgentFleet from '../../components/ModernAgentic/AgentFleet';
 import WorkflowArtifacts from '../../components/ModernAgentic/WorkflowArtifacts';
@@ -32,6 +33,11 @@ const Home = () => {
 
       {/* Infinite Ecosystem Marquee */}
       <Marquee />
+
+      {/* Interactive 4-Persona Brand Lens Switcher */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <PersonaSelector />
+      </div>
 
       {/* Bento Grid Features with Video 008 (Mesh Topology) & Video 007 (Odoo ERP) */}
       <BentoFeatures />

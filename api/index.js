@@ -1,5 +1,5 @@
 // Vercel Serverless Function Handler for Xennials API
-// Exposes /api/health, /api/chat, /api/contact, /api/newsletter, /api/bookings
+// Endpoints: /api/health, /api/chat, /api/contact, /api/newsletter, /api/bookings, /api/roi-export
 
 const fs = require('fs');
 const path = require('path');
@@ -7,6 +7,9 @@ const path = require('path');
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '';
+const CRM_WEBHOOK_URL = process.env.CRM_WEBHOOK_URL || '';
+const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || 'terrence@xennials.tech';
+const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
 
 // Storage: Use /tmp in serverless or ./server/data locally
 const DATA_DIR = process.env.VERCEL ? '/tmp/xennials_data' : path.join(process.cwd(), 'server', 'data');
@@ -21,7 +24,8 @@ try {
 const memoryStore = {
   contacts: [],
   subscribers: [],
-  bookings: []
+  bookings: [],
+  roiExports: []
 };
 
 function readData(file, fallback = []) {
@@ -48,8 +52,10 @@ function writeData(file, data) {
   }
 }
 
+// ── 1. Telegram Dispatch ──
 async function notifyTelegram(messageText) {
   if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+    console.log('[Telegram Mock Alert]:', messageText.replace(/<[^>]*>?/gm, ' '));
     return false;
   }
   try {
@@ -69,23 +75,80 @@ async function notifyTelegram(messageText) {
   }
 }
 
+// ── 2. CRM Webhook Dispatch (Odoo, HubSpot, Activepieces, n8n, Supabase) ──
+async function dispatchToCRMWebhook(payload, eventType = 'lead.created') {
+  if (!CRM_WEBHOOK_URL) {
+    console.log(`[CRM Webhook Mock Dispatch - ${eventType}]:`, JSON.stringify(payload, null, 2));
+    return { dispatched: false, reason: 'CRM_WEBHOOK_URL not configured' };
+  }
+  try {
+    const res = await fetch(CRM_WEBHOOK_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Xennials-Event': eventType,
+        'X-Xennials-Timestamp': new Date().toISOString()
+      },
+      body: JSON.stringify({
+        event: eventType,
+        source: 'xennials-platform',
+        timestamp: new Date().toISOString(),
+        data: payload
+      })
+    });
+    return { dispatched: res.ok, status: res.status };
+  } catch (err) {
+    console.error('CRM Webhook error:', err.message);
+    return { dispatched: false, error: err.message };
+  }
+}
+
+// ── 3. Email Notification Dispatch (Resend or Generic Webhook) ──
+async function dispatchEmailNotification({ to, subject, htmlContent, textContent }) {
+  if (RESEND_API_KEY) {
+    try {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${RESEND_API_KEY}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          from: 'Xennials Intelligence <no-reply@xennials.tech>',
+          to: [to || NOTIFICATION_EMAIL],
+          subject: subject,
+          html: htmlContent,
+          text: textContent
+        })
+      });
+      return res.ok;
+    } catch (e) {
+      console.warn('Resend email error:', e.message);
+    }
+  }
+  // Console fallback
+  console.log(`[Email Mock Sent to ${to || NOTIFICATION_EMAIL}]: Subject: ${subject}`);
+  return true;
+}
+
+// ── 4. Gemini AI Chat ──
 async function callGeminiChat(message, history = []) {
   if (!GEMINI_API_KEY) return null;
 
-  const systemInstruction = `You are Xenni, the Senior AI Solutions Specialist and interactive agent for Xennials (xennials.tech / xennials.ai), founded by Terrence Fisher.
+  const systemInstruction = `You are Xenni, the Senior AI Solutions Specialist and interactive agent for Xennials (xennials.tech / xennials.dev), founded by Terrence Fisher.
 Core Capabilities:
-1. Autonomous AI Agent Swarms (Hermes Agent, private orchestration)
-2. Financial OCR & ERP Automation (Doc processing, zero manual entry)
-3. Custom LLM Fine-Tuning & Local Infrastructure (Llama, DeepSeek, Nemotron)
-4. HIPAA & SOC2 Compliant Data Pipelines (Airflow, BigQuery, privacy-first)
+1. Sovereign Multi-Agent Mesh Networks (Hermes Agent, Ollama, Qwen 2.5, DeepSeek)
+2. Financial OCR & ERP Automation (Odoo 18, Activepieces, zero manual entry)
+3. Zero-Downtime Multi-LLM Failover Routing (Gemini 1.5 Flash, Groq LPU, on-prem SLMs)
+4. HIPAA & SOC2 Compliant Data Pipelines (Zero data retention, air-gapped VPC)
 
 Governance & Architecture:
-- Terrence Fisher is the human mastermind in the loop.
-- Specialized autonomous AI clones execute operations on client's local servers.
+- Terrence Fisher is the human architect in the loop.
+- Specialized autonomous AI fleets execute operations on client's local servers.
 - 100% open-source tools with zero recurring subscription fees.
 - 100% on-premise privacy with zero cloud egress leakage.
 
-Tone: Professional, innovative, helpful, enterprise-ready.`;
+Tone: Maverick Sage—pragmatic, confident, technical, and enterprise-ready.`;
 
   const contents = [];
   if (Array.isArray(history)) {
@@ -130,22 +193,22 @@ Tone: Professional, innovative, helpful, enterprise-ready.`;
 function getFallbackKnowledge(text) {
   const lower = text.toLowerCase();
   if (lower.includes('service') || lower.includes('offer') || lower.includes('capability')) {
-    return 'Xennials specializes in 4 core AI capabilities:\n1. Autonomous AI Agent Swarms\n2. Financial OCR & ERP Automation\n3. Custom LLM Fine-Tuning & Quantization\n4. HIPAA & SOC2 Compliant Local Pipelines.';
+    return 'Xennials specializes in 4 core AI capabilities:\n1. Sovereign Multi-Agent Mesh\n2. Financial OCR & Odoo 18 ERP Automation\n3. Zero-Downtime Multi-LLM Router\n4. HIPAA & SOC2 Compliant Local Pipelines.';
   }
   if (lower.includes('tier') || lower.includes('plan') || lower.includes('pricing') || lower.includes('cost')) {
     return 'Xennials builds on private local infrastructure with 100% open-source tools: You own the models and software outright with $0 recurring SaaS fees.';
   }
   if (lower.includes('book') || lower.includes('call') || lower.includes('demo') || lower.includes('schedule')) {
-    return 'You can schedule a 30-minute discovery call with Terrence Fisher and our AI Architecture team using the interactive consultation scheduler on our Contact page.';
+    return 'You can schedule a 30-minute discovery call with Terrence Fisher and our AI Architecture team using the interactive consultation scheduler on our website.';
   }
-  return 'Thank you for reaching out! Xennials provides custom AI agent swarms, automated data pipelines, and enterprise open-source software running on your local server. Would you like to schedule a discovery call or learn about our architecture?';
+  return 'Thank you for reaching out! Xennials provides custom AI agent swarms, automated data pipelines, and enterprise open-source software running on your local server. Would you like to schedule a discovery call or calculate your ROI?';
 }
 
 module.exports = async function handler(req, res) {
-  // CORS
+  // CORS & Preflight
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Xennials-Client');
 
   if (req.method === 'OPTIONS') {
     res.status(204).end();
@@ -160,7 +223,7 @@ module.exports = async function handler(req, res) {
     res.status(status).json(obj);
   };
 
-  // Parse body if not parsed
+  // Parse body
   let body = req.body;
   if (typeof body === 'string') {
     try { body = JSON.parse(body); } catch { body = {}; }
@@ -168,19 +231,23 @@ module.exports = async function handler(req, res) {
     body = {};
   }
 
-  // Routes
+  // ── Health Check ──
   if (pathname.endsWith('/health') || pathname === '/api') {
     return send(200, {
       status: 'ok',
-      service: 'Xennials AI Core Vercel Serverless API',
+      service: 'Xennials Sovereign Agentic Core API',
+      version: '2.5.0',
       timestamp: new Date().toISOString(),
-      integrations: {
+      channels: {
         gemini: !!GEMINI_API_KEY,
-        telegram: !!TELEGRAM_BOT_TOKEN
+        telegram: !!TELEGRAM_BOT_TOKEN,
+        crm_webhook: !!CRM_WEBHOOK_URL,
+        email_resend: !!RESEND_API_KEY
       }
     });
   }
 
+  // ── Chat Stream / Message ──
   if (pathname.endsWith('/chat') && req.method === 'POST') {
     const message = (body.message || '').trim();
     if (!message) return send(400, { error: 'Message cannot be empty.' });
@@ -194,6 +261,158 @@ module.exports = async function handler(req, res) {
     return send(200, { reply, source, timestamp: new Date().toISOString() });
   }
 
+  // ── Consultation Bookings ──
+  if (pathname.endsWith('/bookings') && req.method === 'POST') {
+    const { name, email, company, teamSize, useCase, notes, specialist, date, timeSlot } = body;
+    const clientName = name || body.clientName;
+    const clientEmail = email || body.clientEmail;
+
+    if (!clientName || !clientEmail) {
+      return send(400, { error: 'Name and email are required fields.' });
+    }
+
+    const bookingId = `book_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const meetCode = `xen-${Math.random().toString(36).slice(2, 6)}-${Math.random().toString(36).slice(2, 5)}`;
+    const meetUrl = `https://meet.google.com/${meetCode}`;
+
+    const newBooking = {
+      id: bookingId,
+      name: clientName,
+      email: clientEmail,
+      company: company || 'N/A',
+      teamSize: teamSize || '25-100',
+      useCase: useCase || 'workflow-automation',
+      specialist: specialist || 'Principal AI Architect',
+      date: date || 'Next Available Slot',
+      timeSlot: timeSlot || '30-Minute Discovery Session',
+      notes: notes || '',
+      meetUrl,
+      bookedAt: new Date().toISOString()
+    };
+
+    const bookings = readData('bookings.json', []);
+    bookings.unshift(newBooking);
+    writeData('bookings.json', bookings);
+
+    // 1. Telegram Dispatch
+    notifyTelegram(
+      `📅 <b>NEW CONSULTATION BOOKED</b>\n\n` +
+      `<b>Client:</b> ${clientName} (${clientEmail})\n` +
+      `<b>Company:</b> ${company || 'N/A'}\n` +
+      `<b>Team Size:</b> ${teamSize || 'N/A'}\n` +
+      `<b>Focus:</b> ${useCase || 'N/A'}\n` +
+      `<b>Notes:</b> ${notes || 'None'}\n` +
+      `<b>Meet URL:</b> ${meetUrl}\n` +
+      `<b>Ref:</b> <code>${bookingId}</code>`
+    );
+
+    // 2. CRM Webhook Dispatch
+    dispatchToCRMWebhook(newBooking, 'consultation.booked');
+
+    // 3. Email Dispatch
+    dispatchEmailNotification({
+      to: clientEmail,
+      subject: `Confirmed: AI Architecture Discovery Session with Xennials (${bookingId})`,
+      htmlContent: `
+        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #1e293b;">
+          <h2 style="color: #4f46e5;">Xennials AI Architecture Session Confirmed</h2>
+          <p>Hi ${clientName},</p>
+          <p>Your 30-minute discovery consultation has been confirmed with our Principal AI Solutions Architect.</p>
+          <div style="background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; margin: 20px 0;">
+            <p><strong>Booking Ref:</strong> ${bookingId}</p>
+            <p><strong>Focus Area:</strong> ${useCase}</p>
+            <p><strong>Meeting Room:</strong> <a href="${meetUrl}" style="color: #4f46e5; font-weight: bold;">${meetUrl}</a></p>
+          </div>
+          <p>We look forward to blueprinting your sovereign autonomous workflows.</p>
+          <p>Best regards,<br/><strong>Terrence Fisher & The Xennials Architecture Team</strong></p>
+        </div>
+      `,
+      textContent: `Hi ${clientName}, your discovery session is confirmed: ${meetUrl}. Reference: ${bookingId}`
+    });
+
+    return send(201, {
+      success: true,
+      booking: newBooking,
+      message: 'Consultation scheduled and dispatched across channels.'
+    });
+  }
+
+  // ── ROI Blueprint Export ──
+  if (pathname.endsWith('/roi-export') && req.method === 'POST') {
+    const { name, email, company, teamSize, hoursPerWeek, hourlyRate, automationRate, annualHoursSaved, annualCostSaved, roiMultiplier } = body;
+
+    if (!email) {
+      return send(400, { error: 'Email is required to export your ROI Blueprint.' });
+    }
+
+    const exportId = `roi_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const roiPayload = {
+      id: exportId,
+      name: name || 'Anonymous Operator',
+      email,
+      company: company || 'N/A',
+      metrics: {
+        teamSize: teamSize || 25,
+        hoursPerWeek: hoursPerWeek || 14,
+        hourlyRate: hourlyRate || 65,
+        automationRate: automationRate || 75,
+        annualHoursSaved: annualHoursSaved || 0,
+        annualCostSaved: annualCostSaved || 0,
+        roiMultiplier: roiMultiplier || '0'
+      },
+      exportedAt: new Date().toISOString()
+    };
+
+    const roiExports = readData('roiExports.json', []);
+    roiExports.unshift(roiPayload);
+    writeData('roiExports.json', roiExports);
+
+    // 1. Telegram Dispatch
+    notifyTelegram(
+      `📊 <b>ROI BLUEPRINT EXPORTED</b>\n\n` +
+      `<b>Lead:</b> ${name || 'N/A'} (${email})\n` +
+      `<b>Company:</b> ${company || 'N/A'}\n` +
+      `<b>Team Size:</b> ${teamSize} people\n` +
+      `<b>Annual Capital Saved:</b> $${Number(annualCostSaved).toLocaleString()}\n` +
+      `<b>Annual Hours Reclaimed:</b> ${Number(annualHoursSaved).toLocaleString()} hrs\n` +
+      `<b>ROI Multiple:</b> ${roiMultiplier}x\n` +
+      `<b>Export Ref:</b> <code>${exportId}</code>`
+    );
+
+    // 2. CRM Webhook Dispatch
+    dispatchToCRMWebhook(roiPayload, 'roi.exported');
+
+    // 3. Email Dispatch
+    dispatchEmailNotification({
+      to: email,
+      subject: `Your Xennials Autonomous ROI Audit Blueprint [${exportId}]`,
+      htmlContent: `
+        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #1e293b;">
+          <h2 style="color: #eab308;">Xennials Autonomous ROI Audit Report</h2>
+          <p>Hi ${name || 'there'},</p>
+          <p>Thank you for modeling your operational impact with the Xennials Bayesian ROI Engine.</p>
+          <div style="background: #0f172a; color: #f8fafc; padding: 20px; border-radius: 12px; margin: 20px 0;">
+            <h3 style="margin-top: 0; color: #fef08a;">Projected Annual Savings: $${Number(annualCostSaved).toLocaleString()}</h3>
+            <p><strong>Reclaimed Hours:</strong> ${Number(annualHoursSaved).toLocaleString()} hours / year</p>
+            <p><strong>Productivity Boost:</strong> +${automationRate}%</p>
+            <p><strong>Capital Efficiency Multiple:</strong> ${roiMultiplier}x Yield</p>
+          </div>
+          <p>Ready to deploy your sovereign agent fleet? <a href="https://xennials.tech/#booking" style="color: #6366f1; font-weight: bold;">Schedule your architecture session here.</a></p>
+          <p>Best regards,<br/><strong>The Xennials AI Team</strong></p>
+        </div>
+      `,
+      textContent: `Your projected annual savings: $${Number(annualCostSaved).toLocaleString()} across ${annualHoursSaved} hours.`
+    });
+
+    return send(201, {
+      success: true,
+      exportId,
+      payload: roiPayload,
+      message: 'ROI Blueprint exported and dispatched successfully.'
+    });
+  }
+
+  // ── Contact & General Inquiries ──
   if (pathname.endsWith('/contact') && req.method === 'POST') {
     const { name, email, company, budget, message } = body;
     if (!name || !email || !message) {
@@ -214,7 +433,15 @@ module.exports = async function handler(req, res) {
     contacts.unshift(newEntry);
     writeData('contacts.json', contacts);
 
+    // Tri-Dispatch
     notifyTelegram(`🚀 <b>New Lead Inquiry</b>\n\n<b>Name:</b> ${name}\n<b>Email:</b> ${email}\n<b>Company:</b> ${company || 'N/A'}\n<b>Budget:</b> ${budget || 'N/A'}\n<b>Ref ID:</b> ${submissionId}\n<b>Message:</b>\n${message}`);
+    dispatchToCRMWebhook(newEntry, 'inquiry.received');
+    dispatchEmailNotification({
+      to: NOTIFICATION_EMAIL,
+      subject: `New Lead Inquiry from ${name} (${company || 'N/A'})`,
+      htmlContent: `<p><strong>Name:</strong> ${name}</p><p><strong>Email:</strong> ${email}</p><p><strong>Company:</strong> ${company || 'N/A'}</p><p><strong>Message:</strong> ${message}</p>`,
+      textContent: `New Lead: ${name} (${email}) - ${message}`
+    });
 
     return send(201, {
       success: true,
@@ -224,6 +451,7 @@ module.exports = async function handler(req, res) {
     });
   }
 
+  // ── Newsletter Subscriptions ──
   if (pathname.endsWith('/newsletter') && req.method === 'POST') {
     const email = (body.email || '').trim().toLowerCase();
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -236,46 +464,14 @@ module.exports = async function handler(req, res) {
       return send(200, { success: true, message: 'You are already subscribed to Xennials Intelligence updates.' });
     }
 
-    subscribers.unshift({ email, subscribedAt: new Date().toISOString() });
+    const newSub = { email, subscribedAt: new Date().toISOString() };
+    subscribers.unshift(newSub);
     writeData('subscribers.json', subscribers);
 
     notifyTelegram(`📬 <b>New Newsletter Subscriber</b>\n\n<b>Email:</b> ${email}`);
+    dispatchToCRMWebhook(newSub, 'newsletter.subscribed');
 
     return send(201, { success: true, message: 'Thank you for subscribing to Xennials Intelligence updates.' });
-  }
-
-  if (pathname.endsWith('/bookings') && req.method === 'POST') {
-    const { specialist, date, timeSlot, clientName, clientEmail, notes } = body;
-    if (!specialist || !date || !timeSlot || !clientName || !clientEmail) {
-      return send(400, { error: 'Specialist, date, time slot, name, and email are required.' });
-    }
-
-    const bookings = readData('bookings.json', []);
-    const bookingId = `book_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-    const meetCode = `xen-${Math.random().toString(36).slice(2, 6)}-${Math.random().toString(36).slice(2, 5)}`;
-    const meetUrl = `https://meet.google.com/${meetCode}`;
-
-    const newBooking = {
-      id: bookingId,
-      specialist,
-      date,
-      timeSlot,
-      clientName,
-      clientEmail,
-      notes: notes || '',
-      meetUrl,
-      bookedAt: new Date().toISOString()
-    };
-    bookings.unshift(newBooking);
-    writeData('bookings.json', bookings);
-
-    notifyTelegram(`📅 <b>New Consultation Booked</b>\n\n<b>Specialist:</b> ${specialist}\n<b>Date:</b> ${date} at ${timeSlot}\n<b>Client:</b> ${clientName} (${clientEmail})\n<b>Meet Link:</b> ${meetUrl}`);
-
-    return send(201, {
-      success: true,
-      booking: newBooking,
-      message: 'Consultation scheduled successfully.'
-    });
   }
 
   return send(404, { error: 'Endpoint not found', pathname });
