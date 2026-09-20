@@ -1,5 +1,5 @@
 import React, { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
 import StickyCTA from './components/StickyCTA/StickyCTA';
@@ -20,26 +20,30 @@ const PageLoader = () => (
     justifyContent: 'center',
     flexDirection: 'column',
     gap: '1rem',
-    color: 'var(--color-primary)'
+    color: '#6366f1',
+    backgroundColor: '#070a13'
   }}>
     <div style={{
       width: '40px',
       height: '40px',
-      border: '3px solid var(--color-border)',
-      borderTopColor: 'var(--color-primary)',
+      border: '3px solid rgba(255, 255, 255, 0.1)',
+      borderTopColor: '#6366f1',
       borderRadius: '50%',
       animation: 'spin 0.8s linear infinite'
     }} />
-    <span style={{ fontSize: '0.9rem', letterSpacing: '0.05em', color: 'var(--color-text-secondary)' }}>
-      LOADING...
+    <span style={{ fontSize: '0.85rem', letterSpacing: '0.1em', fontFamily: 'monospace', color: '#94a3b8' }}>
+      INITIALIZING AUTONOMOUS MESH...
     </span>
   </div>
 );
 
 function App() {
+  const location = useLocation();
+  const isModernHome = location.pathname === '/';
+
   return (
-    <div className="app">
-      <Navbar />
+    <div className="app bg-[#070a13] min-h-screen text-slate-100 font-sans">
+      {!isModernHome && <Navbar />}
       <main>
         <Suspense fallback={<PageLoader />}>
           <Routes>
@@ -52,13 +56,11 @@ function App() {
           </Routes>
         </Suspense>
       </main>
-      <Footer />
-      <StickyCTA />
+      {!isModernHome && <Footer />}
+      {!isModernHome && <StickyCTA />}
       <AIChatAssistant />
     </div>
   );
 }
 
 export default App;
-
-
