@@ -8,6 +8,12 @@ const GithubIcon = ({ className }) => (
   </svg>
 );
 
+const DiscordIcon = ({ className }) => (
+  <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.893.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+  </svg>
+);
+
 const TwitterIcon = ({ className }) => (
   <svg className={className} fill="currentColor" viewBox="0 0 24 24">
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -48,54 +54,104 @@ const Footer = () => {
               </div>
               <span className="gradient-text">XENNIALS</span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                v2.5 MESH
+                v2.5 SOVEREIGN MESH
               </span>
             </a>
 
             <p className="text-sm text-slate-400 leading-relaxed mb-6 max-w-sm">
-              Architecting sovereign multi-agent mesh networks, self-healing automation workflows, and zero-downtime enterprise integrations.
+              Architecting sovereign multi-agent mesh networks, self-healing automation workflows, and zero-cloud air-gapped ERP intelligence.
             </p>
 
             {/* Live Infrastructure Beacon */}
             <div className="p-3.5 rounded-xl bg-slate-900/80 border border-white/10 inline-flex flex-col gap-1.5 font-mono text-xs max-w-xs">
               <div className="flex items-center gap-2 text-emerald-400">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="font-semibold text-[11px]">ALL SYSTEMS NOMINAL</span>
+                <span className="font-semibold text-[11px]">SOVEREIGN MESH NOMINAL</span>
               </div>
-              <div className="text-slate-500 text-[10px] flex justify-between">
-                <span>Mesh Latency: 42ms</span>
-                <span>Uptime: 99.99%</span>
+              <div className="text-slate-500 text-[10px] flex justify-between gap-4">
+                <span>Mesh Latency: 38ms</span>
+                <span>Egress: 0.00 bytes</span>
               </div>
             </div>
           </div>
 
-          {/* Col 2: Platform Links */}
+          {/* Col 2: Open Source & Architecture */}
           <div>
             <h4 className="text-white font-semibold font-space text-sm tracking-wider uppercase mb-4">
-              Platform
+              Open Source
             </h4>
             <ul className="space-y-2.5 text-xs font-mono">
-              <li><a href="#hero" className="hover:text-white transition-colors">Neural Fleet</a></li>
-              <li><a href="#fleet" className="hover:text-white transition-colors">Agent Catalog</a></li>
-              <li><a href="#workflows" className="hover:text-white transition-colors">Workflow Engine</a></li>
-              <li><a href="#model-router" className="hover:text-white transition-colors">Multi-LLM Router</a></li>
-              <li><a href="#roi-calculator" className="hover:text-white transition-colors">ROI Calculator</a></li>
-              <li><a href="#enterprise" className="hover:text-white transition-colors">Enterprise Trust</a></li>
+              <li>
+                <a href="https://github.com/xennials-dev/xennials-dev" target="_blank" rel="noreferrer" className="hover:text-white transition-colors flex items-center gap-1.5">
+                  <span>Hermes Agent Router</span>
+                  <span className="text-[9px] px-1 rounded bg-indigo-500/20 text-indigo-300">OSS</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/xennials-dev" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+                  Odoo 18 RPC Connectors
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/xennials-dev" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+                  FastAPI Swarm Microservices
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/xennials-dev" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+                  Docker Compose Local Stack
+                </a>
+              </li>
+              <li>
+                <a href="#mesh-visualizer" className="hover:text-white transition-colors">
+                  P2P Mesh Topology
+                </a>
+              </li>
+              <li>
+                <a href="#infra-specs" className="hover:text-white transition-colors">
+                  Hardware Sizing Specs
+                </a>
+              </li>
             </ul>
           </div>
 
-          {/* Col 3: Integrations & Docs */}
+          {/* Col 3: Docs & Community */}
           <div>
             <h4 className="text-white font-semibold font-space text-sm tracking-wider uppercase mb-4">
-              Ecosystem
+              Community & Docs
             </h4>
             <ul className="space-y-2.5 text-xs font-mono">
-              <li><a href="#workflows" className="hover:text-white transition-colors">Activepieces & n8n</a></li>
-              <li><a href="#workflows" className="hover:text-white transition-colors">Odoo 18 Community & Ent</a></li>
-              <li><a href="#model-router" className="hover:text-white transition-colors">Gemini 1.5 & Groq LPU</a></li>
-              <li><a href="#model-router" className="hover:text-white transition-colors">Ollama Sovereign Edge</a></li>
-              <li><a href="#faq" className="hover:text-white transition-colors">Documentation</a></li>
-              <li><a href="#booking" className="hover:text-white transition-colors">Security Whitepaper</a></li>
+              <li>
+                <a href="https://discord.gg/xennials-mesh" target="_blank" rel="noreferrer" className="text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-1.5">
+                  <span>Mesh Operators Discord</span>
+                  <span className="text-[9px] px-1 rounded bg-emerald-500/20 text-emerald-300">Active</span>
+                </a>
+              </li>
+              <li>
+                <a href="#agent-terminal" className="hover:text-white transition-colors">
+                  Interactive CLI Sandbox
+                </a>
+              </li>
+              <li>
+                <a href="#case-studies" className="hover:text-white transition-colors">
+                  Sub-50ms Case Studies
+                </a>
+              </li>
+              <li>
+                <a href="#solutions" className="hover:text-white transition-colors">
+                  Industry Blueprints
+                </a>
+              </li>
+              <li>
+                <a href="#booking" className="hover:text-white transition-colors">
+                  Enterprise SLA & Support
+                </a>
+              </li>
+              <li>
+                <a href="#faq" className="hover:text-white transition-colors">
+                  Self-Hosting Guides
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -138,17 +194,20 @@ const Footer = () => {
         {/* Bottom Bar: Copyright & Socials */}
         <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
           <div className="text-slate-500">
-            &copy; {new Date().getFullYear()} Xennials AI Inc. All rights reserved. Sovereign Autonomous Mesh.
+            &copy; {new Date().getFullYear()} Xennials AI Inc. Sovereign Autonomous Mesh. Zero Cloud Compromise.
           </div>
 
-          <div className="flex items-center gap-6">
-            <a href="https://github.com/xennials-dev" target="_blank" rel="noreferrer" className="hover:text-white transition-colors" aria-label="GitHub">
+          <div className="flex items-center gap-5">
+            <a href="https://github.com/xennials-dev" target="_blank" rel="noreferrer" className="hover:text-white transition-colors" title="GitHub">
               <GithubIcon className="w-4 h-4" />
             </a>
-            <a href="https://twitter.com" target="_blank" rel="noreferrer" className="hover:text-white transition-colors" aria-label="Twitter">
+            <a href="https://discord.gg/xennials-mesh" target="_blank" rel="noreferrer" className="hover:text-indigo-400 transition-colors" title="Discord Community">
+              <DiscordIcon className="w-4 h-4" />
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noreferrer" className="hover:text-white transition-colors" title="Twitter / X">
               <TwitterIcon className="w-4 h-4" />
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-white transition-colors" aria-label="LinkedIn">
+            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-white transition-colors" title="LinkedIn">
               <LinkedinIcon className="w-4 h-4" />
             </a>
           </div>
@@ -159,3 +218,4 @@ const Footer = () => {
 };
 
 export default Footer;
+

@@ -18,6 +18,12 @@ const GithubIcon = ({ className }) => (
   </svg>
 );
 
+const DiscordIcon = ({ className }) => (
+  <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.893.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+  </svg>
+);
+
 export const Navbar = ({ onOpenBooking }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -31,12 +37,12 @@ export const Navbar = ({ onOpenBooking }) => {
   }, []);
 
   const navLinks = [
-    { name: 'Platform', href: '#platform', icon: Layers },
-    { name: 'Agents', href: '#agents', icon: Bot },
-    { name: 'Workflows', href: '#workflows', icon: Workflow },
-    { name: 'ROI Estimator', href: '#calculator', icon: Calculator },
-    { name: 'AI Sandbox', href: '#sandbox', icon: Sparkles },
-    { name: 'Security', href: '#security', icon: ShieldCheck },
+    { name: 'Topology', href: '#mesh-visualizer', icon: Workflow },
+    { name: 'Solutions', href: '#solutions', icon: Layers },
+    { name: 'Fleet', href: '#agents', icon: Bot },
+    { name: 'Terminal', href: '#agent-terminal', icon: Sparkles },
+    { name: 'Hardware', href: '#infra-specs', icon: ShieldCheck },
+    { name: 'ROI', href: '#calculator', icon: Calculator },
   ];
 
   return (
@@ -64,7 +70,7 @@ export const Navbar = ({ onOpenBooking }) => {
                   Xennials
                 </span>
                 <span className="text-[10px] font-mono text-gray-400 uppercase tracking-widest leading-none mt-1">
-                  Agentic AI
+                  Sovereign Mesh
                 </span>
               </div>
             </a>
@@ -75,12 +81,12 @@ export const Navbar = ({ onOpenBooking }) => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              <span>Fleet Live &bull; 38ms</span>
+              <span>Sub-50ms Mesh Active</span>
             </div>
           </div>
 
           {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-5">
             {navLinks.map((link) => {
               const Icon = link.icon;
               return (
@@ -98,25 +104,35 @@ export const Navbar = ({ onOpenBooking }) => {
             })}
           </div>
 
-          {/* CTAs */}
-          <div className="flex items-center gap-3">
+          {/* CTAs & Open Source Icons */}
+          <div className="flex items-center gap-2.5">
             <a
               href="https://github.com/xennials-dev/xennials-dev"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub Repository"
-              className="hidden sm:flex items-center justify-center w-9 h-9 rounded-xl bg-slate-900/80 border border-slate-700/80 text-gray-300 hover:text-white hover:border-slate-600 transition-all"
+              title="GitHub Open-Source Mesh (Hermes & Odoo Connectors)"
+              className="hidden sm:flex items-center justify-center w-8 h-8 rounded-xl bg-slate-900/80 border border-slate-700/80 text-gray-300 hover:text-white hover:border-indigo-500 transition-all"
             >
               <GithubIcon className="w-4 h-4" />
+            </a>
+
+            <a
+              href="https://discord.gg/xennials-mesh"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Join Mesh Operators Community (Discord)"
+              className="hidden sm:flex items-center justify-center w-8 h-8 rounded-xl bg-slate-900/80 border border-slate-700/80 text-gray-300 hover:text-indigo-400 hover:border-indigo-500 transition-all"
+            >
+              <DiscordIcon className="w-4 h-4" />
             </a>
 
             <motion.button
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
               onClick={onOpenBooking}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white text-xs font-semibold shadow-lg shadow-indigo-600/30 flex items-center gap-2 hover:opacity-95 transition-all"
+              className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white text-xs font-semibold shadow-lg shadow-indigo-600/30 flex items-center gap-1.5 hover:opacity-95 transition-all"
             >
-              <span>Deploy Agents</span>
+              <span>Deploy Sovereign Mesh</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </motion.button>
 
