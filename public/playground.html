@@ -129,7 +129,7 @@
     <main class="py-12 max-w-7xl mx-auto px-4 sm:px-6 space-y-16 flex-1 w-full">
         
         <!-- Section 1: Full 150+ AI & Engineering Tools Directory -->
-        <section id="tool-directory" class="bg-slate-900/40 rounded-3xl border border-slate-800/80 p-6 sm:p-8 glass-panel">
+        <section id="tool-directory" class="bg-slate-900/40 rounded-3xl border border-slate-800/80 p-6 sm:p-8 glass-panel space-y-8">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
                 <div>
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-950/60 border border-indigo-800/50 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-2">
@@ -147,6 +147,99 @@
                 <div class="w-full md:w-80 relative">
                     <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-sm"></i>
                     <input type="text" id="playgroundSearch" placeholder="Search 150+ tools (e.g. OCR, Anime, Rust, PDF)..." class="w-full pl-10 pr-4 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-gray-200 placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition-colors">
+                </div>
+            </div>
+
+            <!-- Featured Core Directory Category Showcase -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- 1. Web Frameworks -->
+                <div class="group rounded-2xl border border-slate-800 bg-slate-950/80 overflow-hidden hover:border-cyan-500/50 transition-all duration-300 flex flex-col justify-between">
+                    <div class="relative aspect-video overflow-hidden border-b border-slate-800/80">
+                        <img src="assets/images/playground/web-frameworks.jpg" alt="Web Frameworks & UI" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 bg-slate-950/85 backdrop-blur-md text-cyan-300 text-xs font-mono font-semibold rounded-full border border-cyan-500/30">
+                            Web Frameworks
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-sm font-bold font-space text-white group-hover:text-cyan-300 transition-colors">Frontend &amp; UI Engines</h3>
+                        <p class="text-xs text-gray-400 mt-1">React, Next.js, Vue, Tailwind CSS wireframes &amp; reactive blocks.</p>
+                    </div>
+                </div>
+
+                <!-- 2. API & Backend -->
+                <div class="group rounded-2xl border border-slate-800 bg-slate-950/80 overflow-hidden hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between">
+                    <div class="relative aspect-video overflow-hidden border-b border-slate-800/80">
+                        <img src="assets/images/playground/api-backend.jpg" alt="API & Backend" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 bg-slate-950/85 backdrop-blur-md text-emerald-300 text-xs font-mono font-semibold rounded-full border border-emerald-500/30">
+                            API &amp; Backend
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-sm font-bold font-space text-white group-hover:text-emerald-300 transition-colors">Data Pipes &amp; Server Core</h3>
+                        <p class="text-xs text-gray-400 mt-1">FastAPI, Node.js, Python, and bi-directional RPC streams.</p>
+                    </div>
+                </div>
+
+                <!-- 3. Databases -->
+                <div class="group rounded-2xl border border-slate-800 bg-slate-950/80 overflow-hidden hover:border-amber-500/50 transition-all duration-300 flex flex-col justify-between">
+                    <div class="relative aspect-video overflow-hidden border-b border-slate-800/80">
+                        <img src="assets/images/playground/databases.jpg" alt="Databases & Storage" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 bg-slate-950/85 backdrop-blur-md text-amber-300 text-xs font-mono font-semibold rounded-full border border-amber-500/30">
+                            Databases
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-sm font-bold font-space text-white group-hover:text-amber-300 transition-colors">Server Stacks &amp; Data Nodes</h3>
+                        <p class="text-xs text-gray-400 mt-1">PostgreSQL, ChromaDB Vector stores, SQLite, and schema builders.</p>
+                    </div>
+                </div>
+
+                <!-- 4. Cloud & Deployment -->
+                <div class="group rounded-2xl border border-slate-800 bg-slate-950/80 overflow-hidden hover:border-pink-500/50 transition-all duration-300 flex flex-col justify-between">
+                    <div class="relative aspect-video overflow-hidden border-b border-slate-800/80">
+                        <img src="assets/images/playground/cloud-deployment.jpg" alt="Cloud & Deployment" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 bg-slate-950/85 backdrop-blur-md text-pink-300 text-xs font-mono font-semibold rounded-full border border-pink-500/30">
+                            Cloud &amp; Deployment
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-sm font-bold font-space text-white group-hover:text-pink-300 transition-colors">Digital Cloud Networks</h3>
+                        <p class="text-xs text-gray-400 mt-1">Docker Compose, Vercel, AWS Serverless, and local VPS tethers.</p>
+                    </div>
+                </div>
+
+                <!-- 5. Data Science & Local AI -->
+                <div class="group rounded-2xl border border-slate-800 bg-slate-950/80 overflow-hidden hover:border-violet-500/50 transition-all duration-300 flex flex-col justify-between">
+                    <div class="relative aspect-video overflow-hidden border-b border-slate-800/80">
+                        <img src="assets/images/playground/data-science-ai.jpg" alt="Data Science & Local AI" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 bg-slate-950/85 backdrop-blur-md text-violet-300 text-xs font-mono font-semibold rounded-full border border-violet-500/30">
+                            Local AI &amp; Models
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-sm font-bold font-space text-white group-hover:text-violet-300 transition-colors">Neural Synapses &amp; Hardware</h3>
+                        <p class="text-xs text-gray-400 mt-1">PyTorch, quantized SLMs, Ollama, and on-premise inference cores.</p>
+                    </div>
+                </div>
+
+                <!-- 6. Version Control -->
+                <div class="group rounded-2xl border border-slate-800 bg-slate-950/80 overflow-hidden hover:border-teal-500/50 transition-all duration-300 flex flex-col justify-between">
+                    <div class="relative aspect-video overflow-hidden border-b border-slate-800/80">
+                        <img src="assets/images/playground/version-control.jpg" alt="Version Control & Git" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 bg-slate-950/85 backdrop-blur-md text-teal-300 text-xs font-mono font-semibold rounded-full border border-teal-500/30">
+                            Version Control
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-sm font-bold font-space text-white group-hover:text-teal-300 transition-colors">Branching Timelines &amp; Git</h3>
+                        <p class="text-xs text-gray-400 mt-1">Git, GitHub automation, branch merges, and commit pipelines.</p>
+                    </div>
                 </div>
             </div>
 
@@ -393,72 +486,84 @@ Output from the selected model will render here in real-time...
 
             <div class="grid md:grid-cols-3 gap-6">
                 <!-- App 1: Next.js Website Builder -->
-                <div class="bg-slate-900/70 rounded-2xl border border-slate-800 p-6 glass-panel flex flex-col justify-between hover:border-cyan-500/40 transition-all">
+                <div class="bg-slate-900/70 rounded-2xl border border-slate-800 overflow-hidden glass-panel flex flex-col justify-between hover:border-cyan-500/40 transition-all group">
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-indigo-950/80 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-xl">
-                                <i class="fab fa-react"></i>
-                            </div>
-                            <span class="px-2.5 py-1 bg-emerald-950/80 text-emerald-400 border border-emerald-500/30 text-xs font-mono rounded-full flex items-center gap-1.5">
+                        <div class="relative aspect-video overflow-hidden border-b border-slate-800/80 bg-slate-950">
+                            <img src="assets/images/playground/nextjs-builder.jpg" alt="Next.js Web Builder" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 bg-slate-950/85 backdrop-blur-md text-cyan-300 text-xs font-mono font-semibold rounded-full border border-cyan-500/30">
+                                Next.js 15
+                            </span>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 bg-emerald-950/85 backdrop-blur-md text-emerald-400 border border-emerald-500/30 text-[11px] font-mono rounded-full flex items-center gap-1.5">
                                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Active :8787
                             </span>
                         </div>
-                        <h3 class="text-lg font-bold font-space text-white mb-2">Next.js Web Builder</h3>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
-                            Modern Next.js 15 page rendering engine with Webiny CMS integration, dynamic block composition, and responsive styling.
-                        </p>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold font-space text-white mb-2 group-hover:text-cyan-300 transition-colors">Next.js Web Builder</h3>
+                            <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                                Modern Next.js 15 page rendering engine with Webiny CMS integration, dynamic block composition, and responsive styling.
+                            </p>
+                        </div>
                     </div>
-                    <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                    <div class="px-6 pb-6 pt-0 flex items-center justify-between border-t border-slate-800/80 pt-4">
                         <span class="text-xs text-gray-500 font-mono">http://localhost:8787/</span>
-                        <a href="http://localhost:8787/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5">
+                        <a href="http://localhost:8787/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-cyan-600/30 hover:bg-cyan-600 border border-cyan-500/40 text-cyan-300 hover:text-white rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
                             Open App <i class="fas fa-external-link-alt text-[10px]"></i>
                         </a>
                     </div>
                 </div>
 
                 <!-- App 2: Webiny Serverless CMS -->
-                <div class="bg-slate-900/70 rounded-2xl border border-slate-800 p-6 glass-panel flex flex-col justify-between hover:border-pink-500/40 transition-all">
+                <div class="bg-slate-900/70 rounded-2xl border border-slate-800 overflow-hidden glass-panel flex flex-col justify-between hover:border-pink-500/40 transition-all group">
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-pink-950/80 border border-pink-500/30 flex items-center justify-center text-pink-400 text-xl">
-                                <i class="fas fa-cubes"></i>
-                            </div>
-                            <span class="px-2.5 py-1 bg-indigo-950/80 text-indigo-400 border border-indigo-500/30 text-xs font-mono rounded-full">
+                        <div class="relative aspect-video overflow-hidden border-b border-slate-800/80 bg-slate-950">
+                            <img src="assets/images/playground/webiny-cms.jpg" alt="Webiny Serverless CMS" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 bg-slate-950/85 backdrop-blur-md text-pink-300 text-xs font-mono font-semibold rounded-full border border-pink-500/30">
+                                Headless CMS
+                            </span>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 bg-indigo-950/85 backdrop-blur-md text-indigo-400 border border-indigo-500/30 text-[11px] font-mono rounded-full">
                                 AWS Serverless
                             </span>
                         </div>
-                        <h3 class="text-lg font-bold font-space text-white mb-2">Webiny Serverless CMS</h3>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
-                            Enterprise headless CMS with GraphQL API, Page Builder, Form Builder, and multi-tenant content delivery.
-                        </p>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold font-space text-white mb-2 group-hover:text-pink-300 transition-colors">Webiny Serverless CMS</h3>
+                            <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                                Enterprise headless CMS with GraphQL API, Page Builder, Form Builder, and multi-tenant content delivery.
+                            </p>
+                        </div>
                     </div>
-                    <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                    <div class="px-6 pb-6 pt-0 flex items-center justify-between border-t border-slate-800/80 pt-4">
                         <span class="text-xs text-gray-500 font-mono">scratch/my-cms</span>
-                        <button onclick="showToast('Webiny CLI Ready: yarn webiny deploy --env dev', 'success')" class="px-4 py-2 bg-pink-600 hover:bg-pink-500 text-white rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5">
+                        <button onclick="showToast('Webiny CLI Ready: yarn webiny deploy --env dev', 'success')" class="px-4 py-2 bg-pink-600/30 hover:bg-pink-600 border border-pink-500/40 text-pink-300 hover:text-white rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer">
                             <i class="fas fa-cloud-upload-alt"></i> Deploy Info
                         </button>
                     </div>
                 </div>
 
                 <!-- App 3: Odoo ERP Suite -->
-                <div class="bg-slate-900/70 rounded-2xl border border-slate-800 p-6 glass-panel flex flex-col justify-between hover:border-purple-500/40 transition-all">
+                <div class="bg-slate-900/70 rounded-2xl border border-slate-800 overflow-hidden glass-panel flex flex-col justify-between hover:border-purple-500/40 transition-all group">
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-purple-950/80 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl">
-                                <i class="fas fa-briefcase"></i>
-                            </div>
-                            <span class="px-2.5 py-1 bg-purple-950/80 text-purple-400 border border-purple-500/30 text-xs font-mono rounded-full">
+                        <div class="relative aspect-video overflow-hidden border-b border-slate-800/80 bg-slate-950">
+                            <img src="assets/images/playground/odoo-erp.jpg" alt="Odoo 18 ERP & Finance" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 bg-slate-950/85 backdrop-blur-md text-purple-300 text-xs font-mono font-semibold rounded-full border border-purple-500/30">
+                                ERP &amp; Finance
+                            </span>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 bg-purple-950/85 backdrop-blur-md text-purple-400 border border-purple-500/30 text-[11px] font-mono rounded-full">
                                 Port :8069
                             </span>
                         </div>
-                        <h3 class="text-lg font-bold font-space text-white mb-2">Odoo 18 ERP &amp; Finance</h3>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
-                            Complete business suite: CRM pipelines, Sales Orders, Account Invoicing, Inventory Quants, and HR management.
-                        </p>
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold font-space text-white mb-2 group-hover:text-purple-300 transition-colors">Odoo 18 ERP &amp; Finance</h3>
+                            <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                                Complete business suite: CRM pipelines, Sales Orders, Account Invoicing, Inventory Quants, and HR management.
+                            </p>
+                        </div>
                     </div>
-                    <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                    <div class="px-6 pb-6 pt-0 flex items-center justify-between border-t border-slate-800/80 pt-4">
                         <span class="text-xs text-gray-500 font-mono">docker/odoo-stack.yml</span>
-                        <button onclick="showToast('Odoo Stack: docker compose -f docker/odoo-stack.yml up -d', 'success')" class="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5">
+                        <button onclick="showToast('Odoo Stack: docker compose -f docker/odoo-stack.yml up -d', 'success')" class="px-4 py-2 bg-purple-600/30 hover:bg-purple-600 border border-purple-500/40 text-purple-300 hover:text-white rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer">
                             <i class="fas fa-server"></i> Stack CLI
                         </button>
                     </div>
@@ -497,7 +602,7 @@ Output from the selected model will render here in real-time...
                         <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1">Target Monthly Revenue (MRR)</label>
                         <input type="number" id="sim-mrr" value="15000" step="1000" class="w-full px-4 py-2.5 bg-slate-900/90 border border-slate-700 rounded-xl text-gray-200 text-sm focus:border-pink-500 focus:outline-none">
                     </div>
-                    <button id="runProposalSimulatorBtn" class="w-full py-3.5 bg-gradient-to-r from-pink-600 to-indigo-600 hover:from-pink-700 hover:to-indigo-700 text-white font-semibold rounded-xl text-sm transition-all shadow-lg shadow-pink-600/30 flex items-center justify-center gap-2">
+                    <button id="runProposalSimulatorBtn" class="w-full py-3.5 bg-gradient-to-r from-pink-600 to-indigo-600 hover:from-pink-700 hover:to-indigo-700 text-white font-semibold rounded-xl text-sm transition-all shadow-lg shadow-pink-600/30 flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fas fa-bolt"></i> Generate Proposal Specs
                     </button>
                 </div>
@@ -527,32 +632,76 @@ Click 'Generate Proposal Specs' to run the Xennials Monetization Engine simulato
             </div>
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 hover:border-indigo-500/40 transition-colors">
-                    <i class="fas fa-user-secret text-2xl text-indigo-400 mb-3"></i>
-                    <h4 class="font-bold font-space text-base text-white">Sherlock OSINT</h4>
-                    <p class="text-gray-400 text-xs mt-1 mb-3">Username intelligence across 400+ platforms.</p>
-                    <code class="block bg-slate-950 p-2 rounded text-[11px] text-indigo-300 font-mono">sherlock username</code>
+                <!-- 1. Sherlock OSINT -->
+                <div class="bg-slate-900/70 rounded-2xl border border-slate-800 overflow-hidden hover:border-indigo-500/40 transition-all flex flex-col justify-between group">
+                    <div class="relative aspect-video overflow-hidden border-b border-slate-800/80 bg-slate-950">
+                        <img src="assets/images/playground/sherlock-osint.jpg" alt="Sherlock OSINT" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
+                        <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-slate-950/85 backdrop-blur-md text-indigo-300 text-[10px] font-mono font-semibold rounded-full border border-indigo-500/30">
+                            OSINT Radar
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold font-space text-base text-white group-hover:text-indigo-300 transition-colors">Sherlock OSINT</h4>
+                            <p class="text-gray-400 text-xs mt-1 mb-3">Username intelligence across 400+ platforms.</p>
+                        </div>
+                        <code class="block bg-slate-950 p-2 rounded text-[11px] text-indigo-300 font-mono">sherlock username</code>
+                    </div>
                 </div>
 
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 hover:border-pink-500/40 transition-colors">
-                    <i class="fas fa-file-invoice text-2xl text-pink-400 mb-3"></i>
-                    <h4 class="font-bold font-space text-base text-white">PaddleOCR Vision</h4>
-                    <p class="text-gray-400 text-xs mt-1 mb-3">Industrial optical character recognition engine.</p>
-                    <code class="block bg-slate-950 p-2 rounded text-[11px] text-pink-300 font-mono">paddleocr --image_dir ./img</code>
+                <!-- 2. PaddleOCR Vision -->
+                <div class="bg-slate-900/70 rounded-2xl border border-slate-800 overflow-hidden hover:border-pink-500/40 transition-all flex flex-col justify-between group">
+                    <div class="relative aspect-video overflow-hidden border-b border-slate-800/80 bg-slate-950">
+                        <img src="assets/images/playground/paddleocr-vision.jpg" alt="PaddleOCR Vision" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
+                        <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-slate-950/85 backdrop-blur-md text-pink-300 text-[10px] font-mono font-semibold rounded-full border border-pink-500/30">
+                            Vision OCR
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold font-space text-base text-white group-hover:text-pink-300 transition-colors">PaddleOCR Vision</h4>
+                            <p class="text-gray-400 text-xs mt-1 mb-3">Industrial optical character recognition engine.</p>
+                        </div>
+                        <code class="block bg-slate-950 p-2 rounded text-[11px] text-pink-300 font-mono">paddleocr --image_dir ./img</code>
+                    </div>
                 </div>
 
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition-colors">
-                    <i class="fas fa-spider text-2xl text-cyan-400 mb-3"></i>
-                    <h4 class="font-bold font-space text-base text-white">AgentQL Web Extractor</h4>
-                    <p class="text-gray-400 text-xs mt-1 mb-3">AI-powered semantic DOM scraping queries.</p>
-                    <code class="block bg-slate-950 p-2 rounded text-[11px] text-cyan-300 font-mono">agentql query --url ...</code>
+                <!-- 3. AgentQL Web Extractor -->
+                <div class="bg-slate-900/70 rounded-2xl border border-slate-800 overflow-hidden hover:border-cyan-500/40 transition-all flex flex-col justify-between group">
+                    <div class="relative aspect-video overflow-hidden border-b border-slate-800/80 bg-slate-950">
+                        <img src="assets/images/playground/agentql-extractor.jpg" alt="AgentQL Web Extractor" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
+                        <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-slate-950/85 backdrop-blur-md text-cyan-300 text-[10px] font-mono font-semibold rounded-full border border-cyan-500/30">
+                            DOM Extractor
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold font-space text-base text-white group-hover:text-cyan-300 transition-colors">AgentQL Web Extractor</h4>
+                            <p class="text-gray-400 text-xs mt-1 mb-3">AI-powered semantic DOM scraping queries.</p>
+                        </div>
+                        <code class="block bg-slate-950 p-2 rounded text-[11px] text-cyan-300 font-mono">agentql query --url ...</code>
+                    </div>
                 </div>
 
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 hover:border-purple-500/40 transition-colors">
-                    <i class="fas fa-shield-alt text-2xl text-purple-400 mb-3"></i>
-                    <h4 class="font-bold font-space text-base text-white">Semgrep SAST Audit</h4>
-                    <p class="text-gray-400 text-xs mt-1 mb-3">Static security vulnerability code analyzer.</p>
-                    <code class="block bg-slate-950 p-2 rounded text-[11px] text-purple-300 font-mono">semgrep scan --config auto</code>
+                <!-- 4. Semgrep SAST Audit -->
+                <div class="bg-slate-900/70 rounded-2xl border border-slate-800 overflow-hidden hover:border-purple-500/40 transition-all flex flex-col justify-between group">
+                    <div class="relative aspect-video overflow-hidden border-b border-slate-800/80 bg-slate-950">
+                        <img src="assets/images/playground/semgrep-audit.jpg" alt="Semgrep SAST Audit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
+                        <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-slate-950/85 backdrop-blur-md text-purple-300 text-[10px] font-mono font-semibold rounded-full border border-purple-500/30">
+                            SAST Security
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold font-space text-base text-white group-hover:text-purple-300 transition-colors">Semgrep SAST Audit</h4>
+                            <p class="text-gray-400 text-xs mt-1 mb-3">Static security vulnerability code analyzer.</p>
+                        </div>
+                        <code class="block bg-slate-950 p-2 rounded text-[11px] text-purple-300 font-mono">semgrep scan --config auto</code>
+                    </div>
                 </div>
             </div>
         </section>

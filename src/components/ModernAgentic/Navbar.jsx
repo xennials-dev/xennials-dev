@@ -1,13 +1,4 @@
-I want you to:
-1. save this code
-2. stage
-3. commit
-4. push
-5. stash the changes
-6. check the upstream for any updates
-7. pull back
-8. add the stash back onto the project
-9. checkimport React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Bot, 
