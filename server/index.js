@@ -606,13 +606,31 @@ const server = http.createServer(async (req, res) => {
       textContent: `ROI Blueprint Exported: ${name} (${email}) - $${annualCostSaved}/yr`
     });
 
+  // Route: GET /api/blog/daily-intel
+  if (pathname === '/api/blog/daily-intel' && req.method === 'GET') {
+    const { getTopFiveDailyProposals } = require('../scripts/blog-intel-generator.js');
+    const proposals = getTopFiveDailyProposals();
+    return sendJson(200, {
+      success: true,
+      timestamp: new Date().toISOString(),
+      dailyBriefingTime: '07:00:00 AM EST',
+      proposals: proposals
+    });
+  }
+
+  // Route: POST /api/blog/add-post
+  if (pathname === '/api/blog/add-post' && req.method === 'POST') {
+    const body = await getBody();
+    if (!body.title || !body.excerpt) {
+      return sendJson(400, { error: 'Title and excerpt are required fields.' });
+    }
+    const { addPostToBlogHtml, formatBlogCardHtml } = require('../scripts/blog-intel-generator.js');
+    addPostToBlogHtml(body);
+    const cardHtml = formatBlogCardHtml(body);
     return sendJson(201, {
       success: true,
-      exportId,
-      payload: roiPayload,
-      odooSynced: true,
-      hermesDispatched: true,
-      message: 'ROI Blueprint exported and dispatched to Odoo CRM, Hermes Agent, and terrence@xennials.tech.'
+      message: `Blog post "${body.title}" successfully formatted and added to blog.html`,
+      cardHtml
     });
   }
 

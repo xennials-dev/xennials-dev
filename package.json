@@ -15,7 +15,8 @@
     "server": "node server/index.js",
     "build": "react-scripts build",
     "test": "react-scripts test --passWithNoTests",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "blog:intel": "node scripts/blog-intel-generator.js"
   },
   "proxy": "http://localhost:5000",
   "browserslist": {
