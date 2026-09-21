@@ -18,6 +18,18 @@ const GithubIcon = ({ className }) => (
   </svg>
 );
 
+const UpworkIcon = ({ className }) => (
+  <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+    <path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-3.057 0-5.23 2.115-5.918 5.093-1.096-1.547-1.921-3.468-2.39-5.511H7.234v6.862c0 1.83-1.488 3.318-3.318 3.318-1.83 0-3.318-1.488-3.318-3.318V4.601H-0.001v6.862c0 3.262 2.656 5.918 5.917 5.918 3.261 0 5.917-2.656 5.917-5.918v-1.115c.427 1.484 1.156 3.003 2.117 4.316l-1.815 8.528h2.684l1.341-6.297c1.173.743 2.508 1.189 3.985 1.189 4.437 0 8.038-3.601 8.038-8.038.001-4.438-3.6-8.039-8.038-8.039z"/>
+  </svg>
+);
+
+const FiverrIcon = ({ className }) => (
+  <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+    <path d="M23.002 14.175c-.328 1.777-1.48 2.72-3.454 2.828v-2.095c1.077-.076 1.62-.486 1.782-1.378h-1.782V11.51h3.454v2.665zm-5.748-2.665h-1.95v-1.12c0-.528.328-.772.846-.772.485 0 .848.064 1.104.148V7.798c-.468-.17-1.176-.275-1.996-.275-1.782 0-2.823.95-2.823 2.62v1.367H10.5v2.02h1.933v5.867h2.871v-5.867h1.95v-2.02zm-9.054 7.887H5.328V11.51h2.872v7.887zm0-9.673H5.328V7.523h2.872v2.204zm-4.757 9.673H0V7.523h3.443v2.204H1.104v7.887h2.339v2.113z"/>
+  </svg>
+);
+
 const DiscordIcon = ({ className }) => (
   <svg className={className} fill="currentColor" viewBox="0 0 24 24">
     <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.893.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
@@ -104,8 +116,8 @@ export const Navbar = ({ onOpenBooking }) => {
             })}
           </div>
 
-          {/* CTAs & Open Source Icons */}
-          <div className="flex items-center gap-2.5">
+          {/* CTAs & Open Source + Freelance Profile Icons */}
+          <div className="flex items-center gap-2">
             <a
               href="https://github.com/xennials-dev/xennials-dev"
               target="_blank"
@@ -114,6 +126,26 @@ export const Navbar = ({ onOpenBooking }) => {
               className="hidden sm:flex items-center justify-center w-8 h-8 rounded-xl bg-slate-900/80 border border-slate-700/80 text-gray-300 hover:text-white hover:border-indigo-500 transition-all"
             >
               <GithubIcon className="w-4 h-4" />
+            </a>
+
+            <a
+              href="https://www.upwork.com/freelancers/~0120e0f42c1adb16f6?mp_source=share"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Hire on Upwork (Top Rated Freelancer Profile)"
+              className="hidden sm:flex items-center justify-center w-8 h-8 rounded-xl bg-slate-900/80 border border-slate-700/80 text-gray-300 hover:text-emerald-400 hover:border-emerald-500/80 transition-all"
+            >
+              <UpworkIcon className="w-4 h-4" />
+            </a>
+
+            <a
+              href="https://www.fiverr.com/terrancefisher"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Hire on Fiverr (@terrancefisher)"
+              className="hidden sm:flex items-center justify-center w-8 h-8 rounded-xl bg-slate-900/80 border border-slate-700/80 text-gray-300 hover:text-green-400 hover:border-green-500/80 transition-all"
+            >
+              <FiverrIcon className="w-4 h-4" />
             </a>
 
             <a
@@ -171,7 +203,48 @@ export const Navbar = ({ onOpenBooking }) => {
                   </a>
                 );
               })}
-              <div className="pt-3 border-t border-slate-800">
+
+              {/* Mobile Social / Freelance Links */}
+              <div className="pt-3 border-t border-slate-800/80 grid grid-cols-4 gap-2">
+                <a
+                  href="https://github.com/xennials-dev/xennials-dev"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-gray-300 hover:text-white text-xs font-mono"
+                >
+                  <GithubIcon className="w-4 h-4 mb-1" />
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href="https://www.upwork.com/freelancers/~0120e0f42c1adb16f6?mp_source=share"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-gray-300 hover:text-emerald-400 text-xs font-mono"
+                >
+                  <UpworkIcon className="w-4 h-4 mb-1 text-emerald-400" />
+                  <span>Upwork</span>
+                </a>
+                <a
+                  href="https://www.fiverr.com/terrancefisher"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-gray-300 hover:text-green-400 text-xs font-mono"
+                >
+                  <FiverrIcon className="w-4 h-4 mb-1 text-green-400" />
+                  <span>Fiverr</span>
+                </a>
+                <a
+                  href="https://discord.gg/xennials-mesh"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-gray-300 hover:text-indigo-400 text-xs font-mono"
+                >
+                  <DiscordIcon className="w-4 h-4 mb-1 text-indigo-400" />
+                  <span>Discord</span>
+                </a>
+              </div>
+
+              <div className="pt-2">
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
