@@ -263,34 +263,166 @@ function addPostToBlogHtml(post) {
   });
 }
 
+/**
+ * Sends Daily 7:00 AM Blog Briefing directly to Telegram Channel / Chat
+ */
+async function dispatchTelegramNotification(proposals) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+
+  const header = `🚀 <b>XENNIALS 7:00 AM BLOG INTELLIGENCE BRIEFING</b>\n📅 <i>${new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' })}</i>\n\n<b>Top 5 High-Impact Content Blueprints:</b>\n`;
+
+  const body = proposals.map(p => {
+    return `<b>#${p.rank} [${p.category.toUpperCase()}]</b>\n<b>${p.title}</b>\n💰 <i>Monetization:</i> ${p.monetizationPotential}\n⏱️ ${p.readTime} | 🎨 Theme: ${p.themeColor}\n💡 <i>Why it works:</i> ${p.whyItWorksNow}\n`;
+  }).join('\n─────────────────\n\n');
+
+  const footer = `\n🌐 <b>Live Platform:</b> https://xennials-xennials.vercel.app/blog.html\n⚡ <i>Automated Xennials Dispatch</i>`;
+  const messageText = header + body + footer;
+
+  if (!token || !chatId) {
+    console.log('\n[Telegram Alert - Phone Simulation]:');
+    console.log(messageText.replace(/<[^>]*>?/gm, ''));
+    return false;
+  }
+
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: messageText,
+        parse_mode: 'HTML',
+        disable_web_page_preview: false
+      })
+    });
+    const data = await res.json();
+    console.log(`[Telegram]: Message dispatched successfully (ID: ${data.result?.message_id || 'OK'})`);
+    return true;
+  } catch (err) {
+    console.error('[Telegram Error]:', err.message);
+    return false;
+  }
+}
+
+/**
+ * Sends Daily 7:00 AM Blog Briefing to WhatsApp (CallMeBot / Twilio / Meta Cloud API / Webhook)
+ */
+async function dispatchWhatsAppNotification(proposals) {
+  const whatsappPhone = process.env.WHATSAPP_PHONE || process.env.PHONE_NUMBER;
+  const whatsappApiKey = process.env.WHATSAPP_API_KEY || process.env.CALLMEBOT_API_KEY;
+  const whatsappWebhookUrl = process.env.WHATSAPP_WEBHOOK_URL;
+  const twilioSid = process.env.TWILIO_ACCOUNT_SID;
+  const twilioToken = process.env.TWILIO_AUTH_TOKEN;
+  const twilioFrom = process.env.TWILIO_WHATSAPP_FROM || 'whatsapp:+14155238886';
+
+  const header = `*XENNIALS 7:00 AM BLOG INTELLIGENCE BRIEFING*\n${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}\n\n`;
+  const body = proposals.map(p => `*#${p.rank} ${p.title}*\nCategory: ${p.category} | ${p.monetizationPotential}\n`).join('\n');
+  const footer = `\nExplore: https://xennials-xennials.vercel.app/blog.html`;
+  const plainText = header + body + footer;
+
+  // Option A: CallMeBot WhatsApp API (Direct free personal phone notification)
+  if (whatsappPhone && whatsappApiKey) {
+    try {
+      const cleanPhone = whatsappPhone.replace(/[^0-9+]/g, '');
+      const encoded = encodeURIComponent(plainText);
+      const url = `https://api.callmebot.com/whatsapp.php?phone=${cleanPhone}&text=${encoded}&apikey=${whatsappApiKey}`;
+      const res = await fetch(url);
+      console.log(`[WhatsApp CallMeBot]: Dispatched to ${cleanPhone} (Status: ${res.status})`);
+      return true;
+    } catch (err) {
+      console.error('[WhatsApp Error]:', err.message);
+    }
+  }
+
+  // Option B: Twilio WhatsApp Gateway
+  if (twilioSid && twilioToken && whatsappPhone) {
+    try {
+      const cleanPhone = whatsappPhone.startsWith('whatsapp:') ? whatsappPhone : `whatsapp:${whatsappPhone}`;
+      const auth = Buffer.from(`${twilioSid}:${twilioToken}`).toString('base64');
+      const params = new URLSearchParams({
+        From: twilioFrom,
+        To: cleanPhone,
+        Body: plainText
+      });
+      const res = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${twilioSid}/Messages.json`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Basic ${auth}`,
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: params.toString()
+      });
+      console.log(`[Twilio WhatsApp]: Dispatched to ${cleanPhone} (Status: ${res.status})`);
+      return true;
+    } catch (err) {
+      console.error('[Twilio WhatsApp Error]:', err.message);
+    }
+  }
+
+  // Option C: Generic Webhook / n8n / Zapier
+  if (whatsappWebhookUrl) {
+    try {
+      await fetch(whatsappWebhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          channel: 'whatsapp',
+          message: plainText,
+          proposals: proposals,
+          timestamp: new Date().toISOString()
+        })
+      });
+      console.log(`[WhatsApp Webhook]: Dispatched payload to ${whatsappWebhookUrl}`);
+      return true;
+    } catch (err) {
+      console.error('[WhatsApp Webhook Error]:', err.message);
+    }
+  }
+
+  // Fallback: Simulation log
+  console.log('\n[WhatsApp Alert - Phone Simulation]:');
+  console.log(plainText);
+  return false;
+}
+
 // CLI Execution
 if (require.main === module) {
-  console.log("===============================================================================");
-  console.log("🚀 XENNIALS DAILY BLOG INTELLIGENCE & TOP 5 CONTENT PROPOSALS");
-  console.log(`📅 Execution Time: ${new Date().toLocaleString()} (7:00 AM Daily Run)`);
-  console.log("===============================================================================\n");
+  (async () => {
+    console.log("===============================================================================");
+    console.log("🚀 XENNIALS DAILY BLOG INTELLIGENCE & TOP 5 CONTENT PROPOSALS");
+    console.log(`📅 Execution Time: ${new Date().toLocaleString()} (7:00 AM Daily Run)`);
+    console.log("===============================================================================\n");
 
-  const proposals = getTopFiveDailyProposals();
-  proposals.forEach((p, idx) => {
-    console.log(`\n-------------------------------------------------------------------------------`);
-    console.log(`🔥 [Rank #${p.rank}] ${p.title.toUpperCase()}`);
-    console.log(`📂 Category: ${p.category} | Theme: ${p.themeColor} | ${p.readTime}`);
-    console.log(`💰 Monetization: ${p.monetizationPotential}`);
-    console.log(`💡 Why It Works: ${p.whyItWorksNow}`);
-    console.log(`🖼️  Image Prompt: "${p.imagePrompt}"`);
-    console.log(`📝 Excerpt: ${p.excerpt}`);
-    console.log(`✅ Key Bullets:`);
-    p.bullets.forEach(b => console.log(`   - ${b}`));
-    console.log(`-------------------------------------------------------------------------------`);
-  });
+    const proposals = getTopFiveDailyProposals();
+    proposals.forEach((p, idx) => {
+      console.log(`\n-------------------------------------------------------------------------------`);
+      console.log(`🔥 [Rank #${p.rank}] ${p.title.toUpperCase()}`);
+      console.log(`📂 Category: ${p.category} | Theme: ${p.themeColor} | ${p.readTime}`);
+      console.log(`💰 Monetization: ${p.monetizationPotential}`);
+      console.log(`💡 Why It Works: ${p.whyItWorksNow}`);
+      console.log(`🖼️  Image Prompt: "${p.imagePrompt}"`);
+      console.log(`📝 Excerpt: ${p.excerpt}`);
+      console.log(`✅ Key Bullets:`);
+      p.bullets.forEach(b => console.log(`   - ${b}`));
+      console.log(`-------------------------------------------------------------------------------`);
+    });
 
-  console.log(`\n✨ Standard HTML Card Code for #1:`);
-  console.log(formatBlogCardHtml(proposals[0]));
+    console.log(`\n✨ Standard HTML Card Code for #1:`);
+    console.log(formatBlogCardHtml(proposals[0]));
+
+    console.log(`\n📲 --- DISPATCHING REAL-TIME MOBILE NOTIFICATIONS ---`);
+    await dispatchTelegramNotification(proposals);
+    await dispatchWhatsAppNotification(proposals);
+  })();
 }
 
 module.exports = {
   THEMES,
   formatBlogCardHtml,
   getTopFiveDailyProposals,
-  addPostToBlogHtml
+  addPostToBlogHtml,
+  dispatchTelegramNotification,
+  dispatchWhatsAppNotification
 };
+
