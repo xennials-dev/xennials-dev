@@ -16,7 +16,8 @@
     "build": "react-scripts build",
     "test": "react-scripts test --passWithNoTests",
     "eject": "react-scripts eject",
-    "blog:intel": "node scripts/blog-intel-generator.js"
+    "blog:intel": "node scripts/blog-intel-generator.js",
+    "meta:thumbnail": "python scripts/meta_thumbnail_generator.py"
   },
   "proxy": "http://localhost:5000",
   "browserslist": {
