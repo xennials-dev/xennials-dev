@@ -11,9 +11,9 @@
     "react-scripts": "5.0.1"
   },
   "scripts": {
-    "start": "react-scripts start",
+    "start": "node --no-deprecation node_modules/react-scripts/bin/react-scripts.js start",
     "server": "node server/index.js",
-    "build": "react-scripts build",
+    "build": "node --no-deprecation node_modules/react-scripts/bin/react-scripts.js build",
     "test": "react-scripts test --passWithNoTests",
     "eject": "react-scripts eject",
     "blog:intel": "node scripts/blog-intel-generator.js",
