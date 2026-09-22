@@ -216,3 +216,33 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 15px;
   }
 }
+
+/* Full-Width Video Viewport & Background Modes */
+.full-width-video-wrapper {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+.full-width-video-wrapper video {
+  width: 100%;
+  height: auto;
+  /* Use object-fit if you want to lock the height and crop edges */
+  /* height: 600px; */
+  /* object-fit: cover; */
+}
+
+.app-video-background {
+  position: fixed; /* or absolute, depending on scroll behavior */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -10;
+  pointer-events: none;
+}
+

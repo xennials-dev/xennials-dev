@@ -58,3 +58,8 @@ xennials/
    ```bash
    npm run build
    ```
+
+## Deployment Guides
+- **Vercel Serverless Release**: See [`VERCEL_DEPLOYMENT_GUIDE.md`](./VERCEL_DEPLOYMENT_GUIDE.md)
+- **Hostinger KVM VPS & SSH Deploy Keys**: See [`HOSTINGER_VPS_DEPLOYMENT_GUIDE.md`](./HOSTINGER_VPS_DEPLOYMENT_GUIDE.md)
+
