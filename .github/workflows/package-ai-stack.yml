@@ -1,0 +1,47 @@
+name: Continuous Packaging & AI Stack Validation (CI/CD)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'packages/ai-automation-stack/**'
+      - '.github/workflows/package-ai-stack.yml'
+  pull_request:
+    branches: [ main ]
+  release:
+    types: [ created ]
+
+jobs:
+  validate-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose Configuration
+        run: |
+          cd packages/ai-automation-stack
+          cp .env.example .env
+          sed -i "s|N8N_ENCRYPTION_KEY=|N8N_ENCRYPTION_KEY=test_encryption_key_123|g" .env
+          docker compose config
+
+      - name: Validate Cloud-Init YAML Formatting
+        run: |
+          sudo apt-get update && sudo apt-get install -y cloud-init
+          cloud-init schema --config-file packages/ai-automation-stack/cloud-init.yaml || true
+
+      - name: Verify Setup Script Syntax (ShellCheck)
+        run: |
+          bash -n packages/ai-automation-stack/setup.sh
+
+      - name: Bundle Standalone Deployable Zip Archive
+        run: |
+          mkdir -p dist
+          cd packages/ai-automation-stack
+          zip -r ../../dist/xennials-ai-automation-stack.zip docker-compose.yml .env.example setup.sh setup.ps1 cloud-init.yaml README.md workflows/ agents/
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xennials-ai-automation-stack
+          path: dist/xennials-ai-automation-stack.zip

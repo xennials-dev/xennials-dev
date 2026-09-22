@@ -1,0 +1,76 @@
+{
+  "name": "Xennials Auto-Provisioning & VPS Deployment Engine",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "provision-ai-stack",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Stripe/SaaS Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            { "name": "userEmail", "value": "={{ $json.body.customerEmail }}" },
+            { "name": "serverProvider", "value": "={{ $json.body.provider || 'Hostinger' }}" },
+            { "name": "domainName", "value": "={{ $json.body.domain || 'ai.customerdomain.com' }}" },
+            { "name": "openaiKey", "value": "={{ $json.body.openaiKey }}" },
+            { "name": "anthropicKey", "value": "={{ $json.body.anthropicKey }}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "extract-params",
+      "name": "Extract Provisioning Metadata",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "requestMethod": "POST",
+        "url": "https://api.hostinger.com/v1/vps",
+        "jsonParameters": true,
+        "options": {},
+        "bodyParametersJson": "={\n  \"plan\": \"kvm4\",\n  \"os\": \"ubuntu-22.04\",\n  \"userdata\": \"#cloud-config\\npackage_update: true\\n...\"\n}"
+      },
+      "id": "vps-api-call",
+      "name": "Provision Hostinger/DigitalOcean VPS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "text": "=🚀 <b>NEW AI STACK PROVISIONED</b>\nClient: {{ $node[\"Extract Provisioning Metadata\"].json[\"userEmail\"] }}\nDomain: {{ $node[\"Extract Provisioning Metadata\"].json[\"domainName\"] }}\nStatus: Containers Initializing...",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "telegram-alert",
+      "name": "Send Telegram Admin Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [950, 300]
+    }
+  ],
+  "connections": {
+    "Stripe/SaaS Webhook Trigger": {
+      "main": [[{ "node": "Extract Provisioning Metadata", "type": "main", "index": 0 }]]
+    },
+    "Extract Provisioning Metadata": {
+      "main": [[{ "node": "Provision Hostinger/DigitalOcean VPS", "type": "main", "index": 0 }]]
+    },
+    "Provision Hostinger/DigitalOcean VPS": {
+      "main": [[{ "node": "Send Telegram Admin Alert", "type": "main", "index": 0 }]]
+    }
+  }
+}

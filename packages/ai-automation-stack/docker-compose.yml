@@ -1,0 +1,149 @@
+version: '3.8'
+
+networks:
+  ai-network:
+    driver: bridge
+    name: ai-automation-network
+
+services:
+  # ============================================================================
+  # 1. Reverse Proxy & SSL Manager (Nginx Proxy Manager)
+  # ============================================================================
+  nginx-proxy-manager:
+    image: 'jc21/nginx-proxy-manager:latest'
+    container_name: ai-npm
+    restart: unless-stopped
+    ports:
+      - '${NPM_HTTP_PORT:-80}:80'
+      - '${NPM_ADMIN_PORT:-81}:81'
+      - '${NPM_HTTPS_PORT:-443}:443'
+    volumes:
+      - ./volumes/npm/data:/data
+      - ./volumes/npm/letsencrypt:/etc/letsencrypt
+    networks:
+      - ai-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:81"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ============================================================================
+  # 2. n8n Visual Workflow Engine
+  # ============================================================================
+  n8n:
+    image: 'docker.n8n.io/n8nio/n8n:latest'
+    container_name: ai-n8n
+    restart: unless-stopped
+    ports:
+      - '${N8N_PORT:-5678}:5678'
+    environment:
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+      - GENERIC_TIMEZONE=${GENERIC_TIMEZONE:-UTC}
+      - N8N_LOG_LEVEL=${N8N_LOG_LEVEL:-info}
+      - N8N_DIAGNOSTICS_ENABLED=${N8N_DIAGNOSTICS_ENABLED:-false}
+      - N8N_METRICS_ENABLED=true
+    volumes:
+      - ./volumes/n8n:/home/node/.n8n
+    networks:
+      - ai-network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5678/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ============================================================================
+  # 3. OpenClaw (Chat AI & Messaging Assistant)
+  # ============================================================================
+  openclaw:
+    image: 'openclaw/openclaw:latest'
+    container_name: ai-openclaw
+    restart: unless-stopped
+    ports:
+      - '${OPENCLAW_PORT:-3000}:3000'
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - STORAGE_MODE=${OPENCLAW_STORAGE_MODE:-local}
+    volumes:
+      - ./volumes/openclaw:/data
+    networks:
+      - ai-network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ============================================================================
+  # 4. Hermes Agent (Persistent Memory & Multi-Step Task Engine)
+  # ============================================================================
+  hermes-agent:
+    image: 'nousresearch/hermes-agent:latest'
+    container_name: ai-hermes
+    restart: unless-stopped
+    ports:
+      - '${HERMES_PORT:-8080}:8080'
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - LOG_LEVEL=${HERMES_LOG_LEVEL:-debug}
+    volumes:
+      - ./volumes/hermes:/root/.hermes
+    networks:
+      - ai-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ============================================================================
+  # 5. Paperclip (Multi-Agent Swarm & Goal Dashboard)
+  # ============================================================================
+  paperclip:
+    image: 'paperclipai/paperclip:latest'
+    container_name: ai-paperclip
+    restart: unless-stopped
+    ports:
+      - '${PAPERCLIP_PORT:-3100}:3100'
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - LITELLM_ENDPOINT=http://litellm:4000
+    volumes:
+      - ./volumes/paperclip:/app/data
+    networks:
+      - ai-network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3100"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ============================================================================
+  # 6. LiteLLM Unified Model Gateway & Rate-Limit Router
+  # ============================================================================
+  litellm:
+    image: 'ghcr.io/berriai/litellm:main-latest'
+    container_name: ai-litellm
+    restart: unless-stopped
+    ports:
+      - '${LITELLM_PORT:-4000}:4000'
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+    networks:
+      - ai-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
