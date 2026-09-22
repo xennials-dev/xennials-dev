@@ -642,7 +642,35 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
+  // Static SPA & Asset Serving Fallback from /build
+  const BUILD_DIR = path.resolve(__dirname, '../build');
+  if (fs.existsSync(BUILD_DIR) && req.method === 'GET') {
+    let filePath = path.join(BUILD_DIR, pathname === '/' ? 'index.html' : pathname);
+    if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+      filePath = path.join(BUILD_DIR, 'index.html');
+    }
+    if (fs.existsSync(filePath)) {
+      const ext = path.extname(filePath).toLowerCase();
+      const mimeTypes = {
+        '.html': 'text/html; charset=utf-8',
+        '.js': 'application/javascript; charset=utf-8',
+        '.css': 'text/css; charset=utf-8',
+        '.json': 'application/json; charset=utf-8',
+        '.png': 'image/png',
+        '.jpg': 'image/jpeg',
+        '.jpeg': 'image/jpeg',
+        '.svg': 'image/svg+xml',
+        '.ico': 'image/x-icon',
+        '.mp4': 'video/mp4'
+      };
+      const contentType = mimeTypes[ext] || 'application/octet-stream';
+      res.writeHead(200, { 'Content-Type': contentType });
+      return fs.createReadStream(filePath).pipe(res);
+    }
+  }
+
   return sendJson(404, { error: 'Endpoint not found' });
+
 });
 
 server.listen(PORT, () => {
