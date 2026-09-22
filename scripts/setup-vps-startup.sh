@@ -9,7 +9,7 @@ DOMAIN="techstarz101.com"
 APP_DIR="/opt/xennials"
 API_PORT=5000
 
-echo "🚀 [1/5] Ensuring system packages and tools are installed..."
+echo "🚀 [1/6] Ensuring system packages and tools are installed..."
 apt update
 apt install -y nginx certbot python3-certbot-nginx ufw curl git
 
@@ -20,15 +20,37 @@ if ! command -v node &> /dev/null; then
     apt install -y nodejs
 fi
 
-echo "🛡️ [2/5] Configuring firewall (UFW) to persist across reboots..."
+NODE_BIN=$(command -v node || echo "/usr/bin/node")
+echo "Node binary: ${NODE_BIN}"
+
+echo "📦 [2/6] Validating application build & dependencies..."
+if [ -d "$APP_DIR" ]; then
+    cd "$APP_DIR"
+    if [ ! -f ".env" ] && [ -f ".env.example" ]; then
+        echo "📝 Creating initial .env from .env.example..."
+        cp .env.example .env
+    fi
+
+    if [ ! -d "node_modules" ]; then
+        echo "📦 Installing production dependencies..."
+        npm install
+    fi
+
+    if [ ! -d "build" ]; then
+        echo "🏗️ Compiling production build..."
+        npm run build
+    fi
+fi
+
+echo "🛡️ [3/6] Configuring firewall (UFW) to persist across reboots..."
 ufw allow 22/tcp
 ufw allow 80/tcp
 ufw allow 443/tcp
 ufw --force enable
 systemctl enable ufw
 
-echo "⚙️ [3/5] Setting up systemd auto-start service for Xennials API Core..."
-cat << 'EOF' > /etc/systemd/system/xennials.service
+echo "⚙️ [4/6] Setting up systemd auto-start service for Xennials API Core..."
+cat << EOF > /etc/systemd/system/xennials.service
 [Unit]
 Description=Xennials Autonomous Core Server (TechStarz101)
 After=network.target
@@ -36,12 +58,12 @@ After=network.target
 [Service]
 Type=simple
 User=root
-WorkingDirectory=/opt/xennials
-ExecStart=/usr/bin/node server/index.js
+WorkingDirectory=${APP_DIR}
+ExecStart=${NODE_BIN} server/index.js
 Restart=always
 RestartSec=5
 Environment=NODE_ENV=production
-Environment=SERVER_PORT=5000
+Environment=SERVER_PORT=${API_PORT}
 
 [Install]
 WantedBy=multi-user.target
@@ -51,7 +73,7 @@ systemctl daemon-reload
 systemctl enable xennials.service
 systemctl restart xennials.service || true
 
-echo "🌐 [4/5] Configuring Nginx reverse proxy for ${DOMAIN}..."
+echo "🌐 [5/6] Configuring Nginx reverse proxy with security headers for ${DOMAIN}..."
 cat << EOF > /etc/nginx/sites-available/${DOMAIN}
 server {
     listen 80;
@@ -62,16 +84,27 @@ server {
     root ${APP_DIR}/build;
     index index.html;
 
+    # Security Headers
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
     # Gzip Compression
     gzip on;
     gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript image/svg+xml;
 
-    # Frontend SPA routing
+    # Frontend SPA routing + multi-page static (.html) fallback
     location / {
-        try_files \$uri \$uri/ /index.html;
+        try_files \$uri \$uri/ \$uri.html /index.html;
     }
 
-    # Video and Media Assets with aggressive caching
+    # Immutable static bundles with aggressive caching
+    location /static/ {
+        expires 1y;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    # Video and Media Assets with 30d caching
     location /videos/ {
         alias ${APP_DIR}/build/videos/;
         expires 30d;
@@ -99,11 +132,11 @@ nginx -t
 systemctl enable nginx
 systemctl restart nginx
 
-echo "🔒 [5/5] Enabling automated SSL/TLS certificate & auto-renewal..."
+echo "🔒 [6/6] Enabling automated SSL/TLS certificate & auto-renewal..."
 systemctl enable certbot.timer
 systemctl start certbot.timer
 
-# Run certbot to secure the domain with HTTPS
+# Run certbot to secure the domain with HTTPS if DNS points to VPS
 certbot --nginx -d ${DOMAIN} -d www.${DOMAIN} --agree-tos -m admin@${DOMAIN} --non-interactive --redirect || true
 
 echo ""

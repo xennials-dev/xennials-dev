@@ -302,5 +302,62 @@ systemctl is-enabled certbot.timer
 systemctl is-enabled ufw
 ```
 
+---
 
+## 🚀 Step 8: Multi-App Universal GitHub Deployer (`deploy-app`)
 
+To deploy multiple independent repositories simply by pasting their GitHub URL, use the pre-built deployer CLI:
+
+### 1. One-Time Installation on VPS
+On your VPS terminal (`ssh xennials-vps`):
+
+```bash
+# Copy deployer to system PATH and make executable
+cp /opt/xennials/scripts/deploy-app.sh /usr/local/bin/deploy-app
+chmod +x /usr/local/bin/deploy-app
+```
+
+*(Alternatively, download it directly if starting on a clean server:)*
+```bash
+curl -sSL https://raw.githubusercontent.com/xennials-dev/xennials-dev/main/scripts/deploy-app.sh -o /usr/local/bin/deploy-app
+chmod +x /usr/local/bin/deploy-app
+```
+
+---
+
+### 2. Deploy ANY App with Just 1 Command
+
+#### Example A: Deploy with an Auto-Subdomain
+```bash
+deploy-app git@github.com:xennials-dev/analytics-dashboard.git
+```
+- **Clones to:** `/opt/apps/analytics-dashboard`
+- **Allocates free port:** e.g., `5010`
+- **Builds & runs via PM2:** starts and persists across reboots
+- **Nginx vhost:** routes `http://analytics-dashboard.techstarz101.com` & auto-provisions SSL
+
+#### Example B: Deploy with a Specific Custom Domain or Subdomain
+```bash
+deploy-app git@github.com:xennials-dev/ai-agent.git ai.techstarz101.com
+```
+
+---
+
+### 3. Application Lifecycle Management
+
+```bash
+# View all deployed apps, statuses, and active domains
+deploy-app --list
+
+# View live streaming logs
+deploy-app --logs <app-name>
+
+# Restart after pushing updates
+deploy-app --restart <app-name>
+
+# Stop an application
+deploy-app --stop <app-name>
+
+# Completely uninstall an app (stops PM2, removes files & Nginx config)
+deploy-app --remove <app-name>
+```
