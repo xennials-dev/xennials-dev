@@ -606,7 +606,15 @@ const server = http.createServer(async (req, res) => {
       textContent: `ROI Blueprint Exported: ${name} (${email}) - $${annualCostSaved}/yr`
     });
 
+    return sendJson(200, {
+      success: true,
+      exportId,
+      message: 'ROI Blueprint exported and dispatched successfully.'
+    });
+  }
+
   // Route: GET /api/blog/daily-intel
+
   if (pathname === '/api/blog/daily-intel' && req.method === 'GET') {
     const { getTopFiveDailyProposals } = require('../scripts/blog-intel-generator.js');
     const proposals = getTopFiveDailyProposals();
