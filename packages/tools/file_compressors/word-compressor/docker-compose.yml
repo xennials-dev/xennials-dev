@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: xennials-tool-word-compressor-backend
+    ports:
+      - "8060:8060"
+    environment:
+      - PORT=8060
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: xennials-tool-word-compressor-frontend
+    ports:
+      - "3061:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

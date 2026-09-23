@@ -42,6 +42,9 @@ const ODOO_WEBHOOK_URL = process.env.ODOO_WEBHOOK_URL || '';
 const HERMES_AGENT_URL = process.env.HERMES_AGENT_URL || 'http://localhost:8787/api/tasks';
 const HERMES_WEBHOOK_URL = process.env.HERMES_WEBHOOK_URL || 'http://localhost:8787/webhook/lead';
 
+// Composio Sovereign Tooling Integration
+const { getComposioClient, createComposioSession, executeTool } = require('./composio');
+
 const DATA_DIR = path.join(__dirname, 'data');
 if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -404,8 +407,28 @@ const server = http.createServer(async (req, res) => {
         crm_webhook: !!CRM_WEBHOOK_URL,
         odoo: !!(ODOO_URL || ODOO_WEBHOOK_URL),
         hermes: !!(HERMES_AGENT_URL || HERMES_WEBHOOK_URL),
-        email_resend: !!RESEND_API_KEY
+        email_resend: !!RESEND_API_KEY,
+        composio: !!(process.env.COMPOSIO_API_KEY || getComposioClient())
       }
+    });
+  }
+
+  // Route: GET /api/composio/status
+  if (pathname === '/api/composio/status' && req.method === 'GET') {
+    const client = getComposioClient();
+    return sendJson(200, {
+      configured: !!client,
+      hasApiKey: !!process.env.COMPOSIO_API_KEY,
+      mode: 'v3-session-router',
+      metaTools: [
+        'COMPOSIO_SEARCH_TOOLS',
+        'COMPOSIO_GET_TOOL_SCHEMAS',
+        'COMPOSIO_MULTI_EXECUTE_TOOL',
+        'COMPOSIO_MANAGE_CONNECTIONS',
+        'COMPOSIO_WAIT_FOR_CONNECTIONS',
+        'COMPOSIO_REMOTE_WORKBENCH',
+        'COMPOSIO_REMOTE_BASH_TOOL'
+      ]
     });
   }
 

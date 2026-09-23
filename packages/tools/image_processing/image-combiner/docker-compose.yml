@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: xennials-tool-image-combiner-backend
+    ports:
+      - "8057:8057"
+    environment:
+      - PORT=8057
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: xennials-tool-image-combiner-frontend
+    ports:
+      - "3058:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

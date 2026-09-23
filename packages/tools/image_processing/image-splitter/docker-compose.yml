@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: xennials-tool-image-splitter-backend
+    ports:
+      - "8053:8053"
+    environment:
+      - PORT=8053
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: xennials-tool-image-splitter-frontend
+    ports:
+      - "3054:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

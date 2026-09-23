@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: xennials-tool-color-palette-backend
+    ports:
+      - "8056:8056"
+    environment:
+      - PORT=8056
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: xennials-tool-color-palette-frontend
+    ports:
+      - "3057:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

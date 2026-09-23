@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: xennials-tool-cool-symbols-backend
+    ports:
+      - "8065:8065"
+    environment:
+      - PORT=8065
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: xennials-tool-cool-symbols-frontend
+    ports:
+      - "3066:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: xennials-background-remover-api
+    restart: unless-stopped
+    ports:
+      - "8007:8000"
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: xennials-background-remover-ui
+    restart: unless-stopped
+    ports:
+      - "3008:80"
+    depends_on:
+      - backend
+    environment:
+      - VITE_API_URL=http://localhost:8007

@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: xennials-tool-face-text-backend
+    ports:
+      - "8066:8066"
+    environment:
+      - PORT=8066
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: xennials-tool-face-text-frontend
+    ports:
+      - "3067:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

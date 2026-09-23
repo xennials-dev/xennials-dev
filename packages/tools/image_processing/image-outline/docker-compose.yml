@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: xennials-tool-image-outline-backend
+    ports:
+      - "8054:8054"
+    environment:
+      - PORT=8054
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: xennials-tool-image-outline-frontend
+    ports:
+      - "3055:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

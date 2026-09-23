@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: xennials-tool-ppt-compressor-backend
+    ports:
+      - "8062:8062"
+    environment:
+      - PORT=8062
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: xennials-tool-ppt-compressor-frontend
+    ports:
+      - "3063:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

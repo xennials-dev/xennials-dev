@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: xennials-tool-image-hsl-backend
+    ports:
+      - "8052:8052"
+    environment:
+      - PORT=8052
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: xennials-tool-image-hsl-frontend
+    ports:
+      - "3053:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

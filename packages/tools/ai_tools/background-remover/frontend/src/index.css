@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: #070a13;
+  color: #f8fafc;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.bg-checkered {
+  background-color: #0d121f;
+  background-image: linear-gradient(45deg, #161e31 25%, transparent 25%),
+    linear-gradient(-45deg, #161e31 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #161e31 75%),
+    linear-gradient(-45deg, transparent 75%, #161e31 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}

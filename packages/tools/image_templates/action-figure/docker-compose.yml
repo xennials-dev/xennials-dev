@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8042:8000"
+    environment:
+      - OLLAMA_HOST=http://host.docker.internal:11434
+      - LM_STUDIO_HOST=http://host.docker.internal:1234/v1
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3043:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: xennials-tool-background-blur-backend
+    ports:
+      - "8055:8055"
+    environment:
+      - PORT=8055
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: xennials-tool-background-blur-frontend
+    ports:
+      - "3056:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
