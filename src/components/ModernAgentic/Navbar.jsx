@@ -9,7 +9,8 @@ import {
   Sparkles, 
   Menu, 
   X, 
-  ArrowRight
+  ArrowRight,
+  BookOpen
 } from 'lucide-react';
 
 // Optimized SVG Icons
@@ -66,6 +67,7 @@ export const Navbar = ({ onOpenBooking }) => {
     { name: 'Terminal', href: '#agent-terminal', icon: Sparkles },
     { name: 'Hardware', href: '#infra-specs', icon: ShieldCheck },
     { name: 'ROI', href: '#calculator', icon: Calculator },
+    { name: 'Blog', href: '/blog.html', icon: BookOpen },
   ], []);
 
   // Unified Social & Freelance External Profiles

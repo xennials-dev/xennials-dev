@@ -16,7 +16,7 @@ const Footer = () => {
     company: [
       { label: 'About Us', path: '/about' },
       { label: 'Careers', path: '/about' },
-      { label: 'Blog', path: '/about' },
+      { label: 'Blog', path: '/blog.html' },
       { label: 'Press Kit', path: '/about' },
       { label: 'Partners', path: '/about' },
     ],

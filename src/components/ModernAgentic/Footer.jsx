@@ -140,6 +140,12 @@ const Footer = () => {
                 </a>
               </li>
               <li>
+                <a href="/blog.html" className="text-pink-400 hover:text-pink-300 transition-colors flex items-center gap-1.5">
+                  <span>AI & Automation Blog</span>
+                  <span className="text-[9px] px-1 rounded bg-pink-500/20 text-pink-300">New</span>
+                </a>
+              </li>
+              <li>
                 <a href="#agent-terminal" className="hover:text-white transition-colors">
                   Interactive CLI Sandbox
                 </a>
