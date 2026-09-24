@@ -67,10 +67,10 @@ In your Vercel Dashboard, navigate to **Project Settings &rarr; Environment Vari
 
 | Variable Name | Description | Example / Instructions |
 | :--- | :--- | :--- |
-| `NOTIFICATION_EMAIL` | Destination email for all inbound lead alerts | `terrence@xennials.tech` |
+| `NOTIFICATION_EMAIL` | Destination email for all inbound lead alerts | `tfisher@techstarz101.com` |
 | `ODOO_URL` | Base URL of your Odoo 18 ERP instance | `http://localhost:8069` or `https://crm.xennials.tech` |
 | `ODOO_DB` | Database name of your Odoo 18 CRM instance | `xennials_crm` |
-| `ODOO_USERNAME` | Odoo login username / email | `terrence@xennials.tech` |
+| `ODOO_USERNAME` | Odoo login username / email | `tfisher@techstarz101.com` |
 | `ODOO_API_KEY` | Odoo user API Key or password | `your_odoo_api_key_here` |
 | `ODOO_WEBHOOK_URL` | Direct Odoo Lead Webhook (or Activepieces/n8n) | `https://crm.xennials.tech/api/crm/lead` |
 | `HERMES_AGENT_URL` | Local / Remote Hermes Agent daemon endpoint | `http://localhost:8787/api/tasks` |

@@ -17,6 +17,16 @@ const BookingSection = () => {
   const [bookingResult, setBookingResult] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
 
+  React.useEffect(() => {
+    const handleSetService = (e) => {
+      if (e.detail?.useCase) {
+        setFormData((prev) => ({ ...prev, useCase: e.detail.useCase }));
+      }
+    };
+    window.addEventListener('select-service', handleSetService);
+    return () => window.removeEventListener('select-service', handleSetService);
+  }, []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -178,7 +188,7 @@ const BookingSection = () => {
                       {/* Calendar Action Buttons */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <a
-                          href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Xennials AI Architecture Discovery Session')}&dates=20261001T150000Z/20261001T153000Z&details=${encodeURIComponent('Xennials AI Architecture & Multi-Agent Mesh Consultation with Terrence Fisher. Meeting Room: ' + bookingResult.meetUrl + ' Ref: ' + bookingResult.id)}&location=${encodeURIComponent(bookingResult.meetUrl)}`}
+                          href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Xennials AI Architecture Discovery Session')}&dates=20261001T150000Z/20261001T153000Z&details=${encodeURIComponent('Xennials AI Architecture & Multi-Agent Mesh Consultation with Terrance Fisher. Meeting Room: ' + bookingResult.meetUrl + ' Ref: ' + bookingResult.id)}&location=${encodeURIComponent(bookingResult.meetUrl)}`}
                           target="_blank"
                           rel="noreferrer"
                           className="flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 border border-indigo-500/40 text-indigo-200 text-xs font-mono font-medium transition-colors"
@@ -195,7 +205,7 @@ const BookingSection = () => {
                               'PRODID:-//Xennials AI//Consultation//EN',
                               'BEGIN:VEVENT',
                               `SUMMARY:Xennials AI Architecture Discovery Session`,
-                              `DESCRIPTION:Multi-Agent Mesh Consultation with Terrence Fisher.\\nMeeting Room: ${bookingResult.meetUrl}\\nRef: ${bookingResult.id}`,
+                              `DESCRIPTION:Multi-Agent Mesh Consultation with Terrance Fisher.\\nMeeting Room: ${bookingResult.meetUrl}\\nRef: ${bookingResult.id}`,
                               `LOCATION:${bookingResult.meetUrl}`,
                               `URL:${bookingResult.meetUrl}`,
                               'DTSTART:20261001T150000Z',
@@ -223,10 +233,10 @@ const BookingSection = () => {
                       {/* Direct Email Link Fallback */}
                       <div className="pt-2 text-center">
                         <a
-                          href={`mailto:terrence@xennials.tech?subject=AI Architecture Session [${bookingResult.id}]&body=Hi Terrence, I booked a discovery session for ${encodeURIComponent(formData.company || formData.name)}. Ref: ${bookingResult.id}`}
+                          href={`mailto:tfisher@techstarz101.com?subject=AI Architecture Session [${bookingResult.id}]&body=Hi Terrance, I booked a discovery session for ${encodeURIComponent(formData.company || formData.name)}. Ref: ${bookingResult.id}`}
                           className="text-slate-400 hover:text-indigo-300 text-[11px] underline flex items-center justify-center gap-1"
                         >
-                          <Send className="w-3 h-3" /> Or email Terrence directly: terrence@xennials.tech
+                          <Send className="w-3 h-3" /> Or email Terrance directly: tfisher@techstarz101.com
                         </a>
                       </div>
                     </div>
@@ -311,7 +321,12 @@ const BookingSection = () => {
                       onChange={(e) => setFormData({ ...formData, useCase: e.target.value })}
                       className="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sm text-white focus:outline-none focus:border-indigo-500"
                     >
-                      <option value="workflow-automation">Autonomous Multi-Agent Workflow Mesh</option>
+                      <option value="social-media-manager">Autonomous Social Media Manager (Posts & Comment Replies)</option>
+                      <option value="marketing-campaign">Autonomous Marketing Campaign Agent (Growth & Ads)</option>
+                      <option value="lead-generator">Hyper-Targeted Lead Generator (Customer Acquisition)</option>
+                      <option value="branding-agent">End-to-End Small Business Branding Agent (Idea to Deployment)</option>
+                      <option value="business-consulting-audit">AI Business Consulting & 360° Operational Audit</option>
+                      <option value="workflow-automation">Custom Autonomous Multi-Agent Mesh</option>
                       <option value="erp-odoo">Odoo 18 / ERP & Accounting Automation</option>
                       <option value="research-sandbox">DeepTutor & Enterprise Research Engine</option>
                       <option value="failover-router">Multi-LLM Failover Router & Cost Reduction</option>

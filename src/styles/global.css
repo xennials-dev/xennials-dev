@@ -1,4 +1,5 @@
 @import './variables.css';
+@import './modern-agentic.css';
 
 *,
 *::before,
@@ -11,15 +12,15 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  background-color: #070a13;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background-color: #070a13;
+  color: #cbd5e1;
   line-height: 1.6;
   overflow-x: hidden;
-  transition: background-color var(--transition-base), color var(--transition-base);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -27,7 +28,7 @@ body {
 a {
   color: var(--accent-primary);
   text-decoration: none;
-  transition: color var(--transition-fast);
+  transition: all var(--transition-fast);
 }
 
 a:hover {
@@ -58,9 +59,11 @@ input, textarea, select {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  color: var(--text-heading);
+  font-family: var(--font-space), var(--font-sans);
+  color: #ffffff;
   font-weight: 700;
   line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .container {
@@ -74,53 +77,59 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .section-sm {
-  padding: 60px 0;
+  padding: 48px 0;
 }
 
 .text-accent {
-  color: var(--accent-primary);
+  color: var(--accent-secondary);
 }
 
 .text-mono {
   font-family: var(--font-mono);
 }
 
+.font-space {
+  font-family: var(--font-space), sans-serif;
+}
+
+/* Agentic Modern Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   padding: 12px 28px;
   border-radius: var(--radius-md);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   transition: all var(--transition-base);
   cursor: pointer;
   border: 1px solid transparent;
 }
 
 .btn-primary {
-  background: var(--accent-primary);
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
   color: #ffffff;
-  box-shadow: var(--shadow-glow);
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
 }
 
 .btn-primary:hover {
-  background: var(--accent-secondary);
   transform: translateY(-2px);
-  box-shadow: 0 0 30px rgba(74, 154, 142, 0.35);
+  box-shadow: 0 8px 28px rgba(99, 102, 241, 0.45);
   color: #ffffff;
 }
 
 .btn-secondary {
-  background: transparent;
-  color: var(--accent-primary);
-  border-color: var(--accent-primary);
+  background: rgba(15, 23, 42, 0.8);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
 }
 
 .btn-secondary:hover {
-  background: var(--accent-glow);
+  border-color: rgba(99, 102, 241, 0.5);
   transform: translateY(-2px);
-  color: var(--accent-primary);
+  color: #ffffff;
 }
 
 .btn-ghost {
@@ -130,8 +139,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-ghost:hover {
-  color: var(--accent-primary);
-  background: var(--accent-glow);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
 }
 
 /* Scrollbar */
@@ -140,109 +149,34 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: #070a13;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-color);
+  background: rgba(255, 255, 255, 0.15);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-primary);
+  background: rgba(99, 102, 241, 0.6);
 }
 
 /* Selection */
 ::selection {
-  background: var(--accent-primary);
+  background: #6366f1;
   color: #ffffff;
 }
 
 /* Focus */
 :focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid #6366f1;
   outline-offset: 2px;
-}
-
-/* Global Animations */
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeInLeft {
-  from { opacity: 0; transform: translateX(-30px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes fadeInRight {
-  from { opacity: 0; transform: translateX(30px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes countUp {
-  from { opacity: 0; transform: scale(0.5); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes borderGlow {
-  0%, 100% { border-color: var(--border-color); }
-  50% { border-color: var(--accent-primary); }
 }
 
 /* Responsive */
 @media (max-width: 768px) {
   :root {
-    --section-padding: 60px 0;
+    --section-padding: 50px 0;
     --navbar-height: 64px;
   }
-
-  html {
-    font-size: 15px;
-  }
 }
-
-/* Full-Width Video Viewport & Background Modes */
-.full-width-video-wrapper {
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-}
-
-.full-width-video-wrapper video {
-  width: 100%;
-  height: auto;
-  /* Use object-fit if you want to lock the height and crop edges */
-  /* height: 600px; */
-  /* object-fit: cover; */
-}
-
-.app-video-background {
-  position: fixed; /* or absolute, depending on scroll behavior */
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  object-fit: cover;
-  z-index: -10;
-  pointer-events: none;
-}
-

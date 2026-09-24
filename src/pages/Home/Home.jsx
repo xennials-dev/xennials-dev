@@ -1,7 +1,5 @@
 import React, { useEffect } from 'react';
-import Navbar from '../../components/ModernAgentic/Navbar';
 import Hero from '../../components/ModernAgentic/Hero';
-import HeroVideoPlayer from '../../components/ModernAgentic/HeroVideoPlayer';
 import TrustBanner from '../../components/ModernAgentic/TrustBanner';
 import Marquee from '../../components/ModernAgentic/Marquee';
 import PersonaSelector from '../../components/ModernAgentic/PersonaSelector';
@@ -19,11 +17,15 @@ import Pricing from '../../components/ModernAgentic/Pricing';
 import InfraAccordion from '../../components/ModernAgentic/InfraAccordion';
 import FAQSection from '../../components/ModernAgentic/FAQSection';
 import BookingSection from '../../components/ModernAgentic/BookingSection';
-import Footer from '../../components/ModernAgentic/Footer';
 
 const Home = () => {
   useEffect(() => {
-    // Smooth scroll behavior
+    // Prevent browser auto-restoring scroll to middle on refresh
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    // Guarantee start at very top of screen
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     document.documentElement.style.scrollBehavior = 'smooth';
     return () => {
       document.documentElement.style.scrollBehavior = 'auto';
@@ -39,14 +41,8 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-[#070a13] text-slate-100 overflow-x-hidden selection:bg-indigo-500 selection:text-white">
-      {/* Floating Modern Agentic Navbar with GitHub, Discord & Docs */}
-      <Navbar onOpenBooking={handleOpenBooking} />
-
-      {/* Hero with Liquid Motion & Video 002 */}
+      {/* Hero with Liquid Motion & Video 002 (Hero Screen with text overlaid) */}
       <Hero onOpenBooking={handleOpenBooking} />
-
-      {/* Programmatic Remotion Architecture Walkthrough (Above the Fold) */}
-      <HeroVideoPlayer />
 
       {/* 1. Social Proof: Grayscale Infinite-Scroll Logo Banner */}
       <TrustBanner />
@@ -100,9 +96,6 @@ const Home = () => {
 
       {/* Enterprise Consultation & Fleet Deployment Booking with CRM & Bot Automation */}
       <BookingSection />
-
-      {/* 7. Modern Agentic Footer with Live Status Beacon & Community Links */}
-      <Footer />
     </div>
   );
 };

@@ -5,6 +5,62 @@ import BorderBeam from './BorderBeam';
 
 const presetPrompts = [
   {
+    id: 'social-manager',
+    label: "Automate Posts & 38 Comment Replies",
+    logs: [
+      { text: "> [Social Sentinel] Ingesting RSS feeds, trend data & scheduled product updates...", delay: 250 },
+      { text: "> [Content Engine] Synthesizing 3 multi-platform posts for X, LinkedIn & Instagram...", delay: 650 },
+      { text: "> [Dispatcher] Scheduled drops at peak engagement windows (9:15 AM & 2:30 PM EST).", delay: 1050 },
+      { text: "> [Sentiment Listener] Detected 38 inbound comments & 12 customer DMs across channels.", delay: 1450 },
+      { text: "> [Auto-Responder] Generated brand-aligned contextual replies (Tone match: 99.8%)...", delay: 1850 },
+      { text: "SUCCESS: 38 comments replied in <1.2s avg latency. 0 unanswered inquiries.", delay: 2300, isSuccess: true }
+    ]
+  },
+  {
+    id: 'lead-gen',
+    label: "Prospect & Enrich 250 ICP Leads",
+    logs: [
+      { text: "> [Data Crawler] Querying verified decision-makers: VP Operations / CTO in North America...", delay: 300 },
+      { text: "> [Enrichment Core] Scraped verified work emails, LinkedIn handles & verified direct dials...", delay: 700 },
+      { text: "> [Intent Scorer] Filtered 250 high-intent prospects (Scored >90 buying signals)...", delay: 1100 },
+      { text: "> [Sequence Engine] Dispatched hyper-personalized 3-touch outreach sequences...", delay: 1600 },
+      { text: "SUCCESS: 250 leads queued. 18 discovery meetings auto-booked on calendar.", delay: 2100, isSuccess: true }
+    ]
+  },
+  {
+    id: 'marketing-agent',
+    label: "Launch & A/B Test Campaign",
+    logs: [
+      { text: "> [Campaign Strategist] Formulating Q4 Inbound Scale campaign angles...", delay: 250 },
+      { text: "> [Copy Generator] Synthesized Variant A (Pain-point) vs Variant B (ROI Proof)...", delay: 650 },
+      { text: "> [Ad Platform API] Deployed split test across Meta & Google Ads networks...", delay: 1100 },
+      { text: "> [Telemetry Monitor] Variant B achieved 8.6% CTR vs Variant A 3.4% CTR...", delay: 1550 },
+      { text: "SUCCESS: Reallocated 80% budget to winning Variant B. ROAS elevated to 5.2x.", delay: 2050, isSuccess: true }
+    ]
+  },
+  {
+    id: 'branding-agent',
+    label: "Idea to Small Business Launch",
+    logs: [
+      { text: "> [Brand Generator] Ingesting concept: 'Eco-conscious mobile pet grooming Austin TX'...", delay: 300 },
+      { text: "> [Naming Studio] Synthesized identity: 'Paws & Pure Mobile Grooming Co.'", delay: 700 },
+      { text: "> [Design System] Generated vector logo suite, typography & hex color palette...", delay: 1100 },
+      { text: "> [Codebase Synthesizer] Built responsive booking storefront with Stripe integration...", delay: 1600 },
+      { text: "SUCCESS: Deployed live to custom domain with SSL in 4m 12s. Storefront ready.", delay: 2100, isSuccess: true }
+    ]
+  },
+  {
+    id: 'business-audit',
+    label: "Execute 360° Business Audit",
+    logs: [
+      { text: "> [Audit Scanner] Ingesting CRM pipelines, communication channels & invoice workflows...", delay: 300 },
+      { text: "> [Friction Diagnostics] Flagged 34 hrs/week lost in manual data re-entry and phone tag...", delay: 750 },
+      { text: "> [ROI Simulator] Calculating annual waste: $96,000/yr operational drag identified...", delay: 1200 },
+      { text: "> [Roadmap Architect] Formulating 3-phase AI agent implementation blueprint...", delay: 1650 },
+      { text: "SUCCESS: Audit scorecard & prioritized action plan dispatched to executive dashboard.", delay: 2150, isSuccess: true }
+    ]
+  },
+  {
     id: 'invoices',
     label: "Reconcile yesterday's invoices",
     logs: [
@@ -15,39 +71,6 @@ const presetPrompts = [
       { text: "> [Odoo 18] Pushing JSON-RPC payload to General Ledger & Vendor Bills...", delay: 1900 },
       { text: "SUCCESS: 142 records reconciled & posted. Total latency: 42ms. Zero cloud egress.", delay: 2400, isSuccess: true }
     ]
-  },
-  {
-    id: 'freight-bol',
-    label: "Extract BOL & Route Freight",
-    logs: [
-      { text: "> [Terminal Scanner] BOL receipt detected (Scan ID: #BOL-88219).", delay: 300 },
-      { text: "> [Vision Agent] Parsing carrier codes, pallet count, and hazmat flags...", delay: 700 },
-      { text: "> [Hermes Dispatcher] Optimizing LTL route for 14,200 lbs to Dallas Hub...", delay: 1100 },
-      { text: "> [Odoo 18 Stock] Creating delivery order & assigning dock door #14...", delay: 1600 },
-      { text: "SUCCESS: Freight scheduled. Odoo stock quant updated in 38ms.", delay: 2100, isSuccess: true }
-    ]
-  },
-  {
-    id: 'support-triage',
-    label: "Triage 500 Inbound Support Tickets",
-    logs: [
-      { text: "> [Ingress API] 500 customer tickets queued from Email & Webhook.", delay: 300 },
-      { text: "> [Hermes Triage] Semantic clustering & sentiment analysis in progress...", delay: 700 },
-      { text: "> [Local SLM] Categorized 412 routine requests -> Auto-resolved with documentation.", delay: 1200 },
-      { text: "> [Odoo CRM] Escalated 88 enterprise leads with pre-filled context summaries...", delay: 1700 },
-      { text: "SUCCESS: 500 tickets processed in 48ms average latency. 0 human backlog.", delay: 2200, isSuccess: true }
-    ]
-  },
-  {
-    id: 'medical-intake',
-    label: "Air-Gapped Clinical Record Summary",
-    logs: [
-      { text: "> [EHR Ingest] Encrypted doctor-patient transcript received in air-gapped VPC.", delay: 300 },
-      { text: "> [KMS Vault] Decrypting inside isolated hardware enclave (AES-256)...", delay: 700 },
-      { text: "> [Hermes Medical] Extracting ICD-10 diagnostic codes and treatment plans...", delay: 1200 },
-      { text: "> [ChromaDB] Indexing patient phenotype for Phase III clinical trial match...", delay: 1600 },
-      { text: "SUCCESS: Clinical summary generated with 100% data sovereignty. 0 bytes cloud egress.", delay: 2100, isSuccess: true }
-    ]
   }
 ];
 
@@ -56,7 +79,7 @@ const AgentTerminal = () => {
   const [displayedLogs, setDisplayedLogs] = useState([]);
   const [isExecuting, setIsExecuting] = useState(false);
   const [customInput, setCustomInput] = useState('');
-  const terminalBottomRef = useRef(null);
+  const terminalContainerRef = useRef(null);
 
   const runExecution = (preset) => {
     setSelectedPreset(preset);
@@ -74,13 +97,14 @@ const AgentTerminal = () => {
   };
 
   useEffect(() => {
-    // Initial run on mount
+    // Initial run on mount (internal to terminal only)
     runExecution(presetPrompts[0]);
   }, []);
 
   useEffect(() => {
-    if (terminalBottomRef.current) {
-      terminalBottomRef.current.scrollIntoView({ behavior: 'smooth' });
+    // Scroll ONLY the inner terminal log box, never the whole browser window!
+    if (terminalContainerRef.current) {
+      terminalContainerRef.current.scrollTop = terminalContainerRef.current.scrollHeight;
     }
   }, [displayedLogs]);
 
@@ -150,21 +174,24 @@ const AgentTerminal = () => {
         <BorderBeam color="from-indigo-400 via-amber-400 to-cyan-400" duration={8} />
 
         {/* Top Bar */}
-        <div className="flex items-center justify-between px-5 py-3.5 bg-slate-950/90 border-b border-white/10">
-          <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-rose-500" />
-            <div className="w-3 h-3 rounded-full bg-amber-500" />
-            <div className="w-3 h-3 rounded-full bg-emerald-500" />
-            <span className="text-slate-400 ml-2 font-mono text-xs flex items-center gap-1.5">
-              <Cpu className="w-3.5 h-3.5 text-indigo-400" />
-              hermes-agent-daemon (Active Node: Qwen 2.5 32B)
+        <div className="flex items-center justify-between px-3 sm:px-5 py-3 sm:py-3.5 bg-slate-950/90 border-b border-white/10 gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <div className="flex items-center gap-1.5 flex-shrink-0">
+              <div className="w-2.5 sm:w-3 h-2.5 sm:h-3 rounded-full bg-rose-500" />
+              <div className="w-2.5 sm:w-3 h-2.5 sm:h-3 rounded-full bg-amber-500" />
+              <div className="w-2.5 sm:w-3 h-2.5 sm:h-3 rounded-full bg-emerald-500" />
+            </div>
+            <span className="text-slate-400 ml-1 sm:ml-2 font-mono text-[11px] sm:text-xs flex items-center gap-1.5 min-w-0">
+              <Cpu className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-indigo-400 flex-shrink-0" />
+              <span className="truncate">hermes-daemon (Qwen 2.5 32B)</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1.5 text-emerald-400 text-[11px]">
+          <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+            <span className="flex items-center gap-1.5 text-emerald-400 text-[10px] sm:text-[11px] whitespace-nowrap">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-              Sub-50ms Ready
+              <span className="hidden xs:inline">Sub-50ms Ready</span>
+              <span className="inline xs:hidden">Ready</span>
             </span>
             <button
               onClick={() => runExecution(selectedPreset)}
@@ -178,7 +205,10 @@ const AgentTerminal = () => {
         </div>
 
         {/* Terminal Log Output Body */}
-        <div className="p-6 sm:p-8 min-h-[260px] max-h-[380px] overflow-y-auto space-y-3 font-mono leading-relaxed bg-[#05070e]/95">
+        <div 
+          ref={terminalContainerRef}
+          className="p-4 sm:p-6 md:p-8 min-h-[260px] max-h-[380px] overflow-y-auto space-y-3 font-mono leading-relaxed bg-[#05070e]/95"
+        >
           {displayedLogs.map((log, idx) => {
             const isSuccess = log.isSuccess;
             const isOdoo = log.text.includes('Odoo');
@@ -217,8 +247,6 @@ const AgentTerminal = () => {
               <span>Streaming execution trace from local mesh daemon...</span>
             </div>
           )}
-
-          <div ref={terminalBottomRef} />
         </div>
 
         {/* Custom Terminal Prompt Input */}

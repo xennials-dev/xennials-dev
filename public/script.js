@@ -3,10 +3,10 @@
  * Interactive Script Module - Audited & Performance Optimized
  */
 
-import { AIModelRouter } from './services/aiModelRouter.js';
-import { ARTIFACTS } from './services/artifactsData.js';
-import { initToolsPage } from './services/toolsPage.js';
-import { initPlaygroundPage } from './services/playgroundPage.js';
+import { AIModelRouter } from './static-services/aiModelRouter.js';
+import { ARTIFACTS } from './static-services/artifactsData.js';
+import { initToolsPage } from './static-services/toolsPage.js';
+import { initPlaygroundPage } from './static-services/playgroundPage.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     initHeroParticles();

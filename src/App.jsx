@@ -1,8 +1,7 @@
 import React, { lazy, Suspense } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
-import Navbar from './components/Navbar/Navbar';
-import Footer from './components/Footer/Footer';
-import StickyCTA from './components/StickyCTA/StickyCTA';
+import { Routes, Route } from 'react-router-dom';
+import Navbar from './components/ModernAgentic/Navbar';
+import Footer from './components/ModernAgentic/Footer';
 import AIChatAssistant from './components/AIChatAssistant/AIChatAssistant';
 
 const Home = lazy(() => import('./pages/Home/Home'));
@@ -13,38 +12,21 @@ const FAQ = lazy(() => import('./pages/FAQ/FAQ'));
 const Contact = lazy(() => import('./pages/Contact/Contact'));
 
 const PageLoader = () => (
-  <div style={{
-    minHeight: '60vh',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexDirection: 'column',
-    gap: '1rem',
-    color: '#6366f1',
-    backgroundColor: '#070a13'
-  }}>
-    <div style={{
-      width: '40px',
-      height: '40px',
-      border: '3px solid rgba(255, 255, 255, 0.1)',
-      borderTopColor: '#6366f1',
-      borderRadius: '50%',
-      animation: 'spin 0.8s linear infinite'
-    }} />
-    <span style={{ fontSize: '0.85rem', letterSpacing: '0.1em', fontFamily: 'monospace', color: '#94a3b8' }}>
+  <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 text-indigo-500 bg-[#070a13]">
+    <div className="w-10 h-10 border-2 border-white/10 border-t-indigo-500 rounded-full animate-spin" />
+    <span className="text-xs font-mono tracking-widest text-slate-400">
       INITIALIZING AUTONOMOUS MESH...
     </span>
   </div>
 );
 
 function App() {
-  const location = useLocation();
-  const isModernHome = location.pathname === '/';
-
   return (
-    <div className="app bg-[#070a13] min-h-screen text-slate-100 font-sans">
-      {!isModernHome && <Navbar />}
-      <main>
+    <div className="app bg-[#070a13] min-h-screen text-slate-100 font-sans selection:bg-indigo-500 selection:text-white flex flex-col">
+      {/* Global Sticky Modern Agentic Navbar */}
+      <Navbar />
+
+      <main className="flex-1">
         <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -56,8 +38,11 @@ function App() {
           </Routes>
         </Suspense>
       </main>
-      {!isModernHome && <Footer />}
-      {!isModernHome && <StickyCTA />}
+
+      {/* Global Modern Agentic Footer */}
+      <Footer />
+
+      {/* Autonomous AI Chat Assistant */}
       <AIChatAssistant />
     </div>
   );

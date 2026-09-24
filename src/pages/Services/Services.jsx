@@ -1,165 +1,690 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
-import SectionHeader from '../../components/SectionHeader/SectionHeader';
-import ScrollAnimation from '../../components/ScrollAnimation/ScrollAnimation';
-import WorkflowCatalog from '../../components/WorkflowCatalog/WorkflowCatalog';
-import styles from './Services.module.css';
+import { 
+  Bot, 
+  Share2, 
+  TrendingUp, 
+  Users, 
+  Palette, 
+  Briefcase, 
+  CheckCircle2, 
+  ArrowRight, 
+  Sparkles, 
+  MessageSquare, 
+  Send, 
+  Activity, 
+  Zap, 
+  Target, 
+  Clock, 
+  ShieldCheck, 
+  ArrowUpRight,
+  RefreshCw,
+  Layers,
+  Database,
+  Terminal,
+  Server,
+  BookOpen,
+  Boxes,
+  LayoutGrid,
+  FolderGit2,
+  ExternalLink,
+  Cpu,
+  Mail
+} from 'lucide-react';
+import BorderBeam from '../../components/ModernAgentic/BorderBeam';
 
 const Services = () => {
   const navigate = useNavigate();
+  const [activeFilter, setActiveFilter] = useState('all');
+  const [activeSimulations, setActiveSimulations] = useState({
+    'social-media-manager': true,
+    'marketing-campaign': false,
+    'lead-generator': true,
+    'branding-agent': false,
+    'business-consulting-audit': true,
+  });
 
-  const handleImportToSandbox = (wf) => {
-    // Navigate to home page playground with state
-    navigate('/', { state: { importedWorkflow: wf } });
+  const toggleSimulation = (id) => {
+    setActiveSimulations(prev => ({
+      ...prev,
+      [id]: !prev[id]
+    }));
   };
+
+  const handleDeployAgent = (serviceId) => {
+    navigate('/contact', { state: { selectedService: serviceId } });
+  };
+
+  const filterTabs = [
+    { id: 'all', label: 'All 5 Core Services' },
+    { id: 'social-marketing', label: 'Social & Marketing' },
+    { id: 'leads', label: 'Lead Generation' },
+    { id: 'branding', label: 'Branding & Launch' },
+    { id: 'consulting', label: 'AI Business Audit' },
+  ];
+
+  const quickPlatformLinks = [
+    { name: 'Projects', href: '#projects', icon: FolderGit2, color: 'text-indigo-300 hover:text-white', badge: 'Case Studies' },
+    { name: 'Blog', href: '/blog.html', isExternal: true, icon: BookOpen, color: 'text-pink-400 hover:text-pink-300', badge: 'Articles', border: 'border-pink-500/40 bg-pink-500/10' },
+    { name: 'App Playground', href: '/playground.html', isExternal: true, icon: Boxes, color: 'text-cyan-400 hover:text-cyan-300', badge: 'Interactive', border: 'border-cyan-500/40 bg-cyan-500/10' },
+    { name: 'Tools', href: '/tools.html', isExternal: true, icon: LayoutGrid, color: 'text-indigo-400 hover:text-indigo-300', badge: '150+ Utilities', border: 'border-indigo-500/40 bg-indigo-500/10' },
+    { name: 'Contact', href: '/contact', icon: Mail, color: 'text-emerald-400 hover:text-emerald-300', badge: 'Direct Dispatch' },
+  ];
 
   const services = [
     {
-      icon: 'fas fa-robot',
-      title: 'Intelligent Workflow Automation',
-      description: 'Deploy AI agents that autonomously execute complex business processes. Our systems learn from your workflows, adapt to edge cases, and continuously improve without manual intervention.',
-      features: ['Natural language process design', 'Self-healing workflows', 'Adaptive decision trees', 'Multi-step orchestration'],
-      image: 'https://picsum.photos/500/350?random=50',
+      id: 'social-media-manager',
+      category: 'social-marketing',
+      icon: Share2,
+      badge: 'AUTONOMOUS SOCIAL MESH',
+      badgeColor: 'border-pink-500/40 text-pink-300 bg-pink-500/10',
+      title: 'Autonomous Social Media Manager',
+      subtitle: 'Continuous Multi-Platform Scheduling, Trend Monitoring & Contextual Comment Auto-Reply',
+      description: 'End-to-end hands-free social ecosystem. Analyzes market trends, generates branded carousels and copy, schedules across LinkedIn, X, and Instagram, and runs real-time sentiment analysis to draft contextually accurate, brand-aligned replies within seconds.',
+      features: [
+        'Multi-platform scheduled auto-posting with verified tone-of-voice alignment',
+        '24/7 intelligent comment response & sentiment-driven conversation routing',
+        'Viral hook generation & competitor trend monitoring with zero human intervention',
+        'Automated community engagement & executive ghostwriting pipelines'
+      ],
+      simulationTitle: 'LIVE SOCIAL SENTINEL FEED',
+      simulationFeed: [
+        { time: '14:22:01', user: '@dev_marcus', text: 'Does this deploy locally or depend on OpenAI endpoints?', status: 'Inbound Ingest' },
+        { time: '14:22:02', user: 'SocialSentinelBot', text: 'Runs 100% on local hardware via Ollama & Hermes. Zero data egress, absolute privacy.', status: 'Auto-Replied', success: true },
+        { time: '14:23:45', user: '@growth_lead', text: 'Can it auto-post scheduled LinkedIn carousels?', status: 'Inbound Ingest' },
+        { time: '14:23:46', user: 'SocialSentinelBot', text: 'Yes, full multi-slide carousel rendering and native API dispatch scheduled weekly.', status: 'Auto-Replied', success: true }
+      ],
+      specs: [
+        { label: 'Response Latency', value: '< 2.4 Seconds' },
+        { label: 'Channels', value: 'X, LinkedIn, IG, Threads' },
+        { label: 'Safety Layer', value: 'Llama-Guard-3 Filtering' }
+      ],
+      ctaText: 'Deploy Social Media Swarm'
     },
     {
-      icon: 'fas fa-brain',
-      title: 'Custom AI Model Development',
-      description: 'Purpose-built machine learning models trained exclusively on your data. From predictive analytics to computer vision, we develop models that solve your specific challenges with surgical precision.',
-      features: ['Transfer learning pipelines', 'Model optimization & compression', 'A/B testing frameworks', 'Continuous retraining systems'],
-      image: 'https://picsum.photos/500/350?random=51',
+      id: 'marketing-campaign',
+      category: 'social-marketing',
+      icon: TrendingUp,
+      badge: 'AUTONOMOUS GROWTH ENGINE',
+      badgeColor: 'border-amber-500/40 text-amber-300 bg-amber-500/10',
+      title: 'Autonomous Marketing Campaign Agent',
+      subtitle: 'Multi-Channel Strategy, High-ROAS Copy Generation & Real-Time Ad Optimization',
+      description: 'An AI marketing officer that continuously drafts, tests, and refines comprehensive marketing campaigns. Dynamically creates A/B headline variants, video ad scripts, landing page copy decks, and email nurture funnels tailored to specific buyer personas.',
+      features: [
+        'Multi-angle ad creative generation (Pain-Point, Social Proof, Urgency)',
+        'Autonomous email nurture sequences with behavioral trigger branching',
+        'Dynamic conversion rate optimization & real-time landing page copy audits',
+        'Zero-dependency creative asset rendering and social banner generation'
+      ],
+      simulationTitle: 'ACTIVE CAMPAIGN GENERATOR MATRIX',
+      simulationFeed: [
+        { time: '14:24:10', user: 'StrategyAgent', text: 'Synthesized ICP: B2B Founders seeking 70% operational cost reduction.', status: 'Audience Model' },
+        { time: '14:24:12', user: 'CopywriterAgent', text: 'Generated 5 ad headlines & 3 email nurture branches (Open-source focus).', status: 'Assets Ready', success: true },
+        { time: '14:24:15', user: 'FunnelOptimizer', text: 'Calculated projected ROAS improvement: +38.4% across 3 variants.', status: 'Approved', success: true }
+      ],
+      specs: [
+        { label: 'Campaign Matrix', value: '12 Variants / Hour' },
+        { label: 'Integrations', value: 'Meta, Google, HubSpot' },
+        { label: 'Model Core', value: 'DeepSeek R1 + Qdrant' }
+      ],
+      ctaText: 'Launch Autonomous Marketing'
     },
     {
-      icon: 'fas fa-project-diagram',
-      title: 'Process Mining & Optimization',
-      description: 'Uncover hidden bottlenecks and inefficiencies using advanced process discovery algorithms. We map your actual workflows (not just what you think they are) and identify automation opportunities.',
-      features: ['Event log analysis', 'Bottleneck identification', 'Compliance checking', 'Simulation & what-if analysis'],
-      image: 'https://picsum.photos/500/350?random=52',
+      id: 'lead-generator',
+      category: 'leads',
+      icon: Users,
+      badge: 'PROACTIVE ACQUISITION PIPELINE',
+      badgeColor: 'border-indigo-500/40 text-indigo-300 bg-indigo-500/10',
+      title: 'Autonomous Inbound & Outbound Lead Generator',
+      subtitle: 'Algorithmic Prospect Discovery, Real-Time Enrichment & Automated CRM Sync',
+      description: 'Supercharge your pipeline with an autonomous agent swarm that continuously identifies high-intent accounts, validates contact records, enriches decision-maker telemetry, and dispatches hyper-personalized outreach sequences directly into your CRM.',
+      features: [
+        'Automated ICP identification & B2B directory scraping with email validation',
+        'Deep LinkedIn, GitHub & company tech stack intelligence enrichment',
+        'Automated bi-directional sync to Odoo 18 CRM, HubSpot, and PostgreSQL',
+        'Contextual 1-to-1 cold outreach drafting based on target company recent hires'
+      ],
+      simulationTitle: 'LEAD SCRAPER & QUALIFICATION TELEMETRY',
+      simulationFeed: [
+        { time: '14:25:01', user: 'LeadHunter', text: 'Identified: VP of Engineering at Mid-Cap Logistics ($45M ARR).', status: 'Discovered' },
+        { time: '14:25:03', user: 'EnrichmentNode', text: 'Extracted tech stack: Legacy SAP ERP, high manual invoice overhead.', status: 'Enriched', success: true },
+        { time: '14:25:04', user: 'OdooSyncDaemon', text: 'Created crm.lead ID #8491 assigned to tfisher@techstarz101.com.', status: 'CRM Synced', success: true }
+      ],
+      specs: [
+        { label: 'Sourcing Volume', value: '250+ Leads / Day' },
+        { label: 'Validation Rate', value: '98.7% Verified SMTP' },
+        { label: 'CRM Destination', value: 'Odoo 18, Salesforce, DB' }
+      ],
+      ctaText: 'Activate Lead Generator Swarm'
     },
     {
-      icon: 'fas fa-database',
-      title: 'Data Pipeline Engineering',
-      description: 'Architect robust, real-time data pipelines that transform raw data into actionable intelligence. Our ETL/ELT systems handle petabytes of data with sub-second latency.',
-      features: ['Real-time streaming', 'Data quality monitoring', 'Schema evolution handling', 'Multi-cloud deployment'],
-      image: 'https://picsum.photos/500/350?random=53',
+      id: 'branding-agent',
+      category: 'branding',
+      icon: Palette,
+      badge: 'END-TO-END CONCEPT TO PRODUCTION',
+      badgeColor: 'border-cyan-500/40 text-cyan-300 bg-cyan-500/10',
+      title: 'Turnkey Small Business Branding Agent',
+      subtitle: 'From Raw Concept to Brand Identity, Digital Assets, and Live Web Application',
+      description: 'Takes a rough business idea and executes every single stage of brand realization: naming, design tokens, color palette generation, logo vectorization, copy decks, and full-stack web application deployment directly to containerized production servers.',
+      features: [
+        'Generative identity design: Logos, color palettes, and typography tokens',
+        'Turnkey high-converting website assembly with responsive glassmorphism',
+        'Automated production Dockerization & Nginx reverse proxy deployment',
+        'Complete brand style guide & social media asset kit generation'
+      ],
+      simulationTitle: 'BRAND COMPILER PIPELINE',
+      simulationFeed: [
+        { time: '14:26:00', user: 'BrandArchitect', text: 'Processed prompt: "Eco-friendly commercial sanitization agency".', status: 'Decomposed' },
+        { time: '14:26:03', user: 'DesignSystemBot', text: 'Synthesized color palette: #0b1329 Obsidian, #10b981 Emerald, Inter typography.', status: 'Tokens Compiled', success: true },
+        { time: '14:26:07', user: 'DeploySwarm', text: 'Generated Next.js landing page & deployed with automated SSL certificates.', status: 'Live Deployed', success: true }
+      ],
+      specs: [
+        { label: 'Concept to Deploy', value: '< 48 Hours' },
+        { label: 'Asset Outputs', value: 'Vectors, Fonts, Web App' },
+        { label: 'Hosting Core', value: 'Air-Gapped / Docker' }
+      ],
+      ctaText: 'Commission Branding Swarm'
     },
     {
-      icon: 'fas fa-plug',
-      title: 'System Integration & APIs',
-      description: 'Connect your entire technology ecosystem with intelligent middleware. We build custom integrations that enable seamless data flow across all your platforms, tools, and services.',
-      features: ['RESTful & GraphQL APIs', 'Webhook orchestration', 'Legacy system bridging', 'Real-time sync engines'],
-      image: 'https://picsum.photos/500/350?random=54',
-    },
-    {
-      icon: 'fas fa-shield-alt',
-      title: 'AI Governance & Compliance',
-      description: 'Ensure your AI systems meet regulatory requirements with built-in governance frameworks. We implement explainability, bias detection, and comprehensive audit trails.',
-      features: ['Model explainability (XAI)', 'Bias detection & mitigation', 'Regulatory compliance automation', 'Audit trail generation'],
-      image: 'https://picsum.photos/500/350?random=55',
-    },
+      id: 'business-consulting-audit',
+      category: 'consulting',
+      icon: Briefcase,
+      badge: 'EXECUTIVE OPERATIONAL ADVISORY',
+      badgeColor: 'border-emerald-500/40 text-emerald-300 bg-emerald-500/10',
+      title: 'AI Business Consulting & Operational Audit',
+      subtitle: 'Comprehensive Friction Diagnostic, Waste Reduction Scorecard & Turnkey Implementation Roadmap',
+      description: 'A hands-on executive business audit led by Terrance Fisher and autonomous diagnostic agents. We analyze your entire operational workflow, quantify wasted hours and SaaS licensing fees, and deliver an actionable implementation roadmap with guaranteed ROI.',
+      features: [
+        'Full 360° operational audit across sales, marketing, and internal operations',
+        'Quantified Friction Scorecard with specific hours & capital waste breakdown',
+        'Prioritized Implementation Roadmap: Quick-Wins (Day 1-14) to Full Autonomy',
+        'Direct consultation with Terrance Fisher & local hardware configuration blueprint'
+      ],
+      simulationTitle: 'DIAGNOSTIC AUDIT LOG',
+      simulationFeed: [
+        { time: '14:27:12', user: 'AuditScanner', text: 'Ingested team metrics: 42 staff spending 14 hrs/week on manual data entry.', status: 'Analyzed' },
+        { time: '14:27:14', user: 'ROIEngine', text: 'Calculated annual recurring SaaS waste: $148,000 / year.', status: 'Friction Scored', success: true },
+        { time: '14:27:16', user: 'TerranceFisher', text: 'Formulated 3-phase open-source swarm migration blueprint.', status: 'Roadmap Generated', success: true }
+      ],
+      specs: [
+        { label: 'Payback Horizon', value: '< 90 Days' },
+        { label: 'Audit Deliverable', value: 'Full Executive Blueprint' },
+        { label: 'Advisory Lead', value: 'Terrance Fisher' }
+      ],
+      ctaText: 'Book Business Audit'
+    }
   ];
 
-  const technologies = [
-    'Python', 'TensorFlow', 'PyTorch', 'OpenAI', 'LangChain',
-    'Kubernetes', 'AWS', 'GCP', 'Apache Kafka', 'dbt',
-    'Airflow', 'Snowflake', 'Docker', 'Terraform', 'React',
+  const clientProjects = [
+    {
+      title: 'Apex Logistics Corp',
+      capability: 'Social Media & B2B Lead Generator',
+      result: '+340% Qualified Inbound Pipeline',
+      description: 'Deployed an autonomous lead extraction swarm and multi-channel social sentinel. Captured 420+ qualified enterprise accounts in 60 days with zero manual entry.',
+      metrics: '340% Pipeline Growth • $92,000 Saved in SaaS Subscriptions',
+      badge: 'Logistics & Supply Chain'
+    },
+    {
+      title: 'Veritas Financial Partners',
+      capability: 'Air-Gapped Document & Financial Swarm',
+      result: 'Sub-Second OCR & Zero Cloud Egress',
+      description: 'Implemented on-premise Ollama & Hermes daemons processing 85,000 confidential financial disclosures with strict SOC2 Type II compliance.',
+      metrics: '0.8s Average Ingest • 100% Private Local Execution',
+      badge: 'Private Equity & Banking'
+    },
+    {
+      title: 'Solstice Health Sciences',
+      capability: 'Brand-to-Deploy & Marketing Matrix',
+      result: 'Concept to Turnkey Web App in 3 Days',
+      description: 'Created complete brand identity, visual style guide, medical-grade copy deck, and live patient booking platform running on private servers.',
+      metrics: '72hr Turnaround • 4.2x ROAS on Initial Ad Matrix',
+      badge: 'Biotech & HealthTech'
+    }
   ];
+
+  const filteredServices = activeFilter === 'all' 
+    ? services 
+    : services.filter(s => s.category === activeFilter);
 
   return (
-    <div className={styles.services}>
-      {/* Page Hero */}
-      <section className={styles.pageHero}>
-        <div className="container">
-          <ScrollAnimation direction="up">
-            <span className={styles.pageLabel}>Our Services</span>
-            <h1 className={styles.pageTitle}>
-              End-to-End AI
-              <span className={styles.accent}> Automation</span>
-            </h1>
-            <p className={styles.pageDesc}>
-              From strategy to deployment, we provide comprehensive AI automation services that transform how your business operates.
-            </p>
-          </ScrollAnimation>
+    <div className="min-h-screen bg-[#070a13] text-slate-100 overflow-x-hidden selection:bg-indigo-500 selection:text-white pb-24">
+      
+      {/* Ambient Radial Background Glows */}
+      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-tr from-indigo-600/20 via-purple-600/10 to-amber-500/10 rounded-full blur-[160px] pointer-events-none -z-10" />
+
+      {/* ── Page Hero ── */}
+      <section className="relative pt-12 sm:pt-16 pb-8 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-col items-center"
+        >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-300 text-xs font-semibold shadow-lg backdrop-blur-md mb-5 font-mono">
+            <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
+            <span>5 CORE STARTUP CAPABILITIES</span>
+            <span className="text-gray-500">&bull;</span>
+            <span className="text-gray-300">TURNKEY AUTONOMY</span>
+          </div>
+
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold font-space text-white tracking-tight mb-6 leading-tight">
+            Autonomous AI Agents Engineered to <br className="hidden sm:inline" />
+            <span className="gradient-text-gold">Scale Your Business.</span>
+          </h1>
+
+          <p className="text-slate-300 text-sm sm:text-base lg:text-lg max-w-3xl mx-auto leading-relaxed mb-8">
+            Deploy specialized, autonomous multi-agent systems designed to eliminate repetitive operational overhead. From automated social media management and high-ROAS marketing to hyper-targeted lead generation, turnkey small business branding, and executive operational audits.
+          </p>
+
+          {/* ── Platform Navigation Bar (Added based on user request) ── */}
+          <div className="w-full max-w-3xl p-2 rounded-2xl bg-slate-950/80 border border-slate-800 shadow-2xl backdrop-blur-xl mb-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+            {quickPlatformLinks.map((item, idx) => {
+              const Icon = item.icon;
+              if (item.isExternal) {
+                return (
+                  <a
+                    key={idx}
+                    href={item.href}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all hover:scale-105 border ${
+                      item.border || 'border-slate-800/80 bg-slate-900/60'
+                    } ${item.color}`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{item.name}</span>
+                    {item.badge && (
+                      <span className="text-[9px] font-mono opacity-80 bg-black/40 px-1.5 py-0.2 rounded">
+                        {item.badge}
+                      </span>
+                    )}
+                  </a>
+                );
+              }
+              return (
+                <a
+                  key={idx}
+                  href={item.href}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all hover:scale-105 border border-slate-800/80 bg-slate-900/60 ${item.color}`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span>{item.name}</span>
+                  {item.badge && (
+                    <span className="text-[9px] font-mono opacity-80 bg-black/40 px-1.5 py-0.2 rounded">
+                      {item.badge}
+                    </span>
+                  )}
+                </a>
+              );
+            })}
+          </div>
+
+          {/* Interactive Filter Pills */}
+          <div className="flex flex-wrap items-center justify-center gap-2 max-w-2xl mx-auto">
+            {filterTabs.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveFilter(tab.id)}
+                className={`px-4 py-2 rounded-xl text-xs font-mono font-medium transition-all cursor-pointer ${
+                  activeFilter === tab.id
+                    ? 'bg-indigo-600 text-white border border-indigo-400/40 shadow-lg shadow-indigo-600/30 font-bold'
+                    : 'bg-slate-900/80 text-slate-300 hover:text-white hover:bg-slate-800 border border-white/10'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </motion.div>
+      </section>
+
+      {/* ── Services Cards Grid ── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="space-y-12">
+          {filteredServices.map((service, index) => {
+            const Icon = service.icon;
+            const isSimOpen = activeSimulations[service.id];
+
+            return (
+              <motion.div
+                key={service.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.08 }}
+                className="glass-panel rounded-3xl p-6 sm:p-10 border border-slate-800/90 shadow-2xl relative overflow-hidden group hover:border-indigo-500/40 transition-colors"
+              >
+                <BorderBeam size={350} duration={10} colorFrom="#6366f1" colorTo="#eab308" />
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                  
+                  {/* Left Column: Details & Checklist */}
+                  <div className="lg:col-span-7 space-y-6">
+                    <div>
+                      <span className={`text-[11px] font-mono px-3 py-1 rounded-full border ${service.badgeColor} uppercase tracking-wider inline-block mb-3`}>
+                        {service.badge}
+                      </span>
+                      <h2 className="text-2xl sm:text-3xl font-bold font-space text-white tracking-tight">
+                        {service.title}
+                      </h2>
+                      <p className="text-xs sm:text-sm font-mono text-amber-300/90 mt-1">
+                        {service.subtitle}
+                      </p>
+                    </div>
+
+                    <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-sans">
+                      {service.description}
+                    </p>
+
+                    {/* Features Checklist */}
+                    <div className="space-y-2.5 pt-2">
+                      <span className="text-xs font-mono text-slate-400 uppercase tracking-widest block mb-1">
+                        Operational Features:
+                      </span>
+                      {service.features.map((feat, fIdx) => (
+                        <div key={fIdx} className="flex items-start gap-3 text-xs sm:text-sm text-slate-200">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                          <span>{feat}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Technical Specs Tags */}
+                    <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800">
+                      {service.specs.map((spec, sIdx) => (
+                        <div key={sIdx} className="p-3 rounded-xl bg-slate-900/60 border border-white/5">
+                          <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">
+                            {spec.label}
+                          </span>
+                          <span className="text-xs font-semibold text-white font-space mt-0.5 block truncate">
+                            {spec.value}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Action Controls */}
+                    <div className="flex flex-wrap items-center gap-4 pt-2">
+                      <button
+                        onClick={() => handleDeployAgent(service.id)}
+                        className="py-3 px-6 rounded-xl bg-gradient-to-r from-amber-500 to-indigo-600 text-white font-space font-semibold text-xs sm:text-sm shadow-lg shadow-indigo-600/30 hover:opacity-95 transition-all flex items-center gap-2 cursor-pointer"
+                      >
+                        <span>{service.ctaText}</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+
+                      <button
+                        onClick={() => toggleSimulation(service.id)}
+                        className="py-3 px-5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-700/80 text-xs font-mono flex items-center gap-2 transition-colors cursor-pointer"
+                      >
+                        <Activity className="w-3.5 h-3.5 text-indigo-400" />
+                        <span>{isSimOpen ? 'Hide Simulation' : 'Inspect Live Feed'}</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Right Column: Live Simulated Terminal Feed */}
+                  <div className="lg:col-span-5 flex flex-col h-full justify-between">
+                    <div className="rounded-2xl border border-slate-800 bg-slate-950/90 shadow-2xl p-5 font-mono relative overflow-hidden h-full min-h-[300px] flex flex-col justify-between">
+                      <div>
+                        {/* Terminal Header */}
+                        <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+                          <div className="flex items-center gap-2">
+                            <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+                            <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
+                            <span className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
+                            <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider ml-1">
+                              {service.simulationTitle}
+                            </span>
+                          </div>
+                          <span className="text-[10px] text-emerald-400 flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                            LIVE
+                          </span>
+                        </div>
+
+                        {/* Telemetry Stream */}
+                        <div className="space-y-3 text-xs">
+                          {service.simulationFeed.map((item, itemIdx) => (
+                            <div key={itemIdx} className="p-2.5 rounded-lg bg-slate-900/70 border border-white/5 space-y-1">
+                              <div className="flex items-center justify-between text-[10px] text-slate-400">
+                                <span className="text-indigo-400">[{item.time}]</span>
+                                <span className="font-semibold text-gray-300">{item.user}</span>
+                                <span className={`px-1.5 py-0.2 rounded text-[9px] ${item.success ? 'bg-emerald-950/80 text-emerald-400 border border-emerald-500/30' : 'bg-slate-800 text-slate-400'}`}>
+                                  {item.status}
+                                </span>
+                              </div>
+                              <p className="text-slate-200 text-xs font-mono leading-relaxed pl-1">
+                                {item.text}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Terminal Footer */}
+                      <div className="pt-4 border-t border-white/5 flex items-center justify-between text-[10px] text-slate-400 mt-4">
+                        <span className="flex items-center gap-1.5 text-indigo-300">
+                          <Terminal className="w-3.5 h-3.5" /> Hermes Daemon v2.5.0
+                        </span>
+                        <span>Zero Cloud Egress Guaranteed</span>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </section>
 
-      {/* Services List */}
-      <section className={styles.section}>
-        <div className="container">
-          {services.map((service, index) => (
-            <ScrollAnimation key={index} direction={index % 2 === 0 ? 'left' : 'right'}>
-              <div className={`${styles.serviceRow} ${index % 2 !== 0 ? styles.reverse : ''}`}>
-                <div className={styles.serviceImage}>
-                  <img src={service.image} alt={service.title} loading="lazy" />
-                </div>
-                <div className={styles.serviceContent}>
-                  <div className={styles.serviceIcon}>
-                    <i className={service.icon}></i>
-                  </div>
-                  <h2 className={styles.serviceTitle}>{service.title}</h2>
-                  <p className={styles.serviceDesc}>{service.description}</p>
-                  <ul className={styles.serviceFeatures}>
-                    {service.features.map((feature, i) => (
-                      <li key={i}>
-                        <i className="fas fa-check"></i>
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+      {/* ── Interactive Ecosystem Suites Section (Playground, Tools, Blog, Contact) ── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/50 border border-cyan-500/30 text-cyan-300 text-xs font-mono uppercase tracking-wider mb-3">
+            <Boxes className="w-3.5 h-3.5" />
+            Live Application Ecosystem
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold font-space text-white tracking-tight mb-4">
+            Interactive Testbeds &amp; <span className="gradient-text-gold">Engineering Tools</span>
+          </h2>
+          <p className="text-slate-300 text-sm sm:text-base">
+            Explore our suite of live browser utilities, model routers, and comprehensive architecture deep dives.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          {/* Card 1: App Playground */}
+          <div className="glass-panel rounded-3xl p-8 border border-cyan-500/30 relative overflow-hidden flex flex-col justify-between group hover:border-cyan-400/60 transition-all">
+            <BorderBeam size={250} duration={8} colorFrom="#22d3ee" colorTo="#6366f1" />
+            <div>
+              <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Boxes className="w-6 h-6" />
               </div>
-            </ScrollAnimation>
+              <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 uppercase tracking-wider block w-max mb-3">
+                Live Interactive Sandbox
+              </span>
+              <h3 className="text-2xl font-bold font-space text-white mb-3">
+                App Playground
+              </h3>
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6 font-sans">
+                Direct browser access to test Odoo 18 ERP integration, Webiny CMS components, AgentQL extractors, and live agent sandbox environments.
+              </p>
+            </div>
+            <a
+              href="/playground.html"
+              className="w-full py-3 px-4 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-200 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all"
+            >
+              <span>Launch App Playground</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          {/* Card 2: Tools Directory */}
+          <div className="glass-panel rounded-3xl p-8 border border-indigo-500/30 relative overflow-hidden flex flex-col justify-between group hover:border-indigo-400/60 transition-all">
+            <BorderBeam size={250} duration={8} colorFrom="#6366f1" colorTo="#a855f7" />
+            <div>
+              <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <LayoutGrid className="w-6 h-6" />
+              </div>
+              <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 uppercase tracking-wider block w-max mb-3">
+                150+ Online Utilities
+              </span>
+              <h3 className="text-2xl font-bold font-space text-white mb-3">
+                Tools Suite &amp; Router
+              </h3>
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6 font-sans">
+                Full-featured utilities including document OCR parsers, token calculation diagnostics, regex analyzers, and multi-model routing benchmarks.
+              </p>
+            </div>
+            <a
+              href="/tools.html"
+              className="w-full py-3 px-4 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-200 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all"
+            >
+              <span>Open Tools Directory</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          {/* Card 3: Engineering Blog */}
+          <div className="glass-panel rounded-3xl p-8 border border-pink-500/30 relative overflow-hidden flex flex-col justify-between group hover:border-pink-400/60 transition-all">
+            <BorderBeam size={250} duration={8} colorFrom="#f472b6" colorTo="#eab308" />
+            <div>
+              <div className="w-12 h-12 rounded-2xl bg-pink-500/10 border border-pink-500/30 text-pink-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <BookOpen className="w-6 h-6" />
+              </div>
+              <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/40 uppercase tracking-wider block w-max mb-3">
+                Engineering Intelligence
+              </span>
+              <h3 className="text-2xl font-bold font-space text-white mb-3">
+                Engineering Blog
+              </h3>
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6 font-sans">
+                Read our in-depth research on sovereign AI swarms, local bare-metal Linux optimization, zero cloud egress guarantees, and ROI case studies.
+              </p>
+            </div>
+            <a
+              href="/blog.html"
+              className="w-full py-3 px-4 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 border border-pink-500/40 text-pink-200 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all"
+            >
+              <span>Read Architecture Articles</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+      {/* ── Section: Client Projects & Enterprise Deployments Showcase (#projects) ── */}
+      <section id="projects" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono uppercase tracking-wider mb-3">
+            <FolderGit2 className="w-3.5 h-3.5" />
+            Enterprise Track Record
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold font-space text-white tracking-tight mb-4">
+            Recent Client <span className="gradient-text-gold">Deployments &amp; Projects</span>
+          </h2>
+          <p className="text-slate-300 text-sm sm:text-base">
+            Turnkey implementations delivered for forward-thinking enterprises seeking sovereign automation.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {clientProjects.map((proj, pIdx) => (
+            <motion.div
+              key={pIdx}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: pIdx * 0.1 }}
+              className="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-2xl flex flex-col justify-between hover:border-amber-500/40 transition-all"
+            >
+              <div>
+                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 block w-max mb-3">
+                  {proj.badge}
+                </span>
+                <h3 className="text-xl font-bold font-space text-white mb-1">
+                  {proj.title}
+                </h3>
+                <span className="text-xs font-mono text-amber-400 block mb-4">
+                  {proj.capability}
+                </span>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+                  {proj.description}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-slate-800/80">
+                <span className="text-xs font-mono text-emerald-400 font-semibold block mb-4">
+                  {proj.metrics}
+                </span>
+                <Link
+                  to="/contact"
+                  className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-gray-200 flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <span>Request Similar Architecture</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+              </div>
+            </motion.div>
           ))}
         </div>
       </section>
 
-      {/* Workflow Catalog Component */}
-      <WorkflowCatalog onImportToSandbox={handleImportToSandbox} />
+      {/* ── Section: Enterprise Foundations ── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24">
+        <div className="glass-panel rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-2xl">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <span className="text-xs font-mono text-amber-400 uppercase tracking-widest block mb-2">
+              Enterprise Foundations
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-bold font-space text-white tracking-tight">
+              Integrated Directly into Your Infrastructure
+            </h2>
+          </div>
 
-      {/* Technologies */}
-      <section className={`${styles.section} ${styles.techSection}`}>
-        <div className="container">
-          <SectionHeader
-            label="Tech Stack"
-            title="Powered by Best-in-Class Technology"
-            description="We leverage the most advanced tools and frameworks to build robust, scalable automation systems."
-          />
-          <ScrollAnimation direction="up">
-            <div className={styles.techGrid}>
-              {technologies.map((tech, index) => (
-                <div key={index} className={styles.techItem}>
-                  <span className={styles.techName}>{tech}</span>
-                </div>
-              ))}
-            </div>
-          </ScrollAnimation>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className={styles.ctaSection}>
-        <div className="container">
-          <ScrollAnimation direction="up">
-            <div className={styles.ctaContent}>
-              <h2 className={styles.ctaTitle}>Need a Custom Solution?</h2>
-              <p className={styles.ctaDesc}>
-                Every business is unique. Let's discuss how we can build a tailored AI automation strategy for your specific needs.
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-white/10">
+              <Database className="w-8 h-8 text-indigo-400 mb-4" />
+              <h3 className="text-lg font-bold font-space text-white mb-2">Odoo 18 General Ledger Sync</h3>
+              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Bi-directional automated JSON-RPC accounting sync. Posts invoices, reconciles ledgers, and manages inventory with zero human entry.
               </p>
-              <div className={styles.ctaButtons}>
-                <Link to="/contact" className={styles.ctaPrimary}>
-                  <span>Schedule a Call</span>
-                  <i className="fas fa-arrow-right"></i>
-                </Link>
-                <Link to="/pricing" className={styles.ctaSecondary}>
-                  View Pricing
-                </Link>
-              </div>
             </div>
-          </ScrollAnimation>
+
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-white/10">
+              <Cpu className="w-8 h-8 text-amber-400 mb-4" />
+              <h3 className="text-lg font-bold font-space text-white mb-2">Local Ollama &amp; Hermes Daemons</h3>
+              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                High-performance private execution running Qwen 2.5 32B on your local servers. Sub-50ms latency with zero cloud egress charges.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-white/10">
+              <ShieldCheck className="w-8 h-8 text-emerald-400 mb-4" />
+              <h3 className="text-lg font-bold font-space text-white mb-2">Air-Gapped SOC2 / HIPAA Security</h3>
+              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Complete compliance insulation. 100% on-premise execution behind your firewall ensures your intellectual property is never leaked.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 text-center">
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-space font-bold text-sm shadow-xl shadow-indigo-600/30 hover:scale-102 transition-transform"
+            >
+              <span>Schedule 30-Minute Architecture Discovery</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
+
     </div>
   );
 };
 
 export default Services;
-

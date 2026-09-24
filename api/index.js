@@ -8,13 +8,13 @@ const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '';
 const CRM_WEBHOOK_URL = process.env.CRM_WEBHOOK_URL || '';
-const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || 'terrence@xennials.tech';
+const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || 'tfisher@techstarz101.com';
 const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
 
 // Odoo 18 CRM Configuration
 const ODOO_URL = process.env.ODOO_URL || ''; // e.g. http://localhost:8069 or https://crm.xennials.tech
 const ODOO_DB = process.env.ODOO_DB || 'xennials_crm';
-const ODOO_USERNAME = process.env.ODOO_USERNAME || 'terrence@xennials.tech';
+const ODOO_USERNAME = process.env.ODOO_USERNAME || 'tfisher@techstarz101.com';
 const ODOO_API_KEY = process.env.ODOO_API_KEY || process.env.ODOO_PASSWORD || '';
 const ODOO_WEBHOOK_URL = process.env.ODOO_WEBHOOK_URL || '';
 
@@ -101,7 +101,7 @@ async function dispatchToOdooCRM(payload, eventType = 'lead.created') {
     payload.metrics ? `Projected Annual Savings: $${Number(payload.metrics.annualCostSaved || 0).toLocaleString()}` : '',
     payload.metrics ? `Reclaimed Hours: ${Number(payload.metrics.annualHoursSaved || 0).toLocaleString()} hrs / yr` : '',
     payload.meetUrl ? `Google Meet Room: ${payload.meetUrl}` : '',
-    `Assigned Lead Architect: Terrence Fisher (terrence@xennials.tech)`,
+    `Assigned Lead Architect: Terrance Fisher (tfisher@techstarz101.com)`,
     `Reference ID: ${payload.id || 'N/A'}`
   ].filter(Boolean).join('\n');
 
@@ -127,7 +127,7 @@ async function dispatchToOdooCRM(payload, eventType = 'lead.created') {
           model: 'crm.lead',
           method: 'create',
           values: odooLeadData,
-          assigned_email: 'terrence@xennials.tech',
+          assigned_email: 'tfisher@techstarz101.com',
           timestamp: new Date().toISOString()
         })
       });
@@ -171,7 +171,7 @@ async function dispatchToOdooCRM(payload, eventType = 'lead.created') {
   }
 
   // Fallback Mock Log
-  console.log(`[Odoo 18 CRM Mock Sync]: Created crm.lead for "${clientName} (${company})" assigned to terrence@xennials.tech`);
+  console.log(`[Odoo 18 CRM Mock Sync]: Created crm.lead for "${clientName} (${company})" assigned to tfisher@techstarz101.com`);
   return { success: true, mocked: true, odooLead: odooLeadData };
 }
 
@@ -189,7 +189,7 @@ async function dispatchToHermesAgent(payload, taskType = 'lead.process') {
       name: clientName,
       email: clientEmail,
       company: company,
-      target_admin_email: 'terrence@xennials.tech',
+      target_admin_email: 'tfisher@techstarz101.com',
       useCase: payload.useCase || payload.focus || 'workflow-automation',
       metrics: payload.metrics || {
         annualCostSaved: payload.annualCostSaved,
@@ -203,8 +203,8 @@ async function dispatchToHermesAgent(payload, taskType = 'lead.process') {
 1. Ingest lead context from ${clientName} (${clientEmail}, ${company}).
 2. Perform deep background intelligence analysis on company workflows.
 3. Formulate custom Sovereign Multi-Agent Mesh architecture recommendations.
-4. Synchronize status with Odoo 18 CRM under terrence@xennials.tech.
-5. Prepare an executive discovery briefing for Terrence Fisher.`
+4. Synchronize status with Odoo 18 CRM under tfisher@techstarz101.com.
+5. Prepare an executive discovery briefing for Terrance Fisher.`
   };
 
   // Try Hermes Agent URL (e.g. Local Hermes daemon on port 8787 or cloud worker)
@@ -219,7 +219,7 @@ async function dispatchToHermesAgent(payload, taskType = 'lead.process') {
         headers: {
           'Content-Type': 'application/json',
           'X-Hermes-Source': 'xennials-platform',
-          'X-Lead-Architect': 'terrence@xennials.tech'
+          'X-Lead-Architect': 'tfisher@techstarz101.com'
         },
         body: JSON.stringify(hermesTask),
         signal: controller.signal
@@ -232,7 +232,7 @@ async function dispatchToHermesAgent(payload, taskType = 'lead.process') {
   }
 
   // Fallback Mock Log
-  console.log(`[Hermes Agent Task Dispatched]: "${hermesTask.instruction.slice(0, 120)}..." &rarr; Assigned to terrence@xennials.tech`);
+  console.log(`[Hermes Agent Task Dispatched]: "${hermesTask.instruction.slice(0, 120)}..." &rarr; Assigned to tfisher@techstarz101.com`);
   return { success: true, queued: true, hermesTask };
 }
 
@@ -246,7 +246,7 @@ async function dispatchToCRMWebhook(payload, eventType = 'lead.created') {
     let requestBody = {
       event: eventType,
       source: 'xennials-platform',
-      assigned_to: 'terrence@xennials.tech',
+      assigned_to: 'tfisher@techstarz101.com',
       timestamp: new Date().toISOString(),
       data: payload
     };
@@ -267,7 +267,7 @@ async function dispatchToCRMWebhook(payload, eventType = 'lead.created') {
           fields: [
             { name: 'Email', value: payload.email || payload.clientEmail || 'N/A', inline: true },
             { name: 'Company', value: payload.company || 'N/A', inline: true },
-            { name: 'Assigned Architect', value: 'terrence@xennials.tech', inline: true },
+            { name: 'Assigned Architect', value: 'tfisher@techstarz101.com', inline: true },
             { name: 'Event', value: eventType, inline: true },
             { name: 'Details', value: JSON.stringify(payload.metrics || payload.useCase || payload.message || 'N/A', null, 2).slice(0, 1000) }
           ],
@@ -278,7 +278,7 @@ async function dispatchToCRMWebhook(payload, eventType = 'lead.created') {
     // Auto-format for Slack Incoming Webhooks
     else if (CRM_WEBHOOK_URL.includes('hooks.slack.com/services')) {
       requestBody = {
-        text: `*Xennials Alert [${eventType}]*\n*Lead:* ${payload.name || payload.email}\n*Company:* ${payload.company || 'N/A'}\n*Assigned:* terrence@xennials.tech\n*Ref:* ${payload.id || 'N/A'}`
+        text: `*Xennials Alert [${eventType}]*\n*Lead:* ${payload.name || payload.email}\n*Company:* ${payload.company || 'N/A'}\n*Assigned:* tfisher@techstarz101.com\n*Ref:* ${payload.id || 'N/A'}`
       };
     }
 
@@ -332,7 +332,7 @@ async function dispatchEmailNotification({ to, subject, htmlContent, textContent
 async function callGeminiChat(message, history = []) {
   if (!GEMINI_API_KEY) return null;
 
-  const systemInstruction = `You are Xenni, the Senior AI Solutions Specialist and interactive agent for Xennials (xennials.tech / xennials.dev), founded by Terrence Fisher.
+  const systemInstruction = `You are Xenni, the Senior AI Solutions Specialist and interactive agent for Xennials (xennials.tech / xennials.dev), founded by Terrance Fisher.
 Core Capabilities:
 1. Sovereign Multi-Agent Mesh Networks (Hermes Agent, Ollama, Qwen 2.5, DeepSeek)
 2. Financial OCR & ERP Automation (Odoo 18, Activepieces, zero manual entry)
@@ -340,7 +340,7 @@ Core Capabilities:
 4. HIPAA & SOC2 Compliant Data Pipelines (Zero data retention, air-gapped VPC)
 
 Governance & Architecture:
-- Terrence Fisher is the human architect in the loop.
+- Terrance Fisher is the human architect in the loop.
 - Specialized autonomous AI fleets execute operations on client's local servers.
 - 100% open-source tools with zero recurring subscription fees.
 - 100% on-premise privacy with zero cloud egress leakage.
@@ -396,7 +396,7 @@ function getFallbackKnowledge(text) {
     return 'Xennials builds on private local infrastructure with 100% open-source tools: You own the models and software outright with $0 recurring SaaS fees.';
   }
   if (lower.includes('book') || lower.includes('call') || lower.includes('demo') || lower.includes('schedule')) {
-    return 'You can schedule a 30-minute discovery call with Terrence Fisher and our AI Architecture team using the interactive consultation scheduler on our website.';
+    return 'You can schedule a 30-minute discovery call with Terrance Fisher and our AI Architecture team using the interactive consultation scheduler on our website.';
   }
   return 'Thank you for reaching out! Xennials provides custom AI agent swarms, automated data pipelines, and enterprise open-source software running on your local server. Would you like to schedule a discovery call or calculate your ROI?';
 }
@@ -500,7 +500,7 @@ module.exports = async function handler(req, res) {
       `<b>Focus:</b> ${useCase || 'N/A'}\n` +
       `<b>Notes:</b> ${notes || 'None'}\n` +
       `<b>Meet URL:</b> ${meetUrl}\n` +
-      `<b>Assigned Lead Architect:</b> terrence@xennials.tech\n` +
+      `<b>Assigned Lead Architect:</b> tfisher@techstarz101.com\n` +
       `<b>Ref:</b> <code>${bookingId}</code>`
     );
 
@@ -528,13 +528,13 @@ module.exports = async function handler(req, res) {
             <p><strong>Meeting Room:</strong> <a href="${meetUrl}" style="color: #4f46e5; font-weight: bold;">${meetUrl}</a></p>
           </div>
           <p>We look forward to blueprinting your sovereign autonomous workflows.</p>
-          <p>Best regards,<br/><strong>Terrence Fisher & The Xennials Architecture Team</strong></p>
+          <p>Best regards,<br/><strong>Terrance Fisher & The Xennials Architecture Team</strong></p>
         </div>
       `,
       textContent: `Hi ${clientName}, your discovery session is confirmed: ${meetUrl}. Reference: ${bookingId}`
     });
 
-    // 6. Admin Notification Email to terrence@xennials.tech
+    // 6. Admin Notification Email to tfisher@techstarz101.com
     dispatchEmailNotification({
       to: NOTIFICATION_EMAIL,
       subject: `[INBOUND LEAD] New Consultation Booked: ${clientName} (${company || 'N/A'})`,
@@ -558,7 +558,7 @@ module.exports = async function handler(req, res) {
       booking: newBooking,
       odooSynced: true,
       hermesDispatched: true,
-      message: 'Consultation scheduled and dispatched to Odoo CRM, Hermes Agent, Telegram, and terrence@xennials.tech.'
+      message: 'Consultation scheduled and dispatched to Odoo CRM, Hermes Agent, Telegram, and tfisher@techstarz101.com.'
     });
   }
 
@@ -601,7 +601,7 @@ module.exports = async function handler(req, res) {
       `<b>Annual Capital Saved:</b> $${Number(annualCostSaved).toLocaleString()}\n` +
       `<b>Annual Hours Reclaimed:</b> ${Number(annualHoursSaved).toLocaleString()} hrs\n` +
       `<b>ROI Multiple:</b> ${roiMultiplier}x\n` +
-      `<b>Assigned Architect:</b> terrence@xennials.tech\n` +
+      `<b>Assigned Architect:</b> tfisher@techstarz101.com\n` +
       `<b>Export Ref:</b> <code>${exportId}</code>`
     );
 
@@ -630,13 +630,13 @@ module.exports = async function handler(req, res) {
             <p><strong>Capital Efficiency Multiple:</strong> ${roiMultiplier}x Yield</p>
           </div>
           <p>Ready to deploy your sovereign agent fleet? <a href="https://xennials.tech/#booking" style="color: #6366f1; font-weight: bold;">Schedule your architecture session here.</a></p>
-          <p>Best regards,<br/><strong>Terrence Fisher & The Xennials AI Team</strong></p>
+          <p>Best regards,<br/><strong>Terrance Fisher & The Xennials AI Team</strong></p>
         </div>
       `,
       textContent: `Your projected annual savings: $${Number(annualCostSaved).toLocaleString()} across ${annualHoursSaved} hours.`
     });
 
-    // 6. Admin Notification Email to terrence@xennials.tech
+    // 6. Admin Notification Email to tfisher@techstarz101.com
     dispatchEmailNotification({
       to: NOTIFICATION_EMAIL,
       subject: `[ROI AUDIT LEAD] $${Number(annualCostSaved).toLocaleString()} Projected: ${name || 'Lead'} (${company || 'N/A'})`,
@@ -660,7 +660,7 @@ module.exports = async function handler(req, res) {
       payload: roiPayload,
       odooSynced: true,
       hermesDispatched: true,
-      message: 'ROI Blueprint exported and dispatched to Odoo CRM, Hermes Agent, Telegram, and terrence@xennials.tech.'
+      message: 'ROI Blueprint exported and dispatched to Odoo CRM, Hermes Agent, Telegram, and tfisher@techstarz101.com.'
     });
   }
 
@@ -686,7 +686,7 @@ module.exports = async function handler(req, res) {
     writeData('contacts.json', contacts);
 
     // Multi-Dispatch: Telegram, Odoo CRM, Hermes Agent, Webhook, and Email
-    notifyTelegram(`🚀 <b>New Lead Inquiry</b>\n\n<b>Name:</b> ${name}\n<b>Email:</b> ${email}\n<b>Company:</b> ${company || 'N/A'}\n<b>Budget:</b> ${budget || 'N/A'}\n<b>Assigned:</b> terrence@xennials.tech\n<b>Ref ID:</b> ${submissionId}\n<b>Message:</b>\n${message}`);
+    notifyTelegram(`🚀 <b>New Lead Inquiry</b>\n\n<b>Name:</b> ${name}\n<b>Email:</b> ${email}\n<b>Company:</b> ${company || 'N/A'}\n<b>Budget:</b> ${budget || 'N/A'}\n<b>Assigned:</b> tfisher@techstarz101.com\n<b>Ref ID:</b> ${submissionId}\n<b>Message:</b>\n${message}`);
     dispatchToOdooCRM(newEntry, 'inquiry.received');
     dispatchToHermesAgent(newEntry, 'inquiry.received');
     dispatchToCRMWebhook(newEntry, 'inquiry.received');

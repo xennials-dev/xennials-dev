@@ -25,6 +25,7 @@ const BookingCalendar = () => {
   const [notes, setNotes] = useState('');
   const [bookingData, setBookingData] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [isBooked, setIsBooked] = useState(false);
 
   const daysInMonth = Array.from({ length: 30 }, (_, i) => i + 1);
 
