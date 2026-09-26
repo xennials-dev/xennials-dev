@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
@@ -30,13 +30,25 @@ import {
   FolderGit2,
   ExternalLink,
   Cpu,
-  Mail
+  Mail,
+  Volume2,
+  VolumeX
 } from 'lucide-react';
 import BorderBeam from '../../components/ModernAgentic/BorderBeam';
 
 const Services = () => {
   const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState('all');
+  const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef(null);
+
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted;
+      setIsMuted(videoRef.current.muted);
+    }
+  };
+
   const [activeSimulations, setActiveSimulations] = useState({
     'social-media-manager': true,
     'marketing-campaign': false,
@@ -218,12 +230,20 @@ const Services = () => {
 
   const clientProjects = [
     {
-      title: 'Apex Logistics Corp',
+      title: 'Apex Financial & Logistics',
       capability: 'Social Media & B2B Lead Generator',
       result: '+340% Qualified Inbound Pipeline',
       description: 'Deployed an autonomous lead extraction swarm and multi-channel social sentinel. Captured 420+ qualified enterprise accounts in 60 days with zero manual entry.',
       metrics: '340% Pipeline Growth • $92,000 Saved in SaaS Subscriptions',
-      badge: 'Logistics & Supply Chain'
+      badge: 'Case Study #1 • Enterprise Lead Gen'
+    },
+    {
+      title: 'TechStarz101 Sovereign Mesh',
+      capability: 'Internal Dogfooding Lead Gen & Autonomous Mesh',
+      result: '100% Inbound Capture on Production Site',
+      description: 'Our flagship dogfooding deployment. Runs autonomous 24/7 lead capture, Discord community gatekeeping, and sovereign Ollama execution directly on techstarz101.com.',
+      metrics: 'Zero Cloud Egress • Sub-Second Auto-Response • Live Production',
+      badge: 'Case Study #2 • Official Dogfooding'
     },
     {
       title: 'Veritas Financial Partners',
@@ -254,41 +274,58 @@ const Services = () => {
       <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-tr from-indigo-600/20 via-purple-600/10 to-amber-500/10 rounded-full blur-[160px] pointer-events-none -z-10" />
 
       {/* ── Page Hero ── */}
-      <section className="relative pt-12 sm:pt-16 pb-8 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+      <section className="relative pt-12 sm:pt-16 pb-8 text-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="flex flex-col items-center"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-300 text-xs font-semibold shadow-lg backdrop-blur-md mb-5 font-mono">
-            <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
-            <span>5 CORE STARTUP CAPABILITIES</span>
-            <span className="text-gray-500">&bull;</span>
-            <span className="text-gray-300">TURNKEY AUTONOMY</span>
-          </div>
+          <div className="max-w-4xl mx-auto flex flex-col items-center">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-300 text-xs font-semibold shadow-lg backdrop-blur-md mb-5 font-mono">
+              <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
+              <span>5 CORE STARTUP CAPABILITIES</span>
+              <span className="text-gray-500">&bull;</span>
+              <span className="text-gray-300">TURNKEY AUTONOMY</span>
+            </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold font-space text-white tracking-tight mb-6 leading-tight">
-            Autonomous AI Agents Engineered to <br className="hidden sm:inline" />
-            <span className="gradient-text-gold">Scale Your Business.</span>
-          </h1>
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold font-space text-white tracking-tight mb-6 leading-tight">
+              Autonomous AI Agents Engineered to <br className="hidden sm:inline" />
+              <span className="gradient-text-gold">Scale Your Business.</span>
+            </h1>
 
-          <p className="text-slate-300 text-sm sm:text-base lg:text-lg max-w-3xl mx-auto leading-relaxed mb-8">
-            Deploy specialized, autonomous multi-agent systems designed to eliminate repetitive operational overhead. From automated social media management and high-ROAS marketing to hyper-targeted lead generation, turnkey small business branding, and executive operational audits.
-          </p>
+            <p className="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed mb-8">
+              Deploy specialized, autonomous multi-agent systems designed to eliminate repetitive operational overhead. From automated social media management and high-ROAS marketing to hyper-targeted lead generation, turnkey small business branding, and executive operational audits.
+            </p>
 
-          {/* ── Platform Navigation Bar (Added based on user request) ── */}
-          <div className="w-full max-w-3xl p-2 rounded-2xl bg-slate-950/80 border border-slate-800 shadow-2xl backdrop-blur-xl mb-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-            {quickPlatformLinks.map((item, idx) => {
-              const Icon = item.icon;
-              if (item.isExternal) {
+            {/* ── Platform Navigation Bar ── */}
+            <div className="w-full max-w-3xl p-2 rounded-2xl bg-slate-950/80 border border-slate-800 shadow-2xl backdrop-blur-xl mb-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+              {quickPlatformLinks.map((item, idx) => {
+                const Icon = item.icon;
+                if (item.isExternal) {
+                  return (
+                    <a
+                      key={idx}
+                      href={item.href}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all hover:scale-105 border ${
+                        item.border || 'border-slate-800/80 bg-slate-900/60'
+                      } ${item.color}`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{item.name}</span>
+                      {item.badge && (
+                        <span className="text-[9px] font-mono opacity-80 bg-black/40 px-1.5 py-0.2 rounded">
+                          {item.badge}
+                        </span>
+                      )}
+                    </a>
+                  );
+                }
                 return (
                   <a
                     key={idx}
                     href={item.href}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all hover:scale-105 border ${
-                      item.border || 'border-slate-800/80 bg-slate-900/60'
-                    } ${item.color}`}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all hover:scale-105 border border-slate-800/80 bg-slate-900/60 ${item.color}`}
                   >
                     <Icon className="w-3.5 h-3.5" />
                     <span>{item.name}</span>
@@ -299,23 +336,61 @@ const Services = () => {
                     )}
                   </a>
                 );
-              }
-              return (
-                <a
-                  key={idx}
-                  href={item.href}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all hover:scale-105 border border-slate-800/80 bg-slate-900/60 ${item.color}`}
+              })}
+            </div>
+          </div>
+
+          {/* ── Stretched Hero Video Showcase (Full Width Across Hero Section) ── */}
+          <div className="w-full mt-4 mb-10 relative">
+            <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-indigo-500/30 shadow-[0_0_60px_rgba(99,102,241,0.25)] bg-slate-950 group">
+              <BorderBeam size={450} duration={14} colorFrom="#6366f1" colorTo="#22d3ee" />
+              <video
+                ref={videoRef}
+                src="/videos/projects-hero.mp4"
+                autoPlay
+                loop
+                muted={isMuted}
+                playsInline
+                className="w-full h-auto aspect-video max-h-[620px] object-cover sm:object-contain bg-black"
+              />
+              
+              {/* Subtle top & bottom ambient gradient vignettes */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#070a13] via-transparent to-[#070a13]/30 pointer-events-none opacity-60 group-hover:opacity-30 transition-opacity" />
+
+              {/* Status Badges Overlay */}
+              <div className="absolute top-4 left-4 sm:top-6 sm:left-6 flex flex-wrap items-center gap-2 pointer-events-none">
+                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-cyan-500/40 text-cyan-300 text-[11px] font-mono shadow-xl">
+                  <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+                  <span>TECHSTARZ101 SOVEREIGN MESH PLATFORM</span>
+                </span>
+                <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-amber-500/40 text-amber-300 text-[11px] font-mono shadow-xl">
+                  <Sparkles className="w-3 h-3 text-amber-400" />
+                  <span>DOGFOODING ARCHITECTURE • LIVE DEMO</span>
+                </span>
+              </div>
+
+              {/* Interactive Audio Controls */}
+              <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 flex items-center gap-2 z-10">
+                <button
+                  type="button"
+                  onClick={toggleMute}
+                  className="px-3.5 py-1.5 rounded-xl bg-slate-950/85 hover:bg-slate-900 border border-white/20 hover:border-indigo-400/60 text-slate-200 text-xs font-mono flex items-center gap-1.5 transition-all shadow-lg backdrop-blur-md cursor-pointer"
+                  title={isMuted ? "Unmute Audio" : "Mute Audio"}
                 >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{item.name}</span>
-                  {item.badge && (
-                    <span className="text-[9px] font-mono opacity-80 bg-black/40 px-1.5 py-0.2 rounded">
-                      {item.badge}
-                    </span>
+                  {isMuted ? (
+                    <>
+                      <VolumeX className="w-3.5 h-3.5 text-slate-400" />
+                      <span className="hidden sm:inline">Unmute Audio</span>
+                    </>
+                  ) : (
+                    <>
+                      <Volume2 className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
+                      <span className="hidden sm:inline text-emerald-300">Audio Playing</span>
+                    </>
                   )}
-                </a>
-              );
-            })}
+                </button>
+              </div>
+            </div>
           </div>
 
           {/* Interactive Filter Pills */}
