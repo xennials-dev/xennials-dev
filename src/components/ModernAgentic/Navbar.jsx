@@ -88,13 +88,13 @@ export const Navbar = ({ onOpenBooking }) => {
     }
   };
 
-  // 5 Startup Core Capabilities for Services dropdown
+  // 5 Startup Core Capabilities with Direct Landing Page Routes
   const coreStartupServices = useMemo(() => [
-    { name: 'Social Media Automation', icon: Share2, desc: 'Auto posts & intelligent comment replies', color: 'text-pink-400' },
-    { name: 'Marketing Campaigns', icon: TrendingUp, desc: 'Autonomous growth & multi-angle A/B ads', color: 'text-amber-400' },
-    { name: 'Lead Generator', icon: Users, desc: 'Enrich 250+ ICP prospects & auto-book', color: 'text-indigo-400' },
-    { name: 'Small Business Branding', icon: Palette, desc: 'From initial idea to turnkey live deployment', color: 'text-cyan-400' },
-    { name: 'AI Business Consulting', icon: Briefcase, desc: '360° operational audit & system roadmap', color: 'text-emerald-400' },
+    { name: 'Lead Generator (<60s)', path: '/agents/lead-generator', icon: Users, desc: 'Enrich 250+ ICP prospects & auto-book', color: 'text-indigo-400' },
+    { name: 'Social Media Closer', path: '/agents/social-media-manager', icon: Share2, desc: 'Auto posts & 24/7 DM sales replies', color: 'text-pink-400' },
+    { name: 'Marketing Campaigns', path: '/agents/marketing-campaign', icon: TrendingUp, desc: 'Autonomous growth & multi-angle A/B ads', color: 'text-amber-400' },
+    { name: 'Brand & Web Launch', path: '/agents/branding-agent', icon: Palette, desc: 'From initial idea to live deployed web', color: 'text-cyan-400' },
+    { name: 'AI Opportunity Audit ($750)', path: '/audit', icon: Briefcase, desc: '360° operational audit & 100% credited', color: 'text-emerald-400' },
   ], []);
 
   // Ecosystem Suites for Services dropdown
@@ -102,15 +102,15 @@ export const Navbar = ({ onOpenBooking }) => {
     { name: 'App Playground', path: '/playground.html', icon: Boxes, color: 'text-cyan-400', desc: '150+ Interactive utilities & Odoo testbed' },
     { name: 'Tools Directory', path: '/tools.html', icon: LayoutGrid, color: 'text-indigo-400', desc: 'OCR, Compilers & Model Routers' },
     { name: 'Engineering Blog', path: '/blog.html', icon: BookOpen, color: 'text-pink-400', desc: 'Sovereign AI & local hardware insights' },
-    { name: 'Client Projects', path: '/services#projects', icon: FolderGit2, color: 'text-amber-400', desc: 'Enterprise Case Studies & Deployments' },
+    { name: 'All 5 Agent Gigs', path: '/agents', icon: FolderGit2, color: 'text-amber-400', desc: 'Mirrored on Fiverr & Upwork' },
   ], []);
 
-  // External Community Links
+  // External Community Links & Client Moat
   const socialProfiles = useMemo(() => [
     {
       name: 'GitHub',
       href: 'https://github.com/xennials-dev/xennials-dev',
-      title: 'GitHub Open-Source Mesh',
+      title: 'GitHub Open-Source Sovereign Mesh',
       icon: GithubIcon,
       hoverColor: 'hover:text-white hover:border-indigo-500'
     },
@@ -124,7 +124,7 @@ export const Navbar = ({ onOpenBooking }) => {
     {
       name: 'Discord',
       href: 'https://discord.gg/xennials-mesh',
-      title: 'Join Operator Community',
+      title: 'Operators & Clients Vault: Gated Agent Templates & Build Teardowns',
       icon: DiscordIcon,
       hoverColor: 'hover:text-indigo-400 hover:border-indigo-500 text-indigo-400'
     }
@@ -135,14 +135,7 @@ export const Navbar = ({ onOpenBooking }) => {
       onOpenBooking();
       return;
     }
-    if (location.pathname === '/') {
-      const bookingEl = document.getElementById('booking');
-      if (bookingEl) {
-        bookingEl.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-    }
-    navigate('/contact');
+    navigate('/book');
   };
 
   const handleLinkClick = (path) => {
@@ -242,8 +235,8 @@ export const Navbar = ({ onOpenBooking }) => {
                         return (
                           <Link
                             key={idx}
-                            to="/services"
-                            onClick={() => handleLinkClick('/services')}
+                            to={srv.path}
+                            onClick={() => handleLinkClick(srv.path)}
                             className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-white/5 transition-colors group/item"
                           >
                             <div className={`p-1.5 rounded-lg bg-slate-900 border border-white/10 ${srv.color} group-hover/item:scale-105 transition-transform mt-0.5`}>
@@ -354,6 +347,48 @@ export const Navbar = ({ onOpenBooking }) => {
               <LayoutGrid className="w-3.5 h-3.5 text-indigo-400" />
               <span>Tools</span>
             </a>
+
+            {/* All 5 Gigs / Agents */}
+            <Link
+              to="/agents"
+              onClick={() => handleLinkClick('/agents')}
+              className={`px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all ${
+                location.pathname.startsWith('/agents') || location.pathname.startsWith('/gigs')
+                  ? 'text-white bg-indigo-600/20 border border-indigo-500/40 font-semibold'
+                  : 'text-slate-300 hover:text-white hover:bg-white/5'
+              }`}
+              title="5 Productized Agent Gigs mirrored on Fiverr & Upwork"
+            >
+              Gigs
+            </Link>
+
+            {/* Productized Audit ($750) */}
+            <Link
+              to="/audit"
+              onClick={() => handleLinkClick('/audit')}
+              className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                location.pathname === '/audit'
+                  ? 'text-emerald-300 bg-emerald-600/20 border border-emerald-500/40 font-bold'
+                  : 'text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10'
+              }`}
+              title="$750 AI Opportunity Audit (100% Credited Toward Implementation)"
+            >
+              Audit ($750)
+            </Link>
+
+            {/* Money Page: ROI Calculator */}
+            <Link
+              to="/roi-calculator"
+              onClick={() => handleLinkClick('/roi-calculator')}
+              className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                location.pathname === '/roi-calculator'
+                  ? 'text-amber-300 bg-amber-600/20 border border-amber-500/40 font-bold'
+                  : 'text-amber-400 hover:text-amber-300 hover:bg-amber-500/10'
+              }`}
+              title="Interactive Enterprise AI ROI Calculator"
+            >
+              ROI Calc
+            </Link>
 
             {/* About Link */}
             <Link

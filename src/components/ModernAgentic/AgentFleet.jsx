@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Bot, 
@@ -303,7 +304,6 @@ export const AgentFleet = () => {
                     <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-6">
                       {service.description}
                     </p>
-
                     {/* Key Features Checklist */}
                     <div className="space-y-2.5 pt-2 border-t border-slate-800/80">
                       {service.features.map((feat, i) => (
@@ -313,16 +313,42 @@ export const AgentFleet = () => {
                         </div>
                       ))}
                     </div>
+
+                    {/* Pricing Tiers Badge */}
+                    <div className="pt-3">
+                      {service.id === 'business-consulting-audit' ? (
+                        <div className="inline-flex items-center gap-1.5 text-xs font-mono py-1.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
+                          <span className="text-emerald-400 font-bold">$750 Paid Entry Point</span>
+                          <span className="text-slate-400">• 100% Credited Toward Implementation</span>
+                        </div>
+                      ) : (
+                        <div className="inline-flex items-center gap-1.5 text-xs font-mono py-1.5 px-3 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-indigo-300">
+                          <span className="text-amber-400 font-bold">$390</span>
+                          <span className="text-slate-400">Sprint /</span>
+                          <span className="text-indigo-300 font-bold">$1,480</span>
+                          <span className="text-slate-400">Fleet /</span>
+                          <span className="text-emerald-400 font-bold">$3,920</span>
+                          <span className="text-slate-400">Retainer</span>
+                        </div>
+                      )}
+                    </div>
                   </div>
 
                   {/* Actions Bar */}
                   <div className="pt-4 flex flex-wrap items-center gap-3">
+                    <Link
+                      to={`/agents/${service.id === 'business-consulting-audit' ? 'operational-audit' : service.id}`}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-space text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/30 transition-all hover:scale-102 cursor-pointer"
+                    >
+                      <span>View Gig & Matching Page</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+
                     <button
                       onClick={() => handleDeployAgent(service.id)}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-space text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/30 transition-all hover:scale-102 cursor-pointer"
+                      className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 hover:border-emerald-500/40 text-emerald-300 font-mono text-xs transition-colors cursor-pointer"
                     >
                       <span>{service.ctaText}</span>
-                      <ArrowRight className="w-4 h-4" />
                     </button>
 
                     <button
@@ -330,7 +356,7 @@ export const AgentFleet = () => {
                       className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 hover:border-indigo-500/40 text-slate-300 font-mono text-xs transition-colors cursor-pointer"
                     >
                       <Zap className="w-3.5 h-3.5 text-amber-400" />
-                      <span>{isSimOpen ? 'Hide Live Simulation' : 'View Live Simulation'}</span>
+                      <span>{isSimOpen ? 'Hide Simulation' : 'Live Simulation'}</span>
                     </button>
                   </div>
                 </div>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
+  Bot,
   ChevronLeft, 
   ChevronRight, 
   Clock, 
@@ -13,11 +14,46 @@ import {
   HeartPulse, 
   Landmark, 
   ShoppingBag,
-  Zap
+  Zap,
+  Users
 } from 'lucide-react';
 import BorderBeam from './BorderBeam';
 
 const caseStudies = [
+  {
+    id: 'cpa-fintech',
+    industry: 'Financial Advisory & CPA Group',
+    icon: Landmark,
+    badgeColor: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
+    title: 'Apex Financial Advisors',
+    headline: 'High-Volume Financial Document Extraction & Tax Audit Ledgering',
+    metrics: [
+      { label: 'Document Batch Parsing', before: '6 Hours', after: '49 ms/doc', change: '-99.5%' },
+      { label: 'Manual Error Rate', before: '3.4%', after: '0.01%', change: '-99.7%' },
+      { label: 'Client Turnaround', before: '5 Days', after: 'Same Day', change: '5x Speed' },
+    ],
+    summary: 'Deployed a dedicated multi-LLM failover router to extract complex 1099s, K-1s, and bank statements. Automatically posts clean journal lines into Odoo 18 and generates mathematical audit trails.',
+    techStack: ['Multi-LLM Failover Router', 'Ollama Qwen 2.5', 'PaddleOCR Pipeline', 'Odoo General Ledger'],
+    quote: 'The accuracy and sub-50ms speed of the Xennials pipeline allowed us to double our client portfolio without hiring additional back-office staff.',
+    author: 'Managing Partner, CPA Group'
+  },
+  {
+    id: 'xennials-dogfooding',
+    industry: 'Autonomous AI Agency (Dogfooding)',
+    icon: Users,
+    badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
+    title: 'Xennials Inbound Autonomous Mesh',
+    headline: 'Live Dogfooding: 42s Lead Response Time & 100% Hands-Free Intake On This Site',
+    metrics: [
+      { label: 'Inbound Response Latency', before: '14 Hours', after: '42 Seconds', change: '-99.9%' },
+      { label: 'Manual ICP Qualification', before: '2.5 hrs/day', after: '0 hrs/day', change: '100% Automated' },
+      { label: 'Discovery Call Conversion', before: '8.4%', after: '31.8%', change: '3.8x Lift' },
+    ],
+    summary: 'We deploy Agent #3 (Hyper-Targeted Lead Generator) live on this exact website. Every discovery inquiry, chat question, Upwork match, and Fiverr lead is autonomously scraped, scored against our ICP criteria, and dispatched into Odoo 18 CRM with automated Cal.com/Google Meet scheduling in under 60 seconds.',
+    techStack: ['Hermes Agent Core', 'Ollama Llama 3.3', 'Odoo 18 Lead API', 'Cal.com Scheduler', 'Composio Tooling Router'],
+    quote: 'We refuse to sell any AI automation we do not run on our own infrastructure. This exact site converts leads 24/7 with our own sovereign agent fleet.',
+    author: 'Terrance Fisher, Founder & Lead Architect @ Xennials'
+  },
   {
     id: 'ltl-freight',
     industry: 'Logistics & Supply Chain',
@@ -39,7 +75,7 @@ const caseStudies = [
     id: 'healthcare-hipaa',
     industry: 'Healthcare & Clinical Diagnostics',
     icon: HeartPulse,
-    badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+    badgeColor: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
     title: 'Regional Healthcare Network',
     headline: 'HIPAA Zero-Cloud Clinical Trial Record Indexing & Patient Intake',
     metrics: [
@@ -51,40 +87,6 @@ const caseStudies = [
     techStack: ['Hermes Agent Core', 'DeepSeek R1 Distill 14B', 'ChromaDB Local Vector Index', 'AES-256 KMS Vault'],
     quote: 'Antigravity and Xennials gave us true local sovereign intelligence. We passed our SOC 2 Type II and HIPAA audits on the first pass with zero cloud LLM exposure.',
     author: 'Chief Information Security Officer (CISO)'
-  },
-  {
-    id: 'b2b-ecommerce',
-    industry: 'B2B E-Commerce & Distribution',
-    icon: ShoppingBag,
-    badgeColor: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
-    title: 'Global Wholesale Distributor',
-    headline: 'Real-Time 3-Way Stripe, Bank Feed & Odoo General Ledger Reconciliation',
-    metrics: [
-      { label: 'Reconciliation Latency', before: '48 Hours', after: '29 ms', change: 'Real-Time' },
-      { label: 'Unmatched Invoices', before: '14.8%', after: '0.02%', change: '-99.8%' },
-      { label: 'Annual SaaS Fees Saved', before: '$46,000/yr', after: '$0/yr', change: '-$46k' },
-    ],
-    summary: 'Replaced a cluster of proprietary Zapier and middleware SaaS tools with a unified self-healing agent mesh. Automatically reconciles customer purchase orders, warehouse pick lists, and bank settlement lines directly in Odoo 18.',
-    techStack: ['FastAPI Event Engine', 'Odoo 18 JSON-RPC', 'Hermes Sub-Agent Mesh', 'Docker Compose'],
-    quote: 'Our accounting department went from spending their entire Friday balancing ledgers to having every single order reconciled in 29 milliseconds.',
-    author: 'Head of Financial Systems'
-  },
-  {
-    id: 'cpa-fintech',
-    industry: 'Financial Advisory & CPA Group',
-    icon: Landmark,
-    badgeColor: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
-    title: 'Apex Financial Advisors',
-    headline: 'High-Volume Financial Document Extraction & Tax Audit Ledgering',
-    metrics: [
-      { label: 'Document Batch Parsing', before: '6 Hours', after: '49 ms/doc', change: '-99.5%' },
-      { label: 'Manual Error Rate', before: '3.4%', after: '0.01%', change: '-99.7%' },
-      { label: 'Client Turnaround', before: '5 Days', after: 'Same Day', change: '5x Speed' },
-    ],
-    summary: 'Deployed a dedicated multi-LLM failover router to extract complex 1099s, K-1s, and bank statements. Automatically posts clean journal lines into Odoo 18 and generates mathematical audit trails.',
-    techStack: ['Multi-LLM Failover Router', 'Ollama Qwen 2.5', 'PaddleOCR Pipeline', 'Odoo General Ledger'],
-    quote: 'The accuracy and sub-50ms speed of the Xennials pipeline allowed us to double our client portfolio without hiring additional back-office staff.',
-    author: 'Managing Partner, CPA Group'
   }
 ];
 

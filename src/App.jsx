@@ -10,6 +10,11 @@ const Services = lazy(() => import('./pages/Services/Services'));
 const Pricing = lazy(() => import('./pages/Pricing/Pricing'));
 const FAQ = lazy(() => import('./pages/FAQ/FAQ'));
 const Contact = lazy(() => import('./pages/Contact/Contact'));
+const AgentGig = lazy(() => import('./pages/AgentGig/AgentGig'));
+const AgentsDirectory = lazy(() => import('./pages/AgentsDirectory/AgentsDirectory'));
+const AuditPage = lazy(() => import('./pages/AuditPage/AuditPage'));
+const ROIPage = lazy(() => import('./pages/ROIPage/ROIPage'));
+const BookingPage = lazy(() => import('./pages/BookingPage/BookingPage'));
 
 const PageLoader = () => (
   <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 text-indigo-500 bg-[#070a13]">
@@ -35,6 +40,21 @@ function App() {
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/faq" element={<FAQ />} />
             <Route path="/contact" element={<Contact />} />
+            
+            {/* 5 Productized Agent Gigs & Matching Landing Pages */}
+            <Route path="/agents" element={<AgentsDirectory />} />
+            <Route path="/gigs" element={<AgentsDirectory />} />
+            <Route path="/agents/:agentId" element={<AgentGig />} />
+            <Route path="/gigs/:agentId" element={<AgentGig />} />
+
+            {/* Productized Paid Entry Point: $750 AI Opportunity Audit */}
+            <Route path="/audit" element={<AuditPage />} />
+
+            {/* High-Converting Money Pages */}
+            <Route path="/roi-calculator" element={<ROIPage />} />
+            <Route path="/roi" element={<ROIPage />} />
+            <Route path="/book" element={<BookingPage />} />
+            <Route path="/booking" element={<BookingPage />} />
           </Routes>
         </Suspense>
       </main>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Sparkles, Terminal, ArrowRight, CheckCircle2, Shield } from 'lucide-react';
+import { Sparkles, Terminal, ArrowRight, CheckCircle2, Shield, Users, Briefcase, Calculator, PhoneCall } from 'lucide-react';
 
 const GithubIcon = ({ className }) => (
   <svg className={className} fill="currentColor" viewBox="0 0 24 24">
@@ -87,100 +88,113 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Col 2: Open Source & Architecture */}
+          {/* Col 2: 5 Gigs & Money Pages */}
           <div>
             <h4 className="text-white font-semibold font-space text-sm tracking-wider uppercase mb-4">
-              Open Source
+              Agent Gigs & Funnels
             </h4>
             <ul className="space-y-2.5 text-xs font-mono">
               <li>
-                <a href="https://github.com/xennials-dev/xennials-dev" target="_blank" rel="noreferrer" className="hover:text-white transition-colors flex items-center gap-1.5">
-                  <span>Hermes Agent Router</span>
-                  <span className="text-[9px] px-1 rounded bg-indigo-500/20 text-indigo-300">OSS</span>
-                </a>
+                <Link to="/agents/lead-generator" className="hover:text-indigo-400 transition-colors flex items-center gap-1.5">
+                  <span>Lead Gen Agent (&lt;60s)</span>
+                  <span className="text-[9px] px-1 rounded bg-indigo-500/20 text-indigo-300">$390+</span>
+                </Link>
               </li>
               <li>
-                <a href="https://github.com/xennials-dev" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
-                  Odoo 18 RPC Connectors
-                </a>
+                <Link to="/agents/social-media-manager" className="hover:text-pink-400 transition-colors flex items-center gap-1.5">
+                  <span>24/7 DM Closer Agent</span>
+                  <span className="text-[9px] px-1 rounded bg-pink-500/20 text-pink-300">$390+</span>
+                </Link>
               </li>
               <li>
-                <a href="https://github.com/xennials-dev" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
-                  FastAPI Swarm Microservices
-                </a>
+                <Link to="/agents/marketing-campaign" className="hover:text-amber-400 transition-colors flex items-center gap-1.5">
+                  <span>Growth Ad Copy Agent</span>
+                  <span className="text-[9px] px-1 rounded bg-amber-500/20 text-amber-300">$390+</span>
+                </Link>
               </li>
               <li>
-                <a href="https://github.com/xennials-dev" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
-                  Docker Compose Local Stack
-                </a>
+                <Link to="/agents/branding-agent" className="hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+                  <span>Brand & Web Launcher</span>
+                  <span className="text-[9px] px-1 rounded bg-cyan-500/20 text-cyan-300">$390+</span>
+                </Link>
               </li>
               <li>
-                <a href="#mesh-visualizer" className="hover:text-white transition-colors">
-                  P2P Mesh Topology
-                </a>
+                <Link to="/audit" className="text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-1.5 font-bold">
+                  <span>$750 AI Opportunity Audit</span>
+                  <span className="text-[9px] px-1 rounded bg-emerald-500/20 text-emerald-300">100% Credit</span>
+                </Link>
+              </li>
+              <li className="pt-2 border-t border-white/5">
+                <Link to="/roi-calculator" className="text-amber-400 hover:text-amber-300 transition-colors flex items-center gap-1.5 font-bold">
+                  <span>Interactive ROI Calculator</span>
+                  <span className="text-[9px] px-1 rounded bg-amber-500/20 text-amber-300">Money Page</span>
+                </Link>
               </li>
               <li>
-                <a href="#infra-specs" className="hover:text-white transition-colors">
-                  Hardware Sizing Specs
-                </a>
+                <Link to="/book" className="text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-1.5 font-bold">
+                  <span>Book Discovery Consultation</span>
+                  <span className="text-[9px] px-1 rounded bg-indigo-500/20 text-indigo-300">Money Page</span>
+                </Link>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Docs & Community */}
+          {/* Col 3: Docs, Marketplaces & Client Moat */}
           <div>
             <h4 className="text-white font-semibold font-space text-sm tracking-wider uppercase mb-4">
-              Community & Docs
+              Marketplaces & Moat
             </h4>
             <ul className="space-y-2.5 text-xs font-mono">
               <li>
-                <a href="https://discord.gg/xennials-mesh" target="_blank" rel="noreferrer" className="text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-1.5">
-                  <span>Mesh Operators Discord</span>
-                  <span className="text-[9px] px-1 rounded bg-emerald-500/20 text-emerald-300">Active</span>
+                <a 
+                  href="https://discord.gg/xennials-mesh" 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  className="text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-1.5"
+                  title="Gated channel with agent templates and build teardowns"
+                >
+                  <span>Clients Vault Discord</span>
+                  <span className="text-[9px] px-1 rounded bg-indigo-500/20 text-indigo-300">Gated Moat</span>
                 </a>
               </li>
               <li>
-                <a href="/blog.html" className="text-pink-400 hover:text-pink-300 transition-colors flex items-center gap-1.5">
-                  <span>AI & Automation Blog</span>
-                  <span className="text-[9px] px-1 rounded bg-pink-500/20 text-pink-300">New</span>
-                </a>
-              </li>
-              <li>
-                <a href="#agent-terminal" className="hover:text-white transition-colors">
-                  Interactive CLI Sandbox
-                </a>
-              </li>
-              <li>
-                <a href="#case-studies" className="hover:text-white transition-colors">
-                  Sub-50ms Case Studies
-                </a>
-              </li>
-              <li>
-                <a href="#solutions" className="hover:text-white transition-colors">
-                  Industry Blueprints
-                </a>
-              </li>
-              <li>
-                <a href="https://www.upwork.com/freelancers/~0120e0f42c1adb16f6?mp_source=share" target="_blank" rel="noreferrer" className="text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-1.5">
-                  <span>Upwork Freelance Profile</span>
+                <a 
+                  href="https://www.upwork.com/freelancers/~0120e0f42c1adb16f6?mp_source=share" 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  className="text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-1.5"
+                >
+                  <span>Upwork Project Catalog</span>
                   <span className="text-[9px] px-1 rounded bg-emerald-500/20 text-emerald-300">Top Rated</span>
                 </a>
               </li>
               <li>
-                <a href="https://www.fiverr.com/terrancefisher" target="_blank" rel="noreferrer" className="text-green-400 hover:text-green-300 transition-colors flex items-center gap-1.5">
-                  <span>Fiverr Services (@terrancefisher)</span>
+                <a 
+                  href="https://www.fiverr.com/terrancefisher" 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  className="text-green-400 hover:text-green-300 transition-colors flex items-center gap-1.5"
+                >
+                  <span>Fiverr Gigs Catalog</span>
                   <span className="text-[9px] px-1 rounded bg-green-500/20 text-green-300">Verified</span>
                 </a>
               </li>
               <li>
-                <a href="#booking" className="hover:text-white transition-colors">
-                  Enterprise SLA & Support
+                <a href="https://github.com/xennials-dev/xennials-dev" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5">
+                  <span>GitHub Sovereign Mesh</span>
+                  <span className="text-[9px] px-1 rounded bg-slate-800 text-slate-300">OSS</span>
                 </a>
               </li>
               <li>
-                <a href="#faq" className="hover:text-white transition-colors">
-                  Self-Hosting Guides
+                <a href="/blog.html" className="text-pink-400 hover:text-pink-300 transition-colors flex items-center gap-1.5">
+                  <span>AI Engineering Blog</span>
+                  <span className="text-[9px] px-1 rounded bg-pink-500/20 text-pink-300">New</span>
                 </a>
+              </li>
+              <li>
+                <Link to="/about" className="hover:text-white transition-colors">
+                  Meet Terrance Fisher
+                </Link>
               </li>
             </ul>
           </div>

@@ -56,60 +56,59 @@ const Pricing = () => {
 
   const plans = [
     {
-      name: 'Starter Swarm',
-      badge: 'Essential Growth',
-      description: 'Autonomous social media management, comment replies, and automated lead capture for ambitious startups.',
-      monthlyPrice: 2499,
-      annualPrice: 1999,
+      name: 'Starter Agent Sprint',
+      badge: 'Rapid Prototype',
+      description: 'Single-channel autonomous AI agent setup, webhook ingestion, and CRM auto-dispatch.',
+      monthlyPrice: 490,
+      annualPrice: 390,
       features: [
-        'Up to 5 Autonomous AI Agent Swarms',
-        'Social Media Manager (Auto-Post & Comment Replies)',
-        'Inbound Lead Generator & Scraping Engine',
+        'Full Autonomous AI Agent Build (Fiverr / Upwork Sprint)',
+        'Sub-60s Inbound Form / Webhook Lead Qualifier',
         '25,000 monthly telemetry execution runs',
-        'Standard RAG Vector Memory (Qdrant)',
-        'Discord, Slack & Webhook integrations',
-        'Email & Community SLA Support',
+        'Telegram & Slack Instant Executive Notifications',
+        'Odoo 18 / HubSpot / Activepieces Webhook Push',
+        'Standard RAG Vector Memory & Complete Source Code',
+        'Email & Discord Community SLA Support',
       ],
       highlighted: false,
-      cta: 'Start Free 14-Day Trial',
+      cta: 'Deploy Starter ($390)',
     },
     {
-      name: 'Professional Swarm',
+      name: 'Growth Agent Fleet',
       badge: 'Most Popular',
-      description: 'End-to-end autonomous marketing campaigns, lead qualification pipelines, and full brand-to-deploy pipelines.',
-      monthlyPrice: 4999,
-      annualPrice: 3999,
+      description: 'Multi-touch autonomous agent fleet, deep ICP data enrichment, and 24/7 calendar booking.',
+      monthlyPrice: 1850,
+      annualPrice: 1480,
       features: [
-        'Up to 20 Autonomous AI Agent Swarms',
-        'Full Autonomous Marketing Agent (Campaigns & Copy)',
-        'Branding Agent (Identity, Assets & Deployment)',
-        'Executive Consulting & Bi-Weekly Architecture Audit',
+        'Unlimited Autonomous Sub-Agent Swarms',
+        'Deep Apollo / LinkedIn Company Enrichment',
+        'Cal.com / Google Meet 2-Way Calendar Booking',
+        'Self-Hosted n8n Self-Healing Orchestration',
+        'Full Odoo 18 Bi-Directional Opportunity Sync',
         '150,000 monthly telemetry execution runs',
-        'Fine-Tuned Local LLMs (Llama 3 / DeepSeek / Gemini)',
-        'Dedicated Private VPC & Local Hardware Sync',
-        '24/7 Priority SLA & Direct Terrance Hotline',
+        'Fine-Tuned Local LLMs (Ollama / Llama 3 / DeepSeek)',
+        '14 Days of Hypercare & 1h Priority SLA',
       ],
       highlighted: true,
-      cta: 'Deploy Pro Swarm',
+      cta: 'Deploy Growth Fleet ($1,480)',
     },
     {
-      name: 'Enterprise Swarm',
-      badge: 'Bespoke Infrastructure',
-      description: 'Multi-GPU clusters, zero-cloud egress air-gapped security, Odoo 18 ERP integration, and custom agent teams.',
-      monthlyPrice: null,
-      annualPrice: null,
+      name: 'Enterprise Sovereign Retainer',
+      badge: 'Air-Gapped & Managed',
+      description: 'Dedicated on-premises multi-GPU clusters, zero-cloud egress air-gapped security, and monthly managed retainer.',
+      monthlyPrice: 4900,
+      annualPrice: 3920,
       features: [
-        'Unlimited Autonomous Swarms & Multi-Agent Teams',
-        'Enterprise AI Business Audit & Turnkey Implementation',
-        '1,000,000+ monthly execution runs',
-        'Zero Cloud Egress / Air-Gapped Local Cluster Deployment',
-        'Full Odoo 18 CRM/ERP & Legacy Database Integration',
-        'Custom Fine-Tuned Proprietary Neural Weights',
-        'SOC2 Type II & HIPAA Compliance Documentation',
-        'Dedicated Solutions Architect & Instant Escalation',
+        'Private On-Premise Ollama / Hermes Sub-Agent Mesh',
+        'Zero Cloud Egress / 100% Local Data Privacy Guarantee',
+        'Unlimited Monthly Execution Volume & Concurrency',
+        'Full Retainer Management & Continuous Prompt Tuning',
+        'SOC 2 Type II & HIPAA Audit Blueprints',
+        'Dedicated Solutions Architect & Terrance Fisher Hotline',
+        '15-Minute Critical Incident SLA Guarantee',
       ],
       highlighted: false,
-      cta: 'Schedule Executive Briefing',
+      cta: 'Deploy Sovereign Retainer ($3,920)',
     },
   ];
 
@@ -199,6 +198,34 @@ const Pricing = () => {
 
       {/* Pricing Cards Grid */}
       <section className="py-12 px-4 md:px-8 max-w-7xl mx-auto">
+        {/* Productized Audit Banner */}
+        <div className="mb-12 p-6 rounded-3xl bg-gradient-to-r from-emerald-500/10 via-slate-900 to-emerald-500/10 border border-emerald-500/40 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
+          <div className="flex items-center gap-4 text-left">
+            <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-400 font-bold font-space text-lg flex items-center justify-center shrink-0 border border-emerald-500/30">
+              $750
+            </div>
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-400 uppercase tracking-widest font-bold mb-1">
+                <span>The Easiest Yes for Skeptical Buyers</span>
+                <span>• 100% Credited</span>
+              </div>
+              <h3 className="text-white font-space font-bold text-lg md:text-xl">
+                The 360° AI Opportunity Audit &amp; ROI Roadmap
+              </h3>
+              <p className="text-xs text-slate-300 max-w-2xl leading-relaxed mt-1">
+                A fixed-price diagnostic that analyzes your workflows, quantifies friction points, and outputs your custom 30-day implementation plan. <strong>The entire $750 fee credits directly toward any subsequent agent build.</strong>
+              </p>
+            </div>
+          </div>
+          <Link
+            to="/audit"
+            className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-slate-950 font-bold text-xs font-mono uppercase tracking-wider flex items-center gap-2 shrink-0 shadow-lg shadow-emerald-500/20"
+          >
+            <span>Lock In Audit ($750)</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
           {plans.map((plan, idx) => (
             <motion.div
