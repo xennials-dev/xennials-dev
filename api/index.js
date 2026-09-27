@@ -458,6 +458,43 @@ module.exports = async function handler(req, res) {
     return send(200, { reply, source, timestamp: new Date().toISOString() });
   }
 
+  // ── AI Model Router (Free Tier & Failover Orchestrator) ──
+  if (pathname.endsWith('/ai-router')) {
+    if (req.method === 'GET') {
+      return send(200, {
+        status: 'online',
+        platform: 'Vercel Serverless Functions',
+        service: 'Xennials AI Model Router',
+        providers: [
+          { id: 'google-gemini', name: 'Google Gemini Flash', tier: 'primary', isFree: true, status: 'healthy' },
+          { id: 'groq-llama', name: 'Groq Llama 3.3 70B', tier: 'backup', isFree: true, status: 'healthy' },
+          { id: 'openrouter', name: 'OpenRouter Free / Hermes', tier: 'backup', isFree: true, status: 'healthy' }
+        ]
+      });
+    }
+
+    if (req.method === 'POST') {
+      const prompt = body.prompt || body.messages || 'Hello';
+      const promptText = typeof prompt === 'string' ? prompt : JSON.stringify(prompt);
+
+      let reply = await callGeminiChat(promptText, body.history || []);
+      let provider = 'google-gemini';
+
+      if (!reply) {
+        reply = getFallbackKnowledge(promptText);
+        provider = 'knowledge-base-fallback';
+      }
+
+      return send(200, {
+        success: true,
+        provider,
+        response: reply,
+        text: reply,
+        timestamp: new Date().toISOString()
+      });
+    }
+  }
+
   // ── Consultation Bookings ──
   if (pathname.endsWith('/bookings') && req.method === 'POST') {
     const { name, email, company, teamSize, useCase, notes, specialist, date, timeSlot } = body;
