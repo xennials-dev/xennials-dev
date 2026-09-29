@@ -32,7 +32,8 @@ import {
   Cpu,
   Mail,
   Volume2,
-  VolumeX
+  VolumeX,
+  Film
 } from 'lucide-react';
 import BorderBeam from '../../components/ModernAgentic/BorderBeam';
 
@@ -49,18 +50,18 @@ const Services = () => {
     }
   };
 
-  const [activeSimulations, setActiveSimulations] = useState({
-    'social-media-manager': true,
-    'marketing-campaign': false,
-    'lead-generator': true,
-    'branding-agent': false,
-    'business-consulting-audit': true,
+  const [serviceViewModes, setServiceViewModes] = useState({
+    'social-media-manager': 'video',
+    'marketing-campaign': 'video',
+    'lead-generator': 'video',
+    'branding-agent': 'video',
+    'business-consulting-audit': 'video'
   });
 
   const toggleSimulation = (id) => {
-    setActiveSimulations(prev => ({
+    setServiceViewModes(prev => ({
       ...prev,
-      [id]: !prev[id]
+      [id]: prev[id] === 'terminal' ? 'video' : 'terminal'
     }));
   };
 
@@ -112,6 +113,7 @@ const Services = () => {
         { label: 'Channels', value: 'X, LinkedIn, IG, Threads' },
         { label: 'Safety Layer', value: 'Llama-Guard-3 Filtering' }
       ],
+      videoSrc: '/videos/service-social-media.mp4',
       ctaText: 'Deploy Social Media Swarm'
     },
     {
@@ -140,6 +142,7 @@ const Services = () => {
         { label: 'Integrations', value: 'Meta, Google, HubSpot' },
         { label: 'Model Core', value: 'DeepSeek R1 + Qdrant' }
       ],
+      videoSrc: '/videos/service-marketing-campaign.mp4',
       ctaText: 'Launch Autonomous Marketing'
     },
     {
@@ -168,6 +171,7 @@ const Services = () => {
         { label: 'Validation Rate', value: '98.7% Verified SMTP' },
         { label: 'CRM Destination', value: 'Odoo 18, Salesforce, DB' }
       ],
+      videoSrc: '/videos/service-lead-generator.mp4',
       ctaText: 'Activate Lead Generator Swarm'
     },
     {
@@ -196,6 +200,7 @@ const Services = () => {
         { label: 'Asset Outputs', value: 'Vectors, Fonts, Web App' },
         { label: 'Hosting Core', value: 'Air-Gapped / Docker' }
       ],
+      videoSrc: '/videos/service-branding-agent.mp4',
       ctaText: 'Commission Branding Swarm'
     },
     {
@@ -224,6 +229,7 @@ const Services = () => {
         { label: 'Audit Deliverable', value: 'Full Executive Blueprint' },
         { label: 'Advisory Lead', value: 'Terrance Fisher' }
       ],
+      videoSrc: '/videos/service-business-audit.mp4',
       ctaText: 'Book Business Audit'
     }
   ];
@@ -235,7 +241,8 @@ const Services = () => {
       result: '+340% Qualified Inbound Pipeline',
       description: 'Deployed an autonomous lead extraction swarm and multi-channel social sentinel. Captured 420+ qualified enterprise accounts in 60 days with zero manual entry.',
       metrics: '340% Pipeline Growth • $92,000 Saved in SaaS Subscriptions',
-      badge: 'Case Study #1 • Enterprise Lead Gen'
+      badge: 'Case Study #1 • Enterprise Lead Gen',
+      videoSrc: '/videos/project-apex-logistics.mp4'
     },
     {
       title: 'TechStarz101 Sovereign Mesh',
@@ -243,7 +250,8 @@ const Services = () => {
       result: '100% Inbound Capture on Production Site',
       description: 'Our flagship dogfooding deployment. Runs autonomous 24/7 lead capture, Discord community gatekeeping, and sovereign Ollama execution directly on techstarz101.com.',
       metrics: 'Zero Cloud Egress • Sub-Second Auto-Response • Live Production',
-      badge: 'Case Study #2 • Official Dogfooding'
+      badge: 'Case Study #2 • Official Dogfooding',
+      videoSrc: '/videos/project-techstarz101-mesh.mp4'
     },
     {
       title: 'Veritas Financial Partners',
@@ -251,7 +259,8 @@ const Services = () => {
       result: 'Sub-Second OCR & Zero Cloud Egress',
       description: 'Implemented on-premise Ollama & Hermes daemons processing 85,000 confidential financial disclosures with strict SOC2 Type II compliance.',
       metrics: '0.8s Average Ingest • 100% Private Local Execution',
-      badge: 'Private Equity & Banking'
+      badge: 'Private Equity & Banking',
+      videoSrc: '/videos/project-veritas-financial.mp4'
     },
     {
       title: 'Solstice Health Sciences',
@@ -259,7 +268,8 @@ const Services = () => {
       result: 'Concept to Turnkey Web App in 3 Days',
       description: 'Created complete brand identity, visual style guide, medical-grade copy deck, and live patient booking platform running on private servers.',
       metrics: '72hr Turnaround • 4.2x ROAS on Initial Ad Matrix',
-      badge: 'Biotech & HealthTech'
+      badge: 'Biotech & HealthTech',
+      videoSrc: '/videos/project-solstice-health.mp4'
     }
   ];
 
@@ -492,48 +502,94 @@ const Services = () => {
                         className="py-3 px-5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-700/80 text-xs font-mono flex items-center gap-2 transition-colors cursor-pointer"
                       >
                         <Activity className="w-3.5 h-3.5 text-indigo-400" />
-                        <span>{isSimOpen ? 'Hide Simulation' : 'Inspect Live Feed'}</span>
+                        <span>{(serviceViewModes[service.id] || 'video') === 'video' ? 'Inspect Live Telemetry' : 'Show Cinematic Video'}</span>
                       </button>
                     </div>
                   </div>
 
-                  {/* Right Column: Live Simulated Terminal Feed */}
+                  {/* Right Column: Cinematic MP4 Video & Live Simulated Terminal Feed */}
                   <div className="lg:col-span-5 flex flex-col h-full justify-between">
-                    <div className="rounded-2xl border border-slate-800 bg-slate-950/90 shadow-2xl p-5 font-mono relative overflow-hidden h-full min-h-[300px] flex flex-col justify-between">
+                    <div className="rounded-2xl border border-slate-800 bg-slate-950/90 shadow-2xl p-5 font-mono relative overflow-hidden h-full min-h-[340px] flex flex-col justify-between">
                       <div>
-                        {/* Terminal Header */}
+                        {/* Terminal / Video Header */}
                         <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
-                          <div className="flex items-center gap-2">
-                            <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                            <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
-                            <span className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
-                            <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider ml-1">
-                              {service.simulationTitle}
-                            </span>
+                          <div className="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-white/10">
+                            <button
+                              type="button"
+                              onClick={() => setServiceViewModes(prev => ({ ...prev, [service.id]: 'video' }))}
+                              className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                                (serviceViewModes[service.id] || 'video') === 'video'
+                                  ? 'bg-gradient-to-r from-amber-500 to-indigo-600 text-white shadow-md'
+                                  : 'text-slate-400 hover:text-white'
+                              }`}
+                            >
+                              <Film className="w-3 h-3" />
+                              <span>Cinematic Feed</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setServiceViewModes(prev => ({ ...prev, [service.id]: 'terminal' }))}
+                              className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                                serviceViewModes[service.id] === 'terminal'
+                                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md'
+                                  : 'text-slate-400 hover:text-white'
+                              }`}
+                            >
+                              <Terminal className="w-3 h-3" />
+                              <span>Live Telemetry</span>
+                            </button>
                           </div>
+
                           <span className="text-[10px] text-emerald-400 flex items-center gap-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                             LIVE
                           </span>
                         </div>
 
-                        {/* Telemetry Stream */}
-                        <div className="space-y-3 text-xs">
-                          {service.simulationFeed.map((item, itemIdx) => (
-                            <div key={itemIdx} className="p-2.5 rounded-lg bg-slate-900/70 border border-white/5 space-y-1">
-                              <div className="flex items-center justify-between text-[10px] text-slate-400">
-                                <span className="text-indigo-400">[{item.time}]</span>
-                                <span className="font-semibold text-gray-300">{item.user}</span>
-                                <span className={`px-1.5 py-0.2 rounded text-[9px] ${item.success ? 'bg-emerald-950/80 text-emerald-400 border border-emerald-500/30' : 'bg-slate-800 text-slate-400'}`}>
-                                  {item.status}
-                                </span>
-                              </div>
-                              <p className="text-slate-200 text-xs font-mono leading-relaxed pl-1">
-                                {item.text}
-                              </p>
+                        {/* Content Switcher: Cinematic Video vs Live Telemetry */}
+                        {(serviceViewModes[service.id] || 'video') === 'video' ? (
+                          <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-white/10 bg-black group/vid shadow-inner">
+                            <BorderBeam size={240} duration={10} colorFrom="#f59e0b" colorTo="#6366f1" />
+                            <video
+                              src={service.videoSrc}
+                              autoPlay
+                              loop
+                              muted
+                              playsInline
+                              className="w-full h-full object-cover transition-transform duration-500 group-hover/vid:scale-102"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent pointer-events-none" />
+                            <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[10px] font-mono text-slate-300 pointer-events-none">
+                              <span className="px-2 py-0.5 rounded bg-black/60 backdrop-blur-md border border-white/10 text-cyan-300">
+                                42ms Latency • Air-Gapped
+                              </span>
+                              <span className="px-2 py-0.5 rounded bg-black/60 backdrop-blur-md border border-white/10 text-amber-300">
+                                1080p Cinematic Feed
+                              </span>
                             </div>
-                          ))}
-                        </div>
+                          </div>
+                        ) : (
+                          /* Telemetry Stream */
+                          <div className="space-y-3 text-xs">
+                            <div className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider mb-2">
+                              {service.simulationTitle}
+                            </div>
+                            {service.simulationFeed.map((item, itemIdx) => (
+                              <div key={itemIdx} className="p-2.5 rounded-lg bg-slate-900/70 border border-white/5 space-y-1">
+                                <div className="flex items-center justify-between text-[10px] text-slate-400">
+                                  <span className="text-indigo-400">[{item.time}]</span>
+                                  <span className="font-semibold text-gray-300">{item.user}</span>
+                                  <span className={`px-1.5 py-0.2 rounded text-[9px] ${item.success ? 'bg-emerald-950/80 text-emerald-400 border border-emerald-500/30' : 'bg-slate-800 text-slate-400'}`}>
+                                    {item.status}
+                                  </span>
+                                </div>
+                                <p className="text-slate-200 text-xs font-mono leading-relaxed pl-1">
+                                  {item.text}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
 
                       {/* Terminal Footer */}
@@ -666,7 +722,7 @@ const Services = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {clientProjects.map((proj, pIdx) => (
             <motion.div
               key={pIdx}
@@ -674,19 +730,44 @@ const Services = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: pIdx * 0.1 }}
-              className="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-2xl flex flex-col justify-between hover:border-amber-500/40 transition-all"
+              className="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-2xl flex flex-col justify-between hover:border-amber-500/40 transition-all group"
             >
               <div>
+                {/* Cinematic MP4 Showcase Player */}
+                <div className="relative w-full aspect-video rounded-2xl overflow-hidden mb-6 border border-slate-700/60 bg-slate-950 group/video shadow-xl">
+                  <BorderBeam size={260} duration={12} colorFrom="#f59e0b" colorTo="#6366f1" />
+                  <video
+                    src={proj.videoSrc}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover/video:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none" />
+                  
+                  {/* Top Status Badge */}
+                  <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/10 text-[10px] font-mono text-cyan-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                    <span>CINEMATIC ARCHITECTURE FEED</span>
+                  </div>
+
+                  {/* Bottom Guarantee Badge */}
+                  <div className="absolute bottom-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/10 text-[9px] font-mono text-emerald-400">
+                    <span>100% Sovereign Local Execution</span>
+                  </div>
+                </div>
+
                 <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 block w-max mb-3">
                   {proj.badge}
                 </span>
-                <h3 className="text-xl font-bold font-space text-white mb-1">
+                <h3 className="text-xl sm:text-2xl font-bold font-space text-white mb-1">
                   {proj.title}
                 </h3>
-                <span className="text-xs font-mono text-amber-400 block mb-4">
+                <span className="text-xs sm:text-sm font-mono text-amber-400 block mb-3">
                   {proj.capability}
                 </span>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6 font-sans">
                   {proj.description}
                 </p>
               </div>
