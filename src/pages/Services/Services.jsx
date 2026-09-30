@@ -78,7 +78,7 @@ const Services = () => {
   ];
 
   const quickPlatformLinks = [
-    { name: 'Projects', href: '#projects', icon: FolderGit2, color: 'text-indigo-300 hover:text-white', badge: 'Case Studies' },
+    { name: 'Agent Gigs', href: '/agents', icon: Bot, color: 'text-amber-400 hover:text-amber-300', badge: '5 Turnkey Gigs' },
     { name: 'Blog', href: '/blog.html', isExternal: true, icon: BookOpen, color: 'text-pink-400 hover:text-pink-300', badge: 'Articles', border: 'border-pink-500/40 bg-pink-500/10' },
     { name: 'App Playground', href: '/playground.html', isExternal: true, icon: Boxes, color: 'text-cyan-400 hover:text-cyan-300', badge: 'Interactive', border: 'border-cyan-500/40 bg-cyan-500/10' },
     { name: 'Tools', href: '/tools.html', isExternal: true, icon: LayoutGrid, color: 'text-indigo-400 hover:text-indigo-300', badge: '150+ Utilities', border: 'border-indigo-500/40 bg-indigo-500/10' },
@@ -361,6 +361,7 @@ const Services = () => {
                 loop
                 muted={isMuted}
                 playsInline
+                preload="metadata"
                 className="w-full h-auto aspect-video max-h-[620px] object-cover sm:object-contain bg-black"
               />
               
@@ -557,6 +558,7 @@ const Services = () => {
                             loop
                             muted
                             playsInline
+                            preload="metadata"
                             className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover/vid:scale-102"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent pointer-events-none" />
@@ -744,6 +746,7 @@ const Services = () => {
                     loop
                     muted
                     playsInline
+                    preload="metadata"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover/video:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none" />

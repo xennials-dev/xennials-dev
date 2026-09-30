@@ -1,12 +1,10 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  Home as HomeIcon,
   Users,
   Layers,
   Calculator,
-  HelpCircle,
   Mail,
   BookOpen,
   Menu,
@@ -14,17 +12,13 @@ import {
   ArrowRight,
   Sparkles,
   Bot,
-  Activity,
   Share2,
   TrendingUp,
   Palette,
   Briefcase,
   ChevronDown,
-  Cpu,
   Boxes,
-  LayoutGrid,
-  ExternalLink,
-  FolderGit2
+  LayoutGrid
 } from 'lucide-react';
 
 // Social SVG Icons
@@ -99,10 +93,10 @@ export const Navbar = ({ onOpenBooking }) => {
 
   // Ecosystem Suites for Services dropdown
   const ecosystemSuites = useMemo(() => [
-    { name: 'App Playground', path: '/playground.html', icon: Boxes, color: 'text-cyan-400', desc: '150+ Interactive utilities & Odoo testbed' },
-    { name: 'Tools Directory', path: '/tools.html', icon: LayoutGrid, color: 'text-indigo-400', desc: 'OCR, Compilers & Model Routers' },
-    { name: 'Engineering Blog', path: '/blog.html', icon: BookOpen, color: 'text-pink-400', desc: 'Sovereign AI & local hardware insights' },
-    { name: 'All 5 Agent Gigs', path: '/agents', icon: FolderGit2, color: 'text-amber-400', desc: 'Mirrored on Fiverr & Upwork' },
+    { name: 'App Playground', path: '/playground.html', icon: Boxes, color: 'text-cyan-400', desc: '150+ Interactive utilities & Odoo testbed', isExternal: true },
+    { name: 'Tools Directory', path: '/tools.html', icon: LayoutGrid, color: 'text-indigo-400', desc: 'OCR, Compilers & Model Routers', isExternal: true },
+    { name: 'Engineering Blog', path: '/blog.html', icon: BookOpen, color: 'text-pink-400', desc: 'Sovereign AI & local hardware insights', isExternal: true },
+    { name: 'All 5 Agent Gigs', path: '/agents', icon: Bot, color: 'text-amber-400', desc: 'Mirrored on Fiverr & Upwork', isExternal: false },
   ], []);
 
   // External Community Links & Client Moat
@@ -147,10 +141,10 @@ export const Navbar = ({ onOpenBooking }) => {
   };
 
   return (
-    <header className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+    <header className={`sticky top-0 z-50 w-full transition-all duration-300 bg-[#070a13] border-b ${
       scrolled 
-        ? 'bg-[#070a13]/95 backdrop-blur-2xl border-b border-slate-800/90 shadow-2xl shadow-black/60' 
-        : 'bg-[#070a13]/85 backdrop-blur-xl border-b border-white/10 shadow-lg'
+        ? 'border-slate-800 shadow-2xl shadow-black/80' 
+        : 'border-slate-800/80 shadow-lg'
     }`}>
       {/* Top Ambient Glow Line */}
       <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-indigo-500/60 via-amber-400/40 to-transparent" />
@@ -165,14 +159,12 @@ export const Navbar = ({ onOpenBooking }) => {
             className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-xl flex-shrink-0"
             aria-label="Xennials Home"
           >
-            {/* Glowing Logo Icon */}
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-amber-500 p-0.5 shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform flex-shrink-0">
               <div className="w-full h-full bg-[#070a13] rounded-[10px] flex items-center justify-center">
                 <span className="font-space font-bold text-amber-400 text-base">X</span>
               </div>
             </div>
 
-            {/* Title & Tagline */}
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
                 <span className="font-space font-bold text-white text-base md:text-lg tracking-tight group-hover:text-amber-400 transition-colors">
@@ -188,10 +180,10 @@ export const Navbar = ({ onOpenBooking }) => {
             </div>
           </Link>
 
-          {/* ── 2. Desktop Navigation with Requested Services Dropdown & Links ── */}
+          {/* ── 2. Desktop Navigation ── */}
           <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1 xl:gap-2">
             
-            {/* Services with Dropdown Chevron & Layers Icon */}
+            {/* Services with Dropdown Chevron & Layers Icon (Solid Non-Transparent Pill & Menu) */}
             <div 
               className="relative"
               onMouseEnter={() => setServicesDropdownOpen(true)}
@@ -202,17 +194,17 @@ export const Navbar = ({ onOpenBooking }) => {
                 onClick={() => handleLinkClick('/services')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all duration-200 flex items-center gap-1.5 relative ${
                   location.pathname === '/services'
-                    ? 'text-white bg-indigo-600/20 border border-indigo-500/40 shadow-sm shadow-indigo-500/20 font-semibold'
-                    : 'text-slate-300 hover:text-white hover:bg-white/5 border border-transparent'
+                    ? 'text-white bg-indigo-600 border border-indigo-400 shadow-md shadow-indigo-600/30 font-semibold'
+                    : 'text-slate-200 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-700/80 shadow-sm'
                 }`}
                 title="5 Core Autonomous AI Agents & Suites"
               >
-                <Layers className={`w-3.5 h-3.5 ${location.pathname === '/services' ? 'text-amber-400' : 'text-indigo-400'}`} />
+                <Layers className={`w-3.5 h-3.5 ${location.pathname === '/services' ? 'text-amber-300' : 'text-indigo-400'}`} />
                 <span>Services</span>
                 <ChevronDown className={`w-3 h-3 text-slate-400 transition-transform duration-200 ${servicesDropdownOpen ? 'rotate-180 text-amber-400' : ''}`} />
               </Link>
 
-              {/* Services Mega Dropdown Menu */}
+              {/* Services Mega Dropdown Menu - 100% Solid Non-Transparent */}
               <AnimatePresence>
                 {servicesDropdownOpen && (
                   <motion.div
@@ -222,10 +214,10 @@ export const Navbar = ({ onOpenBooking }) => {
                     transition={{ duration: 0.15 }}
                     className="absolute left-0 top-full pt-2 w-80 z-50 pointer-events-auto"
                   >
-                    <div className="rounded-2xl bg-slate-950/98 border border-slate-800 shadow-2xl backdrop-blur-2xl p-3 space-y-1">
+                    <div className="rounded-2xl bg-[#0a0f1d] border border-slate-700 shadow-2xl p-3 space-y-1">
                       
                       {/* Section 1: 5 Core Startup Services */}
-                      <div className="px-3 py-1 text-[10px] font-mono text-indigo-300 uppercase tracking-wider border-b border-white/5 flex items-center justify-between">
+                      <div className="px-3 py-1 text-[10px] font-mono text-indigo-300 uppercase tracking-wider border-b border-slate-800 flex items-center justify-between">
                         <span>5 Core AI Capabilities</span>
                         <span className="text-amber-400">Production</span>
                       </div>
@@ -237,7 +229,7 @@ export const Navbar = ({ onOpenBooking }) => {
                             key={idx}
                             to={srv.path}
                             onClick={() => handleLinkClick(srv.path)}
-                            className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-white/5 transition-colors group/item"
+                            className="flex items-start gap-2.5 p-2 rounded-xl bg-slate-900/60 hover:bg-slate-800 border border-transparent hover:border-slate-700/60 transition-colors group/item"
                           >
                             <div className={`p-1.5 rounded-lg bg-slate-900 border border-white/10 ${srv.color} group-hover/item:scale-105 transition-transform mt-0.5`}>
                               <SrvIcon className="w-3.5 h-3.5" />
@@ -254,8 +246,8 @@ export const Navbar = ({ onOpenBooking }) => {
                         );
                       })}
 
-                      {/* Section 2: Platform Suites (Playground, Tools, Blog, Projects) */}
-                      <div className="pt-2 border-t border-white/5">
+                      {/* Section 2: Platform Suites (Playground, Tools, Blog) */}
+                      <div className="pt-2 border-t border-slate-800">
                         <div className="px-3 py-1 text-[10px] font-mono text-cyan-300 uppercase tracking-wider flex items-center justify-between">
                           <span>Interactive Ecosystem</span>
                           <span className="text-emerald-400">Live</span>
@@ -263,13 +255,12 @@ export const Navbar = ({ onOpenBooking }) => {
                         <div className="grid grid-cols-2 gap-1 mt-1">
                           {ecosystemSuites.map((suite, idx) => {
                             const SuiteIcon = suite.icon;
-                            const isExt = suite.path.endsWith('.html');
-                            if (isExt) {
+                            if (suite.isExternal) {
                               return (
                                 <a
                                   key={idx}
                                   href={suite.path}
-                                  className="flex items-center gap-1.5 p-1.5 rounded-lg hover:bg-white/5 text-[11px] text-gray-300 hover:text-white transition-colors"
+                                  className="flex items-center gap-1.5 p-1.5 rounded-lg bg-slate-900/40 hover:bg-slate-800 text-[11px] text-gray-300 hover:text-white transition-colors"
                                 >
                                   <SuiteIcon className={`w-3 h-3 ${suite.color}`} />
                                   <span className="truncate">{suite.name}</span>
@@ -281,7 +272,7 @@ export const Navbar = ({ onOpenBooking }) => {
                                 key={idx}
                                 to={suite.path}
                                 onClick={() => handleLinkClick(suite.path)}
-                                className="flex items-center gap-1.5 p-1.5 rounded-lg hover:bg-white/5 text-[11px] text-gray-300 hover:text-white transition-colors"
+                                className="flex items-center gap-1.5 p-1.5 rounded-lg bg-slate-900/40 hover:bg-slate-800 text-[11px] text-gray-300 hover:text-white transition-colors"
                               >
                                 <SuiteIcon className={`w-3 h-3 ${suite.color}`} />
                                 <span className="truncate">{suite.name}</span>
@@ -292,11 +283,11 @@ export const Navbar = ({ onOpenBooking }) => {
                       </div>
 
                       {/* View All Services Footer */}
-                      <div className="pt-2 border-t border-white/5">
+                      <div className="pt-2 border-t border-slate-800">
                         <Link
                           to="/services"
                           onClick={() => handleLinkClick('/services')}
-                          className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-300 hover:text-white text-xs font-semibold transition-colors"
+                          className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors shadow-md shadow-indigo-600/30"
                         >
                           <span>Explore Services Architecture</span>
                           <ArrowRight className="w-3 h-3" />
@@ -308,17 +299,7 @@ export const Navbar = ({ onOpenBooking }) => {
               </AnimatePresence>
             </div>
 
-            {/* Projects Link */}
-            <Link
-              to="/services#projects"
-              onClick={() => handleLinkClick('/services#projects')}
-              className="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-indigo-400 hover:bg-white/5 transition-all flex items-center gap-1.5"
-              title="Enterprise Client Deployments & Case Studies"
-            >
-              <span>Projects</span>
-            </Link>
-
-            {/* 📖 Blog (Pink Accent as shown in user screenshot) */}
+            {/* 📖 Blog */}
             <a
               href="/blog.html"
               className="px-3 py-1.5 rounded-xl text-xs font-semibold text-pink-400 hover:text-pink-300 hover:bg-pink-500/10 transition-all flex items-center gap-1.5"
@@ -328,7 +309,7 @@ export const Navbar = ({ onOpenBooking }) => {
               <span>Blog</span>
             </a>
 
-            {/* 🧊 App Playground (Cyan Accent as shown in user screenshot) */}
+            {/* 🧊 App Playground */}
             <a
               href="/playground.html"
               className="px-3 py-1.5 rounded-xl text-xs font-semibold text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10 transition-all flex items-center gap-1.5"
@@ -338,7 +319,7 @@ export const Navbar = ({ onOpenBooking }) => {
               <span>App Playground</span>
             </a>
 
-            {/* ⊞ Tools (Indigo Accent as shown in user screenshot) */}
+            {/* ⊞ Tools */}
             <a
               href="/tools.html"
               className="px-3 py-1.5 rounded-xl text-xs font-semibold text-indigo-400 hover:text-indigo-300 hover:bg-indigo-500/10 transition-all flex items-center gap-1.5"
@@ -359,38 +340,40 @@ export const Navbar = ({ onOpenBooking }) => {
               }`}
               title="5 Productized Agent Gigs mirrored on Fiverr & Upwork"
             >
-              Gigs
+              <span>Gigs</span>
             </Link>
 
-            {/* Productized Audit ($750) */}
+            {/* High-Converting Paid Funnel: $750 Audit */}
             <Link
               to="/audit"
               onClick={() => handleLinkClick('/audit')}
-              className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+              className={`px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all flex items-center gap-1 ${
                 location.pathname === '/audit'
-                  ? 'text-emerald-300 bg-emerald-600/20 border border-emerald-500/40 font-bold'
-                  : 'text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10'
+                  ? 'text-amber-300 bg-amber-500/20 border border-amber-500/50 font-bold'
+                  : 'text-amber-400/90 hover:text-amber-300 hover:bg-amber-500/10 border border-amber-500/30'
               }`}
-              title="$750 AI Opportunity Audit (100% Credited Toward Implementation)"
+              title="$750 AI Opportunity Audit (100% Credited to Deployments)"
             >
-              Audit ($750)
+              <Sparkles className="w-3 h-3 text-amber-400 animate-pulse" />
+              <span>Audit</span>
             </Link>
 
             {/* Money Page: ROI Calculator */}
             <Link
-              to="/roi-calculator"
-              onClick={() => handleLinkClick('/roi-calculator')}
-              className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                location.pathname === '/roi-calculator'
-                  ? 'text-amber-300 bg-amber-600/20 border border-amber-500/40 font-bold'
-                  : 'text-amber-400 hover:text-amber-300 hover:bg-amber-500/10'
+              to="/roi"
+              onClick={() => handleLinkClick('/roi')}
+              className={`px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all flex items-center gap-1 ${
+                location.pathname === '/roi' || location.pathname === '/roi-calculator'
+                  ? 'text-white bg-indigo-600/20 border border-indigo-500/40 font-semibold'
+                  : 'text-slate-300 hover:text-white hover:bg-white/5'
               }`}
               title="Interactive Enterprise AI ROI Calculator"
             >
-              ROI Calc
+              <Calculator className="w-3 h-3 text-emerald-400" />
+              <span>ROI</span>
             </Link>
 
-            {/* About Link */}
+            {/* About */}
             <Link
               to="/about"
               onClick={() => handleLinkClick('/about')}
@@ -403,7 +386,7 @@ export const Navbar = ({ onOpenBooking }) => {
               About
             </Link>
 
-            {/* Pricing Link */}
+            {/* Pricing */}
             <Link
               to="/pricing"
               onClick={() => handleLinkClick('/pricing')}
@@ -416,7 +399,7 @@ export const Navbar = ({ onOpenBooking }) => {
               Pricing
             </Link>
 
-            {/* Contact Link */}
+            {/* Contact */}
             <Link
               to="/contact"
               onClick={() => handleLinkClick('/contact')}
@@ -428,115 +411,107 @@ export const Navbar = ({ onOpenBooking }) => {
             >
               Contact
             </Link>
-
-            {/* ── Theme Switcher Dots [ ● ● ● ] (As in screenshot) ── */}
-            <div className="flex items-center gap-1.5 bg-slate-900/90 border border-slate-800 p-1 rounded-full ml-1">
-              <button
-                onClick={() => handleThemeChange('default')}
-                className={`w-3.5 h-3.5 rounded-full bg-indigo-500 hover:scale-125 transition-transform ${
-                  currentTheme === 'default' ? 'ring-2 ring-indigo-400 ring-offset-1 ring-offset-[#070a13]' : 'opacity-80 hover:opacity-100'
-                }`}
-                title="Indigo & Pink Accent Theme"
-                aria-label="Default Indigo Theme"
-              />
-              <button
-                onClick={() => handleThemeChange('cyan')}
-                className={`w-3.5 h-3.5 rounded-full bg-cyan-400 hover:scale-125 transition-transform ${
-                  currentTheme === 'cyan' ? 'ring-2 ring-cyan-300 ring-offset-1 ring-offset-[#070a13]' : 'opacity-80 hover:opacity-100'
-                }`}
-                title="Cyber Cyan & Emerald Theme"
-                aria-label="Cyan Accent Theme"
-              />
-              <button
-                onClick={() => handleThemeChange('purple')}
-                className={`w-3.5 h-3.5 rounded-full bg-purple-500 hover:scale-125 transition-transform ${
-                  currentTheme === 'purple' ? 'ring-2 ring-purple-400 ring-offset-1 ring-offset-[#070a13]' : 'opacity-80 hover:opacity-100'
-                }`}
-                title="Deep Purple & Amber Theme"
-                aria-label="Purple Accent Theme"
-              />
-            </div>
           </nav>
 
-          {/* ── 3. Right Actions: Telemetry, Socials & Deploy Button ── */}
+          {/* ── 3. Right Action Bar ── */}
           <div className="flex items-center gap-2 sm:gap-3">
             
-            {/* Live Telemetry Beacon */}
-            <div className="hidden 2xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 text-[11px] font-mono">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span>Sub-50ms Active</span>
-            </div>
-
-            {/* Social Icons */}
-            <div className="hidden sm:flex items-center gap-1.5">
-              {socialProfiles.map((item) => {
-                const Icon = item.icon;
+            {/* Social Links (GitHub, Upwork, Discord) */}
+            <div className="hidden sm:flex items-center gap-1.5 border-r border-slate-800 pr-2.5">
+              {socialProfiles.map((item, idx) => {
+                const IconComponent = item.icon;
                 return (
                   <a
-                    key={item.name}
+                    key={idx}
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     title={item.title}
-                    aria-label={item.title}
-                    className={`w-8 h-8 rounded-xl bg-slate-900/80 border border-slate-700/80 text-gray-300 ${item.hoverColor} flex items-center justify-center transition-all focus:outline-none`}
+                    className={`p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 transition-all ${item.hoverColor}`}
                   >
-                    <Icon className="w-3.5 h-3.5" />
+                    <IconComponent className="w-3.5 h-3.5" />
                   </a>
                 );
               })}
             </div>
 
-            {/* Sticky Action CTA */}
-            <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
+            {/* Interactive Theme Selector */}
+            <div className="hidden xl:flex items-center gap-1 bg-slate-900/80 p-1 rounded-xl border border-slate-800">
+              <button
+                onClick={() => handleThemeChange('default')}
+                className={`w-3.5 h-3.5 rounded-full bg-indigo-500 ${currentTheme === 'default' ? 'ring-2 ring-indigo-400' : 'opacity-60 hover:opacity-100'} transition-all`}
+                title="Default Indigo Theme"
+              />
+              <button
+                onClick={() => handleThemeChange('emerald')}
+                className={`w-3.5 h-3.5 rounded-full bg-emerald-500 ${currentTheme === 'emerald' ? 'ring-2 ring-emerald-400' : 'opacity-60 hover:opacity-100'} transition-all`}
+                title="Emerald Matrix Theme"
+              />
+              <button
+                onClick={() => handleThemeChange('amber')}
+                className={`w-3.5 h-3.5 rounded-full bg-amber-500 ${currentTheme === 'amber' ? 'ring-2 ring-amber-400' : 'opacity-60 hover:opacity-100'} transition-all`}
+                title="Amber Sovereign Theme"
+              />
+              <button
+                onClick={() => handleThemeChange('purple')}
+                className={`w-3.5 h-3.5 rounded-full bg-purple-500 ${currentTheme === 'purple' ? 'ring-2 ring-purple-400' : 'opacity-60 hover:opacity-100'} transition-all`}
+                title="Deep Purple & Cyber Theme"
+              />
+            </div>
+
+            {/* Primary Booking / Deploy CTA Button */}
+            <button
               onClick={handleBookingClick}
-              className="py-2 px-3.5 sm:px-4 rounded-xl bg-gradient-to-r from-amber-500 via-indigo-600 to-purple-600 text-white font-space font-semibold text-xs shadow-lg shadow-indigo-600/30 hover:opacity-95 transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
+              className="relative group overflow-hidden rounded-xl p-px font-semibold text-xs transition-all duration-300 shadow-md shadow-indigo-600/20 active:scale-95 cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
-              <span>Deploy Swarm</span>
-            </motion.button>
+              <span className="absolute inset-0 bg-gradient-to-r from-amber-500 via-indigo-600 to-purple-600 group-hover:opacity-90 transition-opacity" />
+              <div className="relative px-3 sm:px-4 py-2 rounded-[11px] bg-[#070a13] group-hover:bg-opacity-0 transition-all flex items-center gap-1.5 sm:gap-2">
+                <span className="text-white font-space tracking-tight">Deploy Mesh</span>
+                <ArrowRight className="w-3.5 h-3.5 text-amber-400 group-hover:translate-x-0.5 transition-transform" />
+              </div>
+            </button>
 
             {/* Mobile Hamburger Toggle Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl text-gray-300 hover:text-white bg-slate-900/80 border border-white/10 transition-colors focus:outline-none"
-              aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
-              aria-expanded={mobileMenuOpen}
+              className="lg:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white focus:outline-none cursor-pointer"
+              aria-label="Toggle Mobile Navigation Menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-5 h-5 text-amber-400" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
+
         </div>
       </div>
 
-      {/* ── 4. Mobile Slide-Down Drawer with All Page Connections ── */}
+      {/* ── Mobile Navigation Drawer ── */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="lg:hidden border-t border-slate-800/90 bg-[#070a13]/98 backdrop-blur-2xl shadow-2xl px-4 py-5 space-y-4 max-h-[85vh] overflow-y-auto"
+            transition={{ duration: 0.2 }}
+            className="lg:hidden bg-[#070a13] border-b border-slate-800 px-4 pt-3 pb-6 space-y-4 shadow-2xl"
           >
-            {/* Theme Selector for Mobile */}
-            <div className="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-              <span className="text-xs font-mono text-gray-300">Accent Theme:</span>
+            {/* Quick Actions / Theme Selector on Mobile */}
+            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+              <span className="text-xs font-mono text-slate-400">Palette Theme</span>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => handleThemeChange('default')}
                   className={`w-5 h-5 rounded-full bg-indigo-500 ${currentTheme === 'default' ? 'ring-2 ring-indigo-400' : ''}`}
-                  title="Indigo & Pink"
+                  title="Default Indigo"
                 />
                 <button
-                  onClick={() => handleThemeChange('cyan')}
-                  className={`w-5 h-5 rounded-full bg-cyan-400 ${currentTheme === 'cyan' ? 'ring-2 ring-cyan-300' : ''}`}
-                  title="Cyber Cyan & Emerald"
+                  onClick={() => handleThemeChange('emerald')}
+                  className={`w-5 h-5 rounded-full bg-emerald-500 ${currentTheme === 'emerald' ? 'ring-2 ring-emerald-400' : ''}`}
+                  title="Emerald Matrix"
+                />
+                <button
+                  onClick={() => handleThemeChange('amber')}
+                  className={`w-5 h-5 rounded-full bg-amber-500 ${currentTheme === 'amber' ? 'ring-2 ring-amber-400' : ''}`}
+                  title="Amber Sovereign"
                 />
                 <button
                   onClick={() => handleThemeChange('purple')}
@@ -546,7 +521,7 @@ export const Navbar = ({ onOpenBooking }) => {
               </div>
             </div>
 
-            {/* Requested Nav Links on Mobile */}
+            {/* Nav Links on Mobile */}
             <div className="text-[10px] font-mono text-slate-400 uppercase tracking-widest px-2">
               Primary Navigation
             </div>
@@ -555,19 +530,14 @@ export const Navbar = ({ onOpenBooking }) => {
               <Link
                 to="/services"
                 onClick={() => handleLinkClick('/services')}
-                className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-xs font-medium text-white hover:border-indigo-500"
+                className={`flex items-center gap-2.5 p-3 rounded-xl border text-xs font-semibold ${
+                  location.pathname === '/services'
+                    ? 'bg-indigo-600 border-indigo-400 text-white shadow-md'
+                    : 'bg-slate-900 border-slate-800 text-slate-200 hover:border-indigo-500'
+                }`}
               >
-                <Layers className="w-4 h-4 text-indigo-400" />
+                <Layers className="w-4 h-4 text-amber-400" />
                 <span>Services</span>
-              </Link>
-
-              <Link
-                to="/services#projects"
-                onClick={() => handleLinkClick('/services#projects')}
-                className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-xs font-medium text-white hover:border-indigo-500"
-              >
-                <FolderGit2 className="w-4 h-4 text-amber-400" />
-                <span>Projects</span>
               </Link>
 
               <a
@@ -597,7 +567,7 @@ export const Navbar = ({ onOpenBooking }) => {
               <Link
                 to="/contact"
                 onClick={() => handleLinkClick('/contact')}
-                className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-xs font-medium text-white hover:border-indigo-500"
+                className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs font-medium text-white hover:border-indigo-500"
               >
                 <Mail className="w-4 h-4 text-emerald-400" />
                 <span>Contact</span>
@@ -606,7 +576,7 @@ export const Navbar = ({ onOpenBooking }) => {
               <Link
                 to="/about"
                 onClick={() => handleLinkClick('/about')}
-                className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-xs font-medium text-white hover:border-indigo-500"
+                className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs font-medium text-white hover:border-indigo-500"
               >
                 <Users className="w-4 h-4 text-gray-400" />
                 <span>About</span>
@@ -615,7 +585,7 @@ export const Navbar = ({ onOpenBooking }) => {
               <Link
                 to="/pricing"
                 onClick={() => handleLinkClick('/pricing')}
-                className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-xs font-medium text-white hover:border-indigo-500"
+                className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs font-medium text-white hover:border-indigo-500"
               >
                 <Calculator className="w-4 h-4 text-gray-400" />
                 <span>Pricing</span>
