@@ -439,55 +439,57 @@ const Services = () => {
               >
                 <BorderBeam size={350} duration={10} colorFrom="#6366f1" colorTo="#eab308" />
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                   
                   {/* Left Column: Details & Checklist */}
-                  <div className="lg:col-span-7 space-y-6">
-                    <div>
-                      <span className={`text-[11px] font-mono px-3 py-1 rounded-full border ${service.badgeColor} uppercase tracking-wider inline-block mb-3`}>
-                        {service.badge}
-                      </span>
-                      <h2 className="text-2xl sm:text-3xl font-bold font-space text-white tracking-tight">
-                        {service.title}
-                      </h2>
-                      <p className="text-xs sm:text-sm font-mono text-amber-300/90 mt-1">
-                        {service.subtitle}
+                  <div className="lg:col-span-7 space-y-6 flex flex-col justify-between">
+                    <div className="space-y-6">
+                      <div>
+                        <span className={`text-[11px] font-mono px-3 py-1 rounded-full border ${service.badgeColor} uppercase tracking-wider inline-block mb-3`}>
+                          {service.badge}
+                        </span>
+                        <h2 className="text-2xl sm:text-3xl font-bold font-space text-white tracking-tight">
+                          {service.title}
+                        </h2>
+                        <p className="text-xs sm:text-sm font-mono text-amber-300/90 mt-1">
+                          {service.subtitle}
+                        </p>
+                      </div>
+
+                      <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-sans">
+                        {service.description}
                       </p>
-                    </div>
 
-                    <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-sans">
-                      {service.description}
-                    </p>
+                      {/* Features Checklist */}
+                      <div className="space-y-2.5 pt-2">
+                        <span className="text-xs font-mono text-slate-400 uppercase tracking-widest block mb-1">
+                          Operational Features:
+                        </span>
+                        {service.features.map((feat, fIdx) => (
+                          <div key={fIdx} className="flex items-start gap-3 text-xs sm:text-sm text-slate-200">
+                            <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                            <span>{feat}</span>
+                          </div>
+                        ))}
+                      </div>
 
-                    {/* Features Checklist */}
-                    <div className="space-y-2.5 pt-2">
-                      <span className="text-xs font-mono text-slate-400 uppercase tracking-widest block mb-1">
-                        Operational Features:
-                      </span>
-                      {service.features.map((feat, fIdx) => (
-                        <div key={fIdx} className="flex items-start gap-3 text-xs sm:text-sm text-slate-200">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-                          <span>{feat}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Technical Specs Tags */}
-                    <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800">
-                      {service.specs.map((spec, sIdx) => (
-                        <div key={sIdx} className="p-3 rounded-xl bg-slate-900/60 border border-white/5">
-                          <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">
-                            {spec.label}
-                          </span>
-                          <span className="text-xs font-semibold text-white font-space mt-0.5 block truncate">
-                            {spec.value}
-                          </span>
-                        </div>
-                      ))}
+                      {/* Technical Specs Tags */}
+                      <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800">
+                        {service.specs.map((spec, sIdx) => (
+                          <div key={sIdx} className="p-3 rounded-xl bg-slate-900/60 border border-white/5">
+                            <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">
+                              {spec.label}
+                            </span>
+                            <span className="text-xs font-semibold text-white font-space mt-0.5 block truncate">
+                              {spec.value}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
 
                     {/* Action Controls */}
-                    <div className="flex flex-wrap items-center gap-4 pt-2">
+                    <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/5">
                       <button
                         onClick={() => handleDeployAgent(service.id)}
                         className="py-3 px-6 rounded-xl bg-gradient-to-r from-amber-500 to-indigo-600 text-white font-space font-semibold text-xs sm:text-sm shadow-lg shadow-indigo-600/30 hover:opacity-95 transition-all flex items-center gap-2 cursor-pointer"
@@ -507,68 +509,69 @@ const Services = () => {
                   </div>
 
                   {/* Right Column: Cinematic MP4 Video & Live Simulated Terminal Feed */}
-                  <div className="lg:col-span-5 flex flex-col h-full justify-between">
-                    <div className="rounded-2xl border border-slate-800 bg-slate-950/90 shadow-2xl p-5 font-mono relative overflow-hidden h-full min-h-[340px] flex flex-col justify-between">
-                      <div>
-                        {/* Terminal / Video Header */}
-                        <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
-                          <div className="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-white/10">
-                            <button
-                              type="button"
-                              onClick={() => setServiceViewModes(prev => ({ ...prev, [service.id]: 'video' }))}
-                              className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-                                (serviceViewModes[service.id] || 'video') === 'video'
-                                  ? 'bg-gradient-to-r from-amber-500 to-indigo-600 text-white shadow-md'
-                                  : 'text-slate-400 hover:text-white'
-                              }`}
-                            >
-                              <Film className="w-3 h-3" />
-                              <span>Cinematic Feed</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setServiceViewModes(prev => ({ ...prev, [service.id]: 'terminal' }))}
-                              className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-                                serviceViewModes[service.id] === 'terminal'
-                                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md'
-                                  : 'text-slate-400 hover:text-white'
-                              }`}
-                            >
-                              <Terminal className="w-3 h-3" />
-                              <span>Live Telemetry</span>
-                            </button>
-                          </div>
-
-                          <span className="text-[10px] text-emerald-400 flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                            LIVE
-                          </span>
+                  <div className="lg:col-span-5 flex flex-col h-full self-stretch">
+                    <div className="rounded-2xl border border-slate-800 bg-slate-950/90 shadow-2xl p-5 font-mono relative overflow-hidden h-full min-h-[380px] sm:min-h-[460px] lg:min-h-0 flex flex-col">
+                      
+                      {/* Terminal / Video Header */}
+                      <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4 flex-shrink-0">
+                        <div className="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-white/10">
+                          <button
+                            type="button"
+                            onClick={() => setServiceViewModes(prev => ({ ...prev, [service.id]: 'video' }))}
+                            className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                              (serviceViewModes[service.id] || 'video') === 'video'
+                                ? 'bg-gradient-to-r from-amber-500 to-indigo-600 text-white shadow-md'
+                                : 'text-slate-400 hover:text-white'
+                            }`}
+                          >
+                            <Film className="w-3 h-3" />
+                            <span>Cinematic Feed</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setServiceViewModes(prev => ({ ...prev, [service.id]: 'terminal' }))}
+                            className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                              serviceViewModes[service.id] === 'terminal'
+                                ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md'
+                                : 'text-slate-400 hover:text-white'
+                            }`}
+                          >
+                            <Terminal className="w-3 h-3" />
+                            <span>Live Telemetry</span>
+                          </button>
                         </div>
 
-                        {/* Content Switcher: Cinematic Video vs Live Telemetry */}
-                        {(serviceViewModes[service.id] || 'video') === 'video' ? (
-                          <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-white/10 bg-black group/vid shadow-inner">
-                            <BorderBeam size={240} duration={10} colorFrom="#f59e0b" colorTo="#6366f1" />
-                            <video
-                              src={service.videoSrc}
-                              autoPlay
-                              loop
-                              muted
-                              playsInline
-                              className="w-full h-full object-cover transition-transform duration-500 group-hover/vid:scale-102"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent pointer-events-none" />
-                            <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[10px] font-mono text-slate-300 pointer-events-none">
-                              <span className="px-2 py-0.5 rounded bg-black/60 backdrop-blur-md border border-white/10 text-cyan-300">
-                                42ms Latency • Air-Gapped
-                              </span>
-                              <span className="px-2 py-0.5 rounded bg-black/60 backdrop-blur-md border border-white/10 text-amber-300">
-                                1080p Cinematic Feed
-                              </span>
-                            </div>
+                        <span className="text-[10px] text-emerald-400 flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          LIVE
+                        </span>
+                      </div>
+
+                      {/* Content Switcher: Cinematic Video vs Live Telemetry */}
+                      {(serviceViewModes[service.id] || 'video') === 'video' ? (
+                        <div className="relative flex-1 w-full h-full min-h-[320px] sm:min-h-[400px] lg:min-h-0 rounded-xl overflow-hidden border border-white/10 bg-black group/vid shadow-inner flex flex-col">
+                          <BorderBeam size={240} duration={10} colorFrom="#f59e0b" colorTo="#6366f1" />
+                          <video
+                            src={service.videoSrc}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover/vid:scale-102"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent pointer-events-none" />
+                          <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[10px] font-mono text-slate-300 pointer-events-none">
+                            <span className="px-2 py-0.5 rounded bg-black/75 backdrop-blur-md border border-white/10 text-cyan-300 shadow">
+                              42ms Latency • Air-Gapped
+                            </span>
+                            <span className="px-2 py-0.5 rounded bg-black/75 backdrop-blur-md border border-white/10 text-amber-300 shadow">
+                              1080p Cinematic Feed
+                            </span>
                           </div>
-                        ) : (
-                          /* Telemetry Stream */
+                        </div>
+                      ) : (
+                        /* Telemetry Stream & Terminal Footer */
+                        <div className="flex-1 flex flex-col justify-between">
                           <div className="space-y-3 text-xs">
                             <div className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider mb-2">
                               {service.simulationTitle}
@@ -588,16 +591,16 @@ const Services = () => {
                               </div>
                             ))}
                           </div>
-                        )}
-                      </div>
 
-                      {/* Terminal Footer */}
-                      <div className="pt-4 border-t border-white/5 flex items-center justify-between text-[10px] text-slate-400 mt-4">
-                        <span className="flex items-center gap-1.5 text-indigo-300">
-                          <Terminal className="w-3.5 h-3.5" /> Hermes Daemon v2.5.0
-                        </span>
-                        <span>Zero Cloud Egress Guaranteed</span>
-                      </div>
+                          {/* Terminal Footer */}
+                          <div className="pt-4 border-t border-white/5 flex items-center justify-between text-[10px] text-slate-400 mt-4">
+                            <span className="flex items-center gap-1.5 text-indigo-300">
+                              <Terminal className="w-3.5 h-3.5" /> Hermes Daemon v2.5.0
+                            </span>
+                            <span>Zero Cloud Egress Guaranteed</span>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </div>
 
