@@ -427,7 +427,6 @@ const Services = () => {
         <div className="space-y-12">
           {filteredServices.map((service, index) => {
             const Icon = service.icon;
-            const isSimOpen = activeSimulations[service.id];
 
             return (
               <motion.div
