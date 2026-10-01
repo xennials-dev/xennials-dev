@@ -61,12 +61,13 @@ const Footer = () => {
           
           {/* Col 1: Brand & Status */}
           <div className="lg:col-span-2">
-            <a href="#" className="inline-flex items-center gap-2.5 text-white font-space font-bold text-xl tracking-tight mb-4">
-              <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-600/30">
-                <Sparkles className="w-4 h-4" />
-              </div>
-              <span className="gradient-text">XENNIALS</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+            <a href="#" className="inline-flex items-center gap-3 mb-4 group" aria-label="Xennials Home">
+              <img 
+                src="/assets/images/xennials_logo.png" 
+                alt="Xennials" 
+                className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_12px_rgba(245,158,11,0.3)]" 
+              />
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">
                 v2.5 SOVEREIGN MESH
               </span>
             </a>

@@ -152,32 +152,18 @@ export const Navbar = ({ onOpenBooking }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20 gap-2 md:gap-4">
           
-          {/* ── 1. Brand Title & Logo ── */}
+          {/* ── 1. Brand Title & Main Gold Logo ── */}
           <Link 
             to="/" 
             onClick={() => handleLinkClick('/')}
-            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-xl flex-shrink-0"
+            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-xl flex-shrink-0 py-1"
             aria-label="Xennials Home"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-amber-500 p-0.5 shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform flex-shrink-0">
-              <div className="w-full h-full bg-[#070a13] rounded-[10px] flex items-center justify-center">
-                <span className="font-space font-bold text-amber-400 text-base">X</span>
-              </div>
-            </div>
-
-            <div className="flex flex-col">
-              <div className="flex items-center gap-1.5">
-                <span className="font-space font-bold text-white text-base md:text-lg tracking-tight group-hover:text-amber-400 transition-colors">
-                  Xennials
-                </span>
-                <span className="hidden xs:inline-flex px-1.5 py-0.2 rounded text-[8px] font-mono font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
-                  AI
-                </span>
-              </div>
-              <span className="text-[9px] font-mono text-slate-400 uppercase tracking-widest leading-none">
-                Autonomous Fleet
-              </span>
-            </div>
+            <img 
+              src="/assets/images/xennials_logo.png" 
+              alt="Xennials" 
+              className="h-10 sm:h-12 md:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_14px_rgba(245,158,11,0.35)]" 
+            />
           </Link>
 
           {/* ── 2. Desktop Navigation ── */}
