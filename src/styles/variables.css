@@ -6,16 +6,18 @@
   --bg-card: rgba(15, 23, 42, 0.7);
   --bg-card-hover: rgba(30, 41, 59, 0.85);
 
-  /* Signature Agentic Gradients & Accents */
-  --accent-primary: #6366f1;       /* Indigo 500 */
-  --accent-secondary: #eab308;     /* Amber Gold 500 */
+  /* Signature Agentic Gradients & Accents (Default: Amber Gold Sovereign flagship) */
+  --accent-primary: #eab308;       /* Amber Gold 500 */
+  --accent-secondary: #6366f1;     /* Indigo 500 */
   --accent-purple: #a855f7;        /* Purple 500 */
   --accent-pink: #ec4899;          /* Pink 500 */
   --accent-cyan: #06b6d4;          /* Cyan 500 */
   --accent-emerald: #10b981;       /* Emerald 500 */
 
-  --accent-glow: rgba(99, 102, 241, 0.25);
-  --accent-glow-strong: rgba(234, 179, 8, 0.35);
+  --accent-glow: rgba(234, 179, 8, 0.25);
+  --accent-glow-strong: rgba(234, 179, 8, 0.45);
+  --theme-gradient: linear-gradient(135deg, #fef08a 0%, #eab308 50%, #ca8a04 100%);
+  --theme-border-highlight: rgba(234, 179, 8, 0.4);
 
   /* High-Contrast Typography Tokens */
   --text-heading: #ffffff;
@@ -31,7 +33,7 @@
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.6);
   --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.75);
-  --shadow-glow: 0 0 30px rgba(99, 102, 241, 0.25);
+  --shadow-glow: 0 0 30px rgba(234, 179, 8, 0.25);
 
   /* Typography */
   --font-space: 'Space Grotesk', sans-serif;
@@ -59,18 +61,46 @@
   --navbar-height: 76px;
 }
 
-[data-theme="light"] {
-  /* Guard against broken light theme: preserve dark agentic aesthetic */
-  --bg-primary: #070a13;
-  --bg-secondary: #0c101d;
-  --bg-tertiary: #111728;
-  --bg-card: rgba(15, 23, 42, 0.7);
-  --bg-card-hover: rgba(30, 41, 59, 0.85);
+/* ── VERSION 1: Sovereign Indigo ── */
+[data-theme="default"], [data-theme="indigo"] {
   --accent-primary: #6366f1;
-  --accent-secondary: #eab308;
-  --text-heading: #ffffff;
-  --text-white: #f8fafc;
-  --text-primary: #cbd5e1;
-  --text-secondary: #94a3b8;
-  --border-color: rgba(255, 255, 255, 0.08);
+  --accent-secondary: #38bdf8;
+  --accent-glow: rgba(99, 102, 241, 0.3);
+  --accent-glow-strong: rgba(99, 102, 241, 0.5);
+  --theme-gradient: linear-gradient(135deg, #a5b4fc 0%, #6366f1 50%, #3b82f6 100%);
+  --theme-border-highlight: rgba(99, 102, 241, 0.4);
+  --shadow-glow: 0 0 30px rgba(99, 102, 241, 0.3);
+}
+
+/* ── VERSION 2: Matrix Emerald ── */
+[data-theme="emerald"], [data-theme="green"] {
+  --accent-primary: #10b981;
+  --accent-secondary: #06b6d4;
+  --accent-glow: rgba(16, 185, 129, 0.3);
+  --accent-glow-strong: rgba(16, 185, 129, 0.5);
+  --theme-gradient: linear-gradient(135deg, #6ee7b7 0%, #10b981 50%, #059669 100%);
+  --theme-border-highlight: rgba(16, 185, 129, 0.4);
+  --shadow-glow: 0 0 30px rgba(16, 185, 129, 0.3);
+}
+
+/* ── VERSION 3: Prestige Gold Sovereign (Current) ── */
+[data-theme="amber"], [data-theme="gold"] {
+  --accent-primary: #eab308;
+  --accent-secondary: #f59e0b;
+  --accent-glow: rgba(234, 179, 8, 0.3);
+  --accent-glow-strong: rgba(234, 179, 8, 0.5);
+  --theme-gradient: linear-gradient(135deg, #fef08a 0%, #eab308 50%, #ca8a04 100%);
+  --theme-border-highlight: rgba(234, 179, 8, 0.4);
+  --shadow-glow: 0 0 30px rgba(234, 179, 8, 0.3);
+}
+
+/* ── VERSION 4: Cyber Violet Neon ── */
+[data-theme="purple"], [data-theme="violet"] {
+  --accent-primary: #a855f7;
+  --accent-secondary: #ec4899;
+  --accent-glow: rgba(168, 85, 247, 0.3);
+  --accent-glow-strong: rgba(168, 85, 247, 0.5);
+  --theme-gradient: linear-gradient(135deg, #f0abfc 0%, #a855f7 50%, #7e22ce 100%);
+  --theme-border-highlight: rgba(168, 85, 247, 0.4);
+  --shadow-glow: 0 0 30px rgba(168, 85, 247, 0.3);
 }

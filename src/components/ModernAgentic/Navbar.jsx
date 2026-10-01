@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTheme } from '../../context/ThemeContext';
 import { 
   Users,
   Layers,
@@ -44,7 +45,7 @@ export const Navbar = ({ onOpenBooking }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
-  const [currentTheme, setCurrentTheme] = useState('default');
+  const { currentTheme, switchVersion, versions } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -69,18 +70,6 @@ export const Navbar = ({ onOpenBooking }) => {
     setMobileMenuOpen(false);
     setServicesDropdownOpen(false);
   }, [location.pathname]);
-
-  // Handle Theme switching
-  const handleThemeChange = (themeName) => {
-    setCurrentTheme(themeName);
-    if (themeName === 'default') {
-      document.body.removeAttribute('data-theme');
-      document.documentElement.removeAttribute('data-theme');
-    } else {
-      document.body.setAttribute('data-theme', themeName);
-      document.documentElement.setAttribute('data-theme', themeName);
-    }
-  };
 
   // 5 Startup Core Capabilities with Direct Landing Page Routes
   const coreStartupServices = useMemo(() => [
@@ -147,7 +136,7 @@ export const Navbar = ({ onOpenBooking }) => {
         : 'border-slate-800/80 shadow-lg'
     }`}>
       {/* Top Ambient Glow Line */}
-      <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-indigo-500/60 via-amber-400/40 to-transparent" />
+      <div className="navbar-accent-line h-[2px] w-full bg-gradient-to-r from-transparent via-indigo-500/60 via-amber-400/40 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20 gap-2 md:gap-4">
@@ -421,28 +410,24 @@ export const Navbar = ({ onOpenBooking }) => {
               })}
             </div>
 
-            {/* Interactive Theme Selector */}
-            <div className="hidden xl:flex items-center gap-1 bg-slate-900/80 p-1 rounded-xl border border-slate-800">
-              <button
-                onClick={() => handleThemeChange('default')}
-                className={`w-3.5 h-3.5 rounded-full bg-indigo-500 ${currentTheme === 'default' ? 'ring-2 ring-indigo-400' : 'opacity-60 hover:opacity-100'} transition-all`}
-                title="Default Indigo Theme"
-              />
-              <button
-                onClick={() => handleThemeChange('emerald')}
-                className={`w-3.5 h-3.5 rounded-full bg-emerald-500 ${currentTheme === 'emerald' ? 'ring-2 ring-emerald-400' : 'opacity-60 hover:opacity-100'} transition-all`}
-                title="Emerald Matrix Theme"
-              />
-              <button
-                onClick={() => handleThemeChange('amber')}
-                className={`w-3.5 h-3.5 rounded-full bg-amber-500 ${currentTheme === 'amber' ? 'ring-2 ring-amber-400' : 'opacity-60 hover:opacity-100'} transition-all`}
-                title="Amber Sovereign Theme"
-              />
-              <button
-                onClick={() => handleThemeChange('purple')}
-                className={`w-3.5 h-3.5 rounded-full bg-purple-500 ${currentTheme === 'purple' ? 'ring-2 ring-purple-400' : 'opacity-60 hover:opacity-100'} transition-all`}
-                title="Deep Purple & Cyber Theme"
-              />
+            {/* Interactive 4-Circle Version Capsule (Rotatable / Switchable Links) */}
+            <div className="hidden md:flex items-center gap-2 bg-[#090d19]/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-slate-700/60 shadow-inner">
+              {versions.map((ver) => {
+                const isActive = currentTheme === ver.id;
+                return (
+                  <button
+                    key={ver.id}
+                    onClick={() => switchVersion(ver.id)}
+                    className={`w-3.5 h-3.5 rounded-full transition-all duration-300 transform hover:scale-125 cursor-pointer relative ${ver.dotClass} ${
+                      isActive 
+                        ? `ring-2 ring-offset-2 ring-offset-[#070a13] ${ver.ringClass} scale-110` 
+                        : 'opacity-70 hover:opacity-100'
+                    }`}
+                    title={`${ver.name} — ${ver.description}`}
+                    aria-label={ver.name}
+                  />
+                );
+              })}
             </div>
 
             {/* Primary Booking / Deploy CTA Button */}
@@ -480,30 +465,31 @@ export const Navbar = ({ onOpenBooking }) => {
             transition={{ duration: 0.2 }}
             className="lg:hidden bg-[#070a13] border-b border-slate-800 px-4 pt-3 pb-6 space-y-4 shadow-2xl"
           >
-            {/* Quick Actions / Theme Selector on Mobile */}
+            {/* Quick Actions / 4-Circle Version Capsule on Mobile */}
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-              <span className="text-xs font-mono text-slate-400">Palette Theme</span>
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => handleThemeChange('default')}
-                  className={`w-5 h-5 rounded-full bg-indigo-500 ${currentTheme === 'default' ? 'ring-2 ring-indigo-400' : ''}`}
-                  title="Default Indigo"
-                />
-                <button
-                  onClick={() => handleThemeChange('emerald')}
-                  className={`w-5 h-5 rounded-full bg-emerald-500 ${currentTheme === 'emerald' ? 'ring-2 ring-emerald-400' : ''}`}
-                  title="Emerald Matrix"
-                />
-                <button
-                  onClick={() => handleThemeChange('amber')}
-                  className={`w-5 h-5 rounded-full bg-amber-500 ${currentTheme === 'amber' ? 'ring-2 ring-amber-400' : ''}`}
-                  title="Amber Sovereign"
-                />
-                <button
-                  onClick={() => handleThemeChange('purple')}
-                  className={`w-5 h-5 rounded-full bg-purple-500 ${currentTheme === 'purple' ? 'ring-2 ring-purple-400' : ''}`}
-                  title="Deep Purple & Amber"
-                />
+              <div className="flex flex-col">
+                <span className="text-xs font-mono text-slate-300 font-semibold">Active Version</span>
+                <span className="text-[10px] font-mono text-amber-400">
+                  {versions.find(v => v.id === currentTheme)?.name.split(':')[1]?.trim() || 'Prestige Gold'}
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5 bg-[#090d19] px-3 py-1.5 rounded-full border border-slate-700/60 shadow-inner">
+                {versions.map((ver) => {
+                  const isActive = currentTheme === ver.id;
+                  return (
+                    <button
+                      key={ver.id}
+                      onClick={() => switchVersion(ver.id)}
+                      className={`w-4 h-4 rounded-full transition-all duration-300 cursor-pointer relative ${ver.dotClass} ${
+                        isActive 
+                          ? `ring-2 ring-offset-2 ring-offset-[#070a13] ${ver.ringClass} scale-110` 
+                          : 'opacity-60 hover:opacity-100'
+                      }`}
+                      title={ver.name}
+                      aria-label={ver.name}
+                    />
+                  );
+                })}
               </div>
             </div>
 

@@ -15,14 +15,32 @@
 }
 
 /* Theme Presets */
-body[data-theme="cyan"] {
-    --primary: #06b6d4;
-    --primary-hover: #0891b2;
+body[data-theme="default"],
+body[data-theme="indigo"] {
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
     --secondary: #3b82f6;
-    --accent: #10b981;
+    --accent: #38bdf8;
 }
 
-body[data-theme="purple"] {
+body[data-theme="emerald"],
+body[data-theme="green"] {
+    --primary: #10b981;
+    --primary-hover: #059669;
+    --secondary: #06b6d4;
+    --accent: #34d399;
+}
+
+body[data-theme="amber"],
+body[data-theme="gold"] {
+    --primary: #f59e0b;
+    --primary-hover: #d97706;
+    --secondary: #6366f1;
+    --accent: #fbbf24;
+}
+
+body[data-theme="purple"],
+body[data-theme="violet"] {
     --primary: #a855f7;
     --primary-hover: #9333ea;
     --secondary: #ec4899;

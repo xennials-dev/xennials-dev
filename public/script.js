@@ -368,8 +368,38 @@ function initProjectModal() {
     });
 }
 
-/* Theme Accent Switcher */
+/* Theme Accent Switcher with Auto-Rotation & URL Query Support */
 function initThemeSwitcher() {
+    const ROTATION_THEMES = ['amber', 'default', 'emerald', 'purple'];
+    
+    // Check URL param first
+    const params = new URLSearchParams(window.location.search);
+    const urlTheme = params.get('v') || params.get('theme') || params.get('version');
+    
+    let activeTheme = 'amber';
+    if (urlTheme) {
+        const k = urlTheme.toLowerCase();
+        if (k === '1' || k === 'indigo' || k === 'blue' || k === 'default') activeTheme = 'default';
+        else if (k === '2' || k === 'emerald' || k === 'green') activeTheme = 'emerald';
+        else if (k === '3' || k === 'amber' || k === 'gold') activeTheme = 'amber';
+        else if (k === '4' || k === 'purple' || k === 'violet') activeTheme = 'purple';
+    } else {
+        const manual = sessionStorage.getItem('xennials_manual_version');
+        if (manual) {
+            activeTheme = manual;
+        } else {
+            const lastIdxStr = localStorage.getItem('xennials_rotation_idx');
+            const lastIdx = lastIdxStr !== null ? parseInt(lastIdxStr, 10) : 0;
+            activeTheme = ROTATION_THEMES[lastIdx % ROTATION_THEMES.length] || 'amber';
+        }
+    }
+    
+    if (activeTheme === 'default') {
+        document.body.removeAttribute('data-theme');
+    } else {
+        document.body.setAttribute('data-theme', activeTheme);
+    }
+
     const btns = document.querySelectorAll('.theme-option');
     if (!btns.length) return;
 
@@ -381,7 +411,11 @@ function initThemeSwitcher() {
             } else {
                 document.body.setAttribute('data-theme', theme);
             }
-            showToast(`Accent Theme updated to ${theme.toUpperCase()}`, 'success');
+            sessionStorage.setItem('xennials_manual_version', theme);
+            const url = new URL(window.location.href);
+            url.searchParams.set('v', theme);
+            window.history.replaceState({}, '', url.toString());
+            showToast(`Theme switched to ${theme.toUpperCase()}`, 'success');
         });
     });
 }
