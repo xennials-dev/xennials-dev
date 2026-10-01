@@ -249,6 +249,7 @@ async def query_knowledge_base(user_prompt: str):
             loop
             muted
             playsInline
+            preload="metadata"
             className="w-full h-44 sm:h-64 object-cover opacity-90 group-hover:opacity-100 transition-opacity"
           >
             <source src="/videos/006_Prompt-Modern-3D-infographic-concept-showing-autom_a.mp4" type="video/mp4" />

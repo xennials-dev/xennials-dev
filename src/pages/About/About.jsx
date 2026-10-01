@@ -184,6 +184,8 @@ const About = () => {
                 <img 
                   src="/assets/images/xennials_leadership_trio.png" 
                   alt="Terrance Fisher and Autonomous AI Clone Agents" 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top group-hover:scale-102 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#070a13] via-transparent to-transparent opacity-60 pointer-events-none" />
@@ -304,6 +306,8 @@ const About = () => {
                     <img 
                       src={member.image} 
                       alt={member.name} 
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover rounded-xl"
                     />
                   </div>

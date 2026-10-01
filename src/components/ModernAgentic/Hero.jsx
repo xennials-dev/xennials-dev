@@ -86,6 +86,7 @@ export const Hero = ({ onOpenBooking }) => {
               loop
               muted
               playsInline
+              preload="metadata"
               className="w-full h-full object-cover opacity-50 sm:opacity-65 scale-105"
             >
               <source src="/videos/002_Prompt-Abstract-high-tech-visual-of-an-autonomous-_a.mp4" type="video/mp4" />

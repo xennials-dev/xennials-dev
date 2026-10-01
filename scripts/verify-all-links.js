@@ -1,26 +1,25 @@
 const fs = require('fs');
 const path = require('path');
 
-const validRoutes = [
-  '/',
-  '/about',
-  '/services',
-  '/pricing',
-  '/faq',
-  '/contact'
-];
+// Extract routes from App.jsx dynamically
+const appJsxContent = fs.readFileSync(path.join(__dirname, '../src/App.jsx'), 'utf-8');
+const routeRegex = /<Route\s+path=["']([^"']+)["']/g;
+const validRoutePatterns = [];
+let routeMatch;
+while ((routeMatch = routeRegex.exec(appJsxContent)) !== null) {
+  validRoutePatterns.push(routeMatch[1]);
+}
 
-const validStaticFiles = [
-  '/blog.html',
-  '/playground.html',
-  '/tools.html',
-  '/favicon.png',
-  '/assets/images/xennials_logo.png',
-  '/assets/images/xennials_leadership_trio.png',
-  '/assets/images/leader_engineering.png',
-  '/assets/images/leader_solutions.png',
-  '/assets/images/leader_strategy.png'
-];
+function matchRoute(routePath) {
+  return validRoutePatterns.some(pattern => {
+    if (pattern === routePath) return true;
+    if (pattern.includes(':')) {
+      const regex = new RegExp('^' + pattern.replace(/:[a-zA-Z0-9_-]+/g, '[a-zA-Z0-9_-]+') + '$');
+      return regex.test(routePath);
+    }
+    return false;
+  });
+}
 
 function getFiles(dir, files = []) {
   const list = fs.readdirSync(dir);
@@ -38,7 +37,7 @@ function getFiles(dir, files = []) {
 const allSrcFiles = getFiles(path.join(__dirname, '../src'));
 const hrefRegex = /(?:href|to)=["']([^"']+)["']/g;
 
-console.log('--- Checking all navigation links and hrefs in src/ ---');
+console.log('--- Checking all navigation links, routes, and hrefs in src/ ---');
 let issues = [];
 
 allSrcFiles.forEach(file => {
@@ -54,7 +53,7 @@ allSrcFiles.forEach(file => {
     const cleanLink = link.split('#')[0].split('?')[0];
     if (!cleanLink) continue; // Just anchor like #projects
     
-    const isValidRoute = validRoutes.includes(cleanLink);
+    const isValidRoute = matchRoute(cleanLink);
     const isStaticFile = fs.existsSync(path.join(__dirname, '../public', cleanLink));
 
     if (!isValidRoute && !isStaticFile) {
@@ -66,6 +65,6 @@ allSrcFiles.forEach(file => {
 if (issues.length === 0) {
   console.log('✅ All internal links, routes, and static assets verified successfully! 0 broken links found.');
 } else {
-  console.log('Found potential link issues:');
+  console.log(`Found ${issues.length} potential link issue(s):`);
   issues.forEach(iss => console.log(`  - In ${iss.file}: "${iss.link}"`));
 }

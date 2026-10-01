@@ -67,6 +67,7 @@ export const BentoFeatures = () => {
               loop
               muted
               playsInline
+              preload="metadata"
               className="w-full h-48 sm:h-60 object-cover opacity-90 transition-opacity group-hover/vid:opacity-100"
             >
               <source src="/videos/008_Prompt-Isometric-3D-dark-mode-network-diagram-inte_a.mp4" type="video/mp4" />
@@ -179,6 +180,7 @@ export const BentoFeatures = () => {
               loop
               muted
               playsInline
+              preload="metadata"
               className="w-full h-48 sm:h-60 object-cover opacity-90 transition-opacity group-hover/vid:opacity-100"
             >
               <source src="/videos/007_Solutions-Architecture-System-Integration_a.mp4" type="video/mp4" />

@@ -173,6 +173,7 @@ const PersonaSelector = () => {
                     muted
                     loop
                     playsInline
+                    preload="metadata"
                     className="hero-bg"
                   >
                     <source src="/videos/xennials-loop.mp4" type="video/mp4" />
