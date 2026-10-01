@@ -149,10 +149,34 @@ async def query_knowledge_base(user_prompt: str):
   };
 
   const steps = [
-    { num: '01', title: 'Define', desc: 'Describe agent objectives, tools, and guardrails in plain language.' },
-    { num: '02', title: 'Compose', desc: 'Wire triggers, conditions, and subagent handoffs in the visual editor.' },
-    { num: '03', title: 'Test', desc: 'Execute sandboxed simulations and inspect decision traces in real-time.' },
-    { num: '04', title: 'Deploy', desc: 'Push globally in one click with auto-scaling and continuous health telemetry.' },
+    { 
+      num: '01', 
+      title: 'Define', 
+      desc: 'Describe agent objectives, tools, and guardrails in plain language.',
+      video: '/assets/videos/workflow-step-01-define.mp4',
+      badge: 'Prompt Architecture'
+    },
+    { 
+      num: '02', 
+      title: 'Compose', 
+      desc: 'Wire triggers, conditions, and subagent handoffs in the visual editor.',
+      video: '/assets/videos/workflow-step-02-compose.mp4',
+      badge: 'Visual Subagent Graph'
+    },
+    { 
+      num: '03', 
+      title: 'Test', 
+      desc: 'Execute sandboxed simulations and inspect decision traces in real-time.',
+      video: '/assets/videos/workflow-step-03-test.mp4',
+      badge: 'Sandboxed Verification'
+    },
+    { 
+      num: '04', 
+      title: 'Deploy', 
+      desc: 'Push globally in one click with auto-scaling and continuous health telemetry.',
+      video: '/assets/videos/workflow-step-04-deploy.mp4',
+      badge: '1-Click Sovereign Fleet'
+    },
   ];
 
   return (
@@ -179,13 +203,36 @@ async def query_knowledge_base(user_prompt: str):
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1 }}
               whileHover={{ y: -4 }}
-              className="glass-panel p-6 rounded-2xl border border-slate-800 relative group"
+              className="glass-panel p-5 rounded-2xl border border-slate-800 relative group overflow-hidden flex flex-col justify-between"
             >
-              <div className="text-3xl font-bold font-space text-cyan-400/30 group-hover:text-cyan-400 transition-colors mb-2">
-                {step.num}
+              {/* Top MP4 Video Infographic Preview */}
+              <div className="relative w-full h-36 rounded-xl overflow-hidden mb-4 border border-cyan-500/20 bg-slate-950/80 shadow-md">
+                <video
+                  src={step.video}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-slate-950/85 border border-cyan-500/40 text-[9px] font-mono text-cyan-300 backdrop-blur-md">
+                  STEP {step.num}
+                </div>
               </div>
-              <h3 className="text-lg font-bold font-space text-white mb-2">{step.title}</h3>
-              <p className="text-gray-400 text-xs leading-relaxed">{step.desc}</p>
+
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <div className="text-2xl font-bold font-space text-cyan-400 group-hover:text-cyan-300 transition-colors">
+                    {step.num}
+                  </div>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950/60 text-cyan-300 border border-cyan-800/40">
+                    {step.badge}
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold font-space text-white mb-1.5">{step.title}</h3>
+                <p className="text-gray-400 text-xs leading-relaxed">{step.desc}</p>
+              </div>
             </motion.div>
           ))}
         </div>
