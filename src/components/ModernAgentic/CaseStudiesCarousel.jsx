@@ -1,19 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  Bot,
   ChevronLeft, 
   ChevronRight, 
-  Clock, 
   ShieldCheck, 
-  TrendingUp, 
   ArrowUpRight, 
-  CheckCircle2, 
-  Cpu, 
   Truck, 
   HeartPulse, 
   Landmark, 
-  ShoppingBag,
   Zap,
   Users
 } from 'lucide-react';
@@ -27,6 +21,7 @@ const caseStudies = [
     badgeColor: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
     title: 'Apex Financial Advisors',
     headline: 'High-Volume Financial Document Extraction & Tax Audit Ledgering',
+    videoSrc: '/videos/project-veritas-financial.mp4',
     metrics: [
       { label: 'Document Batch Parsing', before: '6 Hours', after: '49 ms/doc', change: '-99.5%' },
       { label: 'Manual Error Rate', before: '3.4%', after: '0.01%', change: '-99.7%' },
@@ -44,6 +39,7 @@ const caseStudies = [
     badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
     title: 'Xennials Inbound Autonomous Mesh',
     headline: 'Live Dogfooding: 42s Lead Response Time & 100% Hands-Free Intake On This Site',
+    videoSrc: '/videos/project-techstarz101-mesh.mp4',
     metrics: [
       { label: 'Inbound Response Latency', before: '14 Hours', after: '42 Seconds', change: '-99.9%' },
       { label: 'Manual ICP Qualification', before: '2.5 hrs/day', after: '0 hrs/day', change: '100% Automated' },
@@ -61,6 +57,7 @@ const caseStudies = [
     badgeColor: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
     title: 'National LTL Freight Carrier',
     headline: 'Automated Bill of Lading (BOL) Extraction & Dispatcher Routing',
+    videoSrc: '/videos/project-apex-logistics.mp4',
     metrics: [
       { label: 'Odoo 18 Entry Latency', before: '4.2 Hours', after: '38 ms', change: '-99.9%' },
       { label: 'BOL Extraction Accuracy', before: '84.2%', after: '99.8%', change: '+15.6%' },
@@ -78,6 +75,7 @@ const caseStudies = [
     badgeColor: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
     title: 'Regional Healthcare Network',
     headline: 'HIPAA Zero-Cloud Clinical Trial Record Indexing & Patient Intake',
+    videoSrc: '/videos/project-solstice-health.mp4',
     metrics: [
       { label: 'Intake Processing Time', before: '45 Mins', after: '42 ms', change: '-99.9%' },
       { label: 'Cloud Egress Leakage', before: 'High Risk', after: '0 Bytes', change: '100% On-Prem' },
@@ -98,7 +96,7 @@ const CaseStudiesCarousel = () => {
     if (!autoPlay) return;
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % caseStudies.length);
-    }, 8000);
+    }, 9000);
     return () => clearInterval(interval);
   }, [autoPlay]);
 
@@ -144,7 +142,7 @@ const CaseStudiesCarousel = () => {
                   setAutoPlay(false);
                   setCurrentIndex(idx);
                 }}
-                className={`h-2 rounded-full transition-all duration-300 ${
+                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                   currentIndex === idx ? 'w-8 bg-indigo-500' : 'w-2 bg-slate-800 hover:bg-slate-700'
                 }`}
                 aria-label={`Go to slide ${idx + 1}`}
@@ -154,14 +152,14 @@ const CaseStudiesCarousel = () => {
 
           <button
             onClick={prev}
-            className="w-10 h-10 rounded-xl bg-slate-900 border border-white/10 hover:border-white/20 text-slate-300 hover:text-white flex items-center justify-center transition-colors"
+            className="w-10 h-10 rounded-xl bg-slate-900 border border-white/10 hover:border-white/20 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Previous case study"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             onClick={next}
-            className="w-10 h-10 rounded-xl bg-slate-900 border border-white/10 hover:border-white/20 text-slate-300 hover:text-white flex items-center justify-center transition-colors"
+            className="w-10 h-10 rounded-xl bg-slate-900 border border-white/10 hover:border-white/20 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Next case study"
           >
             <ChevronRight className="w-5 h-5" />
@@ -234,28 +232,47 @@ const CaseStudiesCarousel = () => {
               </div>
             </div>
 
-            {/* Right Column: Executive Testimonial & Guarantee */}
-            <div className="lg:col-span-5 flex flex-col justify-between h-full bg-slate-950/60 rounded-2xl border border-white/10 p-6 sm:p-8 space-y-6">
-              <div className="space-y-4">
-                <div className="text-amber-400 text-3xl font-serif">“</div>
-                <p className="text-slate-300 text-sm sm:text-base italic leading-relaxed">
-                  {active.quote}
-                </p>
+            {/* Right Column: Case Study MP4 Video & Executive Testimonial */}
+            <div className="lg:col-span-5 flex flex-col justify-between h-full bg-slate-950/70 rounded-2xl border border-white/10 p-5 sm:p-6 space-y-5">
+              {/* Embedded Case Study MP4 Video */}
+              <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-white/10 bg-black shadow-xl group">
+                <video
+                  key={active.id}
+                  src={active.videoSrc}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  className="hero-bg w-full h-full object-cover"
+                />
+                
+                {/* Floating pill over video */}
+                <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/15 text-[10px] font-mono text-emerald-300 pointer-events-none">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>{active.title} Replay</span>
+                </div>
               </div>
 
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                <div>
-                  <div className="text-xs font-bold text-white font-space">{active.author}</div>
-                  <div className="text-[11px] font-mono text-slate-400">{active.title}</div>
-                </div>
-                <div className="w-9 h-9 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-                  <ShieldCheck className="w-5 h-5" />
+              {/* Executive Testimonial */}
+              <div className="space-y-3">
+                <p className="text-slate-300 text-xs sm:text-sm italic leading-relaxed">
+                  “{active.quote}”
+                </p>
+                <div className="flex items-center justify-between pt-3 border-t border-white/10">
+                  <div>
+                    <div className="text-xs font-bold text-white font-space">{active.author}</div>
+                    <div className="text-[10px] font-mono text-slate-400">{active.title}</div>
+                  </div>
+                  <div className="w-8 h-8 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                    <ShieldCheck className="w-4 h-4" />
+                  </div>
                 </div>
               </div>
 
               <a
                 href="#booking"
-                className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-mono text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-indigo-600/20"
+                className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-mono text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-indigo-600/20"
               >
                 <span>Deploy This Architecture</span>
                 <ArrowUpRight className="w-4 h-4" />

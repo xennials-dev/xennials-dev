@@ -7,12 +7,11 @@ import {
   Landmark, 
   CheckCircle2, 
   ArrowRight, 
-  Cpu, 
-  Database, 
-  FileText, 
+  Sparkles,
+  Film,
   Code2,
-  TrendingUp,
-  Sparkles
+  Copy,
+  Check
 } from 'lucide-react';
 import BorderBeam from './BorderBeam';
 
@@ -31,6 +30,7 @@ const industries = [
       'Instant Odoo 18 Stock Quant & Warehouse Picking sync',
       'Zero-Detention automated gate check-in & check-out'
     ],
+    videoSrc: '/videos/project-apex-logistics.mp4',
     codeSnippet: `// 1. Ingest BOL Scan from Terminal Scanner
 const bol = await Hermes.vision.extract({
   image: request.files['bol_receipt.pdf'],
@@ -65,6 +65,7 @@ await Odoo.stock.picking.create({
       'Zero-human latency Tier-1 technical customer resolution',
       'Automated SaaS churn prediction & renewal agent workflows'
     ],
+    videoSrc: '/videos/project-techstarz101-mesh.mp4',
     codeSnippet: `// Inbound Customer Event Listener
 Hermes.on('lead.inbound', async (lead) => {
   // Autonomous qualification & enrichment
@@ -94,6 +95,7 @@ Hermes.on('lead.inbound', async (lead) => {
       'Automated Doctor-Patient Encounter Summarization',
       'Clinical Trial Patient Inclusion & Phenotype Matching'
     ],
+    videoSrc: '/videos/project-solstice-health.mp4',
     codeSnippet: `// On-Premise Air-Gapped Clinical Note Processing
 const clinicalSummary = await LocalMedicalLLM.infer({
   transcript: encryptedEHRRecord,
@@ -122,6 +124,7 @@ const trialMatches = await ChromaDB.query({
       'Mathematical Verification & Anomaly Detection Enclave',
       'Cryptographically Verifiable Audit Trail Generation'
     ],
+    videoSrc: '/videos/project-veritas-financial.mp4',
     codeSnippet: `// Extract and Balance General Ledger Entries
 const parsedInvoice = await Hermes.ocr.parseInvoice(doc);
 
@@ -138,6 +141,14 @@ if (parsedInvoice.debits === parsedInvoice.credits) {
 
 const SolutionsToggle = () => {
   const [selectedIndustry, setSelectedIndustry] = useState(industries[0]);
+  const [viewMode, setViewMode] = useState('video'); // 'video' | 'code'
+  const [copiedCode, setCopiedCode] = useState(false);
+
+  const handleCopyCode = () => {
+    navigator.clipboard.writeText(selectedIndustry.codeSnippet);
+    setCopiedCode(true);
+    setTimeout(() => setCopiedCode(false), 2000);
+  };
 
   return (
     <section id="solutions" className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
@@ -238,39 +249,103 @@ const SolutionsToggle = () => {
               </div>
             </div>
 
-            {/* Right Column: Code Snippet Preview */}
+            {/* Right Column: MP4 Video Window (with Code Toggle) */}
             <div className="lg:col-span-6">
               <div className="rounded-2xl bg-[#060913] border border-indigo-500/30 overflow-hidden shadow-2xl font-mono text-xs">
-                {/* Code Window Header */}
+                {/* Code Window Header with Video / Code Switcher */}
                 <div className="flex items-center justify-between px-4 py-3 bg-slate-950 border-b border-white/10">
                   <div className="flex items-center gap-2">
                     <div className="w-2.5 h-2.5 rounded-full bg-rose-500" />
                     <div className="w-2.5 h-2.5 rounded-full bg-amber-500" />
                     <div className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                    <span className="text-slate-400 ml-2 text-[11px]">
+                    <span className="text-slate-400 ml-2 text-[11px] hidden sm:inline">
                       {selectedIndustry.id}-mesh.ts
                     </span>
                   </div>
-                  <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[10px]">
-                    {selectedIndustry.metricHighlight}
-                  </span>
+
+                  {/* View Mode Switcher */}
+                  <div className="flex items-center gap-2">
+                    <div className="flex items-center bg-slate-900 p-0.5 rounded-lg border border-white/10">
+                      <button
+                        type="button"
+                        onClick={() => setViewMode('video')}
+                        className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-mono transition-all cursor-pointer ${
+                          viewMode === 'video'
+                            ? 'bg-indigo-600 text-white font-bold shadow-sm'
+                            : 'text-slate-400 hover:text-white'
+                        }`}
+                      >
+                        <Film className="w-3 h-3" />
+                        <span>Live MP4</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setViewMode('code')}
+                        className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-mono transition-all cursor-pointer ${
+                          viewMode === 'code'
+                            ? 'bg-indigo-600 text-white font-bold shadow-sm'
+                            : 'text-slate-400 hover:text-white'
+                        }`}
+                      >
+                        <Code2 className="w-3 h-3" />
+                        <span>Code</span>
+                      </button>
+                    </div>
+
+                    <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[10px]">
+                      {selectedIndustry.metricHighlight}
+                    </span>
+                  </div>
                 </div>
 
-                {/* Code Content */}
-                <div className="p-4 sm:p-6 overflow-x-auto text-slate-300 leading-relaxed max-h-[340px]">
-                  <pre className="text-xs font-mono">
-                    <code>
-                      {selectedIndustry.codeSnippet.split('\n').map((line, idx) => (
-                        <div key={idx} className="table-row">
-                          <span className="table-cell select-none text-slate-600 pr-4 text-right">{idx + 1}</span>
-                          <span className={`table-cell ${line.trim().startsWith('//') ? 'text-slate-500 italic' : line.includes('Hermes') || line.includes('Odoo') ? 'text-indigo-300' : 'text-slate-200'}`}>
-                            {line}
-                          </span>
-                        </div>
-                      ))}
-                    </code>
-                  </pre>
-                </div>
+                {/* Window Body: Video vs Code */}
+                {viewMode === 'video' ? (
+                  <div className="relative aspect-video w-full bg-black overflow-hidden flex items-center justify-center group">
+                    <video
+                      key={selectedIndustry.id}
+                      src={selectedIndustry.videoSrc}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      className="hero-bg w-full h-full object-cover"
+                    />
+
+                    {/* Subtle bottom badge */}
+                    <div className="absolute bottom-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/10 text-[10px] text-slate-300 shadow-lg pointer-events-none">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span>{selectedIndustry.name} Swarm Active</span>
+                    </div>
+                  </div>
+                ) : (
+                  <div>
+                    <div className="p-4 sm:p-6 overflow-x-auto text-slate-300 leading-relaxed max-h-[340px]">
+                      <pre className="text-xs font-mono">
+                        <code>
+                          {selectedIndustry.codeSnippet.split('\n').map((line, idx) => (
+                            <div key={idx} className="table-row">
+                              <span className="table-cell select-none text-slate-600 pr-4 text-right">{idx + 1}</span>
+                              <span className={`table-cell ${line.trim().startsWith('//') ? 'text-slate-500 italic' : line.includes('Hermes') || line.includes('Odoo') ? 'text-indigo-300' : 'text-slate-200'}`}>
+                                {line}
+                              </span>
+                            </div>
+                          ))}
+                        </code>
+                      </pre>
+                    </div>
+                    <div className="px-4 py-2 bg-slate-950 border-t border-white/10 flex justify-end">
+                      <button
+                        type="button"
+                        onClick={handleCopyCode}
+                        className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-[11px] font-mono border border-white/10 transition-colors cursor-pointer"
+                      >
+                        {copiedCode ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                        <span>{copiedCode ? 'Copied' : 'Copy Snippet'}</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 

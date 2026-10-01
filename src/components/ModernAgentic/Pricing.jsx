@@ -5,13 +5,14 @@ import BorderBeam from './BorderBeam';
 
 const tiers = [
   {
-    name: 'Starter Agent',
+    name: 'Open-Source Rebel',
     id: 'starter',
-    badge: 'RAPID PROTOTYPE',
-    description: 'Perfect for fast-growing teams seeking to automate repetitive operational workflows.',
+    badge: 'ANTI-SAAS & LOCAL IRON',
+    description: 'Perfect for fast-growing teams seeking to automate repetitive operational workflows on local hardware.',
     monthlyPrice: 490,
     annualPrice: 390,
     popular: false,
+    videoSrc: '/videos/xennials-loop.mp4',
     features: [
       'Up to 3 Autonomous Agent Fleets',
       '25,000 monthly task executions',
@@ -20,17 +21,18 @@ const tiers = [
       'Email & Discord Community SLA (12h)',
       'Standard audit log retention (30 days)',
     ],
-    ctaText: 'Deploy Starter Fleet',
+    ctaText: 'Deploy Rebel Fleet',
     ctaLink: '#booking',
   },
   {
     name: 'Growth Mesh',
     id: 'growth',
     badge: 'MOST POPULAR',
-    description: 'For scaling enterprises deploying collaborative multi-agent mesh architectures.',
+    description: 'For scaling enterprises deploying collaborative multi-agent mesh architectures with failover routing.',
     monthlyPrice: 1850,
     annualPrice: 1480,
     popular: true,
+    videoSrc: '/videos/008_Prompt-Isometric-3D-dark-mode-network-diagram-inte_a.mp4',
     features: [
       'Unlimited Autonomous Agent Fleets',
       '250,000 monthly task executions',
@@ -45,35 +47,35 @@ const tiers = [
     ctaLink: '#booking',
   },
   {
-    name: 'Enterprise Sovereign',
-    id: 'enterprise-sovereign',
-    badge: 'AIR-GAPPED & VPC',
-    description: 'Custom fine-tuned architectures designed for strict compliance and air-gapped security.',
-    monthlyPrice: 4900,
-    annualPrice: 3920,
+    name: 'Enterprise Fleet',
+    id: 'enterprise',
+    badge: 'SOVEREIGN PRIVATE VPC',
+    description: 'Bespoke on-premise infrastructure, dedicated VPC peering, and custom compliance frameworks.',
+    monthlyPrice: 4500,
+    annualPrice: 3600,
     popular: false,
-    customPrice: 'Custom',
+    videoSrc: '/videos/007_Solutions-Architecture-System-Integration_a.mp4',
     features: [
-      'Dedicated VPC or Bare-Metal Kubernetes deployment',
-      'Unlimited monthly execution volume & concurrency',
-      'On-premises Ollama & sovereign SLM fine-tuning',
-      'Zero-data-retention cryptographic KMS integration',
-      'SOC 2 Type II & HIPAA compliance packages',
-      'Dedicated 24/7 Senior Solutions Architect',
-      '15-Minute Critical Incident SLA Guarantee',
-      'Custom bespoke connector development',
+      'Unlimited Fleets across Multi-Region VPCs',
+      'Custom monthly task execution volume',
+      'Dedicated On-Premise GPU & RTX Cluster Orchestration',
+      'Air-Gapped Zero Data Retention (ZDR) Enclaves',
+      'Custom Odoo 18 & Enterprise ERP Module Development',
+      '15-Minute Critical Incident Response SLA',
+      'SOC 2 Type II, HIPAA, and GDPR Audit Packaging',
+      'Dedicated Fractional AI Systems Architect',
     ],
-    ctaText: 'Consult Solutions Architect',
+    ctaText: 'Deploy Enterprise Mesh',
     ctaLink: '#booking',
   },
 ];
 
-const Pricing = () => {
+const Pricing = ({ onOpenBooking }) => {
   const [isAnnual, setIsAnnual] = useState(true);
 
   return (
-    <section id="pricing" className="relative py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      {/* Background ambient lighting */}
+    <section id="pricing" className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      {/* Background ambient light */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Header */}
@@ -114,7 +116,7 @@ const Pricing = () => {
         <div className="inline-flex items-center gap-3 p-1.5 rounded-xl bg-slate-900 border border-white/10">
           <button
             onClick={() => setIsAnnual(false)}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold font-mono transition-all ${
+            className={`px-4 py-2 rounded-lg text-xs font-semibold font-mono transition-all cursor-pointer ${
               !isAnnual ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -122,7 +124,7 @@ const Pricing = () => {
           </button>
           <button
             onClick={() => setIsAnnual(true)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold font-mono transition-all ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold font-mono transition-all cursor-pointer ${
               isAnnual ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -176,9 +178,27 @@ const Pricing = () => {
                 </div>
 
                 <h3 className="text-2xl font-bold font-space text-white mb-2">{tier.name}</h3>
-                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">
+                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-5">
                   {tier.description}
                 </p>
+
+                {/* Tier Video Showcase Loop */}
+                <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-white/10 bg-black/60 shadow-lg mb-6 group">
+                  <video
+                    src={tier.videoSrc}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    className="hero-bg w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/10 text-[9px] font-mono text-slate-300 pointer-events-none">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>{tier.name} Architecture</span>
+                  </div>
+                </div>
 
                 {/* Price Display */}
                 <div className="mb-8 pb-6 border-b border-white/10">
