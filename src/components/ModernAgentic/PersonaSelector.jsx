@@ -1,8 +1,7 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Flame, Compass, Shield, Rocket, ArrowRight, Terminal, Film, Volume2, VolumeX, Copy, Check } from 'lucide-react';
+import { Flame, Compass, Shield, Rocket, ArrowRight, Copy, Check } from 'lucide-react';
 import BorderBeam from './BorderBeam';
-import TerminalSnippet from './TerminalSnippet';
 
 const personas = [
   {
@@ -77,17 +76,7 @@ const personas = [
 
 const PersonaSelector = () => {
   const [activePersona, setActivePersona] = useState(personas[0]);
-  const [rebelTab, setRebelTab] = useState('video'); // 'video' | 'terminal'
-  const [isMuted, setIsMuted] = useState(true);
   const [copiedQuick, setCopiedQuick] = useState(false);
-  const videoRef = useRef(null);
-
-  const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !videoRef.current.muted;
-      setIsMuted(videoRef.current.muted);
-    }
-  };
 
   const handleCopyQuick = () => {
     navigator.clipboard.writeText('curl -sL https://xennials.tech/install.sh | bash');
@@ -171,129 +160,46 @@ const PersonaSelector = () => {
             </div>
           </div>
 
-          {/* Persona Right Column: If Rebel, render Embedded Video / Terminal; otherwise render Benchmark card */}
+          {/* Persona Right Column: If Rebel, render Embedded Seamless Video; otherwise render Benchmark card */}
           <div className="lg:col-span-6">
             {activePersona.id === 'rebel' ? (
-              <div className="relative rounded-2xl bg-[#090d1a] border border-emerald-500/40 shadow-2xl overflow-hidden font-mono">
+              <div className="relative rounded-2xl bg-[#090d1a] border border-emerald-500/40 shadow-2xl overflow-hidden group">
                 <BorderBeam color="from-emerald-400 via-indigo-500 to-amber-400" duration={8} />
 
-                {/* Top Header / Mode Switcher */}
-                <div className="flex items-center justify-between px-4 py-3 bg-slate-950/90 border-b border-white/10">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-rose-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
-                    <span className="text-[11px] text-slate-300 ml-1.5 flex items-center gap-1.5 font-bold">
-                      <Flame className="w-3.5 h-3.5 text-emerald-400" />
-                      Stop Renting Intelligence
-                    </span>
-                  </div>
-
-                  {/* Toggle between Video Showcase and CLI Terminal */}
-                  <div className="flex items-center bg-slate-900/90 p-0.5 rounded-xl border border-white/10">
-                    <button
-                      type="button"
-                      onClick={() => setRebelTab('video')}
-                      className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-mono transition-all cursor-pointer ${
-                        rebelTab === 'video'
-                          ? 'bg-emerald-500 text-slate-950 font-bold shadow-md shadow-emerald-500/30'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      <Film className="w-3 h-3" />
-                      <span>Video</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setRebelTab('terminal')}
-                      className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-mono transition-all cursor-pointer ${
-                        rebelTab === 'terminal'
-                          ? 'bg-emerald-500 text-slate-950 font-bold shadow-md shadow-emerald-500/30'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      <Terminal className="w-3 h-3" />
-                      <span>CLI Snippet</span>
-                    </button>
-                  </div>
+                {/* Seamless Video Loop embedded directly into Brand Persona Matrix */}
+                <div className="relative aspect-video w-full overflow-hidden bg-black flex items-center justify-center">
+                  <video
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="hero-bg"
+                  >
+                    <source src="/videos/xennials-loop.mp4" type="video/mp4" />
+                    <source src="/videos/stop_renting_intelligence.mp4" type="video/mp4" />
+                    <source src="xennials-loop.mp4" type="video/mp4" />
+                  </video>
                 </div>
 
-                {rebelTab === 'video' ? (
-                  <div>
-                    {/* Embedded 10-Second Cinematic Video */}
-                    <div className="relative aspect-video w-full bg-black overflow-hidden group">
-                      <video
-                        ref={videoRef}
-                        src="/videos/stop_renting_intelligence.mp4"
-                        autoPlay
-                        loop
-                        muted={isMuted}
-                        playsInline
-                        preload="metadata"
-                        className="w-full h-full object-cover"
-                      />
-                      
-                      {/* Top Status Overlay */}
-                      <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-emerald-500/40 text-[10px] font-mono text-emerald-300 shadow-xl pointer-events-none">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        <span>ANTI-SAAS ARCHITECTURE • RUN LOCAL</span>
-                      </div>
-
-                      {/* Sound Control Button */}
-                      <div className="absolute bottom-3 right-3 flex items-center gap-2 z-10">
-                        <button
-                          type="button"
-                          onClick={toggleMute}
-                          className="px-3 py-1.5 rounded-xl bg-slate-950/85 hover:bg-slate-900 border border-white/20 hover:border-emerald-400 text-slate-200 text-xs font-mono flex items-center gap-1.5 transition-all shadow-lg backdrop-blur-md cursor-pointer"
-                          title={isMuted ? "Unmute Audio" : "Mute Audio"}
-                        >
-                          {isMuted ? (
-                            <>
-                              <VolumeX className="w-3.5 h-3.5 text-slate-400" />
-                              <span className="text-[11px]">Unmute</span>
-                            </>
-                          ) : (
-                            <>
-                              <Volume2 className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
-                              <span className="text-[11px] text-emerald-300">Audio Playing</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Quick 1-Line Install Strip with 1-Click Copy */}
-                    <div className="p-3 bg-slate-950/95 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
-                      <div className="flex items-center gap-2 truncate text-slate-300 font-mono text-[11px]">
-                        <span className="text-emerald-400 font-bold">$</span>
-                        <code className="truncate text-slate-200">curl -sL https://xennials.tech/install.sh | bash</code>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={handleCopyQuick}
-                        className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono transition-all border flex-shrink-0 cursor-pointer ${
-                          copiedQuick
-                            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                            : 'bg-white/5 hover:bg-white/10 text-slate-300 border-white/10'
-                        }`}
-                      >
-                        {copiedQuick ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                        <span>{copiedQuick ? 'Copied' : 'Copy'}</span>
-                      </button>
-                    </div>
-
-                    {/* Footer Status Indicators */}
-                    <div className="flex items-center justify-between px-4 py-2 bg-slate-950 border-t border-white/5 text-[10px] text-slate-400">
-                      <span className="flex items-center gap-1.5 text-emerald-400 font-medium">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        Zero Cloud Egress • 100% On-Premise
-                      </span>
-                      <span>Latency: &lt; 50ms</span>
-                    </div>
+                {/* 1-Click Install Command Strip with 1-Click Copy */}
+                <div className="p-3 bg-slate-950/95 border-t border-white/10 flex items-center justify-between gap-2 text-xs font-mono">
+                  <div className="flex items-center gap-2 truncate text-slate-300 text-[11px]">
+                    <span className="text-emerald-400 font-bold">$</span>
+                    <code className="truncate text-slate-200">curl -sL https://xennials.tech/install.sh | bash</code>
                   </div>
-                ) : (
-                  <TerminalSnippet />
-                )}
+                  <button
+                    type="button"
+                    onClick={handleCopyQuick}
+                    className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono transition-all border flex-shrink-0 cursor-pointer ${
+                      copiedQuick
+                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                        : 'bg-white/5 hover:bg-white/10 text-slate-300 border-white/10'
+                    }`}
+                  >
+                    {copiedQuick ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                    <span>{copiedQuick ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
               </div>
             ) : (
               <div className="rounded-2xl bg-slate-950 p-6 border border-white/10 flex flex-col justify-between shadow-xl">
