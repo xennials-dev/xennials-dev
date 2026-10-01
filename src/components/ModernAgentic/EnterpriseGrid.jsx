@@ -10,6 +10,8 @@ const enterpriseFeatures = [
     tag: 'AES-256-GCM',
     desc: 'Customer payload data is encrypted in-transit and at-rest. Keys are managed exclusively in your dedicated KMS with zero vendor persistence.',
     color: 'emerald',
+    videoSrc: '/videos/enterprise-zero-knowledge-encryption.mp4',
+    badge: 'ACTIVE KMS ROTATION',
   },
   {
     icon: ShieldCheck,
@@ -17,6 +19,8 @@ const enterpriseFeatures = [
     tag: 'AUDITED ANNUALLY',
     desc: 'Rigorous independent third-party audits ensure bulletproof operational controls, continuous compliance monitoring, and strict data confidentiality.',
     color: 'indigo',
+    videoSrc: '/videos/enterprise-soc2-iso27001.mp4',
+    badge: 'CONTINUOUS TELEMETRY',
   },
   {
     icon: FileText,
@@ -24,6 +28,8 @@ const enterpriseFeatures = [
     tag: 'TAMPER-PROOF',
     desc: 'Every autonomous tool execution, model decision, and human intervention is logged with SHA-256 hash chains for unalterable regulatory compliance.',
     color: 'cyan',
+    videoSrc: '/videos/enterprise-immutable-audit-trails.mp4',
+    badge: 'SHA-256 HASH CHAIN',
   },
   {
     icon: Server,
@@ -31,6 +37,8 @@ const enterpriseFeatures = [
     tag: 'SELF-HOSTED / AWS / GCP',
     desc: 'Deploy full sovereign agent fleets inside your private cloud or on-premises Kubernetes infrastructure with zero external egress dependencies.',
     color: 'amber',
+    videoSrc: '/videos/enterprise-vpc-airgapped.mp4',
+    badge: 'ZERO EXTERNAL EGRESS',
   },
   {
     icon: Users,
@@ -38,6 +46,8 @@ const enterpriseFeatures = [
     tag: 'OIDC / SAML SSO',
     desc: 'Integrate directly with Okta, Azure AD, and Google Workspace. Configure dynamic permission gates and tiered approval hierarchies.',
     color: 'purple',
+    videoSrc: '/videos/enterprise-granular-rbac.mp4',
+    badge: 'DYNAMIC ACCESS GATES',
   },
   {
     icon: Award,
@@ -45,6 +55,8 @@ const enterpriseFeatures = [
     tag: 'MISSION-CRITICAL',
     desc: 'Multi-region mesh redundancy guarantees continuous execution with automated failover and 15-minute dedicated engineering response times.',
     color: 'rose',
+    videoSrc: '/videos/enterprise-uptime-sla.mp4',
+    badge: 'MULTI-REGION MESH',
   },
 ];
 
@@ -116,14 +128,41 @@ const EnterpriseGrid = () => {
                 <h3 className="text-white font-bold text-lg font-space mb-2 group-hover:text-indigo-300 transition-colors">
                   {feat.title}
                 </h3>
-                <p className="text-slate-400 text-sm leading-relaxed mb-6">
+                <p className="text-slate-400 text-sm leading-relaxed mb-4">
                   {feat.desc}
                 </p>
+
+                {/* MP4 Video Showcase for Enterprise Security Block */}
+                <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-white/10 bg-black/60 shadow-lg mb-6 group/video">
+                  <video
+                    src={feat.videoSrc}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    className="hero-bg w-full h-full object-cover group-hover/video:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/10 text-[9px] font-mono text-slate-300 pointer-events-none">
+                    <span className={`w-1.5 h-1.5 rounded-full animate-pulse ${
+                      feat.color === 'emerald' ? 'bg-emerald-400' :
+                      feat.color === 'indigo' ? 'bg-indigo-400' :
+                      feat.color === 'cyan' ? 'bg-cyan-400' :
+                      feat.color === 'amber' ? 'bg-amber-400' :
+                      feat.color === 'purple' ? 'bg-purple-400' : 'bg-rose-400'
+                    }`} />
+                    <span>{feat.badge}</span>
+                  </div>
+                </div>
               </div>
 
-              <div className="pt-4 border-t border-white/5 flex items-center gap-2 text-xs font-mono text-emerald-400">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Enterprise Verified</span>
+              <div className="pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-emerald-400">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>Enterprise Verified</span>
+                </div>
+                <span className="text-[10px] text-slate-500 font-mono">LIVE ENCLAVE</span>
               </div>
             </motion.div>
           );
