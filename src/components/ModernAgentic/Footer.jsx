@@ -65,7 +65,7 @@ const Footer = () => {
               <img 
                 src="/assets/images/xennials_logo.png" 
                 alt="Xennials" 
-                className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_12px_rgba(245,158,11,0.3)]" 
+                className="navbar-brand-logo your-logo-class h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105" 
               />
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">
                 v2.5 SOVEREIGN MESH

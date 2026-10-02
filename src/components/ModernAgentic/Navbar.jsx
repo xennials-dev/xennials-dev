@@ -151,7 +151,7 @@ export const Navbar = ({ onOpenBooking }) => {
             <img 
               src="/assets/images/xennials_logo.png" 
               alt="Xennials" 
-              className="h-10 sm:h-12 md:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_14px_rgba(245,158,11,0.35)]" 
+              className="navbar-brand-logo your-logo-class h-10 sm:h-12 md:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105" 
             />
           </Link>
 

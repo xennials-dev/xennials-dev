@@ -459,3 +459,35 @@ input[type=range]::-webkit-slider-thumb:hover {
     overflow: hidden;
 }
 
+/* ── Logo Glowing Visual Effect & Pulsing Animation ── */
+@keyframes logo-pulse {
+    0% { 
+        filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5)); 
+    }
+    50% { 
+        filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.9)); 
+    }
+    100% { 
+        filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5)); 
+    }
+}
+
+.navbar-brand-logo,
+.your-logo-class,
+.logo-pulse,
+.logo-glowing {
+    animation: logo-pulse 3s infinite ease-in-out;
+    transition: filter 0.3s ease, transform 0.3s ease;
+    will-change: filter;
+}
+
+.navbar-brand-logo:hover,
+.your-logo-class:hover,
+.logo-pulse:hover,
+.logo-glowing:hover,
+.group:hover .navbar-brand-logo {
+    filter: drop-shadow(0 0 25px rgba(255, 215, 0, 1)) !important;
+    animation: none !important;
+}
+
+
