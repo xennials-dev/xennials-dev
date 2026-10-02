@@ -137,7 +137,7 @@ const Pricing = ({ onOpenBooking }) => {
       </div>
 
       {/* Pricing Cards Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8 items-stretch">
         {tiers.map((tier, idx) => {
           const price = isAnnual ? tier.annualPrice : tier.monthlyPrice;
 
@@ -149,7 +149,7 @@ const Pricing = ({ onOpenBooking }) => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: idx * 0.15 }}
               whileHover={{ y: -6 }}
-              className={`relative rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 shadow-2xl ${
+              className={`relative rounded-2xl sm:rounded-3xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between transition-all duration-300 shadow-2xl ${
                 tier.popular
                   ? 'bg-gradient-to-b from-slate-900/90 via-slate-900/80 to-slate-950/90 border border-indigo-500/50 shadow-indigo-500/10'
                   : 'bg-slate-900/60 backdrop-blur-xl border border-white/10 hover:border-white/20'

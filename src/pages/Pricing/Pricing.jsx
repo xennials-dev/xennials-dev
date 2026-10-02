@@ -226,14 +226,14 @@ const Pricing = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
           {plans.map((plan, idx) => (
             <motion.div
               key={plan.name}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className={`relative flex flex-col justify-between rounded-2xl glass-panel p-8 transition-all duration-300 ${
+              className={`relative flex flex-col justify-between rounded-2xl glass-panel p-6 sm:p-8 transition-all duration-300 ${
                 plan.highlighted 
                   ? 'border-indigo-500/60 shadow-2xl shadow-indigo-500/10 lg:-translate-y-2' 
                   : 'border-slate-800 hover:border-slate-700'

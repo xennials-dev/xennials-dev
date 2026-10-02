@@ -174,7 +174,7 @@ const MeshVisualizer = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Left Column: Window 1 (Mesh Topology Window) */}
-          <div className="lg:col-span-8 relative min-h-[380px] sm:min-h-[460px] rounded-2xl bg-[#060913] border border-white/10 overflow-hidden flex flex-col justify-between shadow-2xl group">
+          <div className="lg:col-span-8 relative min-h-[260px] sm:min-h-[380px] md:min-h-[460px] rounded-2xl bg-[#060913] border border-white/10 overflow-hidden flex flex-col justify-between shadow-2xl group">
             {viewMode === 'infographic' ? (
               <div className="relative w-full h-full flex flex-col justify-between">
                 {/* Status Badge */}

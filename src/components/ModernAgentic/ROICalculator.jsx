@@ -475,7 +475,7 @@ const ROICalculator = () => {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-lg rounded-3xl bg-slate-900 border border-amber-500/40 p-6 sm:p-8 shadow-2xl overflow-hidden"
+              className="relative w-full max-w-lg rounded-2xl sm:rounded-3xl bg-slate-900 border border-amber-500/40 p-5 sm:p-8 shadow-2xl overflow-y-auto max-h-[90vh]"
             >
               <BorderBeam color="from-amber-400 via-indigo-500 to-amber-300" duration={6} />
 

@@ -99,7 +99,7 @@ const AgentsDirectory = () => {
         </div>
 
         {/* ── Gigs Cards Grid ── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-20">
           {filteredGigs.map((agent) => {
             const IconComponent = ICON_MAP[agent.iconName] || Users;
             const isAudit = agent.id === 'operational-audit';
@@ -107,7 +107,7 @@ const AgentsDirectory = () => {
             return (
               <div
                 key={agent.id}
-                className={`relative rounded-3xl bg-slate-950/80 border p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${
+                className={`relative rounded-2xl sm:rounded-3xl bg-slate-950/80 border p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${
                   isAudit 
                     ? 'border-emerald-500/40 shadow-xl shadow-emerald-500/10' 
                     : 'border-slate-800 hover:border-slate-700 shadow-xl shadow-black/40'

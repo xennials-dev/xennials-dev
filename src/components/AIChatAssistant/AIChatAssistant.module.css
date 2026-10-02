@@ -291,11 +291,15 @@
   40% { transform: scale(1); }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
+  .widgetContainer {
+    bottom: 16px;
+    right: 16px;
+  }
   .chatWindow {
     width: calc(100vw - 32px);
+    max-width: 400px;
     height: 480px;
-    right: 16px;
-    bottom: 16px;
+    max-height: calc(100dvh - 100px);
   }
 }

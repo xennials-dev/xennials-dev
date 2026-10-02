@@ -76,7 +76,7 @@ const BookingSection = () => {
       {/* Glow backgrounds */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-r from-indigo-500/10 via-amber-500/10 to-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="relative rounded-3xl bg-slate-900/80 backdrop-blur-2xl border border-indigo-500/40 p-8 sm:p-12 lg:p-16 shadow-2xl overflow-hidden">
+      <div className="relative rounded-2xl sm:rounded-3xl bg-slate-900/80 backdrop-blur-2xl border border-indigo-500/40 p-5 sm:p-10 lg:p-16 shadow-2xl overflow-hidden">
         <BorderBeam color="from-indigo-400 via-amber-400 to-cyan-400" duration={8} />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

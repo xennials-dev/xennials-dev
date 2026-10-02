@@ -350,10 +350,10 @@ export const AgentFleet = () => {
                   </div>
 
                   {/* Actions Bar */}
-                  <div className="pt-4 flex flex-wrap items-center gap-3">
+                  <div className="pt-4 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                     <Link
                       to={`/agents/${service.id === 'business-consulting-audit' ? 'operational-audit' : service.id}`}
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-space text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/30 transition-all hover:scale-102 cursor-pointer"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-space text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/30 transition-all hover:scale-102 cursor-pointer text-center"
                     >
                       <span>View Gig &amp; Matching Page</span>
                       <ArrowRight className="w-4 h-4" />
@@ -361,14 +361,14 @@ export const AgentFleet = () => {
 
                     <button
                       onClick={() => handleDeployAgent(service.id)}
-                      className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 hover:border-emerald-500/40 text-emerald-300 font-mono text-xs transition-colors cursor-pointer"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 hover:border-emerald-500/40 text-emerald-300 font-mono text-xs transition-colors cursor-pointer text-center"
                     >
                       <span>{service.ctaText}</span>
                     </button>
 
                     <button
                       onClick={() => toggleViewMode(service.id)}
-                      className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 hover:border-indigo-500/40 text-slate-300 font-mono text-xs transition-colors cursor-pointer"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 hover:border-indigo-500/40 text-slate-300 font-mono text-xs transition-colors cursor-pointer text-center"
                     >
                       {currentMode === 'video' ? (
                         <>
