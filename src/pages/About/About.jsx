@@ -183,7 +183,7 @@ const About = () => {
               <div className="relative rounded-2xl overflow-hidden border border-slate-800/80 shadow-2xl bg-[#070a13] w-full max-w-[420px] aspect-[2/3] group-hover:border-indigo-500/40 transition-colors">
                 <video 
                   src="/videos/xennials-leadership-trio.mp4" 
-                  poster="/assets/images/xennials_leadership_trio.png"
+                  poster="/assets/images/xennials_leadership_trio_poster.jpg"
                   autoPlay 
                   loop 
                   muted 

@@ -219,6 +219,34 @@ const Contact = () => {
                   </div>
                 </div>
               </div>
+
+              {/* Live Mission Control Dispatch Video Showcase */}
+              <div className="mt-8 pt-6 border-t border-slate-800">
+                <div className="flex items-center justify-between mb-3 text-xs font-mono">
+                  <div className="flex items-center gap-2 text-amber-400">
+                    <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                    <span>Live Dispatch Operations</span>
+                  </div>
+                  <span className="text-[10px] text-slate-400">Sub-2s Triage</span>
+                </div>
+                <div className="relative rounded-2xl overflow-hidden border border-slate-800 bg-black aspect-video group">
+                  <video
+                    src="/videos/xennials-mission-control-dispatch.mp4"
+                    poster="/assets/images/poster_xennials_mission_control_dispatch.jpg"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-amber-300">
+                    <span>Autonomous Multi-Network Dispatch Center</span>
+                    <span className="text-emerald-400 font-bold">LIVE QUEUE</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </motion.div>
 

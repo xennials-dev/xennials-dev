@@ -48,12 +48,12 @@ const BookingPage = () => {
         </div>
 
         {/* What to Expect On the Call */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-slate-950/80 border border-slate-800 max-w-4xl mx-auto">
+        <div className="p-8 sm:p-10 rounded-3xl bg-slate-950/80 border border-slate-800 max-w-4xl mx-auto mb-12">
           <h3 className="text-xl font-bold font-space text-white mb-6 text-center">
             What Happens on Your 30-Minute Architecture Call
           </h3>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <div className="p-4 rounded-2xl bg-slate-900/60 border border-white/5">
               <div className="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-400 font-mono font-bold flex items-center justify-center mb-3">
                 01
@@ -82,6 +82,34 @@ const BookingPage = () => {
               <p className="text-xs text-slate-400">
                 Leave with a crystal-clear 30-day scope, fixed quote ($390 / $1,480 / $3,920), and launch timeline.
               </p>
+            </div>
+          </div>
+
+          {/* Air-Gapped Local Cluster Video Showcase */}
+          <div className="p-4 rounded-2xl bg-slate-900/70 border border-white/10 overflow-hidden">
+            <div className="flex items-center justify-between mb-3 text-xs font-mono">
+              <div className="flex items-center gap-2 text-emerald-400">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span>Architecture Target: Air-Gapped Local Intelligence</span>
+              </div>
+              <span className="text-[10px] text-slate-400">Ollama LLM Nodes & Secure Enclave</span>
+            </div>
+            <div className="relative rounded-xl overflow-hidden border border-white/5 bg-black aspect-video group">
+              <video
+                src="/videos/xennials-airgapped-cluster.mp4"
+                poster="/assets/images/poster_xennials_airgapped_cluster.jpg"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-emerald-300">
+                <span>Hardware-Level Privacy & Sovereign Cluster</span>
+                <span className="text-amber-400 font-semibold">Evaluated on Call</span>
+              </div>
             </div>
           </div>
         </div>

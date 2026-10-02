@@ -29,6 +29,57 @@ const ROIPage = () => {
           </p>
         </div>
 
+        {/* Real-World Cloud Cost Relief Showcase */}
+        <div className="mb-12 rounded-3xl bg-slate-950/80 border border-slate-800 overflow-hidden shadow-2xl p-6 sm:p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono uppercase tracking-wider">
+                <span className="w-2 h-2 rounded-full bg-red-400 animate-pulse" />
+                <span>The Problem: Runaway Cloud Invoices</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white font-space">
+                Eliminate the $300k+ Cloud API Tax
+              </h2>
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Staring down ballooning cloud bills and unpredictable token egress? Xennials deploys air-gapped local LLMs and self-hosted agent swarms that run on fixed-cost private hardware — turning variable operational nightmares into predictable capital efficiency.
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+                <div className="p-3 rounded-xl bg-slate-900/80 border border-white/5">
+                  <span className="text-[10px] font-mono text-slate-400 uppercase block">Typical Cloud Drag</span>
+                  <span className="text-sm sm:text-base font-bold text-red-400 font-mono">-$20k–$300k/mo</span>
+                </div>
+                <div className="p-3 rounded-xl bg-slate-900/80 border border-white/5">
+                  <span className="text-[10px] font-mono text-slate-400 uppercase block">Local Sovereignty</span>
+                  <span className="text-sm sm:text-base font-bold text-emerald-400 font-mono">100% Fixed Cost</span>
+                </div>
+                <div className="p-3 rounded-xl bg-slate-900/80 border border-white/5 col-span-2 sm:col-span-1">
+                  <span className="text-[10px] font-mono text-slate-400 uppercase block">Data Egress</span>
+                  <span className="text-sm sm:text-base font-bold text-indigo-400 font-mono">0 Bytes Leaked</span>
+                </div>
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="relative rounded-2xl overflow-hidden border border-slate-800 shadow-2xl bg-black aspect-video group">
+                <video
+                  src="/videos/xennials-cloud-cost-relief.mp4"
+                  poster="/assets/images/poster_xennials_cloud_cost_relief.jpg"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-amber-300 bg-slate-950/80 backdrop-blur px-3 py-1.5 rounded-lg border border-white/10">
+                  <span>Cloud Billing Drag vs. Autonomous AI</span>
+                  <span className="text-emerald-400 font-bold">Verified ROI</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Embedded Full Interactive ROI Calculator */}
         <div className="mb-16">
           <ROICalculator />

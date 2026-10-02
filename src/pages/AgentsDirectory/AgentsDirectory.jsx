@@ -98,6 +98,57 @@ const AgentsDirectory = () => {
           </div>
         </div>
 
+        {/* ── Cognitive Brain & Neural Memory Showcase ── */}
+        <div className="mb-14 rounded-3xl bg-slate-950/80 border border-slate-800 p-6 sm:p-8 shadow-2xl overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-mono uppercase tracking-wider">
+                <span className="w-2 h-2 rounded-full bg-purple-400 animate-pulse" />
+                <span>Autonomous Agent Architecture</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white font-space">
+                Neural Memory Curation &amp; Dynamic Skill Building
+              </h2>
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Unlike simple prompt wrappers, every Xennials agent runs on a cognitive architecture with persistent memory curation, semantic knowledge graphs, and active self-improvement loops. Your agents compound in intelligence with every task they complete.
+              </p>
+              <div className="grid grid-cols-3 gap-3 pt-2">
+                <div className="p-3 rounded-xl bg-slate-900/80 border border-white/5">
+                  <span className="text-[10px] font-mono text-purple-400 uppercase block">Memory Retention</span>
+                  <span className="text-sm font-bold text-white font-space">Long-Term Graph</span>
+                </div>
+                <div className="p-3 rounded-xl bg-slate-900/80 border border-white/5">
+                  <span className="text-[10px] font-mono text-indigo-400 uppercase block">Skill Learning</span>
+                  <span className="text-sm font-bold text-white font-space">Self-Optimizing</span>
+                </div>
+                <div className="p-3 rounded-xl bg-slate-900/80 border border-white/5">
+                  <span className="text-[10px] font-mono text-emerald-400 uppercase block">Security Gate</span>
+                  <span className="text-sm font-bold text-white font-space">Air-Gapped LLMs</span>
+                </div>
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="relative rounded-2xl overflow-hidden border border-purple-500/30 shadow-2xl bg-black aspect-video group">
+                <video
+                  src="/videos/xennials-neural-memory-graph.mp4"
+                  poster="/assets/images/poster_xennials_neural_memory_graph.jpg"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-purple-300 bg-slate-950/80 backdrop-blur px-3 py-1.5 rounded-lg border border-white/10">
+                  <span>Live Autonomous Brain Visualizer</span>
+                  <span className="text-emerald-400 font-bold">Active Loop</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* ── Gigs Cards Grid ── */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-20">
           {filteredGigs.map((agent) => {
