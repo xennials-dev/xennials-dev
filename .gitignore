@@ -17,3 +17,6 @@ dist/
 Thumbs.db
 .DS_Store
 .vercel
+
+# Scratch / Temp artifacts
+scratch/

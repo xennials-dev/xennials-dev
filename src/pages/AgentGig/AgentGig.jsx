@@ -30,6 +30,7 @@ import {
   Lock
 } from 'lucide-react';
 import BorderBeam from '../../components/ModernAgentic/BorderBeam';
+import SupportedNetworks from '../../components/ModernAgentic/SupportedNetworks';
 
 const ICON_MAP = {
   Users,
@@ -226,6 +227,11 @@ const AgentGig = () => {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* ── Supported Networks Strip (13 Social Platforms) ── */}
+        <div className="mb-14">
+          <SupportedNetworks title="SUPPORTED NETWORKS & MULTI-PLATFORM SYNC" />
         </div>
 
         {/* ── Problem vs Outcome Section ── */}

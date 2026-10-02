@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Sparkles, Terminal, ArrowRight, CheckCircle2, Shield, Users, Briefcase, Calculator, PhoneCall } from 'lucide-react';
+import SupportedNetworks from './SupportedNetworks';
 
 const GithubIcon = ({ className }) => (
   <svg className={className} fill="currentColor" viewBox="0 0 24 24">
@@ -234,6 +235,11 @@ const Footer = () => {
               </form>
             )}
           </div>
+        </div>
+
+        {/* Supported Networks Strip across all 13 platforms */}
+        <div className="pt-8 pb-4 border-t border-white/10 mb-8">
+          <SupportedNetworks />
         </div>
 
         {/* Bottom Bar: Copyright & Socials */}
