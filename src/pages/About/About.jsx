@@ -28,6 +28,7 @@ const About = () => {
       badge: 'STRATEGY CLONE',
       badgeColor: 'border-pink-500/40 text-pink-300 bg-pink-500/10',
       image: '/assets/images/leader_strategy.png',
+      video: '/videos/leader-clone-agent-alpha-v2.mp4',
       bio: 'Autonomous strategic clone of Terrance Fisher specialized in enterprise systems decomposition, legacy ERP migration to open-source pipelines, and boardroom capital efficiency.',
       quote: '"I am cloned from Terrance\'s strategic blueprints to evaluate enterprise leverage and execute institutional transformation on private local servers."',
       abilities: [
@@ -45,6 +46,7 @@ const About = () => {
       badge: 'HUMAN-IN-THE-LOOP ANCHOR',
       badgeColor: 'border-amber-500/40 text-amber-300 bg-amber-500/10',
       image: '/assets/images/leader_engineering.png',
+      video: '/videos/leader-terrance-fisher-v2.mp4',
       bio: 'The human mastermind in the loop. Directs architectural topology, supervises his autonomous clone swarm, and ensures mathematical precision, data privacy, and zero vendor lock-in.',
       quote: '"Big Tech wants your data public in their cloud to charge you forever. We give you open-source autonomous agents running on your own server—total privacy, zero recurring fees."',
       abilities: [
@@ -62,6 +64,7 @@ const About = () => {
       badge: 'EXECUTION CLONE',
       badgeColor: 'border-cyan-500/40 text-cyan-300 bg-cyan-500/10',
       image: '/assets/images/leader_solutions.png',
+      video: '/videos/leader-clone-agent-beta-v2.mp4',
       bio: 'High-speed execution clone of Terrance Fisher dedicated to sub-second financial OCR, automated ledger reconciliation, and strict HIPAA/SOC2 compliance directly on local hardware.',
       quote: '"I execute Terrance\'s deterministic workflows on your private servers, processing millions of confidential records with zero cloud exposure and zero recurring fees."',
       abilities: [
@@ -305,14 +308,27 @@ const About = () => {
               <div>
                 {/* Avatar & Header */}
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="relative w-16 h-16 rounded-2xl overflow-hidden border border-white/10 p-0.5 group-hover:scale-105 transition-transform flex-shrink-0">
-                    <img 
-                      src={member.image} 
-                      alt={member.name} 
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover rounded-xl"
-                    />
+                  <div className="relative w-16 h-16 rounded-2xl overflow-hidden border border-white/10 p-0.5 group-hover:scale-105 transition-transform flex-shrink-0 bg-slate-950 shadow-inner">
+                    {member.video ? (
+                      <video
+                        src={member.video}
+                        poster={member.image}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-cover rounded-xl"
+                      />
+                    ) : (
+                      <img 
+                        src={member.image} 
+                        alt={member.name} 
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover rounded-xl"
+                      />
+                    )}
                   </div>
                   <div>
                     <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${member.badgeColor} block mb-1 w-max`}>
