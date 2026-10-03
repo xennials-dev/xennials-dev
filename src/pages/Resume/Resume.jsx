@@ -192,21 +192,36 @@ https://techstarz101.com`;
               </div>
             </div>
 
-            <div className="flex flex-wrap sm:flex-nowrap gap-3 w-full md:w-auto">
+            <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
               <Link
                 to="/audit"
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-indigo-600 text-slate-950 font-bold text-xs font-space tracking-wider uppercase hover:opacity-95 transition-all shadow-lg shadow-amber-500/20"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-indigo-600 text-slate-950 font-bold text-xs font-space tracking-wider uppercase hover:opacity-95 transition-all shadow-lg shadow-amber-500/25 hover:scale-[1.02]"
               >
-                Schedule $750 Audit
+                Book 30-Min Architecture Audit
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/book"
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-white/10 bg-slate-900/80 hover:bg-slate-800 text-white font-medium text-xs font-sans transition-all"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-amber-500/40 bg-slate-900/90 hover:bg-slate-800 text-amber-300 font-semibold text-xs font-sans transition-all hover:border-amber-400"
               >
-                Book Consultation
+                Schedule Retainer SOW
               </Link>
             </div>
+          </div>
+
+          {/* Quick Availability / Guarantee Callout */}
+          <div className="mt-6 px-4 py-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+            <div className="flex items-center gap-2 text-amber-200">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+              <span className="font-mono font-semibold">ENTERPRISE DEPLOYMENT SLOTS OPEN:</span>
+              <span className="text-slate-300">Accepting on-premise local LLM & multi-agent mesh retainers.</span>
+            </div>
+            <a 
+              href="mailto:tfisher314@techstarz101.com?subject=Local%20AI%20Architecture%20Audit%20Inquiry"
+              className="text-amber-400 hover:text-white font-mono underline decoration-amber-500/50 underline-offset-2 flex-shrink-0"
+            >
+              Direct Inquiry →
+            </a>
           </div>
 
           <div className="mt-8 pt-8 border-t border-white/10">
