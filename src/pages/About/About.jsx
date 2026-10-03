@@ -364,6 +364,18 @@ const About = () => {
                     </div>
                   ))}
                 </div>
+
+                {member.name === 'Terrance Fisher' && (
+                  <div className="mb-4">
+                    <Link
+                      to="/resume"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs font-mono text-amber-300 hover:bg-amber-500/20 transition-all"
+                    >
+                      <span>View Full Dossier & Resume</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                )}
               </div>
 
               {/* Tech Stack Tags */}

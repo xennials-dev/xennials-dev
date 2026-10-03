@@ -15,6 +15,7 @@ const AgentsDirectory = lazy(() => import('./pages/AgentsDirectory/AgentsDirecto
 const AuditPage = lazy(() => import('./pages/AuditPage/AuditPage'));
 const ROIPage = lazy(() => import('./pages/ROIPage/ROIPage'));
 const BookingPage = lazy(() => import('./pages/BookingPage/BookingPage'));
+const Resume = lazy(() => import('./pages/Resume/Resume'));
 
 const PageLoader = () => (
   <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 text-indigo-500 bg-[#070a13]">
@@ -55,6 +56,11 @@ function App() {
             <Route path="/roi" element={<ROIPage />} />
             <Route path="/book" element={<BookingPage />} />
             <Route path="/booking" element={<BookingPage />} />
+
+            {/* Founder Resume & Executive Dossier */}
+            <Route path="/resume" element={<Resume />} />
+            <Route path="/cv" element={<Resume />} />
+            <Route path="/founder" element={<Resume />} />
           </Routes>
         </Suspense>
       </main>
