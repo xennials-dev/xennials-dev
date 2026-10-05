@@ -62,7 +62,7 @@ const Footer = () => {
           
           {/* Col 1: Brand & Status */}
           <div className="lg:col-span-2">
-            <a href="#" className="inline-flex items-center gap-3 mb-4 group" aria-label="Xennials Home">
+            <Link to="/" className="inline-flex items-center gap-3 mb-4 group" aria-label="Xennials Home">
               <img 
                 src="/assets/images/xennials_logo.png" 
                 alt="Xennials" 
@@ -71,7 +71,7 @@ const Footer = () => {
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">
                 v2.5 SOVEREIGN MESH
               </span>
-            </a>
+            </Link>
 
             <p className="text-sm text-slate-400 leading-relaxed mb-6 max-w-sm">
               Architecting sovereign multi-agent mesh networks, self-healing automation workflows, and zero-cloud air-gapped ERP intelligence.
@@ -118,6 +118,12 @@ const Footer = () => {
                 <Link to="/agents/branding-agent" className="hover:text-cyan-400 transition-colors flex items-center gap-1.5">
                   <span>Brand & Web Launcher</span>
                   <span className="text-[9px] px-1 rounded bg-cyan-500/20 text-cyan-300">$390+</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/agents/autonomous-ai-employee" className="hover:text-amber-400 transition-colors flex items-center gap-1.5 font-medium">
+                  <span>Autonomous AI Employee</span>
+                  <span className="text-[9px] px-1 rounded bg-amber-500/20 text-amber-300">Unlimited</span>
                 </Link>
               </li>
               <li>

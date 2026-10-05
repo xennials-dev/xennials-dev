@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Terminal, Copy, Check, Sparkles } from 'lucide-react';
+import { Terminal, Copy, Check, Sparkles, Film, Code2 } from 'lucide-react';
 import BorderBeam from './BorderBeam';
 
 const defaultSnippets = [
@@ -66,6 +66,7 @@ const defaultSnippets = [
 const TerminalSnippet = ({ customSnippets }) => {
   const snippets = customSnippets || defaultSnippets;
   const [activeTab, setActiveTab] = useState(0);
+  const [viewMode, setViewMode] = useState('code'); // 'code' | 'stream'
   const [copied, setCopied] = useState(false);
 
   const current = snippets[activeTab] || snippets[0];
@@ -81,7 +82,7 @@ const TerminalSnippet = ({ customSnippets }) => {
       <BorderBeam color="from-cyan-400 via-pink-500 to-emerald-400" duration={8} />
 
       {/* Top Window Bar matching frame_007 */}
-      <div className="flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 bg-slate-950/90 border-b border-white/10">
+      <div className="flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 bg-slate-950/90 border-b border-white/10 gap-2">
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#ff5f56] inline-block shadow-sm" />
@@ -93,47 +94,102 @@ const TerminalSnippet = ({ customSnippets }) => {
           </span>
         </div>
 
-        {/* Copy Snippet Button with Vibrant Gradient Border */}
-        <button
-          onClick={handleCopy}
-          type="button"
-          aria-label="Copy code snippet"
-          className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-[11px] font-mono transition-all duration-200 cursor-pointer ${
-            copied
-              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/60 shadow-lg shadow-emerald-500/30'
-              : 'bg-gradient-to-r from-purple-900/60 to-pink-900/60 text-purple-200 border border-purple-500/50 hover:border-pink-400 hover:text-white shadow-md'
-          }`}
-        >
-          {copied ? <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400" /> : <Copy className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-purple-300" />}
-          <span>{copied ? 'Copied!' : 'Copy Snippet'}</span>
-        </button>
-      </div>
-
-      {/* Tabs matching frame_007: cyan underlined active state */}
-      <div className="flex items-center border-b border-white/10 bg-slate-950/60 px-2 sm:px-4 gap-2 sm:gap-4 overflow-x-auto scrollbar-none">
-        {snippets.map((snip, idx) => {
-          const isActive = activeTab === idx;
-          return (
+        {/* Action Controls: Code vs Live MP4 Stream & Copy */}
+        <div className="flex items-center gap-2">
+          <div className="flex items-center bg-slate-900 p-0.5 rounded-lg border border-white/10">
             <button
-              key={snip.id}
-              onClick={() => setActiveTab(idx)}
               type="button"
-              className={`relative py-2.5 px-2 sm:px-3 text-[11px] sm:text-xs font-mono font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                isActive ? 'text-cyan-300 font-semibold' : 'text-slate-400 hover:text-slate-200'
+              onClick={() => setViewMode('code')}
+              className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-mono transition-all cursor-pointer ${
+                viewMode === 'code'
+                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold shadow-sm'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
-              <span>{snip.label}</span>
-              {isActive && (
-                <motion.div
-                  layoutId="terminalTabUnderline"
-                  className="absolute bottom-0 left-0 right-0 h-[2px] bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]"
-                  transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                />
-              )}
+              <Code2 className="w-3 h-3" />
+              <span>Code</span>
             </button>
-          );
-        })}
+            <button
+              type="button"
+              onClick={() => setViewMode('stream')}
+              className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-mono transition-all cursor-pointer ${
+                viewMode === 'stream'
+                  ? 'bg-gradient-to-r from-amber-500 to-indigo-600 text-white font-bold shadow-sm'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <Film className="w-3 h-3" />
+              <span>Live MP4 Stream</span>
+            </button>
+          </div>
+
+          <button
+            onClick={handleCopy}
+            type="button"
+            aria-label="Copy code snippet"
+            className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-[11px] font-mono transition-all duration-200 cursor-pointer ${
+              copied
+                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/60 shadow-lg shadow-emerald-500/30'
+                : 'bg-gradient-to-r from-purple-900/60 to-pink-900/60 text-purple-200 border border-purple-500/50 hover:border-pink-400 hover:text-white shadow-md'
+            }`}
+          >
+            {copied ? <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400" /> : <Copy className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-purple-300" />}
+            <span className="hidden xs:inline">{copied ? 'Copied!' : 'Copy Snippet'}</span>
+          </button>
+        </div>
       </div>
+
+      {/* Window Body: Live MP4 Stream vs Interactive Code Tabs */}
+      {viewMode === 'stream' ? (
+        <div className="relative aspect-video w-full bg-black overflow-hidden flex items-center justify-center group min-h-[220px]">
+          <video
+            src="/videos/007_Solutions-Architecture-System-Integration_a.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-102"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40 pointer-events-none" />
+          <div className="absolute top-3 left-3 flex items-center gap-2">
+            <span className="px-2.5 py-1 rounded bg-black/75 backdrop-blur-md border border-cyan-500/40 text-[10px] text-cyan-300 font-mono flex items-center gap-1.5 shadow">
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+              INTEGRATION MESH RUNTIME • 1080P MP4
+            </span>
+          </div>
+          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-slate-300 pointer-events-none bg-slate-950/80 backdrop-blur-md p-2 rounded-xl border border-white/10">
+            <span className="text-emerald-400 font-bold">&gt; xennials mesh runtime: listening on 0.0.0.0:8787</span>
+            <span className="text-amber-300">FastAPI + Odoo 18</span>
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* Tabs matching frame_007: cyan underlined active state */}
+          <div className="flex items-center border-b border-white/10 bg-slate-950/60 px-2 sm:px-4 gap-2 sm:gap-4 overflow-x-auto scrollbar-none">
+            {snippets.map((snip, idx) => {
+              const isActive = activeTab === idx;
+              return (
+                <button
+                  key={snip.id}
+                  onClick={() => setActiveTab(idx)}
+                  type="button"
+                  className={`relative py-2.5 px-2 sm:px-3 text-[11px] sm:text-xs font-mono font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                    isActive ? 'text-cyan-300 font-semibold' : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  <span>{snip.label}</span>
+                  {isActive && (
+                    <motion.div
+                      layoutId="terminalTabUnderline"
+                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]"
+                      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
 
       {/* Code Body with Syntax Highlighting and Blinking Terminal Cursor */}
       <div className="p-3.5 sm:p-5 overflow-x-auto bg-[#070a13]/95 text-slate-100 font-mono text-[11px] sm:text-xs leading-relaxed min-h-[170px] sm:min-h-[190px]">
@@ -191,6 +247,8 @@ const TerminalSnippet = ({ customSnippets }) => {
           />
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 };

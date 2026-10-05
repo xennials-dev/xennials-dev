@@ -55,7 +55,8 @@ const Services = () => {
     'marketing-campaign': 'video',
     'lead-generator': 'video',
     'branding-agent': 'video',
-    'business-consulting-audit': 'video'
+    'business-consulting-audit': 'video',
+    'autonomous-ai-employee': 'video'
   });
 
   const toggleSimulation = (id) => {
@@ -70,7 +71,8 @@ const Services = () => {
   };
 
   const filterTabs = [
-    { id: 'all', label: 'All 5 Core Services' },
+    { id: 'all', label: 'All 6 Core Services' },
+    { id: 'ai-employee', label: 'AI Employees (Get a Quote)' },
     { id: 'social-marketing', label: 'Social & Marketing' },
     { id: 'leads', label: 'Lead Generation' },
     { id: 'branding', label: 'Branding & Launch' },
@@ -78,7 +80,7 @@ const Services = () => {
   ];
 
   const quickPlatformLinks = [
-    { name: 'Agent Gigs', href: '/agents', icon: Bot, color: 'text-amber-400 hover:text-amber-300', badge: '5 Turnkey Gigs' },
+    { name: 'Agent Gigs', href: '/agents', icon: Bot, color: 'text-amber-400 hover:text-amber-300', badge: '6 Turnkey Gigs' },
     { name: 'Blog', href: '/blog.html', isExternal: true, icon: BookOpen, color: 'text-pink-400 hover:text-pink-300', badge: 'Articles', border: 'border-pink-500/40 bg-pink-500/10' },
     { name: 'App Playground', href: '/playground.html', isExternal: true, icon: Boxes, color: 'text-cyan-400 hover:text-cyan-300', badge: 'Interactive', border: 'border-cyan-500/40 bg-cyan-500/10' },
     { name: 'Tools', href: '/tools.html', isExternal: true, icon: LayoutGrid, color: 'text-indigo-400 hover:text-indigo-300', badge: '150+ Utilities', border: 'border-indigo-500/40 bg-indigo-500/10' },
@@ -231,6 +233,37 @@ const Services = () => {
       ],
       videoSrc: '/videos/service-business-audit.mp4',
       ctaText: 'Book Business Audit'
+    },
+    {
+      id: 'autonomous-ai-employee',
+      category: 'ai-employee',
+      icon: Cpu,
+      badge: 'SOLO AI AGENT BUSINESS PLAYBOOK (GET A QUOTE)',
+      badgeColor: 'border-emerald-500/40 text-emerald-300 bg-emerald-500/10',
+      title: 'Autonomous AI Employee & Custom Agent Fleet',
+      subtitle: 'Productized B2B Subscription: Unlimited Dedicated AI Employees Hosted in Isolated Orgo Cloud VMs',
+      description: 'Deploy unlimited autonomous AI employees that know your business and get better every week. Unlimited agents, monitoring, security, and ongoing workflow upgrades. Powered by Hermes Agent, GPT 5.5, Composio MCP integrations across Gmail/Slack/Notion, dedicated Agent Mail addresses, and structured Obsidian markdown vaults.',
+      features: [
+        'Dedicated sandboxed Orgo cloud Linux VMs for unlimited custom autonomous agents with sub-60s snapshot disaster recovery',
+        'Zero manual credential exposure via Composio centralized MCP OAuth brokering',
+        'Autonomous gateway watchdogs & direct Agent Mail alert protocols',
+        'Continuous business alignment managed via Obsidian markdown vaults & Trello Kanban'
+      ],
+      simulationTitle: 'LIVE ORGO VM AGENT FLEET TELEMETRY',
+      simulationFeed: [
+        { time: '08:00:02', user: 'OrgoDaemon', text: 'Isolated Linux VM healthy. Hermes Agent initialized with GPT 5.5.', status: 'Booted', success: true },
+        { time: '08:00:15', user: 'ComposioMCP', text: 'Triaged 38 unread emails via Gmail MCP. Extracted 4 high-priority client items.', status: 'Inbox Triaged', success: true },
+        { time: '08:01:04', user: 'GranolaSync', text: 'Extracted 6 action items from yesterday’s partner review; updated Trello Kanban.', status: 'Board Synced', success: true },
+        { time: '08:01:30', user: 'ObsidianBrain', text: 'Appended Q4 contract revisions to client SOP markdown vault.', status: 'Context Saved', success: true },
+        { time: '08:02:10', user: 'AgentMail', text: 'Sent project update from agent@clientfirm.com with calendar holds.', status: 'Email Dispatched', success: true }
+      ],
+      specs: [
+        { label: 'Pricing Model', value: 'Get a Quote' },
+        { label: 'Agents Included', value: 'Unlimited' },
+        { label: 'Deployment SLA', value: '< 48 Hours Live' }
+      ],
+      videoSrc: '/videos/002_Prompt-to-Deploy_a.mp4',
+      ctaText: 'Get a Quote & Deploy AI Fleet'
     }
   ];
 
@@ -294,7 +327,7 @@ const Services = () => {
           <div className="max-w-4xl mx-auto flex flex-col items-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-300 text-xs font-semibold shadow-lg backdrop-blur-md mb-5 font-mono">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
-              <span>5 CORE STARTUP CAPABILITIES</span>
+              <span>6 CORE ENTERPRISE CAPABILITIES</span>
               <span className="text-gray-500">&bull;</span>
               <span className="text-gray-300">TURNKEY AUTONOMY</span>
             </div>

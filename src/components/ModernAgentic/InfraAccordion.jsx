@@ -9,7 +9,8 @@ import {
   Sparkles, 
   ShieldCheck, 
   Zap, 
-  Layers 
+  Layers,
+  Film
 } from 'lucide-react';
 import BorderBeam from './BorderBeam';
 
@@ -26,6 +27,8 @@ const tiers = [
     network: '1 Gbps Local LAN / Zero Public Ingress Required',
     software: 'Docker Desktop, Ollama Daemon, Python 3.11+, PostgreSQL 16 / Odoo 18',
     throughput: '85 - 130 tokens/sec local generation',
+    videoSrc: '/videos/xennials-airgapped-cluster.mp4',
+    videoTitle: 'Bare-Metal Pro Workstation Architecture (Ollama + Qwen)',
     color: 'border-amber-500/40 text-amber-400'
   },
   {
@@ -40,6 +43,8 @@ const tiers = [
     network: '2.5 Gbps / 10 Gbps Internal Subnet (WireGuard Encrypted)',
     software: 'Docker Swarm, vLLM / Ollama Backend, Activepieces, Odoo 18 ERP',
     throughput: '65 - 95 tokens/sec across multi-agent streams',
+    videoSrc: '/videos/008_Prompt-Isometric-3D-dark-mode-network-diagram-inte_a.mp4',
+    videoTitle: 'Dual-GPU High-Throughput Cluster Mesh (vLLM Engine)',
     color: 'border-indigo-500/40 text-indigo-400'
   },
   {
@@ -54,6 +59,8 @@ const tiers = [
     network: '10 Gbps / 40 Gbps Isolated Air-Gapped Datacenter VPC',
     software: 'Kubernetes (k3s), vLLM Distributed Engine, Hardware KMS HSM Vault, Odoo 18 Multi-Instance',
     throughput: 'Sub-40ms end-to-end response latency on high-concurrency swarms',
+    videoSrc: '/videos/enterprise-vpc-airgapped.mp4',
+    videoTitle: 'Sovereign Air-Gapped Datacenter VPC & HSM Enclave',
     color: 'border-emerald-500/40 text-emerald-400'
   }
 ];
@@ -181,6 +188,40 @@ const InfraAccordion = () => {
                         <div className="flex items-center gap-2 text-emerald-400 flex-shrink-0">
                           <ShieldCheck className="w-4 h-4" />
                           <span>Air-Gapped Validated</span>
+                        </div>
+                      </div>
+
+                      {/* Hardware Architecture Live MP4 Video Window */}
+                      <div className="relative rounded-2xl overflow-hidden bg-slate-950 border border-white/10 shadow-xl group">
+                        <div className="flex items-center justify-between px-4 py-2.5 bg-slate-950/90 border-b border-white/10 text-xs font-mono">
+                          <div className="flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full bg-rose-500" />
+                            <span className="w-2 h-2 rounded-full bg-amber-500" />
+                            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                            <span className="text-slate-300 ml-2 font-semibold flex items-center gap-1.5">
+                              <Film className="w-3.5 h-3.5 text-amber-400" />
+                              {tier.videoTitle}
+                            </span>
+                          </div>
+                          <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 text-[10px] flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> LIVE CLUSTER MP4
+                          </span>
+                        </div>
+                        <div className="relative aspect-video max-h-[250px] w-full overflow-hidden bg-black flex items-center justify-center">
+                          <video
+                            src={tier.videoSrc}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            preload="metadata"
+                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-102 opacity-90 group-hover:opacity-100"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent pointer-events-none" />
+                          <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-slate-300 pointer-events-none">
+                            <span className="text-amber-300 font-bold">{tier.throughput}</span>
+                            <span className="text-cyan-300 font-bold">{tier.vram}</span>
+                          </div>
                         </div>
                       </div>
 

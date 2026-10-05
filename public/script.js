@@ -60,7 +60,10 @@ function initHeroParticles() {
     }
 
     let animationFrameId;
+    let isVisible = true;
+
     function animate() {
+        if (!isVisible || document.hidden) return;
         ctx.clearRect(0, 0, width, height);
 
         for (let i = 0; i < particles.length; i++) {
@@ -99,11 +102,25 @@ function initHeroParticles() {
         animationFrameId = requestAnimationFrame(animate);
     }
 
+    // Pause animation when canvas scrolls out of viewport (performance optimization)
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            isVisible = entry.isIntersecting;
+            if (isVisible && !document.hidden) {
+                cancelAnimationFrame(animationFrameId);
+                animate();
+            } else {
+                cancelAnimationFrame(animationFrameId);
+            }
+        });
+    }, { threshold: 0.05 });
+    observer.observe(canvas);
+
     // Pause animation when tab is inactive
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
             cancelAnimationFrame(animationFrameId);
-        } else {
+        } else if (isVisible) {
             animate();
         }
     });

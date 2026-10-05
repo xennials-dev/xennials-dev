@@ -74,12 +74,13 @@ export const Navbar = ({ onOpenBooking }) => {
     setEcosystemDropdownOpen(false);
   }, [location.pathname]);
 
-  // 5 Startup Core Capabilities with Direct Landing Page Routes
+  // 6 Startup Core Capabilities with Direct Landing Page Routes
   const coreStartupServices = useMemo(() => [
     { name: 'Lead Generator (<60s)', path: '/agents/lead-generator', icon: Users, desc: 'Enrich 250+ ICP prospects & auto-book', color: 'text-amber-400' },
     { name: 'Social Media Closer', path: '/agents/social-media-manager', icon: Share2, desc: 'Auto posts & 24/7 DM sales replies', color: 'text-amber-400' },
     { name: 'Marketing Campaigns', path: '/agents/marketing-campaign', icon: TrendingUp, desc: 'Autonomous growth & multi-angle A/B ads', color: 'text-amber-400' },
     { name: 'Brand & Web Launch', path: '/agents/branding-agent', icon: Palette, desc: 'From initial idea to live deployed web', color: 'text-amber-400' },
+    { name: 'Autonomous AI Employee', path: '/agents/autonomous-ai-employee', icon: Bot, desc: 'Full-stack AI teammate & executive orchestrator', color: 'text-amber-400' },
     { name: 'AI Opportunity Audit ($750)', path: '/audit', icon: Briefcase, desc: '360° operational audit & 100% credited', color: 'text-amber-400' },
   ], []);
 
@@ -117,7 +118,7 @@ export const Navbar = ({ onOpenBooking }) => {
       path: '/agents', 
       icon: Bot, 
       color: 'text-amber-400', 
-      desc: '5 productized agents mirrored on Fiverr & Upwork', 
+      desc: '6 productized agents & autonomous fleets', 
       badge: 'Directory',
       isExternal: false 
     },
@@ -241,7 +242,7 @@ export const Navbar = ({ onOpenBooking }) => {
                   >
                     <div className="rounded-2xl bg-[#080c18] border border-slate-800 shadow-2xl p-3 space-y-1 backdrop-blur-2xl">
                       <div className="px-3 py-1 text-[10px] font-mono text-amber-300 uppercase tracking-wider border-b border-slate-800 flex items-center justify-between">
-                        <span>5 Core AI Capabilities</span>
+                        <span>Core AI Capabilities</span>
                         <span className="text-amber-400">Production</span>
                       </div>
 

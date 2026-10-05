@@ -16,8 +16,11 @@ let composioClient = null;
 function getComposioClient() {
   if (!composioClient && Composio) {
     const apiKey = process.env.COMPOSIO_API_KEY;
+    if (!apiKey) {
+      return null;
+    }
     try {
-      composioClient = new Composio(apiKey ? { apiKey } : undefined);
+      composioClient = new Composio({ apiKey });
     } catch (err) {
       console.warn('[Composio Client Init Warning]:', err.message);
     }

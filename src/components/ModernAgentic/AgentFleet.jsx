@@ -23,13 +23,27 @@ import {
   Layers,
   Globe,
   Film,
-  Terminal
+  Terminal,
+  FileText,
+  X,
+  Copy,
+  Check,
+  Server,
+  ExternalLink,
+  Lock,
+  Mail,
+  BookOpen
 } from 'lucide-react';
 import BorderBeam from './BorderBeam';
 
 export const AgentFleet = () => {
   const [activeFilter, setActiveFilter] = useState('all');
+  const [isPlaybookModalOpen, setIsPlaybookModalOpen] = useState(false);
+  const [activePlaybookTab, setActivePlaybookTab] = useState('overview');
+  const [copiedDoc, setCopiedDoc] = useState(null);
+
   const [viewModes, setViewModes] = useState({
+    'autonomous-ai-employee': 'video',
     'social-media-manager': 'video',
     'marketing-campaign': 'video',
     'lead-generator': 'video',
@@ -55,7 +69,8 @@ export const AgentFleet = () => {
   };
 
   const filterTabs = [
-    { id: 'all', label: 'All 5 Core Services' },
+    { id: 'all', label: 'All 6 Core Services' },
+    { id: 'ai-employees', label: 'AI Employees (Get a Quote)' },
     { id: 'social-marketing', label: 'Social & Marketing' },
     { id: 'leads', label: 'Lead Generation' },
     { id: 'branding', label: 'Branding & Launch' },
@@ -63,6 +78,41 @@ export const AgentFleet = () => {
   ];
 
   const services = [
+    {
+      id: 'autonomous-ai-employee',
+      category: 'ai-employees',
+      title: 'Autonomous AI Employee Fleet & Custom Agent Creation',
+      subtitle: 'Turnkey Dedicated "AI Employees" on Isolated Cloud VMs for Legacy Executive Teams',
+      badge: 'UNLIMITED AI EMPLOYEES • GET A QUOTE',
+      badgeColor: 'text-amber-300 bg-amber-500/10 border-amber-500/40',
+      icon: Bot,
+      borderColor: 'border-amber-500/40 hover:border-amber-500/70',
+      accentColor: 'from-amber-500 via-orange-500 to-indigo-500',
+      iconColor: 'text-amber-400',
+      videoSrc: '/videos/002_Prompt-Abstract-high-tech-visual-of-an-autonomous-_a.mp4',
+      videoTag: 'AUTONOMOUS AI EMPLOYEE SUITE',
+      description: 'Deploys dedicated autonomous AI employees directly into executive teams. Powered by Hermes Agent and GPT 5.5 in sandboxed Orgo cloud VMs, integrated with Gmail, Slack, and CRM via Composio MCP, equipped with dedicated Agent Mail addresses, and grounded in a continuous Obsidian markdown second-brain vault.',
+      features: [
+        'Dedicated AI Employee Setup: Unlimited custom autonomous agents (Executive Assistant, Ops Coordinator, Follow-Up Specialist, and custom workflows) on isolated Orgo cloud VMs',
+        'Unlimited Operational Support: Continuous workflow upgrades, prompt tuning, skill creation & 24/7 gateway watchdogs',
+        'Enterprise App Mesh via Composio MCP: Zero-credential tool calling across Gmail, Slack, Calendar, Notion, and CRMs',
+        'Agent Mail & Identity: Dedicated email addresses for AI agents to send, receive, and route emails autonomously',
+        'Obsidian Second-Brain Memory Vault: Persistent business context that deepens and self-evolves every single week'
+      ],
+      simulation: {
+        type: 'ai-employee',
+        vmInstance: 'orgo-cloud-vm-exec-01',
+        restoreSpeed: '< 60s snapshot recovery',
+        agents: [
+          { name: 'Executive Assistant Agent', mail: 'ea@company.agentmail.ai', role: 'Email Triage & Calendar Dispatch' },
+          { name: 'Operations Coordinator', mail: 'ops@company.agentmail.ai', role: 'Invoice OCR & CRM Lead Sync' },
+          { name: 'Client Follow-Up Specialist', mail: 'followup@company.agentmail.ai', role: 'Sub-60s Inbound Qualification' }
+        ],
+        stack: 'Hermes Agent + GPT 5.5 + Composio MCP + Obsidian Vault',
+        watchdog: '100% Gateway Uptime • Auto-Restart Active'
+      },
+      ctaText: 'Get a Quote (Unlimited Agents)'
+    },
     {
       id: 'social-media-manager',
       category: 'social-marketing',
@@ -253,8 +303,19 @@ export const AgentFleet = () => {
           Autonomous Agents <span className="gradient-text-gold">&amp; Consulting Built to Scale</span>.
         </h2>
         <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
-          From full-funnel customer acquisition and social media engagement to turnkey small business branding and strategic operational audits — explore what our autonomous AI agents execute for your business.
+          From full-funnel customer acquisition and dedicated unlimited AI employee fleets to turnkey small business branding and strategic operational audits — explore what our autonomous AI agents execute for your business.
         </p>
+
+        {/* Playbook / SLA Inspection Banner */}
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <button
+            onClick={() => setIsPlaybookModalOpen(true)}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-mono text-amber-300 transition-all cursor-pointer shadow-lg shadow-amber-500/10 hover:scale-102"
+          >
+            <Sparkles className="w-4 h-4 text-amber-400" />
+            <span><strong>Explore AI Employee Playbook:</strong> Read Complete SLA, Roadmap &amp; Architecture (Get a Quote) &rarr;</span>
+          </button>
+        </div>
       </div>
 
       {/* Filter Tabs */}
@@ -331,7 +392,12 @@ export const AgentFleet = () => {
 
                     {/* Pricing Tiers Badge */}
                     <div className="pt-3">
-                      {service.id === 'business-consulting-audit' ? (
+                      {service.id === 'autonomous-ai-employee' ? (
+                        <div className="inline-flex items-center gap-1.5 text-xs font-mono py-1.5 px-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300">
+                          <span className="text-amber-400 font-bold">Get a Quote</span>
+                          <span className="text-slate-400">• Unlimited Agents, Usage &amp; Support • Month-to-Month</span>
+                        </div>
+                      ) : service.id === 'business-consulting-audit' ? (
                         <div className="inline-flex items-center gap-1.5 text-xs font-mono py-1.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
                           <span className="text-emerald-400 font-bold">$750 Paid Entry Point</span>
                           <span className="text-slate-400">• 100% Credited Toward Implementation</span>
@@ -351,17 +417,31 @@ export const AgentFleet = () => {
 
                   {/* Actions Bar */}
                   <div className="pt-4 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
-                    <Link
-                      to={`/agents/${service.id === 'business-consulting-audit' ? 'operational-audit' : service.id}`}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-space text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/30 transition-all hover:scale-102 cursor-pointer text-center"
-                    >
-                      <span>View Gig &amp; Matching Page</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
+                    {service.id === 'autonomous-ai-employee' ? (
+                      <button
+                        onClick={() => setIsPlaybookModalOpen(true)}
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-indigo-600 hover:from-amber-400 hover:to-indigo-500 text-white font-space text-xs sm:text-sm font-bold shadow-lg shadow-amber-600/30 transition-all hover:scale-102 cursor-pointer text-center"
+                      >
+                        <FileText className="w-4 h-4" />
+                        <span>Inspect Business Plan &amp; SLA</span>
+                      </button>
+                    ) : (
+                      <Link
+                        to={`/agents/${service.id === 'business-consulting-audit' ? 'operational-audit' : service.id}`}
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-space text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/30 transition-all hover:scale-102 cursor-pointer text-center"
+                      >
+                        <span>View Gig &amp; Matching Page</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    )}
 
                     <button
                       onClick={() => handleDeployAgent(service.id)}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 hover:border-emerald-500/40 text-emerald-300 font-mono text-xs transition-colors cursor-pointer text-center"
+                      className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border ${
+                        service.id === 'autonomous-ai-employee' 
+                          ? 'border-amber-500/40 text-amber-300 hover:border-amber-400' 
+                          : 'border-white/10 hover:border-emerald-500/40 text-emerald-300'
+                      } font-mono text-xs transition-colors cursor-pointer text-center`}
                     >
                       <span>{service.ctaText}</span>
                     </button>
@@ -465,6 +545,51 @@ export const AgentFleet = () => {
                       /* Window Content by Type */
                       <div className="p-5 font-mono text-xs space-y-4">
                         
+                        {/* Autonomous AI Employee Simulation */}
+                        {service.simulation.type === 'ai-employee' && (
+                          <div className="space-y-3">
+                            <div className="p-3 rounded-xl bg-slate-900 border border-amber-500/30 space-y-1.5">
+                              <div className="flex justify-between items-center text-[11px]">
+                                <span className="text-amber-400 font-bold flex items-center gap-1.5">
+                                  <Server className="w-3.5 h-3.5 text-amber-400" />
+                                  Orgo Cloud VM: {service.simulation.vmInstance}
+                                </span>
+                                <span className="text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30">
+                                  {service.simulation.restoreSpeed}
+                                </span>
+                              </div>
+                              <div className="text-[10px] text-slate-400">
+                                Sandboxed isolated environment with zero cross-tenant memory egress.
+                              </div>
+                            </div>
+
+                            <div className="space-y-1.5">
+                              {service.simulation.agents.map((ag, i) => (
+                                <div key={i} className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center justify-between text-[11px]">
+                                  <div className="flex items-center gap-2">
+                                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                                    <div>
+                                      <span className="text-white font-semibold block">{ag.name}</span>
+                                      <span className="text-[10px] text-slate-400">{ag.role}</span>
+                                    </div>
+                                  </div>
+                                  <span className="text-amber-300 font-mono text-[10px] bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">{ag.mail}</span>
+                                </div>
+                              ))}
+                            </div>
+
+                            <div className="p-2.5 rounded-xl bg-indigo-950/40 border border-indigo-500/30 text-[10px] text-indigo-200 space-y-1">
+                              <div className="flex items-center justify-between">
+                                <span className="text-indigo-300 font-bold">Composio MCP + Obsidian Vault:</span>
+                                <span className="text-emerald-400 font-bold">Sync Active</span>
+                              </div>
+                              <div className="text-slate-400">
+                                Connectors: Gmail • Slack • Calendar • Notion • CRM | Watchdog: {service.simulation.watchdog}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
                         {/* Social Media Manager Simulation */}
                         {service.simulation.type === 'social' && (
                           <div className="space-y-3">
@@ -631,6 +756,424 @@ export const AgentFleet = () => {
           );
         })}
       </div>
+
+      {/* ── Solo AI Agent Business Plan & Operational Playbook Modal ── */}
+      <AnimatePresence>
+        {isPlaybookModalOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: 0.25 }}
+              className="relative w-full max-w-5xl my-auto rounded-3xl bg-[#070a14] border border-amber-500/40 shadow-2xl overflow-hidden text-slate-200 font-sans max-h-[90vh] flex flex-col"
+            >
+              <BorderBeam color="from-amber-400 via-orange-500 to-indigo-500" duration={10} />
+
+              {/* Modal Top Header Bar */}
+              <div className="flex items-center justify-between px-6 py-4 bg-slate-950/90 border-b border-white/10 flex-shrink-0">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                    <BookOpen className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-base sm:text-lg font-bold font-space text-white flex items-center gap-2">
+                      Solo AI Agent Business Plan &amp; Operational Playbook
+                      <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/30">
+                        Get a Quote • Unlimited Agents
+                      </span>
+                    </h3>
+                    <p className="text-xs text-slate-400 font-mono">
+                      Xennials Productized B2B Autonomous AI Employee Deployment
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => setIsPlaybookModalOpen(false)}
+                  className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer border border-white/10"
+                  aria-label="Close Playbook Modal"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Navigation Tabs */}
+              <div className="flex items-center border-b border-white/10 bg-slate-950/60 px-4 sm:px-6 gap-2 overflow-x-auto scrollbar-none flex-shrink-0">
+                {[
+                  { id: 'overview', label: '1. Value Proposition', icon: Sparkles },
+                  { id: 'verticals', label: '2. Target Verticals', icon: Target },
+                  { id: 'stack', label: '3. Technical Stack', icon: Layers },
+                  { id: 'proposal', label: 'Doc 1: Proposal & SLA', icon: FileText },
+                  { id: 'onboarding', label: 'Doc 2: 30-Day Roadmap', icon: Clock },
+                  { id: 'security', label: 'Doc 3: Architecture & Security', icon: ShieldCheck },
+                  { id: 'checklist', label: '5. Execution Checklist', icon: CheckCircle2 },
+                ].map((tab) => {
+                  const Icon = tab.icon;
+                  const isActive = activePlaybookTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActivePlaybookTab(tab.id)}
+                      className={`relative py-3 px-3 sm:px-4 text-xs font-mono font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer ${
+                        isActive ? 'text-amber-300 font-semibold' : 'text-slate-400 hover:text-slate-200'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{tab.label}</span>
+                      {isActive && (
+                        <motion.div
+                          layoutId="playbookTabUnderline"
+                          className="absolute bottom-0 left-0 right-0 h-[2px] bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]"
+                          transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Scrollable Tab Content Body */}
+              <div className="p-6 overflow-y-auto space-y-6 text-sm leading-relaxed font-sans flex-1">
+                
+                {/* 1. Value Proposition & Packaging */}
+                {activePlaybookTab === 'overview' && (
+                  <div className="space-y-5">
+                    <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 space-y-2">
+                      <div className="text-xs font-mono font-bold uppercase tracking-wider text-amber-400">
+                        Operational Outcome Guarantee
+                      </div>
+                      <p className="text-base sm:text-lg font-space font-bold text-white">
+                        “The client purchases an AI employee that knows your business and gets better every week — rather than raw tokens or infrastructure credits.”
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      <div className="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                        <span className="text-[11px] font-mono text-slate-400 uppercase">Monthly Retainer</span>
+                        <div className="text-2xl font-bold font-space text-white">Get a Quote</div>
+                        <span className="text-xs text-slate-400">Tailored monthly retainer per client</span>
+                      </div>
+                      <div className="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                        <span className="text-[11px] font-mono text-slate-400 uppercase">Offer Structure</span>
+                        <div className="text-2xl font-bold font-space text-amber-300">Unlimited Agents</div>
+                        <span className="text-xs text-slate-400">Agents, usage, support &amp; security</span>
+                      </div>
+                      <div className="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                        <span className="text-[11px] font-mono text-slate-400 uppercase">Commitment Term</span>
+                        <div className="text-2xl font-bold font-space text-emerald-400">Month-to-Month</div>
+                        <span className="text-xs text-slate-400">30-day written cancellation notice</span>
+                      </div>
+                    </div>
+
+                    <div className="p-5 rounded-2xl bg-slate-900/60 border border-white/10 space-y-3 font-mono text-xs">
+                      <div className="text-amber-300 font-bold text-sm">What Is Included In Every AI Employee Engagement:</div>
+                      <ul className="space-y-2 text-slate-300">
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                          <span><strong>Dedicated Sandbox VMs:</strong> Unlimited custom autonomous agents running in isolated Orgo cloud virtual machines.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                          <span><strong>Zero-Credential App Mesh:</strong> 1,000+ app integrations (Gmail, Slack, Calendar, Notion, CRM) secured via Composio MCP.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                          <span><strong>Agent Mail Identity:</strong> Unique corporate email addresses assigned directly to autonomous agents.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                          <span><strong>Obsidian Second Brain:</strong> Continuous markdown vault maintaining up-to-date SOPs, contacts, and operational loops.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                          <span><strong>Autonomous Watchdogs:</strong> 24/7 background monitors with instant auto-recovery and email error alerts.</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                )}
+
+                {/* 2. Target Market & Vertical Strategy */}
+                {activePlaybookTab === 'verticals' && (
+                  <div className="space-y-5">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="p-5 rounded-2xl bg-slate-900/80 border border-emerald-500/30 space-y-3">
+                        <div className="text-emerald-400 font-bold font-space text-base flex items-center gap-2">
+                          <CheckCircle2 className="w-4 h-4" />
+                          Target Verticals (High Operational Friction)
+                        </div>
+                        <ul className="space-y-2 text-xs font-mono text-slate-300">
+                          <li>• <strong>Marketing Agencies:</strong> Inbound social drops, content calendars &amp; client analytics.</li>
+                          <li>• <strong>Law Firms:</strong> Intake screening, case follow-ups &amp; calendaring.</li>
+                          <li>• <strong>Insurance Agencies:</strong> Policy renewals, quote follow-ups &amp; certificates.</li>
+                          <li>• <strong>Manufacturers &amp; Wholesalers:</strong> Invoice reconciliation, vendor bills &amp; ERP sync.</li>
+                          <li>• <strong>Real Estate Agencies:</strong> 24/7 MLS inquiries, showing bookings &amp; seller drips.</li>
+                        </ul>
+                      </div>
+
+                      <div className="p-5 rounded-2xl bg-slate-900/80 border border-rose-500/30 space-y-3">
+                        <div className="text-rose-400 font-bold font-space text-base flex items-center gap-2">
+                          <X className="w-4 h-4" />
+                          Excluded Verticals (Red Tape &amp; Heavy Compliance)
+                        </div>
+                        <ul className="space-y-2 text-xs font-mono text-slate-300">
+                          <li>• <strong>Healthcare:</strong> Excluded due to HIPAA, FDA, and PHI regulatory burdens.</li>
+                          <li>• <strong>Finance &amp; Banking:</strong> Excluded due to strict SEC, FINRA, and banking oversight.</li>
+                        </ul>
+                        <div className="p-2.5 rounded-lg bg-rose-500/10 text-[11px] text-rose-300 border border-rose-500/20">
+                          Focusing strictly on unregulated commercial verticals ensures rapid 48-hour deployment without legal roadblocks.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-slate-900 border border-white/10 text-xs font-mono space-y-1.5">
+                      <div className="text-amber-400 font-bold">Target Buyer Persona:</div>
+                      <div className="text-slate-300">
+                        C-suite executives (CEOs, COOs, Managing Partners) overwhelmed by 200+ daily emails, lost meeting notes, dropped lead follow-ups, and repetitive manual administrative loops.
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* 3. Technical & Operational Stack */}
+                {activePlaybookTab === 'stack' && (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs font-mono">
+                      {[
+                        { title: 'Agent Harness', val: 'Hermes Agent', desc: 'Model-agnostic, resilient autonomous execution core with self-evolving memory and dynamic tool calling.' },
+                        { title: 'Primary AI Model', val: 'GPT 5.5 (Opus 4.7 Coding)', desc: 'Superior tool-calling efficiency and generous rate limits; Claude Opus 4.7 for deep coding.' },
+                        { title: 'Cloud Infrastructure', val: 'Orgo Isolated Linux VMs', desc: 'Fully sandboxed virtual machines per client with sub-60-second snapshot restoration.' },
+                        { title: 'App Connectivity', val: 'Composio MCP Architecture', desc: 'Unified connector managing secure OAuth auth across Gmail, Slack, Notion, GitHub, and CRM.' },
+                        { title: 'Agent Identity', val: 'Agent Mail', desc: 'Dedicated corporate email addresses for each agent to independently correspond and triage.' },
+                        { title: 'Context & Memory', val: 'Obsidian Markdown Vault', desc: 'Structured second-brain repository holding client SOPs, contacts, and operational knowledge.' },
+                        { title: 'Fulfillment & Scope', val: 'Granola + Trello Kanban', desc: 'Granola transcribes executive intakes; action items sync to Trello with strict WIP limits.' },
+                        { title: 'Async Demos', val: 'Loom Video Updates', desc: '3-minute async screen walkthroughs showing agents executing inside the Orgo virtual desktop.' },
+                      ].map((item, i) => (
+                        <div key={i} className="p-3.5 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                          <span className="text-[10px] text-amber-400 font-bold uppercase tracking-wider">{item.title}</span>
+                          <div className="text-sm font-bold text-white font-space">{item.val}</div>
+                          <div className="text-[11px] text-slate-400 leading-relaxed">{item.desc}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* 4. Document 1: Proposal & SLA */}
+                {activePlaybookTab === 'proposal' && (
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-mono text-amber-400 font-bold uppercase">
+                        Legal Document Template • Month-to-Month SLA Agreement
+                      </span>
+                      <button
+                        onClick={() => {
+                          const docText = `# Service Agreement: Autonomous AI Employee Deployment\n\nClient Retainer: Custom Quote (Billed Monthly, Auto-Renewing)\nContract Term: Month-to-Month (30-Day Cancellation Notice)\n\nScope of Services:\n1. Dedicated AI Employee Setup (Unlimited custom autonomous agents on isolated Orgo cloud VMs)\n2. Unlimited Operational Support & Workflow Upgrades\n3. App Integration & Tool Calling via Composio MCP\n4. Obsidian Second-Brain Context Management\n5. Proactive Monitoring & Gateway Watchdogs`;
+                          navigator.clipboard.writeText(docText);
+                          setCopiedDoc('proposal');
+                          setTimeout(() => setCopiedDoc(null), 2000);
+                        }}
+                        className="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 hover:border-amber-400 text-xs font-mono text-slate-300 flex items-center gap-1.5 cursor-pointer"
+                      >
+                        {copiedDoc === 'proposal' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-amber-400" />}
+                        <span>{copiedDoc === 'proposal' ? 'Copied' : 'Copy Document'}</span>
+                      </button>
+                    </div>
+
+                    <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300 space-y-3 leading-relaxed max-h-[360px] overflow-y-auto">
+                      <div className="text-white font-bold text-sm border-b border-slate-800 pb-2">
+                        # Service Agreement: Autonomous AI Employee Deployment
+                      </div>
+                      <div className="text-amber-300 font-semibold">• Retainer: Custom Quote (Billed Monthly, Auto-Renewing)</div>
+                      <div className="text-slate-400">• Term: Month-to-Month (30-Day Written Cancellation Notice)</div>
+                      
+                      <div className="pt-2 font-bold text-white">Scope of Services:</div>
+                      <ol className="list-decimal pl-5 space-y-1.5 text-slate-300">
+                        <li><strong>Dedicated AI Employee Setup:</strong> Provisioning, configuration, and sandboxing of unlimited custom autonomous AI agents (Executive Assistant, Operations Coordinator, Client Follow-Up Specialist, Sales, and custom roles) hosted on isolated Orgo cloud virtual machines.</li>
+                        <li><strong>Unlimited Operational Support:</strong> Ongoing workflow enhancements, skill additions, prompt optimizations, and infrastructure maintenance.</li>
+                        <li><strong>App Integration &amp; Tool Calling:</strong> Full integration with client email, calendar, project management, and CRM stacks via secure Composio MCP connectors.</li>
+                        <li><strong>Context Management:</strong> Continuous maintenance of an Obsidian-based structured markdown knowledge base ensuring absolute alignment with company workflows.</li>
+                        <li><strong>Proactive Monitoring &amp; Watchdogs:</strong> Automated gateway recovery watchdogs and direct email alerting protocols to catch and resolve errors before executive impact.</li>
+                      </ol>
+
+                      <div className="pt-2 font-bold text-white">Service Level Guarantees (SLA):</div>
+                      <ul className="list-disc pl-5 space-y-1 text-slate-300">
+                        <li><strong>Initial Deployment:</strong> First fully operational AI agent delivered and stress-tested within 48 hours of onboarding.</li>
+                        <li><strong>Request Processing:</strong> Client feature requests managed via Trello Kanban board with a strict limit of active items to eliminate scope creep.</li>
+                        <li><strong>Uptime &amp; Monitoring:</strong> 24/7 automated watchdog monitoring with active error reporting via Agent Mail.</li>
+                      </ul>
+                    </div>
+                  </div>
+                )}
+
+                {/* 5. Document 2: 30-Day Roadmap */}
+                {activePlaybookTab === 'onboarding' && (
+                  <div className="space-y-4">
+                    <div className="text-xs font-mono text-amber-400 font-bold uppercase">
+                      30-Day Client Onboarding &amp; Deployment Schedule
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {[
+                        {
+                          phase: 'Phase 1: Intake & Context Capture',
+                          days: 'Days 1–5',
+                          color: 'border-indigo-500/30 text-indigo-300',
+                          items: [
+                            'Day 1: Execute agreement and process initial retainer payment.',
+                            'Day 2: Conduct intake interview recorded via Granola to capture key workflows and high-value bottlenecks.',
+                            'Days 3–5: Initialize client workspace in Obsidian with company SOPs and key contacts.'
+                          ]
+                        },
+                        {
+                          phase: 'Phase 2: Infrastructure & Provisioning',
+                          days: 'Days 6–15',
+                          color: 'border-cyan-500/30 text-cyan-300',
+                          items: [
+                            'Days 6–8: Spin up dedicated cloud virtual machines in Orgo for the client workspace.',
+                            'Days 9–12: Install Hermes Agent framework within Orgo VM using automated CLI scripts.',
+                            'Days 13–15: Configure Composio MCP connectors for Gmail/Slack/Calendar and assign Agent Mail address.'
+                          ]
+                        },
+                        {
+                          phase: 'Phase 3: Testing & Security Hardening',
+                          days: 'Days 16–25',
+                          color: 'border-amber-500/30 text-amber-300',
+                          items: [
+                            'Days 16–19: Deploy GPT 5.5 model pipelines; execute dry-runs for email triage and calendar management.',
+                            'Days 20–22: Implement automated watchdog scripts for gateway uptime and observability alerts.',
+                            'Days 23–25: Record 3-minute Loom walkthrough showing live agent operating inside Orgo virtual desktop.'
+                          ]
+                        },
+                        {
+                          phase: 'Phase 4: Handoff & Optimization',
+                          days: 'Days 26–30',
+                          color: 'border-emerald-500/30 text-emerald-300',
+                          items: [
+                            'Days 26–28: Establish client Trello Kanban board for ongoing feature requests.',
+                            'Days 29–30: Launch live production deployment. Begin weekly iteration cycles driven by Obsidian memory updates.'
+                          ]
+                        },
+                      ].map((p, idx) => (
+                        <div key={idx} className={`p-4 rounded-2xl bg-slate-900/80 border ${p.color} space-y-2`}>
+                          <div className="flex items-center justify-between text-xs font-mono">
+                            <span className="font-bold text-white">{p.phase}</span>
+                            <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px]">{p.days}</span>
+                          </div>
+                          <ul className="space-y-1 text-xs text-slate-300">
+                            {p.items.map((it, i) => (
+                              <li key={i} className="flex items-start gap-1.5">
+                                <span className="text-amber-400 font-bold">•</span>
+                                <span>{it}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* 6. Document 3: Architecture & Security */}
+                {activePlaybookTab === 'security' && (
+                  <div className="space-y-4">
+                    <div className="text-xs font-mono text-amber-400 font-bold uppercase">
+                      Technical Architecture &amp; Security Specification
+                    </div>
+
+                    <div className="space-y-3">
+                      <div className="p-4 rounded-xl bg-slate-900/90 border border-white/10 space-y-2 font-mono text-xs">
+                        <div className="text-sm font-bold text-white flex items-center gap-2">
+                          <Lock className="w-4 h-4 text-emerald-400" />
+                          1. Compute &amp; Isolation Architecture
+                        </div>
+                        <p className="text-slate-300 leading-relaxed">
+                          All agents execute inside isolated Linux virtual machines hosted on <strong>Orgo</strong>. In the event of an anomaly or security breach, individual VM instances can be instantly destroyed and restored from clean snapshots in under 60 seconds without affecting host infrastructure. Zero cross-tenant data egress.
+                        </p>
+                      </div>
+
+                      <div className="p-4 rounded-xl bg-slate-900/90 border border-white/10 space-y-2 font-mono text-xs">
+                        <div className="text-sm font-bold text-white flex items-center gap-2">
+                          <ShieldCheck className="w-4 h-4 text-cyan-400" />
+                          2. Authentication &amp; Credential Management
+                        </div>
+                        <p className="text-slate-300 leading-relaxed">
+                          Zero manual credential storage. All third-party application connections (Gmail, Slack, CRM, GitHub) are brokered entirely through <strong>Composio's centralized MCP architecture</strong>. OAuth tokens and API keys are managed within secure vaults, eliminating plaintext password transmission over email or chat.
+                        </p>
+                      </div>
+
+                      <div className="p-4 rounded-xl bg-slate-900/90 border border-white/10 space-y-2 font-mono text-xs">
+                        <div className="text-sm font-bold text-white flex items-center gap-2">
+                          <Activity className="w-4 h-4 text-amber-400" />
+                          3. Reliability &amp; Observability Protocol
+                        </div>
+                        <p className="text-slate-300 leading-relaxed">
+                          <strong>Gateway Watchdogs:</strong> Automated background scripts actively monitor messaging gateways. If a gateway drops, the watchdog script executes an autonomous restart sequence instantly. <strong>Autonomous Error Reporting:</strong> Each agent utilizes its dedicated Agent Mail address to transmit automated alert emails to the agency operator immediately upon encountering any failure.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* 7. Checklist */}
+                {activePlaybookTab === 'checklist' && (
+                  <div className="space-y-4">
+                    <div className="text-xs font-mono text-amber-400 font-bold uppercase">
+                      Immediate Execution Checklist
+                    </div>
+
+                    <div className="space-y-2.5 font-mono text-xs">
+                      {[
+                        'Initialize Orgo account and spin up development workspace template.',
+                        'Configure local Hermes Agent harness connected to GPT 5.5 and Composio MCP.',
+                        'Set up standardized Obsidian markdown vault template for client context ingestion.',
+                        'Record a 60-second Loom demonstration of an agent operating a cloud computer to use as initial content collateral.',
+                        'Publish initial educational/case-study short-form content piece targeting executive workflow friction in local market verticals (Law, Real Estate, or Agencies).'
+                      ].map((item, idx) => (
+                        <div key={idx} className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center gap-3">
+                          <div className="w-5 h-5 rounded-md border border-amber-500/50 bg-amber-500/10 flex items-center justify-center text-amber-400 font-bold text-xs flex-shrink-0">
+                            {idx + 1}
+                          </div>
+                          <span className="text-slate-200">{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+              </div>
+
+              {/* Modal Footer Controls */}
+              <div className="p-4 sm:p-6 bg-slate-950 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 flex-shrink-0">
+                <div className="text-xs font-mono text-slate-400 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                  <span>Document verified against Xennials Sovereign Standards</span>
+                </div>
+
+                <div className="flex items-center gap-3 w-full sm:w-auto">
+                  <button
+                    onClick={() => {
+                      setIsPlaybookModalOpen(false);
+                      handleDeployAgent('autonomous-ai-employee');
+                    }}
+                    className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-indigo-600 hover:from-amber-400 hover:to-indigo-500 text-white font-space text-xs font-bold shadow-lg shadow-amber-600/30 transition-all cursor-pointer text-center"
+                  >
+                    Get a Quote &amp; Deploy AI Employee Fleet &rarr;
+                  </button>
+                  <button
+                    onClick={() => setIsPlaybookModalOpen(false)}
+                    className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 text-slate-300 text-xs font-mono transition-colors cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
     </section>
   );

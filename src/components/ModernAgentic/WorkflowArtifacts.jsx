@@ -11,13 +11,15 @@ import {
   CheckCircle, 
   Rocket, 
   FileCode, 
-  Sparkles 
+  Sparkles,
+  Film,
+  Bot
 } from 'lucide-react';
 import BorderBeam from './BorderBeam';
 
 export const WorkflowArtifacts = () => {
   const [activeTab, setActiveTab] = useState('lead_router');
-  const [viewMode, setViewMode] = useState('preview'); // 'preview' | 'code'
+  const [viewMode, setViewMode] = useState('preview'); // 'preview' | 'code' | 'video'
   const [copied, setCopied] = useState(false);
 
   const workflows = {
@@ -25,6 +27,7 @@ export const WorkflowArtifacts = () => {
       title: 'Multi-Agent Lead Router & Qualification Engine',
       filename: 'LeadRouterEngine.tsx',
       icon: Sliders,
+      videoSrc: '/videos/006_Prompt-Modern-3D-infographic-concept-showing-autom_a.mp4',
       code: `// Multi-Agent Lead Router with Hermes & Odoo 18
 import { HermesAgent, OdooClient } from '@xennials/agent-sdk';
 
@@ -66,6 +69,7 @@ export const leadRouter = new HermesAgent({
       title: 'Autonomous Invoice OCR & Ledger Reconciler',
       filename: 'InvoiceLedgerPipeline.ts',
       icon: FileCode,
+      videoSrc: '/videos/005_AI-Automation-ROI-Analytics-Concept_a.mp4',
       code: `// Autonomous Invoice OCR & General Ledger Reconciler
 import { PaddleOCR, OdooAccounting } from '@xennials/core';
 
@@ -104,6 +108,7 @@ export async function processInvoiceBatch(invoices: Buffer[]) {
       title: 'Enterprise Knowledge Semantic Vector RAG',
       filename: 'VectorRagEngine.py',
       icon: Sparkles,
+      videoSrc: '/videos/004_Prompt-3D-isometric-illustration-of-a-futuristic-A_a.mp4',
       code: `from xennials.rag import HybridVectorStore, Embeddings
 
 rag_engine = HybridVectorStore(
@@ -135,6 +140,45 @@ async def query_knowledge_base(user_prompt: str):
           'Hybrid search retrieves top-K documents across enterprise wikis',
           'Cohere reranker strips irrelevant fragments',
           'Synthesizes cited, grounded response with exact doc references',
+        ],
+      },
+    },
+    ai_employee: {
+      title: 'Autonomous AI Employee & Hermes Daemon (Get a Quote)',
+      filename: 'HermesAIEmployeeHarness.ts',
+      icon: Bot,
+      videoSrc: '/videos/002_Prompt-Abstract-high-tech-visual-of-an-autonomous-_a.mp4',
+      code: `// Autonomous AI Employee Fleet Harness (Orgo Cloud VM + Composio MCP)
+import { HermesHarness, OrgoSandbox, ComposioMCP } from '@xennials/ai-employee';
+
+export const aiEmployeeFleet = new HermesHarness({
+  clientTier: 'Autonomous AI Employee Fleet (Unlimited Agents)',
+  vmProvider: new OrgoSandbox({ snapshotRestoreSec: 45, isolation: 'strict-enclave' }),
+  primaryModel: 'openai/gpt-5.5',
+  fallbackModel: 'anthropic/claude-3-7-opus',
+  mcpVault: new ComposioMCP({
+    connectedApps: ['gmail', 'slack', 'google_calendar', 'notion', 'odoo_crm'],
+    zeroCredentialStorage: true,
+  }),
+  identities: [
+    { role: 'Executive Assistant', email: 'ea@company.agentmail.ai' },
+    { role: 'Operations Coordinator', email: 'ops@company.agentmail.ai' },
+  ],
+  secondBrain: { engine: 'Obsidian', syncIntervalMinutes: 15 },
+  watchdog: { autoRestartOnGatewayDrop: true, slaAlerts: 'operator@xennials.tech' }
+});`,
+      preview: {
+        type: 'Dedicated Autonomous AI Employee',
+        metrics: [
+          { label: 'Client Retainer', value: 'Get a Quote' },
+          { label: 'Agents Included', value: 'Unlimited' },
+          { label: 'VM Restore Speed', value: '< 60s Snapshot' },
+        ],
+        steps: [
+          'Client VM instance spun up on Orgo isolated cloud computer',
+          'Hermes Agent harness configured with GPT 5.5 and Composio MCP tools',
+          'Dedicated Agent Mail address minted for independent correspondence',
+          'Continuous Obsidian second-brain vault syncs company SOPs weekly',
         ],
       },
     },
@@ -312,7 +356,7 @@ async def query_knowledge_base(user_prompt: str):
               <div className="bg-slate-950 p-1 rounded-xl border border-slate-800 flex items-center">
                 <button
                   onClick={() => setViewMode('preview')}
-                  className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                  className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                     viewMode === 'preview'
                       ? 'bg-cyan-600 text-white shadow'
                       : 'text-gray-400 hover:text-white'
@@ -323,7 +367,7 @@ async def query_knowledge_base(user_prompt: str):
                 </button>
                 <button
                   onClick={() => setViewMode('code')}
-                  className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                  className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                     viewMode === 'code'
                       ? 'bg-cyan-600 text-white shadow'
                       : 'text-gray-400 hover:text-white'
@@ -332,13 +376,24 @@ async def query_knowledge_base(user_prompt: str):
                   <Code2 className="w-3 h-3" />
                   <span>Source</span>
                 </button>
+                <button
+                  onClick={() => setViewMode('video')}
+                  className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                    viewMode === 'video'
+                      ? 'bg-gradient-to-r from-amber-500 to-cyan-600 text-white shadow font-bold'
+                      : 'text-gray-400 hover:text-white'
+                  }`}
+                >
+                  <Film className="w-3 h-3 text-amber-300" />
+                  <span>Live MP4 Feed</span>
+                </button>
               </div>
 
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleCopy}
-                className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl text-xs text-gray-300 hover:text-white transition-all flex items-center gap-1.5"
+                className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl text-xs text-gray-300 hover:text-white transition-all flex items-center gap-1.5 cursor-pointer"
                 title="Copy Source Code"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -350,7 +405,43 @@ async def query_knowledge_base(user_prompt: str):
           {/* Body Area */}
           <div className="p-6">
             <AnimatePresence mode="wait">
-              {viewMode === 'preview' ? (
+              {viewMode === 'video' ? (
+                <motion.div
+                  key="video"
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.2 }}
+                  className="space-y-4"
+                >
+                  <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-black border border-cyan-500/40 shadow-2xl">
+                    <video
+                      key={currentWf.videoSrc}
+                      src={currentWf.videoSrc}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent pointer-events-none" />
+                    
+                    {/* Live Badge Overlay */}
+                    <div className="absolute top-3 left-3 flex items-center gap-2">
+                      <span className="px-2.5 py-1 rounded bg-black/75 backdrop-blur-md border border-cyan-400/40 text-[11px] font-mono text-cyan-300 flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                        {currentWf.title} • LIVE 1080P MP4
+                      </span>
+                    </div>
+
+                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs font-mono text-slate-300 pointer-events-none bg-slate-950/80 backdrop-blur-md p-2.5 rounded-xl border border-white/10">
+                      <span className="text-emerald-400 font-bold">Execution Engine: 0 Cloud Egress</span>
+                      <span className="text-amber-300 font-bold">{currentWf.preview?.metrics?.[0]?.value || '100% Operational'}</span>
+                    </div>
+                  </div>
+                </motion.div>
+              ) : viewMode === 'preview' ? (
                 <motion.div
                   key="preview"
                   initial={{ opacity: 0, y: 10 }}

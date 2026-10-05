@@ -292,10 +292,10 @@ const AgentGig = () => {
 
                 <div className="flex items-baseline gap-1 mb-6">
                   <span className="text-3xl sm:text-4xl font-bold text-white font-space">
-                    ${agent.pricing.starter.price}
+                    {typeof agent.pricing.starter.price === 'number' ? `$${agent.pricing.starter.price}` : agent.pricing.starter.price}
                   </span>
                   <span className="text-xs font-mono text-slate-400">
-                    {agent.id === 'operational-audit' ? 'flat (100% credited)' : 'one-time'}
+                    {agent.id === 'autonomous-ai-employee' ? 'tailored retainer' : agent.id === 'operational-audit' ? 'flat (100% credited)' : 'one-time'}
                   </span>
                 </div>
 
@@ -319,7 +319,7 @@ const AgentGig = () => {
                 onClick={() => handleBookTier('starter')}
                 className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 hover:border-indigo-500/40 text-white font-medium text-xs font-mono uppercase tracking-wider transition-all"
               >
-                Select Starter (${agent.pricing.starter.price})
+                {typeof agent.pricing.starter.price === 'number' ? `Select Starter ($${agent.pricing.starter.price})` : 'Get a Quote for Retainer'}
               </button>
             </div>
 
@@ -344,9 +344,11 @@ const AgentGig = () => {
 
                 <div className="flex items-baseline gap-1 mb-6">
                   <span className="text-3xl sm:text-4xl font-bold text-white font-space">
-                    ${agent.pricing.growth.price}
+                    {typeof agent.pricing.growth.price === 'number' ? `$${agent.pricing.growth.price}` : agent.pricing.growth.price}
                   </span>
-                  <span className="text-xs font-mono text-slate-400">one-time build</span>
+                  <span className="text-xs font-mono text-slate-400">
+                    {agent.id === 'autonomous-ai-employee' ? 'multi-department retainer' : 'one-time build'}
+                  </span>
                 </div>
 
                 <div className="text-xs font-mono text-slate-400 mb-6 pb-6 border-b border-white/10 flex items-center justify-between">
@@ -369,7 +371,7 @@ const AgentGig = () => {
                 onClick={() => handleBookTier('growth')}
                 className="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-amber-500 hover:from-indigo-600 hover:to-amber-600 text-white font-semibold text-xs font-mono uppercase tracking-wider transition-all shadow-lg shadow-indigo-500/30"
               >
-                Deploy Growth Fleet (${agent.pricing.growth.price})
+                {typeof agent.pricing.growth.price === 'number' ? `Deploy Growth Fleet ($${agent.pricing.growth.price})` : 'Get a Quote for Fleet'}
               </button>
             </div>
 
@@ -388,9 +390,11 @@ const AgentGig = () => {
 
                 <div className="flex items-baseline gap-1 mb-6">
                   <span className="text-3xl sm:text-4xl font-bold text-white font-space">
-                    ${agent.pricing.enterprise.price}
+                    {typeof agent.pricing.enterprise.price === 'number' ? `$${agent.pricing.enterprise.price}` : agent.pricing.enterprise.price}
                   </span>
-                  <span className="text-xs font-mono text-slate-400">/ month retainer</span>
+                  <span className="text-xs font-mono text-slate-400">
+                    {agent.id === 'autonomous-ai-employee' ? 'sovereign retainer' : '/ month retainer'}
+                  </span>
                 </div>
 
                 <div className="text-xs font-mono text-slate-400 mb-6 pb-6 border-b border-white/10 flex items-center justify-between">
@@ -413,7 +417,7 @@ const AgentGig = () => {
                 onClick={() => handleBookTier('enterprise')}
                 className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 hover:border-emerald-500/40 text-white font-medium text-xs font-mono uppercase tracking-wider transition-all"
               >
-                Consult on Retainer (${agent.pricing.enterprise.price})
+                {typeof agent.pricing.enterprise.price === 'number' ? `Consult on Retainer ($${agent.pricing.enterprise.price})` : 'Get a Quote for Sovereign Retainer'}
               </button>
             </div>
           </div>

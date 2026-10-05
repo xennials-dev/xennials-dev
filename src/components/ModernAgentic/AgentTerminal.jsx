@@ -1,9 +1,21 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Terminal, Play, RotateCcw, Sparkles, Check, Send, Activity, Cpu, ArrowRight } from 'lucide-react';
+import { Terminal, Play, RotateCcw, Sparkles, Check, Send, Activity, Cpu, ArrowRight, Film } from 'lucide-react';
 import BorderBeam from './BorderBeam';
 
 const presetPrompts = [
+  {
+    id: 'ai-employee',
+    label: "Deploy Unlimited AI Employee Fleet",
+    logs: [
+      { text: "> [Orgo Orchestrator] Provisioning isolated Linux VM sandbox (orgo-vm-exec-01)...", delay: 250 },
+      { text: "> [Hermes Harness] Initializing autonomous agent core with GPT 5.5 + Composio MCP...", delay: 650 },
+      { text: "> [Agent Mail] Minted dedicated agent email identities: ea@client.agentmail.ai...", delay: 1050 },
+      { text: "> [Obsidian Vault] Syncing company SOPs & CRM pipelines into structured second brain...", delay: 1500 },
+      { text: "> [Gateway Watchdog] Health check 100% OK. Auto-recovery daemon armed...", delay: 1950 },
+      { text: "SUCCESS: Unlimited AI Employee Fleet operational on custom retainer. First task executing.", delay: 2400, isSuccess: true }
+    ]
+  },
   {
     id: 'social-manager',
     label: "Automate Posts & 38 Comment Replies",
@@ -79,6 +91,7 @@ const AgentTerminal = () => {
   const [displayedLogs, setDisplayedLogs] = useState([]);
   const [isExecuting, setIsExecuting] = useState(false);
   const [customInput, setCustomInput] = useState('');
+  const [terminalViewMode, setTerminalViewMode] = useState('logs'); // 'logs' | 'stream'
   const terminalContainerRef = useRef(null);
 
   const runExecution = (preset) => {
@@ -183,11 +196,39 @@ const AgentTerminal = () => {
             </div>
             <span className="text-slate-400 ml-1 sm:ml-2 font-mono text-[11px] sm:text-xs flex items-center gap-1.5 min-w-0">
               <Cpu className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-indigo-400 flex-shrink-0" />
-              <span className="truncate">hermes-daemon (Qwen 2.5 32B)</span>
+              <span className="truncate">hermes-daemon (Qwen 2.5 32B / GPT 5.5)</span>
             </span>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+            {/* View Mode Toggle: Logs vs Live MP4 Stream */}
+            <div className="flex items-center bg-slate-900 p-0.5 rounded-lg border border-white/10">
+              <button
+                type="button"
+                onClick={() => setTerminalViewMode('logs')}
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-mono transition-all cursor-pointer ${
+                  terminalViewMode === 'logs'
+                    ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold shadow-sm'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <Terminal className="w-3 h-3" />
+                <span>Logs</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setTerminalViewMode('stream')}
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-mono transition-all cursor-pointer ${
+                  terminalViewMode === 'stream'
+                    ? 'bg-gradient-to-r from-amber-500 to-indigo-600 text-white font-bold shadow-sm'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <Film className="w-3 h-3" />
+                <span>Live MP4 Stream</span>
+              </button>
+            </div>
+
             <span className="flex items-center gap-1.5 text-emerald-400 text-[10px] sm:text-[11px] whitespace-nowrap">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
               <span className="hidden xs:inline">Sub-50ms Ready</span>
@@ -204,50 +245,93 @@ const AgentTerminal = () => {
           </div>
         </div>
 
-        {/* Terminal Log Output Body */}
-        <div 
-          ref={terminalContainerRef}
-          className="p-4 sm:p-6 md:p-8 min-h-[260px] max-h-[380px] overflow-y-auto space-y-3 font-mono leading-relaxed bg-[#05070e]/95"
-        >
-          {displayedLogs.map((log, idx) => {
-            const isSuccess = log.isSuccess;
-            const isOdoo = log.text.includes('Odoo');
-            const isHermes = log.text.includes('Hermes');
-            const isOllama = log.text.includes('Ollama');
-            const isActivepieces = log.text.includes('Activepieces');
-
-            return (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.2 }}
-                className={`text-xs sm:text-[13px] ${
-                  isSuccess
-                    ? 'text-emerald-300 font-bold bg-emerald-500/10 border border-emerald-500/20 p-2.5 rounded-xl'
-                    : isOdoo
-                    ? 'text-cyan-300'
-                    : isHermes
-                    ? 'text-indigo-300'
-                    : isOllama
-                    ? 'text-amber-300'
-                    : isActivepieces
-                    ? 'text-purple-300'
-                    : 'text-slate-300'
-                }`}
-              >
-                {log.text}
-              </motion.div>
-            );
-          })}
-
-          {isExecuting && (
-            <div className="flex items-center gap-2 text-indigo-400 text-xs animate-pulse pt-2">
-              <span className="w-2 h-2 rounded-full bg-indigo-400" />
-              <span>Streaming execution trace from local mesh daemon...</span>
+        {/* Window Content: Live MP4 Video Stream vs Terminal Log Output Body */}
+        {terminalViewMode === 'stream' ? (
+          <div className="relative aspect-video sm:min-h-[320px] w-full bg-black overflow-hidden flex items-center justify-center group">
+            <video
+              src="/videos/xennials-mission-control-dispatch.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-102"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-transparent to-slate-950/50 pointer-events-none" />
+            
+            {/* Top HUD Badges */}
+            <div className="absolute top-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono pointer-events-none">
+              <span className="px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-cyan-500/40 text-cyan-300 flex items-center gap-1.5 shadow">
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                MISSION CONTROL LIVE DISPATCH • 1080P MP4
+              </span>
+              <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                HERMES SWARM ACTIVE
+              </span>
             </div>
-          )}
-        </div>
+
+            {/* Bottom Telemetry Bar */}
+            <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-300 pointer-events-none bg-slate-950/80 backdrop-blur-md p-2.5 rounded-xl border border-white/10">
+              <div className="flex items-center gap-3">
+                <span className="text-emerald-400 font-bold">Local RTX 4090: 98% Compute</span>
+                <span className="text-slate-500">|</span>
+                <span className="text-cyan-300">FastAPI Pipeline: 38ms</span>
+              </div>
+              <div className="flex items-center gap-2 text-amber-300">
+                <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
+                Zero Cloud Egress • Air-Gapped Sovereign
+              </div>
+            </div>
+          </div>
+        ) : (
+          /* Terminal Log Output Body */
+          <div 
+            ref={terminalContainerRef}
+            className="p-4 sm:p-6 md:p-8 min-h-[260px] max-h-[380px] overflow-y-auto space-y-3 font-mono leading-relaxed bg-[#05070e]/95"
+          >
+            {displayedLogs.map((log, idx) => {
+              const isSuccess = log.isSuccess;
+              const isOdoo = log.text.includes('Odoo');
+              const isHermes = log.text.includes('Hermes');
+              const isOllama = log.text.includes('Ollama');
+              const isActivepieces = log.text.includes('Activepieces');
+              const isOrgo = log.text.includes('Orgo') || log.text.includes('Agent Mail') || log.text.includes('Obsidian');
+
+              return (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className={`text-xs sm:text-[13px] ${
+                    isSuccess
+                      ? 'text-emerald-300 font-bold bg-emerald-500/10 border border-emerald-500/20 p-2.5 rounded-xl'
+                      : isOrgo
+                      ? 'text-amber-300 font-semibold'
+                      : isOdoo
+                      ? 'text-cyan-300'
+                      : isHermes
+                      ? 'text-indigo-300'
+                      : isOllama
+                      ? 'text-amber-300'
+                      : isActivepieces
+                      ? 'text-purple-300'
+                      : 'text-slate-300'
+                  }`}
+                >
+                  {log.text}
+                </motion.div>
+              );
+            })}
+
+            {isExecuting && (
+              <div className="flex items-center gap-2 text-indigo-400 text-xs animate-pulse pt-2">
+                <span className="w-2 h-2 rounded-full bg-indigo-400" />
+                <span>Streaming execution trace from local mesh daemon...</span>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Custom Terminal Prompt Input */}
         <form onSubmit={handleCustomSubmit} className="flex items-center gap-2 p-3 bg-slate-950 border-t border-white/10">

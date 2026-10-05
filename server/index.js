@@ -23,6 +23,13 @@ function loadEnv() {
 }
 loadEnv();
 
+process.on('uncaughtException', (err) => {
+  console.error('[Server Uncaught Exception]:', err.message || err);
+});
+process.on('unhandledRejection', (reason) => {
+  console.error('[Server Unhandled Rejection]:', reason);
+});
+
 const PORT = process.env.SERVER_PORT || 5000;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';

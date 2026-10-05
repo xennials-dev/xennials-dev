@@ -528,6 +528,120 @@ export const AGENT_GIGS = [
       { name: 'Ollama', role: 'Private On-Prem Model Benchmarking' },
       { name: 'Cal.com', role: 'Executive Consultation Scheduler' }
     ]
+  },
+  {
+    id: 'autonomous-ai-employee',
+    slug: 'autonomous-ai-employee',
+    shortName: 'AI Employee Fleet',
+    roleTitle: 'Autonomous AI Employee & Custom Agent Fleet',
+    outcomeHeadline: 'Unlimited Autonomous AI Employees Deployed in Isolated Cloud VMs',
+    tagline: 'Productized B2B subscription deploying unlimited autonomous AI employees on isolated Orgo cloud VMs with GPT 5.5, Composio MCP integrations, and Obsidian memory.',
+    badge: 'Enterprise Retainer Fleet (Get a Quote)',
+    badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
+    category: 'Autonomous AI Employees & Custom Fleets',
+    accentColor: 'from-emerald-500 via-teal-500 to-cyan-500',
+    borderColor: 'border-emerald-500/30 hover:border-emerald-500/60',
+    iconColor: 'text-emerald-400',
+    iconName: 'Cpu',
+    
+    // Marketplace Mirroring
+    fiverr: {
+      gigTitle: 'I will deploy and maintain autonomous AI employees for your executive team',
+      category: 'AI Services > AI Applications & Agents',
+      searchTags: ['AI Employee', 'Hermes Agent', 'Composio MCP', 'GPT 5.5', 'Autonomous Agents'],
+      videoThumbnailHook: '“Watch an AI employee triage executive inboxes & sync meeting notes to Trello in real-time”',
+      url: 'https://www.fiverr.com',
+    },
+    upwork: {
+      projectTitle: 'Autonomous AI Employee Fleet Deployment: Orgo Cloud VMs, Composio MCP & Dedicated Support',
+      catalogCategory: 'AI & Machine Learning > Autonomous AI Agents & Workflows',
+      badge: 'Productized Monthly Retainer',
+      url: 'https://www.upwork.com/freelancers/~0120e0f42c1adb16f6',
+    },
+
+    // The Problem & Outcome
+    problem: 'C-suite executives and firm partners in legacy industries (Law, Insurance, Manufacturing, Wholesale, Real Estate, Agencies) drown in 200+ daily emails, unlogged calls, scattered meeting notes, and unresolved client follow-ups. Standard AI chatbots fail because they lack continuous business context, dedicated compute environments, and proactive monitoring.',
+    outcome: 'An operational outcome: Dedicated AI employees deployed on isolated Orgo Linux VMs running 24/7. Equipped with Hermes Agent harness, GPT 5.5 tool calling, Composio MCP connecting Gmail/Slack/Notion, dedicated Agent Mail addresses, and an Obsidian second brain that compounds knowledge every week.',
+
+    // Retainer Pricing (Unlimited Agents - Get a Quote)
+    pricing: {
+      starter: {
+        price: 'Get a Quote',
+        name: 'Autonomous AI Employee Retainer',
+        popular: true,
+        deliveryDays: '48hr Initial Deployment',
+        revisions: 'Unlimited Ongoing Upgrades',
+        description: 'Unlimited dedicated autonomous AI employees (Executive Assistant, Ops Coordinator, Follow-up Specialist, and custom workflows) hosted on isolated Orgo cloud VMs.',
+        deliverables: [
+          'Unlimited Custom Autonomous AI Agents (Executive Assistant, Ops Coordinator, Follow-up Specialist, Sales, and custom roles)',
+          'Dedicated Sandboxed Orgo Cloud Linux VM with <60s Snapshot Disaster Recovery',
+          'Composio Centralized MCP OAuth Brokering (Zero Manual Credential Exposure)',
+          'Dedicated Agent Mail Identities for Independent Two-Way Communication',
+          'Obsidian Structured Markdown Second-Brain Knowledge Management',
+          '24/7 Automated Gateway Watchdogs & Autonomous Error Reporting',
+          'Trello Kanban Scope-Controlled Delivery Queue + Async Loom Updates',
+          'Unlimited Model Invocations, Monitoring, Security & Weekly Iteration'
+        ]
+      },
+      growth: {
+        price: 'Get a Quote',
+        name: 'Multi-Department Autonomous Fleet',
+        deliveryDays: '48hr Initial Deployment',
+        revisions: 'Unlimited Upgrades',
+        description: 'Unlimited autonomous AI employees across Executive, Sales Ops, Customer Support, and Dispatch with custom tool engineering.',
+        deliverables: [
+          'Everything in AI Employee Retainer (Unlimited Dedicated Autonomous Agents)',
+          'Multi-Department Workflow Mesh (Cross-Agent Context Sharing & Routing)',
+          'Custom Composio Private MCP Tool Server Development & Hosting',
+          'Bi-Directional ERP/CRM Sync (Odoo, Twenty, Salesforce, HubSpot)',
+          'Custom LLM Fine-Tuning & Prompt Distillation Pipeline',
+          'Dedicated Slack / Discord Operator Command Channel',
+          'Weekly 30-Minute Executive Strategy & Alignment Session'
+        ]
+      },
+      enterprise: {
+        price: 'Get a Quote',
+        name: 'Sovereign On-Prem Air-Gapped Fleet',
+        deliveryDays: '7 Days + Dedicated Support',
+        revisions: 'Dedicated Architect',
+        description: 'Complete private enterprise deployment with local Ollama/Hermes clusters, zero cloud egress, and SOC 2 / HIPAA compliance posture.',
+        deliverables: [
+          'Everything in Growth Fleet + 100% Sovereign On-Prem Execution',
+          'Private Hardware Cluster Orchestration (NVIDIA RTX / Mac Studio)',
+          'Air-Gapped Zero Cloud Egress Guarantee (Total Enterprise Privacy)',
+          'Strict SOC 2 Type II & Zero-Knowledge Architecture Hardening',
+          'Human-in-the-Loop Multi-Stage Approval Stations',
+          'Direct 24/7 Emergency Hotline to Principal Architect Terrance Fisher'
+        ]
+      }
+    },
+
+    // Interactive Simulation Data
+    simulation: {
+      type: 'ai-employee',
+      headline: 'Live Simulation: Executive AI Employee Dispatch & Context Loop',
+      steps: [
+        { time: '08:00:02', event: 'Orgo Cloud VM Boot & Healthcheck', detail: 'Isolated Linux VM healthy. Hermes Agent initialized with GPT 5.5.' },
+        { time: '08:00:15', event: 'Inbox Triage & Action Extraction', detail: 'Triaged 38 unread emails via Composio Gmail MCP. Extracted 4 high-priority client items.' },
+        { time: '08:01:04', event: 'Granola Meeting Notes Synthesized', detail: 'Extracted 6 action items from yesterday’s partner review; updated Trello Kanban.' },
+        { time: '08:01:30', event: 'Obsidian Second Brain Updated', detail: 'Updated client SOP vault: appended negotiated contract revisions for Q4.' },
+        { time: '08:02:10', event: 'Autonomous Follow-Up Sent', detail: 'Drafted & sent personalized project update from agent@clientfirm.com with calendar holds.' }
+      ],
+      metrics: {
+        slaDelivery: '< 48 Hours',
+        vmIsolation: '100% Sandboxed',
+        monthlyRetainer: 'Get a Quote'
+      }
+    },
+
+    openSourceStack: [
+      { name: 'Hermes Agent', role: 'Self-Evolving Autonomous Agent Harness' },
+      { name: 'GPT 5.5 / Opus 4.7', role: 'Primary Intelligence & Long-Horizon Execution' },
+      { name: 'Orgo Cloud VMs', role: 'Isolated Linux Sandbox with 60s Restoration' },
+      { name: 'Composio MCP', role: 'Unified Multi-App Authentication & Tool Brokering' },
+      { name: 'Obsidian', role: 'Structured Markdown Second-Brain Memory Layer' },
+      { name: 'Agent Mail', role: 'Dedicated Identity for Autonomous Two-Way Email' }
+    ]
   }
 ];
 

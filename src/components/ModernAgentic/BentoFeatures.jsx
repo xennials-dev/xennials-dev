@@ -134,13 +134,40 @@ export const BentoFeatures = () => {
             <div className="w-12 h-12 rounded-2xl bg-purple-950/80 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl mb-6 shadow-lg">
               <Lock className="w-6 h-6" />
             </div>
-            <h3 className="text-xl font-bold font-space text-white mb-3">Docker Container Isolation</h3>
-            <p className="text-gray-400 text-sm leading-relaxed mb-6">
+            <h3 className="text-xl font-bold font-space text-white mb-2">Docker Container Isolation</h3>
+            <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mb-4">
               Self-hosted or private cloud containerized deployment guarantees that your business data, API keys, and private models never leak.
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5 text-xs font-mono text-purple-300 bg-purple-950/40 border border-purple-800/40 p-3.5 rounded-xl">
+          {/* Embedded Sandbox MP4 Video Window */}
+          <div className="relative rounded-2xl overflow-hidden border border-purple-500/30 my-3 shadow-xl bg-slate-950 group">
+            <div className="flex items-center justify-between px-3 py-1.5 bg-slate-950/90 border-b border-white/10 text-[10px] font-mono">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-rose-500" />
+                <span className="w-2 h-2 rounded-full bg-amber-500" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="text-purple-300 ml-1">sandbox-enclave://docker</span>
+              </div>
+              <span className="text-emerald-400 font-bold flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> AIR-GAPPED
+              </span>
+            </div>
+            <div className="relative aspect-video max-h-[140px] w-full overflow-hidden bg-black">
+              <video
+                src="/videos/enterprise-zero-knowledge-encryption.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent pointer-events-none" />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2.5 text-xs font-mono text-purple-300 bg-purple-950/40 border border-purple-800/40 p-3 rounded-xl">
             <Lock className="w-4 h-4 text-purple-400" />
             <span>Zero-Knowledge Sandbox Architecture</span>
           </div>

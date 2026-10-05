@@ -14,7 +14,8 @@ import {
   ExternalLink,
   ShieldCheck,
   Zap,
-  Award
+  Award,
+  Cpu
 } from 'lucide-react';
 import BorderBeam from '../../components/ModernAgentic/BorderBeam';
 
@@ -23,7 +24,8 @@ const ICON_MAP = {
   Share2,
   TrendingUp,
   Palette,
-  Briefcase
+  Briefcase,
+  Cpu
 };
 
 const AgentsDirectory = () => {
@@ -31,7 +33,11 @@ const AgentsDirectory = () => {
 
   const filteredGigs = filter === 'all' 
     ? AGENT_GIGS 
-    : AGENT_GIGS.filter(g => filter === 'audit' ? g.id === 'operational-audit' : g.id !== 'operational-audit');
+    : filter === 'ai-employee'
+      ? AGENT_GIGS.filter(g => g.id === 'autonomous-ai-employee')
+      : filter === 'audit'
+        ? AGENT_GIGS.filter(g => g.id === 'operational-audit')
+        : AGENT_GIGS.filter(g => g.id !== 'operational-audit' && g.id !== 'autonomous-ai-employee');
 
   return (
     <div className="min-h-screen bg-[#070a13] text-slate-100 font-sans selection:bg-indigo-500 selection:text-white pt-24 pb-20">
@@ -49,11 +55,11 @@ const AgentsDirectory = () => {
 
           <h1 className="text-3xl sm:text-5xl font-bold font-space text-white tracking-tight mb-4">
             Turnkey Autonomous <br className="hidden sm:inline" />
-            <span className="gradient-text-indigo">AI Agents & Workflows</span>
+            <span className="gradient-text-indigo">AI Agents & Fleets</span>
           </h1>
 
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-6">
-            Each agent is an outcome-driven solution mirrored across Fiverr, Upwork, and direct Xennials deployment. Transparent fixed-price tiers ($390 / $1,480 / $3,920).
+            Each agent is an outcome-driven solution mirrored across Fiverr, Upwork, and direct Xennials deployment. Transparent fixed-price tiers ($390 / $1,480 / $3,920) and tailored retainer quotes for dedicated AI employee fleets.
           </p>
 
           {/* Paid Entry Point Callout */}
@@ -70,14 +76,22 @@ const AgentsDirectory = () => {
 
         {/* ── Filter Tabs ── */}
         <div className="flex justify-center mb-12">
-          <div className="inline-flex p-1 rounded-2xl bg-slate-900 border border-slate-800">
+          <div className="inline-flex flex-wrap p-1 rounded-2xl bg-slate-900 border border-slate-800 gap-1">
             <button
               onClick={() => setFilter('all')}
               className={`px-4 py-2 rounded-xl text-xs font-mono transition-colors ${
                 filter === 'all' ? 'bg-indigo-600 text-white font-bold' : 'text-slate-400 hover:text-white'
               }`}
             >
-              All 5 Agents & Gigs
+              All 6 Agents & Fleets
+            </button>
+            <button
+              onClick={() => setFilter('ai-employee')}
+              className={`px-4 py-2 rounded-xl text-xs font-mono transition-colors ${
+                filter === 'ai-employee' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              AI Employees (Get a Quote)
             </button>
             <button
               onClick={() => setFilter('agents')}
@@ -173,7 +187,7 @@ const AgentsDirectory = () => {
                       {agent.badge}
                     </span>
                     <span className="text-[11px] font-mono text-slate-400">
-                      3 Tiers ($390–$3.9k)
+                      {agent.id === 'autonomous-ai-employee' ? 'Unlimited Agents' : isAudit ? '100% Credited' : '3 Tiers ($390–$3.9k)'}
                     </span>
                   </div>
 
@@ -198,7 +212,9 @@ const AgentsDirectory = () => {
                   <div className="p-3 rounded-xl bg-slate-900/60 border border-white/5 mb-6 flex items-center justify-between text-xs font-mono">
                     <span className="text-slate-400">Starting At:</span>
                     <span className="text-base font-bold text-amber-400 font-space">
-                      ${agent.pricing.starter.price} {isAudit ? '(100% Credited)' : ''}
+                      {typeof agent.pricing.starter.price === 'number'
+                        ? `$${agent.pricing.starter.price.toLocaleString()} ${isAudit ? '(100% Credited)' : ''}`
+                        : agent.pricing.starter.price}
                     </span>
                   </div>
 
