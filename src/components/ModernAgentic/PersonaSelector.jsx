@@ -29,7 +29,7 @@ const personas = [
         lang: 'bash',
         lines: [
           { type: 'comment', text: '# 1. Install the Xennials Mesh CLI' },
-          { type: 'command', text: 'curl -sL https://xennials.tech/install.sh | bash' },
+          { type: 'command', text: 'curl -sL https://techstarz101.com/install.sh | bash' },
           { type: 'blank', text: '' },
           { type: 'comment', text: '# 2. Initialize local Ollama engine & FastAPI microse' },
           { type: 'command', text: '  xennials mesh init --erp=odoo18 --models=qwen2.5' },
@@ -39,7 +39,7 @@ const personas = [
           { type: 'command', text: '  docker-compose up -d' },
           { type: 'code', text: '}' }
         ],
-        raw: `# 1. Install the Xennials Mesh CLI\ncurl -sL https://xennials.tech/install.sh | bash\n\n# 2. Initialize local Ollama engine & FastAPI microservices\nxennials mesh init --erp=odoo18 --models=qwen2.5\n\n# 3. Start the autonomous swarm\ndocker-compose up -d`
+        raw: `# 1. Install the Xennials Mesh CLI\ncurl -sL https://techstarz101.com/install.sh | bash\n\n# 2. Initialize local Ollama engine & FastAPI microservices\nxennials mesh init --erp=odoo18 --models=qwen2.5\n\n# 3. Start the autonomous swarm\ndocker-compose up -d`
       },
       {
         id: 'python',

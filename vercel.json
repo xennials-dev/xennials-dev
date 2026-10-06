@@ -6,6 +6,8 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/blog", "destination": "/blog.html" },
+    { "source": "/blog/(.*)", "destination": "/blog.html" },
     { "source": "/((?!.*\\.).*)", "destination": "/" }
   ],
   "headers": [

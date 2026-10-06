@@ -536,7 +536,7 @@ export const AGENT_GIGS = [
     roleTitle: 'Autonomous AI Employee & Custom Agent Fleet',
     outcomeHeadline: 'Unlimited Autonomous AI Employees Deployed in Isolated Cloud VMs',
     tagline: 'Productized B2B subscription deploying unlimited autonomous AI employees on isolated Orgo cloud VMs with GPT 5.5, Composio MCP integrations, and Obsidian memory.',
-    badge: 'Enterprise Retainer Fleet (Get a Quote)',
+    badge: 'Flat $3,000/mo Operational Retainer',
     badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
     category: 'Autonomous AI Employees & Custom Fleets',
     accentColor: 'from-emerald-500 via-teal-500 to-cyan-500',
@@ -563,17 +563,17 @@ export const AGENT_GIGS = [
     problem: 'C-suite executives and firm partners in legacy industries (Law, Insurance, Manufacturing, Wholesale, Real Estate, Agencies) drown in 200+ daily emails, unlogged calls, scattered meeting notes, and unresolved client follow-ups. Standard AI chatbots fail because they lack continuous business context, dedicated compute environments, and proactive monitoring.',
     outcome: 'An operational outcome: Dedicated AI employees deployed on isolated Orgo Linux VMs running 24/7. Equipped with Hermes Agent harness, GPT 5.5 tool calling, Composio MCP connecting Gmail/Slack/Notion, dedicated Agent Mail addresses, and an Obsidian second brain that compounds knowledge every week.',
 
-    // Retainer Pricing (Unlimited Agents - Get a Quote)
+    // Retainer Pricing ($3,000/mo Flat-Rate Operational Retainer)
     pricing: {
       starter: {
-        price: 'Get a Quote',
-        name: 'Autonomous AI Employee Retainer',
+        price: 3000,
+        name: 'Autonomous AI Employee Retainer ($3,000/mo)',
         popular: true,
         deliveryDays: '48hr Initial Deployment',
         revisions: 'Unlimited Ongoing Upgrades',
-        description: 'Unlimited dedicated autonomous AI employees (Executive Assistant, Ops Coordinator, Follow-up Specialist, and custom workflows) hosted on isolated Orgo cloud VMs.',
+        description: 'Flat-rate $3,000/mo subscription deploying up to 3 dedicated autonomous AI employees (Executive Assistant, Ops Coordinator, Follow-up Specialist) hosted on isolated Orgo cloud VMs.',
         deliverables: [
-          'Unlimited Custom Autonomous AI Agents (Executive Assistant, Ops Coordinator, Follow-up Specialist, Sales, and custom roles)',
+          'Up to 3 Custom Autonomous AI Agents (Executive Assistant, Ops Coordinator, Follow-up Specialist)',
           'Dedicated Sandboxed Orgo Cloud Linux VM with <60s Snapshot Disaster Recovery',
           'Composio Centralized MCP OAuth Brokering (Zero Manual Credential Exposure)',
           'Dedicated Agent Mail Identities for Independent Two-Way Communication',
@@ -584,23 +584,23 @@ export const AGENT_GIGS = [
         ]
       },
       growth: {
-        price: 'Get a Quote',
+        price: 9500,
         name: 'Multi-Department Autonomous Fleet',
         deliveryDays: '48hr Initial Deployment',
         revisions: 'Unlimited Upgrades',
-        description: 'Unlimited autonomous AI employees across Executive, Sales Ops, Customer Support, and Dispatch with custom tool engineering.',
+        description: 'Expanded $9,500/mo fleet across Executive, Sales Ops, Customer Support, and Dispatch with custom tool engineering.',
         deliverables: [
           'Everything in AI Employee Retainer (Unlimited Dedicated Autonomous Agents)',
           'Multi-Department Workflow Mesh (Cross-Agent Context Sharing & Routing)',
           'Custom Composio Private MCP Tool Server Development & Hosting',
-          'Bi-Directional ERP/CRM Sync (Odoo, Twenty, Salesforce, HubSpot)',
+          'Bi-Directional ERP/CRM Sync (Odoo 18, Salesforce, HubSpot)',
           'Custom LLM Fine-Tuning & Prompt Distillation Pipeline',
           'Dedicated Slack / Discord Operator Command Channel',
           'Weekly 30-Minute Executive Strategy & Alignment Session'
         ]
       },
       enterprise: {
-        price: 'Get a Quote',
+        price: 'Custom / Air-Gapped',
         name: 'Sovereign On-Prem Air-Gapped Fleet',
         deliveryDays: '7 Days + Dedicated Support',
         revisions: 'Dedicated Architect',

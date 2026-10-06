@@ -12,7 +12,7 @@ const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || 'tfisher@techstarz1
 const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
 
 // Odoo 18 CRM Configuration
-const ODOO_URL = process.env.ODOO_URL || ''; // e.g. http://localhost:8069 or https://crm.xennials.tech
+const ODOO_URL = process.env.ODOO_URL || ''; // e.g. http://localhost:8069 or https://crm.techstarz101.com
 const ODOO_DB = process.env.ODOO_DB || 'xennials_crm';
 const ODOO_USERNAME = process.env.ODOO_USERNAME || 'tfisher@techstarz101.com';
 const ODOO_API_KEY = process.env.ODOO_API_KEY || process.env.ODOO_PASSWORD || '';
@@ -260,7 +260,7 @@ async function dispatchToCRMWebhook(payload, eventType = 'lead.created') {
         : '🚀 New Lead Inquiry';
       requestBody = {
         username: 'Xennials Sovereign Agent',
-        avatar_url: 'https://xennials.tech/assets/images/xennials_logo.jpg',
+        avatar_url: 'https://techstarz101.com/assets/images/xennials_logo.jpg',
         embeds: [{
           title: `${title}: ${payload.name || payload.clientName || 'Lead'}`,
           color: 0x4f46e5,
@@ -310,7 +310,7 @@ async function dispatchEmailNotification({ to, subject, htmlContent, textContent
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          from: 'Xennials Intelligence <no-reply@xennials.tech>',
+          from: 'Xennials Intelligence <no-reply@techstarz101.com>',
           to: [recipient],
           reply_to: NOTIFICATION_EMAIL,
           subject: subject,
@@ -332,7 +332,7 @@ async function dispatchEmailNotification({ to, subject, htmlContent, textContent
 async function callGeminiChat(message, history = []) {
   if (!GEMINI_API_KEY) return null;
 
-  const systemInstruction = `You are Xenni, the Senior AI Solutions Specialist and interactive agent for Xennials (xennials.tech / xennials.dev), founded by Terrance Fisher.
+  const systemInstruction = `You are Xenni, the Senior AI Solutions Specialist and interactive agent for Xennials (techstarz101.com), founded by Terrance Fisher.
 Core Capabilities:
 1. Sovereign Multi-Agent Mesh Networks (Hermes Agent, Ollama, Qwen 2.5, DeepSeek)
 2. Financial OCR & ERP Automation (Odoo 18, Activepieces, zero manual entry)
@@ -666,7 +666,7 @@ module.exports = async function handler(req, res) {
             <p><strong>Productivity Boost:</strong> +${automationRate}%</p>
             <p><strong>Capital Efficiency Multiple:</strong> ${roiMultiplier}x Yield</p>
           </div>
-          <p>Ready to deploy your sovereign agent fleet? <a href="https://xennials.tech/#booking" style="color: #6366f1; font-weight: bold;">Schedule your architecture session here.</a></p>
+          <p>Ready to deploy your sovereign agent fleet? <a href="https://techstarz101.com/#booking" style="color: #6366f1; font-weight: bold;">Schedule your architecture session here.</a></p>
           <p>Best regards,<br/><strong>Terrance Fisher & The Xennials AI Team</strong></p>
         </div>
       `,
@@ -752,7 +752,7 @@ module.exports = async function handler(req, res) {
 
     const subscribers = readData('subscribers.json', []);
     if (subscribers.some(s => s.email === email)) {
-      return send(200, { success: true, message: 'You are already subscribed to Xennials Intelligence updates.' });
+      return send(200, { success: true, message: 'You are already subscribed to Techstarz 101 Intelligence updates.' });
     }
 
     const newSub = { email, subscribedAt: new Date().toISOString() };
@@ -762,7 +762,72 @@ module.exports = async function handler(req, res) {
     notifyTelegram(`📬 <b>New Newsletter Subscriber</b>\n\n<b>Email:</b> ${email}`);
     dispatchToCRMWebhook(newSub, 'newsletter.subscribed');
 
-    return send(201, { success: true, message: 'Thank you for subscribing to Xennials Intelligence updates.' });
+    return send(201, { success: true, message: 'Thank you for subscribing to Techstarz 101 Intelligence updates.' });
+  }
+
+  // ── Triangular Mesh Health Status ──
+  if (pathname.endsWith('/mesh/status') && req.method === 'GET') {
+    const meshSync = require('../server/services/meshSyncService.js');
+    const status = await meshSync.getMeshHealthStatus();
+    return send(200, status);
+  }
+
+  // ── Hermes Agent Inbound Task Result (Hermes -> CRM & Website) ──
+  if ((pathname.endsWith('/hermes/task-completed') || pathname.endsWith('/hermes/webhook')) && req.method === 'POST') {
+    const meshSync = require('../server/services/meshSyncService.js');
+    const result = await meshSync.handleHermesTaskCompletion(body);
+    return send(200, {
+      success: true,
+      message: 'Hermes Agent task result received and synchronized with Odoo CRM.',
+      result
+    });
+  }
+
+  // ── CRM Inbound Lifecycle Event (CRM -> Hermes Agent & Website) ──
+  if ((pathname.endsWith('/crm/webhook') || pathname.endsWith('/crm/event')) && req.method === 'POST') {
+    const meshSync = require('../server/services/meshSyncService.js');
+    const result = await meshSync.handleCRMIncomingEvent(body);
+    return send(200, {
+      success: true,
+      message: 'CRM event processed and dispatched to Hermes Agent.',
+      result
+    });
+  }
+
+  // ── Blog Sync: GitHub Webhook ──
+  if ((pathname.endsWith('/blog/webhook/github') || pathname.endsWith('/blog/sync')) && req.method === 'POST') {
+    const blogSync = require('../server/services/blogSyncService.js');
+    const result = await blogSync.handleGitHubWebhook(body, req.headers);
+    return send(200, {
+      success: true,
+      message: 'GitHub blog webhook processed and synchronized with CRM & live blog.',
+      result
+    });
+  }
+
+  // ── Blog Sync: CRM Webhook / Publish ──
+  if ((pathname.endsWith('/blog/webhook/crm') || pathname.endsWith('/blog/crm-publish')) && req.method === 'POST') {
+    if (!body.title) {
+      return send(400, { error: 'Blog post title is required.' });
+    }
+    const blogSync = require('../server/services/blogSyncService.js');
+    const result = await blogSync.handleCRMPublish(body);
+    return send(201, {
+      success: true,
+      message: `Blog post "${body.title}" successfully committed to GitHub and deployed to techstarz101.com/blog`,
+      result
+    });
+  }
+
+  // ── Blog Sync: List Posts ──
+  if (pathname.endsWith('/blog/posts') && req.method === 'GET') {
+    const blogSync = require('../server/services/blogSyncService.js');
+    const posts = blogSync.getCachedPosts();
+    return send(200, {
+      success: true,
+      count: posts.length,
+      posts
+    });
   }
 
   return send(404, { error: 'Endpoint not found', pathname });

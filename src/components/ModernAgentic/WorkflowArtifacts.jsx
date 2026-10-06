@@ -165,12 +165,12 @@ export const aiEmployeeFleet = new HermesHarness({
     { role: 'Operations Coordinator', email: 'ops@company.agentmail.ai' },
   ],
   secondBrain: { engine: 'Obsidian', syncIntervalMinutes: 15 },
-  watchdog: { autoRestartOnGatewayDrop: true, slaAlerts: 'operator@xennials.tech' }
+  watchdog: { autoRestartOnGatewayDrop: true, slaAlerts: 'operator@techstarz101.com' }
 });`,
       preview: {
         type: 'Dedicated Autonomous AI Employee',
         metrics: [
-          { label: 'Client Retainer', value: 'Get a Quote' },
+          { label: 'Client Retainer', value: '$3,000/mo' },
           { label: 'Agents Included', value: 'Unlimited' },
           { label: 'VM Restore Speed', value: '< 60s Snapshot' },
         ],

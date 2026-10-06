@@ -784,7 +784,7 @@ export const AgentFleet = () => {
                       </span>
                     </h3>
                     <p className="text-xs text-slate-400 font-mono">
-                      Xennials Productized B2B Autonomous AI Employee Deployment
+                      Techstarz 101 • Terrance Fisher, Sole Proprietor (EIN on file)
                     </p>
                   </div>
                 </div>
@@ -1148,7 +1148,7 @@ export const AgentFleet = () => {
               <div className="p-4 sm:p-6 bg-slate-950 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 flex-shrink-0">
                 <div className="text-xs font-mono text-slate-400 flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                  <span>Document verified against Xennials Sovereign Standards</span>
+                  <span>Document verified against Techstarz 101 Sovereign Standards</span>
                 </div>
 
                 <div className="flex items-center gap-3 w-full sm:w-auto">

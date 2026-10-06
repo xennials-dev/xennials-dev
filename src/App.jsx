@@ -26,6 +26,13 @@ const PageLoader = () => (
   </div>
 );
 
+const BlogRouteRedirect = () => {
+  React.useEffect(() => {
+    window.location.replace('/blog.html');
+  }, []);
+  return <PageLoader />;
+};
+
 function App() {
   return (
     <div className="app bg-[#070a13] min-h-screen text-slate-100 font-sans selection:bg-indigo-500 selection:text-white flex flex-col">
@@ -50,6 +57,10 @@ function App() {
 
             {/* Productized Paid Entry Point: $750 AI Opportunity Audit */}
             <Route path="/audit" element={<AuditPage />} />
+
+            {/* Live Blog Route Redirect to static / dynamic blog.html */}
+            <Route path="/blog" element={<BlogRouteRedirect />} />
+            <Route path="/blog/*" element={<BlogRouteRedirect />} />
 
             {/* High-Converting Money Pages */}
             <Route path="/roi-calculator" element={<ROIPage />} />

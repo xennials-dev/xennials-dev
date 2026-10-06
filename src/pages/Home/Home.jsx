@@ -5,6 +5,7 @@ import Marquee from '../../components/ModernAgentic/Marquee';
 import PersonaSelector from '../../components/ModernAgentic/PersonaSelector';
 import MeshVisualizer from '../../components/ModernAgentic/MeshVisualizer';
 import SolutionsToggle from '../../components/ModernAgentic/SolutionsToggle';
+import SovereigntyComparison from '../../components/ModernAgentic/SovereigntyComparison';
 import BentoFeatures from '../../components/ModernAgentic/BentoFeatures';
 import AgentFleet from '../../components/ModernAgentic/AgentFleet';
 import AgentTerminal from '../../components/ModernAgentic/AgentTerminal';
@@ -13,6 +14,7 @@ import CaseStudiesCarousel from '../../components/ModernAgentic/CaseStudiesCarou
 import ROICalculator from '../../components/ModernAgentic/ROICalculator';
 import ModelRouterDemo from '../../components/ModernAgentic/ModelRouterDemo';
 import EnterpriseGrid from '../../components/ModernAgentic/EnterpriseGrid';
+import DeliveryTimelineInfographic from '../../components/ModernAgentic/DeliveryTimelineInfographic';
 import Pricing from '../../components/ModernAgentic/Pricing';
 import InfraAccordion from '../../components/ModernAgentic/InfraAccordion';
 import FAQSection from '../../components/ModernAgentic/FAQSection';
@@ -58,8 +60,11 @@ const Home = () => {
       {/* 4. Live Node / Mesh Visualizer: P2P Topology Map & Dynamic 38ms Telemetry */}
       <MeshVisualizer />
 
-      {/* 5. Industry-Specific Solution Templates: Logistics & Freight, SaaS, Healthcare, CPA */}
+      {/* 5. Industry-Specific Solution Templates: Law, Insurance, Marketing, Wholesale, Manufacturing, CRE */}
       <SolutionsToggle />
+
+      {/* Sovereign Local-First & 100% Open-Source vs Big Tech Cloud Lock-In Comparison */}
+      <SovereigntyComparison />
 
       {/* Bento Grid Features with Video 008 (Mesh Topology) & Video 007 (Odoo ERP) */}
       <BentoFeatures />
@@ -84,6 +89,9 @@ const Home = () => {
 
       {/* Enterprise Security & SOC 2 Compliance Grid */}
       <EnterpriseGrid />
+
+      {/* 30-Day Autonomous Deployment Timeline, Pricing Architecture ($3,000/mo) & 4 Guardrails */}
+      <DeliveryTimelineInfographic />
 
       {/* Transparent Tiered Pricing with Annual/Monthly Toggle */}
       <Pricing onOpenBooking={handleOpenBooking} />

@@ -19,6 +19,7 @@ import {
   Check
 } from 'lucide-react';
 import BorderBeam from './BorderBeam';
+import { getApiUrl } from '../../utils/api';
 
 const ROICalculator = () => {
   const [teamSize, setTeamSize] = useState(25);
@@ -147,7 +148,7 @@ const ROICalculator = () => {
     };
 
     try {
-      const res = await fetch('/api/roi-export', {
+      const res = await fetch(getApiUrl('/api/roi-export'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

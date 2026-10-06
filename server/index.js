@@ -282,7 +282,7 @@ async function dispatchEmailNotification({ to, subject, htmlContent, textContent
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          from: 'Xennials Intelligence <no-reply@xennials.tech>',
+          from: 'Xennials Intelligence <no-reply@techstarz101.com>',
           to: [recipient],
           reply_to: NOTIFICATION_EMAIL,
           subject: subject,
@@ -303,7 +303,7 @@ async function dispatchEmailNotification({ to, subject, htmlContent, textContent
 async function callGeminiChat(message, history = []) {
   if (!GEMINI_API_KEY) return null;
 
-  const systemInstruction = `You are Xenni, the Senior AI Solutions Specialist for Xennials (xennials.tech), founded by Terrance Fisher.
+  const systemInstruction = `You are Xenni, the Senior AI Solutions Specialist for Xennials (techstarz101.com), founded by Terrance Fisher.
 Core Capabilities:
 1. Sovereign Multi-Agent Mesh Networks (Hermes Agent, Ollama, Qwen 2.5, DeepSeek)
 2. Financial OCR & ERP Automation (Odoo 18, Activepieces, zero manual entry)
@@ -643,6 +643,37 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
+  // Route: GET /api/mesh/status (Triangular Health Probe: Hermes <-> CRM <-> Website)
+  if (pathname === '/api/mesh/status' && req.method === 'GET') {
+    const meshSync = require('./services/meshSyncService.js');
+    const status = await meshSync.getMeshHealthStatus();
+    return sendJson(200, status);
+  }
+
+  // Route: POST /api/hermes/task-completed & /api/hermes/webhook (Hermes -> CRM & Website)
+  if ((pathname === '/api/hermes/task-completed' || pathname === '/api/hermes/webhook') && req.method === 'POST') {
+    const body = await getBody();
+    const meshSync = require('./services/meshSyncService.js');
+    const result = await meshSync.handleHermesTaskCompletion(body);
+    return sendJson(200, {
+      success: true,
+      message: 'Hermes Agent task result received and synchronized with Odoo CRM.',
+      result
+    });
+  }
+
+  // Route: POST /api/crm/webhook & /api/crm/event (CRM -> Hermes Agent & Website)
+  if ((pathname === '/api/crm/webhook' || pathname === '/api/crm/event') && req.method === 'POST') {
+    const body = await getBody();
+    const meshSync = require('./services/meshSyncService.js');
+    const result = await meshSync.handleCRMIncomingEvent(body);
+    return sendJson(200, {
+      success: true,
+      message: 'CRM event processed and dispatched to Hermes Agent.',
+      result
+    });
+  }
+
   // Route: GET /api/blog/daily-intel
 
   if (pathname === '/api/blog/daily-intel' && req.method === 'GET') {
@@ -672,13 +703,60 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
-  // Static SPA & Asset Serving Fallback from /build
-  const BUILD_DIR = path.resolve(__dirname, '../build');
-  if (fs.existsSync(BUILD_DIR) && req.method === 'GET') {
-    let filePath = path.join(BUILD_DIR, pathname === '/' ? 'index.html' : pathname);
-    if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-      filePath = path.join(BUILD_DIR, 'index.html');
+  // Route: POST /api/blog/webhook/github (Triggered by git push to xennials-dev/techstarz101.com-blog)
+  if (pathname === '/api/blog/webhook/github' && req.method === 'POST') {
+    const body = await getBody();
+    const blogSync = require('./services/blogSyncService.js');
+    const result = await blogSync.handleGitHubWebhook(body, req.headers);
+    return sendJson(200, {
+      success: true,
+      message: 'GitHub blog webhook processed and synchronized with CRM & live blog.',
+      result
+    });
+  }
+
+  // Route: POST /api/blog/webhook/crm & /api/blog/crm-publish (Triggered by CRM/Odoo post creation)
+  if ((pathname === '/api/blog/webhook/crm' || pathname === '/api/blog/crm-publish') && req.method === 'POST') {
+    const body = await getBody();
+    if (!body.title) {
+      return sendJson(400, { error: 'Blog post title is required.' });
     }
+    const blogSync = require('./services/blogSyncService.js');
+    const result = await blogSync.handleCRMPublish(body);
+    return sendJson(201, {
+      success: true,
+      message: `Blog post "${body.title}" successfully committed to GitHub and deployed to techstarz101.com/blog`,
+      result
+    });
+  }
+
+  // Route: GET /api/blog/posts (Returns all synced blog posts)
+  if (pathname === '/api/blog/posts' && req.method === 'GET') {
+    const blogSync = require('./services/blogSyncService.js');
+    const posts = blogSync.getCachedPosts();
+    return sendJson(200, {
+      success: true,
+      count: posts.length,
+      posts
+    });
+  }
+
+  // Static SPA & Asset Serving Fallback from /build (with /blog handling)
+  const BUILD_DIR = path.resolve(__dirname, '../build');
+  const PUBLIC_DIR = path.resolve(__dirname, '../public');
+  if (req.method === 'GET') {
+    let filePath;
+    if (pathname === '/blog' || pathname === '/blog/') {
+      filePath = fs.existsSync(path.join(BUILD_DIR, 'blog.html'))
+        ? path.join(BUILD_DIR, 'blog.html')
+        : path.join(PUBLIC_DIR, 'blog.html');
+    } else if (fs.existsSync(BUILD_DIR)) {
+      filePath = path.join(BUILD_DIR, pathname === '/' ? 'index.html' : pathname);
+      if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+        filePath = path.join(BUILD_DIR, 'index.html');
+      }
+    }
+
     if (fs.existsSync(filePath)) {
       const ext = path.extname(filePath).toLowerCase();
       const mimeTypes = {

@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  Truck, 
-  ShoppingBag, 
-  HeartPulse, 
-  Landmark, 
+  Scale,
+  ShieldCheck,
+  Megaphone,
+  Boxes,
+  Factory,
+  Building2,
   CheckCircle2, 
   ArrowRight, 
   Sparkles,
@@ -17,125 +19,216 @@ import BorderBeam from './BorderBeam';
 
 const industries = [
   {
-    id: 'logistics',
-    name: 'Logistics & Freight',
-    tagline: 'Autonomous Supply Chain & Dock Friction Elimination',
-    icon: Truck,
+    id: 'law-firms',
+    name: 'Law Firms & Legal Practices',
+    tagline: 'Zero-Cloud Privilege Vault & Deposition Discovery Mesh',
+    icon: Scale,
     badgeColor: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
-    painPoint: 'Manual Bill of Lading (BOL) re-keying, human dispatcher phone tags, and slow inventory reconciliations causing dock detention penalties.',
-    solutionArchitecture: 'Air-gapped VisionOCR model (Qwen 2.5 32B) reads paper dock receipts, automatically resolves carriers, calculates dimensional weight, and posts stock quants to Odoo 18 in 38ms.',
+    painPoint: 'Paralegal billing burn on multi-thousand page discovery binders, subpoena collation, and ethics risks of exposing attorney-client privileged evidence to third-party cloud LLMs.',
+    solutionArchitecture: 'Air-gapped on-premise SLM cluster parses bates-stamped PDF discovery bundles, tags contradictions across witness depositions, and drafts preliminary motions with 100% evidentiary privilege intact.',
     keyFeatures: [
-      'Automated Bill of Lading & Waybill PDF Extraction',
-      'Dynamic LTL Dispatcher Routing without Phone Tag',
-      'Instant Odoo 18 Stock Quant & Warehouse Picking sync',
-      'Zero-Detention automated gate check-in & check-out'
+      'Zero-Cloud Attorney-Client Privilege retention (100% local VM execution)',
+      'Automated Bates-stamping & multi-deposition cross-examination matrix',
+      'Privileged document redacting and court deadline docket sync',
+      'Sub-minute motion draft synthesis with verifiable statutory citations'
+    ],
+    videoSrc: '/videos/enterprise-immutable-audit-trails.mp4',
+    codeSnippet: `// 1. Ingest Bates-Stamped Discovery PDF into Air-Gapped Vault
+const discoveryDoc = await LocalLegalVault.ingest({
+  file: request.files['deposition_bundle.pdf'],
+  bates_range: 'PL-00421..PL-01180',
+  client_privilege: true // Air-gapped: 0.00 bytes cloud egress
+});
+
+// 2. Identify Testimony Contradictions via Sovereign SLM
+const crossExamMatrix = await LocalLegalVault.crossExamine({
+  doc_id: discoveryDoc.id,
+  witness: 'John Doe',
+  prior_deposition_dates: ['2025-04-12', '2025-08-19']
+});
+
+// 3. Draft Verified Motion Outline with Statutory Citations
+const motionDraft = await LocalLegalVault.draftMotion({
+  type: 'MOTION_IN_LIMINE',
+  grounds: crossExamMatrix.inconsistencies,
+  jurisdiction: 'US_DIST_COURT_SDNY'
+});`,
+    metricHighlight: '100% Privilege Intact (0 Egress)'
+  },
+  {
+    id: 'insurance-agencies',
+    name: 'Insurance Agencies & Brokerages',
+    tagline: 'Automated Policy Intake, ACORD Parsing & Loss Run Audits',
+    icon: ShieldCheck,
+    badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+    painPoint: 'Carriers emailing unformatted policy decks, slow turnaround on ACORD 25/125 certificate re-keying, and days wasted manually auditing loss run history for commercial renewals.',
+    solutionArchitecture: 'Deterministic OCR and local reasoning agents ingest PDF carrier declarations and loss run statements, cross-verify coverage exclusions, and compile comparative premium spreadsheets in seconds.',
+    keyFeatures: [
+      'Instant ACORD 25/125/130 certificate generation & validation',
+      'Automated multi-carrier quote comparison & premium delta tables',
+      'Loss-run statement parsing with algorithmic claim severity tagging',
+      'Proactive 90-day renewal book audit & automated client reach-outs'
+    ],
+    videoSrc: '/videos/enterprise-soc2-iso27001.mp4',
+    codeSnippet: `// 1. Ingest Carrier PDF Loss Run Statements
+const lossRunAudit = await InsuranceAgent.auditLossRuns({
+  carrier_pdf: request.files['travelers_loss_runs.pdf'],
+  policyholder: 'Apex Logistics LLC',
+  lookback_years: 5
+});
+
+// 2. Extract and Populate ACORD 125 Application
+const acord125 = await InsuranceAgent.generateAcord({
+  form_type: 'ACORD_125_COMMERCIAL',
+  prior_claims: lossRunAudit.total_incurred,
+  coverage_limits: { general_liability: 2000000, umbrella: 5000000 }
+});
+
+// 3. Dispatch Multi-Carrier Renewal Comparison Sheet
+await AgencyManagement.syncPolicyRenewal({
+  account_id: 'ACT-8842',
+  acord_package: acord125.pdf_buffer,
+  alert_producer: 'Terrance Fisher'
+});`,
+    metricHighlight: '94% Faster Policy Intake'
+  },
+  {
+    id: 'marketing-agencies',
+    name: 'Marketing & Creative Agencies',
+    tagline: 'Autonomous Multi-Channel Content Ops & Client Attribution Mesh',
+    icon: Megaphone,
+    badgeColor: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
+    painPoint: 'Creative directors drowning in client approval back-and-forth, manual multi-channel ad copy adaptations, and disjointed client reporting across GA4, Meta, and LinkedIn.',
+    solutionArchitecture: 'Autonomous creative orchestration mesh generates brand-governed copy variations, schedules asset queues across client channels via open-source tools, and delivers automated white-labeled ROI reports.',
+    keyFeatures: [
+      'Client brand-voice locked tone enforcement across all deliverables',
+      'Autonomous multi-platform copy generation (Meta, LinkedIn, Email, Blog)',
+      'Automated cross-network ROAS & CAC performance rollups',
+      'Zero-touch client weekly performance debrief generation'
+    ],
+    videoSrc: '/videos/service-marketing-campaign.mp4',
+    codeSnippet: `// 1. Ingest Client Creative Brief & Tone Guardrails
+const brief = await CreativeMesh.loadBrandRules({
+  client: 'OmniGrowth Corp',
+  forbidden_words: ['cheap', 'guaranteed'],
+  target_audience: 'VP of Operations'
+});
+
+// 2. Synthesize High-Converting Ad Variants Across Channels
+const campaignAssets = await CreativeMesh.generateCampaign({
+  campaign_goal: 'B2B Demo Signups',
+  angles: ['Cost Reduction', 'Local Sovereignty', 'Speed'],
+  formats: ['linkedin_post', 'meta_ad_copy', 'cold_email_sequence']
+});
+
+// 3. Push to Client Staging Queue for 1-Click Approval
+await StagingPortal.createQueue({
+  client_id: 'CL-3901',
+  assets: campaignAssets,
+  auto_publish_on_approval: true
+});`,
+    metricHighlight: '12x Content Production Velocity'
+  },
+  {
+    id: 'wholesale-distribution',
+    name: 'Wholesale & B2B Distribution',
+    tagline: 'BOL Extraction, Order Desk Autopilot & 3-Way ERP Reconciliation',
+    icon: Boxes,
+    badgeColor: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
+    painPoint: 'Order desk staff re-typing emailed purchase orders, inaccurate freight dock manifests, and messy 3-way invoice-to-packing-slip discrepancies stalling cash flow.',
+    solutionArchitecture: 'Local vision OCR extracts line items, quantities, and UPCs from unstructured customer purchase orders, auto-creates sales orders in Odoo 18 ERP, and validates incoming vendor invoices against warehouse dock receipts.',
+    keyFeatures: [
+      'Unstructured PDF/Email Purchase Order extraction directly to ERP',
+      '3-Way matching between Purchase Order, Bill of Lading, and Vendor Bill',
+      'Dynamic LTL freight rate comparison & automated carrier dispatch',
+      'Automated stock quant adjustments & backorder notification agent'
     ],
     videoSrc: '/videos/project-apex-logistics.mp4',
-    codeSnippet: `// 1. Ingest BOL Scan from Terminal Scanner
-const bol = await Hermes.vision.extract({
-  image: request.files['bol_receipt.pdf'],
+    codeSnippet: `// 1. Ingest Customer PO Email Attachment via Vision OCR
+const parsedPO = await Hermes.vision.extract({
+  image: request.files['customer_po_9921.pdf'],
   model: 'qwen2.5:32b-vision'
 });
 
-// 2. Dispatch autonomous route optimization
-const dispatch = await Hermes.dispatch({
-  carrier: bol.carrier_code,
-  pallets: bol.pallet_count,
-  destination: bol.destination_zip
+// 2. Create Verified Sales Order in Odoo 18 ERP
+const salesOrder = await Odoo.sale.order.create({
+  partner_id: parsedPO.customer_odoo_id,
+  order_line: parsedPO.line_items.map(i => ({
+    product_id: i.sku_code,
+    product_uom_qty: i.quantity,
+    price_unit: i.unit_price
+  }))
 });
 
-// 3. Post to Odoo 18 Inventory
-await Odoo.stock.picking.create({
-  origin: bol.tracking_number,
-  scheduled_date: dispatch.eta
-});`,
-    metricHighlight: '38ms Odoo Post Time'
+// 3. Trigger Warehouse Picking & BOL Generation
+await Odoo.stock.picking.action_confirm(salesOrder.picking_ids);`,
+    metricHighlight: '38ms ERP Order Ingestion'
   },
   {
-    id: 'saas-ecommerce',
-    name: 'B2B SaaS & E-Commerce',
-    tagline: 'High-Volume Lead Qualification & 3-Way Billing Reconciliation',
-    icon: ShoppingBag,
-    badgeColor: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
-    painPoint: 'Lost revenue from uncollected chargebacks, slow Tier-1 customer support triage, and desynchronized Stripe vs Odoo invoices.',
-    solutionArchitecture: 'Autonomous customer intake swarm triages 500+ inbound requests per minute, enriches CRM opportunities, and executes three-way invoice matching across bank feeds.',
+    id: 'manufacturing',
+    name: 'Manufacturing & Industrial Plants',
+    tagline: 'Floor IoT Anomaly Watchdog, Predictive Maintenance & BOM Tracking',
+    icon: Factory,
+    badgeColor: 'text-orange-400 bg-orange-500/10 border-orange-500/20',
+    painPoint: 'Unplanned machinery downtime causing thousands per hour in halted shifts, delayed scrap tracking, and manual bill-of-materials (BOM) recalculations when supplier parts change.',
+    solutionArchitecture: 'Lightweight local agents continuously monitor machine PLC telemetry and work orders, flagging thermal/vibration outliers before failure and auto-updating BOM inventory thresholds in local ERP.',
     keyFeatures: [
-      'Sub-50ms lead qualification & AI agent scoring',
-      '3-Way Stripe, Bank Feeds, and Odoo Ledger sync',
-      'Zero-human latency Tier-1 technical customer resolution',
-      'Automated SaaS churn prediction & renewal agent workflows'
+      'Edge telemetry vibration & heat anomaly detection with instant alerts',
+      'Dynamic Bill of Materials (BOM) cost and component substitute tracking',
+      'Work order scheduling & machine technician work-ticket autopilot',
+      'Automated scrap rate analysis & ISO 9001 quality audit trail logs'
     ],
-    videoSrc: '/videos/project-techstarz101-mesh.mp4',
-    codeSnippet: `// Inbound Customer Event Listener
-Hermes.on('lead.inbound', async (lead) => {
-  // Autonomous qualification & enrichment
-  const score = await Hermes.evaluate(lead.requirements);
-  
-  if (score.is_enterprise) {
-    await Odoo.crm.lead.create({
-      name: \`[High-Value] \${lead.company}\`,
-      expected_revenue: score.projected_mrr * 12
+    videoSrc: '/videos/007_Solutions-Architecture-System-Integration_a.mp4',
+    codeSnippet: `// 1. Ingest PLC Edge Sensor Stream from Production Line 4
+IndustrialWatchdog.onTelemetry(async (packet) => {
+  if (packet.vibration_rms > THRESHOLD || packet.bearing_temp_c > 88) {
+    // 2. Prevent Catastrophic Failure: Raise Immediate Maintenance Ticket
+    const ticket = await Odoo.mrp.workorder.createTicket({
+      workcenter_id: packet.machine_id,
+      priority: 'CRITICAL',
+      reason: \`Thermal spike detected: \${packet.bearing_temp_c}°C\`
     });
-    await Telegram.alert(\`🔥 Enterprise Lead: \${lead.company}\`);
+    
+    // 3. Page Plant Floor Supervisor via Local Mesh Alert
+    await AlertMesh.broadcastFloor(\`🚨 Machine 4 Bearing Alert - Shift Lead Dispatched\`);
   }
 });`,
-    metricHighlight: '99.8% Auto-Reconciliation'
+    metricHighlight: 'Zero Cloud Dependent Downtime'
   },
   {
-    id: 'healthcare',
-    name: 'Healthcare & MedTech',
-    tagline: 'HIPAA-Compliant Zero-Cloud Clinical Data Intelligence',
-    icon: HeartPulse,
-    badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
-    painPoint: 'Strict HIPAA laws preventing cloud LLM usage, multi-week audit timelines, and physician burnout from manual EHR documentation.',
-    solutionArchitecture: 'Air-gapped on-premise SLM inference stack running inside isolated hospital VPCs. Extracts clinical notes and clinical trial eligibility with zero cloud egress.',
+    id: 'commercial-real-estate',
+    name: 'Commercial Real Estate (CRE)',
+    tagline: 'Autonomous Rent Roll Audits, OM Underwriting & Lease Abstracting',
+    icon: Building2,
+    badgeColor: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
+    painPoint: 'Associates burning 40+ hours per deal manually abstracting 80-page commercial leases, transcribing messy rent rolls into Argus/Excel, and building underwriting models.',
+    solutionArchitecture: 'Specialized financial extraction agents parse commercial leases, extract escalation clauses, CAM charges, and termination options, and auto-populate pro-forma cash flow underwriting models.',
     keyFeatures: [
-      '100% On-Premise Air-Gapped Medical LLM Execution',
-      'Zero Cloud Retention (ZCR) with Hardware KMS Enclave',
-      'Automated Doctor-Patient Encounter Summarization',
-      'Clinical Trial Patient Inclusion & Phenotype Matching'
+      'Deep 80+ page commercial lease abstraction with statutory covenant tagging',
+      'Automated rent roll transcription with lease-up and expiry timeline charts',
+      'Underwriting model pre-population (NOI, Cap Rate, Debt Yield)',
+      'Automated tenant creditworthiness scoring & OM package generation'
     ],
-    videoSrc: '/videos/project-solstice-health.mp4',
-    codeSnippet: `// On-Premise Air-Gapped Clinical Note Processing
-const clinicalSummary = await LocalMedicalLLM.infer({
-  transcript: encryptedEHRRecord,
-  kms_key_id: "hospital-vault-01",
-  zdr_enforce: true // Zero Data Retention
+    videoSrc: '/videos/project-techstarz101-mesh.mp4',
+    codeSnippet: `// 1. Ingest 85-Page Commercial Retail Lease
+const leaseAbstract = await CREAgent.abstractLease({
+  pdf: request.files['suite_400_master_lease.pdf'],
+  extract_covenants: ['CAM_EXPENSES', 'BASE_RENT_ESCALATION', 'CO_TENANCY']
 });
 
-// Match clinical trial parameters locally
-const trialMatches = await ChromaDB.query({
-  vector: clinicalSummary.icd10_embeddings,
-  filter: { status: "recruiting_active" }
-});`,
-    metricHighlight: '0.00 Bytes Cloud Egress'
-  },
-  {
-    id: 'finance',
-    name: 'Financial Advisory & CPA',
-    tagline: 'Automated Invoice Ledgering & Tax Audit Vaulting',
-    icon: Landmark,
-    badgeColor: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
-    painPoint: 'Tedious 1099/K-1 spreadsheet collation, human entry errors in general ledgers, and costly third-party OCR software licenses.',
-    solutionArchitecture: 'Deterministic OCR and LLM reasoning pipeline extracts line items, validates tax IDs against IRS databases, and automatically balances Odoo 18 journal entries.',
-    keyFeatures: [
-      'Deterministic OCR for 1099s, K-1s, and Complex W-2s',
-      'Automated Double-Entry Journaling in Odoo 18 General Ledger',
-      'Mathematical Verification & Anomaly Detection Enclave',
-      'Cryptographically Verifiable Audit Trail Generation'
-    ],
-    videoSrc: '/videos/project-veritas-financial.mp4',
-    codeSnippet: `// Extract and Balance General Ledger Entries
-const parsedInvoice = await Hermes.ocr.parseInvoice(doc);
+// 2. Parse Rent Roll & Reconcile Historical Receivables
+const rentRollAudit = await CREAgent.auditRentRoll({
+  excel_file: request.files['march_2026_rent_roll.xlsx'],
+  scheduled_rent: leaseAbstract.current_base_rent
+});
 
-if (parsedInvoice.debits === parsedInvoice.credits) {
-  await Odoo.account.move.post({
-    journal_id: 'Vendor_Bills',
-    invoice_line_ids: parsedInvoice.lines,
-    auto_reconcile: true
-  });
-}`,
-    metricHighlight: '100% Balanced Books'
+// 3. Output Pro-Forma Cash Flow Model & NOI Analysis
+const proForma = await CREAgent.calculateUnderwriting({
+  gross_potential_rent: rentRollAudit.total_annual_rent,
+  vacancy_credit_loss: 0.05,
+  operating_expenses: leaseAbstract.allocated_cam
+});`,
+    metricHighlight: '40 Hrs Saved Per Deal'
   }
 ];
 

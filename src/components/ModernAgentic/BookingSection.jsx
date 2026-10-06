@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, CheckCircle2, Sparkles, Send, ShieldCheck, ArrowRight, Video, AlertCircle, RefreshCw } from 'lucide-react';
 import BorderBeam from './BorderBeam';
+import { getApiUrl } from '../../utils/api';
 
 const BookingSection = () => {
   const [formData, setFormData] = useState({
@@ -33,7 +34,7 @@ const BookingSection = () => {
     setErrorMsg('');
 
     try {
-      const res = await fetch('/api/bookings', {
+      const res = await fetch(getApiUrl('/api/bookings'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

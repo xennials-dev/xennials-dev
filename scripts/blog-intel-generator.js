@@ -247,9 +247,10 @@ function getTopFiveDailyProposals() {
 function addPostToBlogHtml(post) {
   const rootBlogPath = path.resolve(__dirname, '../blog.html');
   const publicBlogPath = path.resolve(__dirname, '../public/blog.html');
+  const buildBlogPath = path.resolve(__dirname, '../build/blog.html');
   const cardHtml = formatBlogCardHtml(post);
 
-  [rootBlogPath, publicBlogPath].forEach(filePath => {
+  [rootBlogPath, publicBlogPath, buildBlogPath].forEach(filePath => {
     if (fs.existsSync(filePath)) {
       let content = fs.readFileSync(filePath, 'utf8');
       const gridMarker = '<div class="grid lg:grid-cols-3 md:grid-cols-2 gap-8">';

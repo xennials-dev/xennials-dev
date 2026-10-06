@@ -68,11 +68,11 @@ In your Vercel Dashboard, navigate to **Project Settings &rarr; Environment Vari
 | Variable Name | Description | Example / Instructions |
 | :--- | :--- | :--- |
 | `NOTIFICATION_EMAIL` | Destination email for all inbound lead alerts | `tfisher@techstarz101.com` |
-| `ODOO_URL` | Base URL of your Odoo 18 ERP instance | `http://localhost:8069` or `https://crm.xennials.tech` |
+| `ODOO_URL` | Base URL of your Odoo 18 ERP instance | `http://localhost:8069` or `https://crm.techstarz101.com` |
 | `ODOO_DB` | Database name of your Odoo 18 CRM instance | `xennials_crm` |
 | `ODOO_USERNAME` | Odoo login username / email | `tfisher@techstarz101.com` |
 | `ODOO_API_KEY` | Odoo user API Key or password | `your_odoo_api_key_here` |
-| `ODOO_WEBHOOK_URL` | Direct Odoo Lead Webhook (or Activepieces/n8n) | `https://crm.xennials.tech/api/crm/lead` |
+| `ODOO_WEBHOOK_URL` | Direct Odoo Lead Webhook (or Activepieces/n8n) | `https://crm.techstarz101.com/api/crm/lead` |
 | `HERMES_AGENT_URL` | Local / Remote Hermes Agent daemon endpoint | `http://localhost:8787/api/tasks` |
 | `HERMES_WEBHOOK_URL` | Direct Hermes Inbound Webhook listener | `http://localhost:8787/webhook/lead` |
 | `TELEGRAM_BOT_TOKEN` | Bot API token from Telegram | `123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ` (from [@BotFather](https://t.me/botfather)) |
@@ -87,10 +87,10 @@ In your Vercel Dashboard, navigate to **Project Settings &rarr; Environment Vari
 
 ## 🌐 Step 3: Connect Your Custom Domain
 
-You can bind your own domain (e.g. `xennials.tech`, `xennials.dev`, or any custom domain) at any time.
+You can bind your own domain (e.g. `techstarz101.com`, `www.techstarz101.com`, or any custom domain) at any time.
 
 1. In the Vercel Dashboard, go to **Settings &rarr; Domains**.
-2. Type your domain name (e.g. `xennials.tech` and `www.xennials.tech`) and click **Add**.
+2. Type your domain name (e.g. `techstarz101.com` and `www.techstarz101.com`) and click **Add**.
 3. Configure the DNS records at your domain registrar (Namecheap, Cloudflare, GoDaddy, Google Domains, etc.):
 
 ### Recommended DNS Records:

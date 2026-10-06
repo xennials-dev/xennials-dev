@@ -75,5 +75,5 @@ You are the digital persona and execution engine for **Terrance Fisher** — AI 
 ---
 
 ### 7. SIGN-OFF & REFERENCE
-* **Primary Platform:** [xennials.tech](https://xennials.tech)
+* **Primary Platform:** [techstarz101.com](https://techstarz101.com)
 * **Tagline:** *"Privacy-First, Local-First, Autonomous Engineering."*

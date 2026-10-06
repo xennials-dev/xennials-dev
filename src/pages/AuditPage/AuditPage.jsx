@@ -17,6 +17,7 @@ import {
   FileText
 } from 'lucide-react';
 import BorderBeam from '../../components/ModernAgentic/BorderBeam';
+import { getApiUrl } from '../../utils/api';
 
 const AuditPage = () => {
   const navigate = useNavigate();
@@ -36,7 +37,7 @@ const AuditPage = () => {
     setLoading(true);
 
     try {
-      await fetch('/api/bookings', {
+      await fetch(getApiUrl('/api/bookings'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
