@@ -96,15 +96,16 @@ function getBotConfig() {
       chatId: process.env.TELEGRAM_CHAT_ID && process.env.TELEGRAM_CHAT_ID !== 'your_telegram_chat_id_here' ? process.env.TELEGRAM_CHAT_ID : ''
     },
     whatsapp: {
-      phoneNumber: process.env.WHATSAPP_PHONE_NUMBER || '',
+      phoneNumber: process.env.WHATSAPP_PHONE_NUMBER || '13143483944',
       apiKey: process.env.WHATSAPP_API_KEY || '',
-      webhookUrl: process.env.WHATSAPP_WEBHOOK_URL || '',
-      provider: process.env.WHATSAPP_PROVIDER || 'webhook'
+      webhookUrl: process.env.WHATSAPP_WEBHOOK_URL || process.env.ODOO_WEBHOOK_URL || process.env.CRM_WEBHOOK_URL || '',
+      provider: process.env.WHATSAPP_PROVIDER || 'crm-webhook'
     }
   };
   const config = readJsonFile('bot_config.json', fallback);
   if (!config.telegram) config.telegram = fallback.telegram;
   if (!config.whatsapp) config.whatsapp = fallback.whatsapp;
+  if (!config.whatsapp.phoneNumber) config.whatsapp.phoneNumber = '13143483944';
   return config;
 }
 
@@ -142,12 +143,12 @@ async function notifyTelegram(messageText) {
   }
 }
 
-// ── 1b. WhatsApp Notifier ──
+// ── 1b. WhatsApp Notifier (Supports CRM Webhook, CallMeBot, and Meta/Twilio) ──
 async function notifyWhatsApp(messageText) {
   const cfg = getBotConfig();
   const wa = cfg.whatsapp || {};
-  const webhookUrl = wa.webhookUrl || process.env.WHATSAPP_WEBHOOK_URL;
-  const phone = wa.phoneNumber || process.env.WHATSAPP_PHONE_NUMBER;
+  const webhookUrl = wa.webhookUrl || process.env.WHATSAPP_WEBHOOK_URL || process.env.ODOO_WEBHOOK_URL || process.env.CRM_WEBHOOK_URL;
+  const phone = wa.phoneNumber || process.env.WHATSAPP_PHONE_NUMBER || '13143483944';
   const apiKey = wa.apiKey || process.env.WHATSAPP_API_KEY;
   const plainText = messageText.replace(/<[^>]*>?/gm, '');
 
@@ -155,17 +156,26 @@ async function notifyWhatsApp(messageText) {
     try {
       const res = await fetch(webhookUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'X-WhatsApp-Recipient': phone,
+          'X-Source': 'xennials-platform'
+        },
         body: JSON.stringify({
           channel: 'whatsapp',
-          to: phone || undefined,
+          to: phone,
+          phone: phone,
+          assigned_email: 'tfisher@techstarz101.com',
+          event: 'whatsapp.alert',
           text: plainText,
+          message: plainText,
           timestamp: new Date().toISOString()
         })
       });
+      console.log(`[WhatsApp -> CRM Webhook Synced]: Alert sent to ${phone} via ${webhookUrl}`);
       return res.ok;
     } catch (err) {
-      console.error('[WhatsApp Webhook Error]:', err.message);
+      console.error('[WhatsApp CRM Webhook Error]:', err.message);
     }
   }
 
@@ -180,7 +190,7 @@ async function notifyWhatsApp(messageText) {
     }
   }
 
-  console.log('[WhatsApp Alert]:', plainText);
+  console.log(`[WhatsApp Alert to ${phone}]:`, plainText);
   return true;
 }
 
@@ -557,23 +567,50 @@ const server = http.createServer(async (req, res) => {
     return sendJson(200, { ok: true, message: 'Telegram Webhook Endpoint Active' });
   }
 
-  // Route: POST /api/whatsapp/webhook (Receives WhatsApp incoming messages / webhook callbacks)
+  // Route: POST /api/whatsapp/webhook (Receives WhatsApp incoming messages / webhook callbacks & syncs to CRM)
   if (pathname === '/api/whatsapp/webhook' && req.method === 'POST') {
     const payload = await getBody();
     console.log('[WhatsApp Webhook Event]:', JSON.stringify(payload).slice(0, 200));
 
-    // Auto-extract phone number if present
-    const fromPhone = payload.from || payload.entry?.[0]?.changes?.[0]?.value?.messages?.[0]?.from;
-    if (fromPhone) {
-      updateBotConfig(cfg => {
-        cfg.whatsapp = cfg.whatsapp || {};
-        if (!cfg.whatsapp.phoneNumber) cfg.whatsapp.phoneNumber = fromPhone;
-        cfg.whatsapp.lastReceived = new Date().toISOString();
-        return cfg;
-      });
-    }
+    // Auto-extract phone and message if present
+    const messageObj = payload.entry?.[0]?.changes?.[0]?.value?.messages?.[0] || payload;
+    const fromPhone = messageObj.from || payload.from || payload.phone || '13143483944';
+    const messageBody = messageObj.text?.body || messageObj.body || payload.text || payload.message || 'WhatsApp Inbound Event';
+    const senderName = payload.entry?.[0]?.changes?.[0]?.value?.contacts?.[0]?.profile?.name || payload.name || 'WhatsApp Contact';
 
-    return sendJson(200, { status: 'received' });
+    updateBotConfig(cfg => {
+      cfg.whatsapp = cfg.whatsapp || {};
+      cfg.whatsapp.phoneNumber = fromPhone;
+      cfg.whatsapp.lastReceived = new Date().toISOString();
+      return cfg;
+    });
+
+    // Automatically forward incoming WhatsApp message into Odoo CRM & CRM webhook
+    const crmLead = {
+      name: `[WhatsApp] ${senderName} (${fromPhone})`,
+      clientName: senderName,
+      email: `${fromPhone}@whatsapp.net`,
+      company: 'WhatsApp Inbound',
+      phone: fromPhone,
+      message: messageBody,
+      useCase: 'WhatsApp Direct Inbound Inquiry',
+      assigned_to: 'tfisher@techstarz101.com',
+      source: 'whatsapp-webhook',
+      receivedAt: new Date().toISOString()
+    };
+
+    dispatchToOdooCRM(crmLead, 'whatsapp.inbound');
+    dispatchToCRMWebhook(crmLead, 'whatsapp.inbound');
+
+    // Notify Telegram bot in real time
+    notifyTelegram(
+      `💬 <b>INCOMING WHATSAPP MESSAGE</b>\n\n` +
+      `<b>From:</b> ${senderName} (<code>${fromPhone}</code>)\n` +
+      `<b>Message:</b> ${messageBody}\n` +
+      `<b>Synced to:</b> Odoo 18 CRM & tfisher@techstarz101.com`
+    );
+
+    return sendJson(200, { status: 'received', crmSynced: true, phone: fromPhone });
   }
 
   // Route: GET /api/whatsapp/webhook (Meta verification challenge or health check)
@@ -586,6 +623,29 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     return sendJson(200, { status: 'active', service: 'WhatsApp Webhook Listener' });
+  }
+
+  // Route: POST /api/crm/webhook (Receives inbound webhooks from Odoo 18, HubSpot, or n8n)
+  if (pathname === '/api/crm/webhook' && req.method === 'POST') {
+    const payload = await getBody();
+    console.log('[Inbound CRM Webhook Event]:', JSON.stringify(payload).slice(0, 200));
+
+    const eventName = payload.event || payload.action || 'crm.update';
+    const leadName = payload.name || payload.contact_name || payload.data?.name || 'CRM Contact';
+    const stage = payload.stage || payload.stage_id || payload.status || 'Updated';
+    const summary = payload.summary || payload.description || payload.message || 'CRM stage transition';
+
+    // Broadcast to Telegram & WhatsApp
+    const broadcastText = `🔔 <b>CRM PIPELINE UPDATE</b>\n\n<b>Lead:</b> ${leadName}\n<b>Event:</b> ${eventName}\n<b>Stage:</b> ${stage}\n<b>Notes:</b> ${summary}`;
+    notifyTelegram(broadcastText);
+    notifyWhatsApp(`🔔 CRM PIPELINE UPDATE: ${leadName} moved to ${stage} (${eventName})`);
+
+    return sendJson(200, { success: true, event: eventName, broadcasted: true });
+  }
+
+  // Route: GET /api/crm/webhook (Health check)
+  if (pathname === '/api/crm/webhook' && req.method === 'GET') {
+    return sendJson(200, { status: 'active', service: 'Bi-Directional CRM Webhook Receiver' });
   }
 
   // Route: GET /api/messaging/status

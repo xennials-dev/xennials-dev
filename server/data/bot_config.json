@@ -1,0 +1,14 @@
+{
+  "telegram": {
+    "botToken": "8972573911:AAEtxWidic4wmA2yrjmYfYdmKd1Bsb4x6_U",
+    "botUsername": "techstarz101bot",
+    "chatId": ""
+  },
+  "whatsapp": {
+    "phoneNumber": "13143483944",
+    "formattedPhone": "+1 (314) 348-3944",
+    "provider": "crm-webhook",
+    "webhookUrl": "http://localhost:8069/api/crm/lead",
+    "lastUpdated": "2026-10-07T23:25:00.000Z"
+  }
+}
