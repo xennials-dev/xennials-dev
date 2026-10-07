@@ -59,6 +59,20 @@ const HERMES_WEBHOOK_URL = process.env.HERMES_WEBHOOK_URL || 'http://localhost:8
 // Composio Sovereign Tooling Integration
 const { getComposioClient, createComposioSession, executeTool } = require('./composio');
 
+// Sovereign Ecosystem Upgrades: Idempotency (DLQ), Lead Enrichment & WhatsApp Command Loop
+const idempotency = require('./idempotency');
+const leadEnricher = require('./lead_enricher');
+const whatsAppCommander = require('./whatsapp_commander');
+
+// Start Dead-Letter Queue (DLQ) automatic retry worker (every 30s)
+idempotency.startDLQWorker(async (item) => {
+  if (item.queueName === 'twenty-crm') {
+    const res = await dispatchToTwentyCRM(item.payload, item.payload.event || 'opportunity.created', false);
+    return res.success;
+  }
+  return true;
+}, 30000);
+
 const DATA_DIR = path.join(__dirname, 'data');
 if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -269,6 +283,52 @@ async function dispatchToOdooCRM(payload, eventType = 'lead.created') {
 
   console.log(`[Odoo 18 CRM Mock Sync]: Created crm.lead for "${clientName} (${company})" assigned to tfisher@techstarz101.com`);
   return { success: true, mocked: true, odooLead: odooLeadData };
+}
+
+// ── 2b. Twenty CRM / n8n Native Lead Dispatcher with DLQ Resilience ──
+async function dispatchToTwentyCRM(payload, eventType = 'opportunity.created', allowDLQ = true) {
+  const n8nUrl = process.env.TWENTY_N8N_WEBHOOK_URL || 'http://127.0.0.1:5678/webhook/twenty-events';
+  const clientName = payload.name || payload.clientName || 'Anonymous Lead';
+  const clientEmail = payload.email || payload.clientEmail || 'N/A';
+  const company = payload.company || 'Enterprise';
+
+  const twentyPayload = {
+    event: eventType,
+    source: 'xennials_platform',
+    timestamp: new Date().toISOString(),
+    data: {
+      id: payload.id || `lead_${Date.now()}`,
+      name: `[${eventType}] ${company} - ${clientName}`,
+      clientName: clientName,
+      email: clientEmail,
+      company: company,
+      phone: payload.phone || '',
+      amount: Number(payload.metrics?.annualCostSaved || payload.annualCostSaved || payload.amount || 7500),
+      notes: payload.useCase || payload.notes || payload.message || '',
+      meetUrl: payload.meetUrl || '',
+      assigned_to: 'tfisher@techstarz101.com',
+      enrichment: payload.enrichment || null
+    }
+  };
+
+  try {
+    const res = await fetch(n8nUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(twentyPayload)
+    });
+    if (!res.ok && allowDLQ) {
+      await idempotency.pushDLQ('twenty-crm', { ...twentyPayload, event: eventType }, `HTTP Status ${res.status}`);
+    }
+    console.log(`[Twenty CRM / n8n Synced]: Dispatched ${eventType} for ${clientName}`);
+    return { success: res.ok, channel: 'twenty-n8n' };
+  } catch (err) {
+    console.log(`[Twenty CRM / n8n Standby]: Queued event ${eventType} for ${clientName} (${err.message})`);
+    if (allowDLQ) {
+      await idempotency.pushDLQ('twenty-crm', { ...twentyPayload, event: eventType }, err.message);
+    }
+    return { success: false, queued: true, error: err.message };
+  }
 }
 
 // ── 3. Hermes Autonomous Agent Dispatch ──
@@ -567,12 +627,12 @@ const server = http.createServer(async (req, res) => {
     return sendJson(200, { ok: true, message: 'Telegram Webhook Endpoint Active' });
   }
 
-  // Route: POST /api/whatsapp/webhook (Receives WhatsApp incoming messages / webhook callbacks & syncs to CRM)
+  // Route: POST /api/whatsapp/webhook (Two-Way Interactive WhatsApp Loop & CRM Webhook)
   if (pathname === '/api/whatsapp/webhook' && req.method === 'POST') {
     const payload = await getBody();
     console.log('[WhatsApp Webhook Event]:', JSON.stringify(payload).slice(0, 200));
 
-    // Auto-extract phone and message if present
+    // Auto-extract phone and message
     const messageObj = payload.entry?.[0]?.changes?.[0]?.value?.messages?.[0] || payload;
     const fromPhone = messageObj.from || payload.from || payload.phone || '13143483944';
     const messageBody = messageObj.text?.body || messageObj.body || payload.text || payload.message || 'WhatsApp Inbound Event';
@@ -585,8 +645,30 @@ const server = http.createServer(async (req, res) => {
       return cfg;
     });
 
-    // Automatically forward incoming WhatsApp message into Odoo CRM & CRM webhook
+    // ── UPGRADE 1: TWO-WAY WHATSAPP INTERACTIVE ACTION LOOP ──
+    const adminAction = await whatsAppCommander.processInboundMessage(fromPhone, messageBody);
+    if (adminAction.handled) {
+      if (adminAction.stage) {
+        // Dispatch stage transition to Twenty CRM & Odoo
+        dispatchToTwentyCRM({ ...adminAction.lead, stage: adminAction.stage }, 'opportunity.stage_change');
+        dispatchToOdooCRM({ ...adminAction.lead, stage: adminAction.stage }, 'opportunity.stage_change');
+        notifyWhatsApp(adminAction.replyMessage);
+        notifyTelegram(
+          `⚡ <b>WHATSAPP COMMAND EXECUTED</b>\n\n` +
+          `<b>Lead:</b> ${adminAction.lead.name} (${adminAction.lead.company})\n` +
+          `<b>New Stage:</b> <code>[${adminAction.stage}]</code>\n` +
+          `<b>Operator:</b> Terrance Fisher via WhatsApp`
+        );
+        return sendJson(200, { success: true, action: adminAction.action, stage: adminAction.stage, lead: adminAction.lead });
+      } else {
+        notifyWhatsApp(adminAction.replyMessage);
+        return sendJson(200, { success: true, reply: adminAction.replyMessage });
+      }
+    }
+
+    // Client Inbound Inquiry Flow
     const crmLead = {
+      id: `wa_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       name: `[WhatsApp] ${senderName} (${fromPhone})`,
       clientName: senderName,
       email: `${fromPhone}@whatsapp.net`,
@@ -599,18 +681,30 @@ const server = http.createServer(async (req, res) => {
       receivedAt: new Date().toISOString()
     };
 
+    // ── UPGRADE 3: REAL-TIME AI ENRICHMENT (Gemini 2.5 Flash) ──
+    const enrichment = await leadEnricher.enrich(crmLead);
+    crmLead.enrichment = enrichment;
+    whatsAppCommander.setActiveLead(crmLead, enrichment);
+
+    dispatchToTwentyCRM(crmLead, 'whatsapp.inbound');
     dispatchToOdooCRM(crmLead, 'whatsapp.inbound');
     dispatchToCRMWebhook(crmLead, 'whatsapp.inbound');
 
     // Notify Telegram bot in real time
     notifyTelegram(
-      `💬 <b>INCOMING WHATSAPP MESSAGE</b>\n\n` +
+      `💬 <b>INCOMING WHATSAPP INQUIRY</b>\n\n` +
       `<b>From:</b> ${senderName} (<code>${fromPhone}</code>)\n` +
+      `<b>Score:</b> ${enrichment.leadScore}/10 | <b>Urgency:</b> ${enrichment.urgency}\n` +
+      `<b>Budget Scope:</b> ${enrichment.estimatedBudget}\n` +
       `<b>Message:</b> ${messageBody}\n` +
-      `<b>Synced to:</b> Odoo 18 CRM & tfisher@techstarz101.com`
+      `<b>Synced to:</b> Twenty CRM & tfisher@techstarz101.com`
     );
 
-    return sendJson(200, { status: 'received', crmSynced: true, phone: fromPhone });
+    // Alert admin with executive actionable card
+    const waCard = leadEnricher.formatWhatsAppCard(crmLead, enrichment);
+    notifyWhatsApp(waCard);
+
+    return sendJson(200, { status: 'received', crmSynced: true, phone: fromPhone, enrichment });
   }
 
   // Route: GET /api/whatsapp/webhook (Meta verification challenge or health check)
@@ -622,23 +716,23 @@ const server = http.createServer(async (req, res) => {
       res.end(hubChallenge);
       return;
     }
-    return sendJson(200, { status: 'active', service: 'WhatsApp Webhook Listener' });
+    return sendJson(200, { status: 'active', service: 'WhatsApp Webhook Listener & Two-Way Loop' });
   }
 
-  // Route: POST /api/crm/webhook (Receives inbound webhooks from Odoo 18, HubSpot, or n8n)
+  // Route: POST /api/crm/webhook (Receives inbound webhooks from Twenty CRM, Odoo 18, or n8n)
   if (pathname === '/api/crm/webhook' && req.method === 'POST') {
     const payload = await getBody();
     console.log('[Inbound CRM Webhook Event]:', JSON.stringify(payload).slice(0, 200));
 
     const eventName = payload.event || payload.action || 'crm.update';
-    const leadName = payload.name || payload.contact_name || payload.data?.name || 'CRM Contact';
-    const stage = payload.stage || payload.stage_id || payload.status || 'Updated';
+    const leadName = payload.name || payload.contact_name || payload.data?.name || payload.data?.title || 'CRM Contact';
+    const stage = payload.stage || payload.stage_id || payload.data?.stage || payload.status || 'Updated';
     const summary = payload.summary || payload.description || payload.message || 'CRM stage transition';
 
     // Broadcast to Telegram & WhatsApp
     const broadcastText = `🔔 <b>CRM PIPELINE UPDATE</b>\n\n<b>Lead:</b> ${leadName}\n<b>Event:</b> ${eventName}\n<b>Stage:</b> ${stage}\n<b>Notes:</b> ${summary}`;
     notifyTelegram(broadcastText);
-    notifyWhatsApp(`🔔 CRM PIPELINE UPDATE: ${leadName} moved to ${stage} (${eventName})`);
+    notifyWhatsApp(`🔔 CRM PIPELINE UPDATE: ${leadName} moved to [${stage}] (${eventName})`);
 
     return sendJson(200, { success: true, event: eventName, broadcasted: true });
   }
@@ -646,6 +740,207 @@ const server = http.createServer(async (req, res) => {
   // Route: GET /api/crm/webhook (Health check)
   if (pathname === '/api/crm/webhook' && req.method === 'GET') {
     return sendJson(200, { status: 'active', service: 'Bi-Directional CRM Webhook Receiver' });
+  }
+
+  // ── 5. Hostinger Mail Inbound Webhook (with Idempotency & AI Enrichment) ──
+  // Route: POST /api/mail/inbound & /api/hostinger/mail/webhook
+  if ((pathname === '/api/mail/inbound' || pathname === '/api/hostinger/mail/webhook') && req.method === 'POST') {
+    const body = await getBody();
+    console.log('[Hostinger Mail Inbound Webhook]: Processing incoming mail event');
+
+    const fromRaw = body.from || body.sender || body.from_address || 'inbound@client.com';
+    const toRaw = body.to || body.recipient || 'tfisher@techstarz101.com';
+    const subject = body.subject || '(No Subject)';
+    const textContent = body.text || body.body || body.content || body.message || '';
+    const date = body.date || new Date().toISOString();
+
+    const cleanSenderName = fromRaw.split('<')[0].replace(/["']/g, '').trim() || fromRaw;
+    const cleanSenderEmail = fromRaw.match(/<([^>]+)>/)?.[1] || fromRaw;
+    const company = cleanSenderEmail.includes('@') ? cleanSenderEmail.split('@')[1] : 'Inbound Email';
+    const mailId = body['message-id'] || body.messageId || body.id || `mail_${cleanSenderEmail}_${Date.now()}`;
+
+    // ── UPGRADE 2: IDEMPOTENCY CHECK ──
+    const { isDuplicate } = await idempotency.checkAndLock(mailId);
+    if (isDuplicate) {
+      console.log(`[Hostinger Mail Webhook]: Duplicate email event ${mailId} ignored.`);
+      return sendJson(200, { received: true, duplicate: true, message: 'Email event already processed' });
+    }
+
+    const mailLead = {
+      id: mailId,
+      name: `Email: ${cleanSenderName}`,
+      clientName: cleanSenderName,
+      email: cleanSenderEmail,
+      company: company,
+      subject: subject,
+      message: `Subject: ${subject}\n\n${textContent.slice(0, 800)}`,
+      notes: `Received at ${toRaw} on ${date}`,
+      source: 'hostinger-mail-inbound'
+    };
+
+    // ── UPGRADE 3: REAL-TIME AI ENRICHMENT (Gemini 2.5 Flash) ──
+    const enrichment = await leadEnricher.enrich(mailLead);
+    mailLead.enrichment = enrichment;
+    whatsAppCommander.setActiveLead(mailLead, enrichment);
+
+    // Forward directly to Twenty CRM / n8n and Odoo
+    dispatchToTwentyCRM(mailLead, 'opportunity.created');
+    dispatchToOdooCRM(mailLead, 'inquiry.received');
+
+    // Immediate Alert to WhatsApp (Interactive Card) & Telegram
+    const alertHtml = `📧 <b>HOSTINGER MAIL INBOUND</b>\n\n` +
+      `<b>From:</b> ${cleanSenderName} &lt;${cleanSenderEmail}&gt;\n` +
+      `<b>Subject:</b> ${subject}\n` +
+      `<b>AI Score:</b> ${enrichment.leadScore}/10 | <b>Urgency:</b> ${enrichment.urgency}\n` +
+      `<b>Est. Scope:</b> ${enrichment.estimatedBudget}\n` +
+      `<b>Next Action:</b> ${enrichment.recommendedAction}\n` +
+      `<b>Synced to:</b> Twenty CRM & tfisher@techstarz101.com`;
+    notifyTelegram(alertHtml);
+
+    const waCard = leadEnricher.formatWhatsAppCard(mailLead, enrichment);
+    notifyWhatsApp(waCard);
+
+    return sendJson(200, {
+      success: true,
+      service: 'Hostinger Mail Inbound Processor',
+      leadId: mailLead.id,
+      enrichment,
+      crmSynced: true
+    });
+  }
+
+  // Route: GET /api/mail/inbound & /api/hostinger/mail/webhook (Health check)
+  if ((pathname === '/api/mail/inbound' || pathname === '/api/hostinger/mail/webhook') && req.method === 'GET') {
+    return sendJson(200, {
+      status: 'active',
+      service: 'Hostinger Mail Inbound Webhook Receiver',
+      authenticatedRecipient: 'tfisher@techstarz101.com',
+      idempotency: 'redis-enabled'
+    });
+  }
+
+  // ── 6. Stripe Payment Webhook (with Idempotency) ──
+  // Route: POST /api/stripe/webhook
+  if (pathname === '/api/stripe/webhook' && req.method === 'POST') {
+    const event = await getBody();
+    const eventType = event.type || event.event || 'payment_intent.succeeded';
+    const dataObj = event.data?.object || event;
+
+    const customerEmail = dataObj.customer_details?.email || dataObj.customer_email || dataObj.email || 'client@enterprise.com';
+    const customerName = dataObj.customer_details?.name || dataObj.name || 'Valued Client';
+    const rawAmount = dataObj.amount_total || dataObj.amount || 0;
+    const amountFormatted = dataObj.amount_total ? (dataObj.amount_total / 100).toFixed(2) : (rawAmount > 1000 ? (rawAmount / 100).toFixed(2) : Number(rawAmount).toFixed(2));
+    const currency = (dataObj.currency || 'USD').toUpperCase();
+    const invoiceId = dataObj.id || dataObj.invoice || `inv_${Date.now()}`;
+    const stripeEventId = event.id || `stripe_${invoiceId}`;
+
+    // ── UPGRADE 2: IDEMPOTENCY CHECK ──
+    const { isDuplicate } = await idempotency.checkAndLock(stripeEventId);
+    if (isDuplicate) {
+      console.log(`[Stripe Webhook]: Duplicate payment event ${stripeEventId} ignored.`);
+      return sendJson(200, { received: true, duplicate: true, message: 'Stripe event already processed' });
+    }
+
+    console.log(`[Stripe Webhook]: ${eventType} for ${customerEmail} ($${amountFormatted} ${currency})`);
+
+    const paymentLead = {
+      id: `stripe_${invoiceId}`,
+      name: `[Stripe Payment] ${customerName} ($${amountFormatted})`,
+      clientName: customerName,
+      email: customerEmail,
+      company: 'Enterprise Customer',
+      amount: Number(amountFormatted),
+      metrics: { annualCostSaved: Number(amountFormatted) },
+      notes: `Stripe Event: ${eventType} | Invoice: ${invoiceId} | Paid: $${amountFormatted} ${currency}`,
+      source: 'stripe-webhook'
+    };
+
+    whatsAppCommander.setActiveLead(paymentLead, { leadScore: 10, urgency: 'HIGH', estimatedBudget: `$${amountFormatted}` });
+
+    // Mark deal as Won / Paid in Twenty CRM & n8n
+    dispatchToTwentyCRM(paymentLead, 'opportunity.won');
+    dispatchToOdooCRM(paymentLead, 'payment.received');
+
+    // Dual Celebration Broadcast
+    const alertMsg = `💰 <b>STRIPE PAYMENT RECEIVED!</b>\n\n` +
+      `<b>Client:</b> ${customerName} (${customerEmail})\n` +
+      `<b>Amount:</b> $${amountFormatted} ${currency}\n` +
+      `<b>Event:</b> <code>${eventType}</code>\n` +
+      `<b>Invoice ID:</b> <code>${invoiceId}</code>\n` +
+      `<b>Status:</b> Automatically marked Won in Twenty CRM`;
+    notifyTelegram(alertMsg);
+    notifyWhatsApp(`💰 STRIPE PAYMENT: $${amountFormatted} ${currency} received from ${customerName} (${customerEmail})! Deal marked Won in Twenty CRM.`);
+
+    return sendJson(200, { received: true, event: eventType, crmSynced: true, amount: amountFormatted });
+  }
+
+  // Route: GET /api/stripe/webhook (Health check)
+  if (pathname === '/api/stripe/webhook' && req.method === 'GET') {
+    return sendJson(200, { status: 'active', service: 'Stripe Payment Webhook Receiver', idempotency: 'redis-enabled' });
+  }
+
+  // ── 7. Cal.com / Calendly Scheduling Webhook (with Idempotency & AI Enrichment) ──
+  // Route: POST /api/cal/webhook
+  if (pathname === '/api/cal/webhook' && req.method === 'POST') {
+    const payload = await getBody();
+    const triggerEvent = payload.triggerEvent || payload.event || 'BOOKING_CREATED';
+    const bookingData = payload.payload || payload;
+
+    const attendeeName = bookingData.attendee?.name || bookingData.name || 'Discovery Client';
+    const attendeeEmail = bookingData.attendee?.email || bookingData.email || 'N/A';
+    const startTime = bookingData.startTime || bookingData.start_time || 'Next Scheduled Slot';
+    const meetLink = bookingData.metadata?.videoCallUrl || bookingData.videoCallUrl || bookingData.meetingUrl || 'https://meet.google.com/xen-auto';
+    const calEventId = bookingData.uid || bookingData.id || `cal_${attendeeEmail}_${startTime}`;
+
+    // ── UPGRADE 2: IDEMPOTENCY CHECK ──
+    const { isDuplicate } = await idempotency.checkAndLock(calEventId);
+    if (isDuplicate) {
+      console.log(`[Cal.com Webhook]: Duplicate booking event ${calEventId} ignored.`);
+      return sendJson(200, { received: true, duplicate: true, message: 'Cal.com booking already processed' });
+    }
+
+    console.log(`[Cal.com Webhook]: ${triggerEvent} for ${attendeeName} (${attendeeEmail})`);
+
+    const calLead = {
+      id: `cal_${Date.now()}`,
+      name: `[Cal.com Discovery] ${attendeeName}`,
+      clientName: attendeeName,
+      email: attendeeEmail,
+      company: 'Cal.com Booking',
+      useCase: 'Architecture Discovery Consultation',
+      date: startTime,
+      meetUrl: meetLink,
+      source: 'cal-webhook'
+    };
+
+    // ── UPGRADE 3: REAL-TIME AI ENRICHMENT (Gemini 2.5 Flash) ──
+    const enrichment = await leadEnricher.enrich(calLead);
+    calLead.enrichment = enrichment;
+    whatsAppCommander.setActiveLead(calLead, enrichment);
+
+    // Forward to Twenty CRM & Odoo
+    dispatchToTwentyCRM(calLead, 'consultation.booked');
+    dispatchToOdooCRM(calLead, 'consultation.booked');
+
+    // Dual Push Alert
+    const calAlert = `📅 <b>CAL.COM DISCOVERY CALL BOOKED</b>\n\n` +
+      `<b>Attendee:</b> ${attendeeName} (${attendeeEmail})\n` +
+      `<b>Scheduled Time:</b> ${startTime}\n` +
+      `<b>Meeting Link:</b> ${meetLink}\n` +
+      `<b>AI Score:</b> ${enrichment.leadScore}/10 | <b>Urgency:</b> ${enrichment.urgency}\n` +
+      `<b>Synced to:</b> Twenty CRM & tfisher@techstarz101.com`;
+    notifyTelegram(calAlert);
+
+    const waCard = leadEnricher.formatWhatsAppCard(calLead, enrichment);
+    notifyWhatsApp(waCard);
+
+    return sendJson(200, { received: true, event: triggerEvent, crmSynced: true, enrichment });
+  }
+
+
+  // Route: GET /api/cal/webhook (Health check)
+  if (pathname === '/api/cal/webhook' && req.method === 'GET') {
+    return sendJson(200, { status: 'active', service: 'Cal.com / Calendly Webhook Receiver' });
   }
 
   // Route: GET /api/messaging/status
@@ -736,9 +1031,28 @@ const server = http.createServer(async (req, res) => {
     contacts.unshift(newEntry);
     writeJsonFile('contacts.json', contacts);
 
-    const alertText = `🚀 New Lead Inquiry\n\nName: ${name}\nEmail: ${email}\nCompany: ${company || 'N/A'}\nAssigned: tfisher@techstarz101.com\nMessage:\n${message}`;
-    notifyTelegram(`🚀 <b>New Lead Inquiry</b>\n\n<b>Name:</b> ${name}\n<b>Email:</b> ${email}\n<b>Company:</b> ${company || 'N/A'}\n<b>Assigned:</b> tfisher@techstarz101.com\n<b>Message:</b>\n${message}`);
-    notifyWhatsApp(alertText);
+    // AI Opportunity Enrichment (Upgrade 3)
+    const enrichment = await leadEnricher.enrich(newEntry);
+    newEntry.enrichment = enrichment;
+    whatsAppCommander.setActiveLead(newEntry, enrichment);
+
+    notifyTelegram(
+      `🚀 <b>New Lead Inquiry</b>\n\n` +
+      `<b>Name:</b> ${name}\n` +
+      `<b>Email:</b> ${email}\n` +
+      `<b>Company:</b> ${company || 'N/A'}\n` +
+      `<b>AI Score:</b> ${enrichment.leadScore}/10 | <b>Urgency:</b> ${enrichment.urgency}\n` +
+      `<b>Est. Scope:</b> ${enrichment.estimatedBudget}\n` +
+      `<b>Next Action:</b> ${enrichment.recommendedAction}\n` +
+      `<b>Assigned:</b> tfisher@techstarz101.com\n` +
+      `<b>Message:</b>\n${message}`
+    );
+
+    // Interactive actionable card for WhatsApp (Upgrade 1)
+    const waCard = leadEnricher.formatWhatsAppCard(newEntry, enrichment);
+    notifyWhatsApp(waCard);
+
+    dispatchToTwentyCRM(newEntry, 'opportunity.created');
     dispatchToOdooCRM(newEntry, 'inquiry.received');
     dispatchToHermesAgent(newEntry, 'inquiry.received');
     dispatchToCRMWebhook(newEntry, 'inquiry.received');
@@ -772,6 +1086,7 @@ const server = http.createServer(async (req, res) => {
     }
     notifyTelegram(`📬 <b>New Newsletter Subscriber</b>\n\n<b>Email:</b> ${email}`);
     notifyWhatsApp(`📬 New Newsletter Subscriber: ${email}`);
+    dispatchToTwentyCRM({ email, name: email, company: 'Newsletter Subscriber' }, 'newsletter.subscribed');
     dispatchToCRMWebhook({ email }, 'newsletter.subscribed');
     return sendJson(200, { success: true, message: 'Subscribed to Xennials Intelligence updates.' });
   }
@@ -829,6 +1144,7 @@ const server = http.createServer(async (req, res) => {
       `Ref: ${bookingId}`
     );
 
+    dispatchToTwentyCRM(newBooking, 'consultation.booked');
     dispatchToOdooCRM(newBooking, 'consultation.booked');
     dispatchToHermesAgent(newBooking, 'consultation.booked');
     dispatchToCRMWebhook(newBooking, 'consultation.booked');
@@ -903,6 +1219,7 @@ const server = http.createServer(async (req, res) => {
       `Ref: ${exportId}`
     );
 
+    dispatchToTwentyCRM(roiPayload, 'opportunity.created');
     dispatchToOdooCRM(roiPayload, 'roi.exported');
     dispatchToHermesAgent(roiPayload, 'roi.exported');
     dispatchToCRMWebhook(roiPayload, 'roi.exported');
