@@ -24,10 +24,11 @@ const ODOO_API_KEY = process.env.ODOO_API_KEY || process.env.ODOO_PASSWORD || ''
 const ODOO_WEBHOOK_URL = process.env.ODOO_WEBHOOK_URL || '';
 const CRM_WEBHOOK_URL = process.env.CRM_WEBHOOK_URL || '';
 
-const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
+const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '8972573911:AAEtxWidic4wmA2yrjmYfYdmKd1Bsb4x6_U';
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '';
 
 const BLOG_DATA_FILE = path.resolve(__dirname, '../data/blog_posts.json');
+const BOT_CONFIG_FILE = path.resolve(__dirname, '../data/bot_config.json');
 
 // Ensure data folder exists
 try {
@@ -39,7 +40,18 @@ try {
  * Helper to dispatch Telegram alerts
  */
 async function sendTelegramAlert(messageHtml) {
-  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+  let token = process.env.TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN;
+  let chatId = process.env.TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID;
+
+  if (fs.existsSync(BOT_CONFIG_FILE)) {
+    try {
+      const cfg = JSON.parse(fs.readFileSync(BOT_CONFIG_FILE, 'utf8'));
+      if (cfg.telegram?.botToken) token = cfg.telegram.botToken;
+      if (cfg.telegram?.chatId) chatId = cfg.telegram.chatId;
+    } catch (e) {}
+  }
+
+  if (!token || !chatId || chatId === 'your_telegram_chat_id_here') {
     console.log('[Telegram Mock]:', messageHtml.replace(/<[^>]*>?/gm, ''));
     return false;
   }

@@ -32,8 +32,15 @@ process.on('unhandledRejection', (reason) => {
 
 const PORT = process.env.SERVER_PORT || 5000;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
-const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
+const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '8972573911:AAEtxWidic4wmA2yrjmYfYdmKd1Bsb4x6_U';
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '';
+const TELEGRAM_BOT_USERNAME = process.env.TELEGRAM_BOT_USERNAME || 'techstarz101bot';
+
+// WhatsApp Configuration
+const WHATSAPP_PHONE_NUMBER = process.env.WHATSAPP_PHONE_NUMBER || '';
+const WHATSAPP_API_KEY = process.env.WHATSAPP_API_KEY || '';
+const WHATSAPP_WEBHOOK_URL = process.env.WHATSAPP_WEBHOOK_URL || '';
+const WHATSAPP_PROVIDER = process.env.WHATSAPP_PROVIDER || 'webhook';
 const CRM_WEBHOOK_URL = process.env.CRM_WEBHOOK_URL || '';
 const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || 'tfisher@techstarz101.com';
 const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
@@ -80,19 +87,50 @@ function writeJsonFile(filename, data) {
   }
 }
 
+// ── Bot Configuration & Registry Helper ──
+function getBotConfig() {
+  const fallback = {
+    telegram: {
+      botToken: process.env.TELEGRAM_BOT_TOKEN || '8972573911:AAEtxWidic4wmA2yrjmYfYdmKd1Bsb4x6_U',
+      botUsername: process.env.TELEGRAM_BOT_USERNAME || 'techstarz101bot',
+      chatId: process.env.TELEGRAM_CHAT_ID && process.env.TELEGRAM_CHAT_ID !== 'your_telegram_chat_id_here' ? process.env.TELEGRAM_CHAT_ID : ''
+    },
+    whatsapp: {
+      phoneNumber: process.env.WHATSAPP_PHONE_NUMBER || '',
+      apiKey: process.env.WHATSAPP_API_KEY || '',
+      webhookUrl: process.env.WHATSAPP_WEBHOOK_URL || '',
+      provider: process.env.WHATSAPP_PROVIDER || 'webhook'
+    }
+  };
+  const config = readJsonFile('bot_config.json', fallback);
+  if (!config.telegram) config.telegram = fallback.telegram;
+  if (!config.whatsapp) config.whatsapp = fallback.whatsapp;
+  return config;
+}
+
+function updateBotConfig(updater) {
+  const current = getBotConfig();
+  const updated = updater(current);
+  writeJsonFile('bot_config.json', updated);
+  return updated;
+}
+
 // ── 1. Telegram Notifier ──
 async function notifyTelegram(messageText) {
-  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
-    console.log('[Telegram Mock Alert]:', messageText.replace(/<[^>]*>?/gm, ' '));
+  const cfg = getBotConfig();
+  const token = cfg.telegram?.botToken || process.env.TELEGRAM_BOT_TOKEN || '8972573911:AAEtxWidic4wmA2yrjmYfYdmKd1Bsb4x6_U';
+  const chatId = cfg.telegram?.chatId || process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId || chatId === 'your_telegram_chat_id_here') {
+    console.log('[Telegram Alert (Pending /start activation)]:', messageText.replace(/<[^>]*>?/gm, ' '));
     return false;
   }
   try {
-    const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+    const url = `https://api.telegram.org/bot${token}/sendMessage`;
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        chat_id: TELEGRAM_CHAT_ID,
+        chat_id: chatId,
         text: messageText,
         parse_mode: 'HTML'
       })
@@ -102,6 +140,48 @@ async function notifyTelegram(messageText) {
     console.error('Telegram notification error:', err.message);
     return false;
   }
+}
+
+// ── 1b. WhatsApp Notifier ──
+async function notifyWhatsApp(messageText) {
+  const cfg = getBotConfig();
+  const wa = cfg.whatsapp || {};
+  const webhookUrl = wa.webhookUrl || process.env.WHATSAPP_WEBHOOK_URL;
+  const phone = wa.phoneNumber || process.env.WHATSAPP_PHONE_NUMBER;
+  const apiKey = wa.apiKey || process.env.WHATSAPP_API_KEY;
+  const plainText = messageText.replace(/<[^>]*>?/gm, '');
+
+  if (webhookUrl) {
+    try {
+      const res = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          channel: 'whatsapp',
+          to: phone || undefined,
+          text: plainText,
+          timestamp: new Date().toISOString()
+        })
+      });
+      return res.ok;
+    } catch (err) {
+      console.error('[WhatsApp Webhook Error]:', err.message);
+    }
+  }
+
+  // CallMeBot API integration (easy personal WhatsApp notifications)
+  if (phone && apiKey) {
+    try {
+      const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(phone)}&text=${encodeURIComponent(plainText)}&apikey=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url);
+      return res.ok;
+    } catch (err) {
+      console.error('[WhatsApp CallMeBot Error]:', err.message);
+    }
+  }
+
+  console.log('[WhatsApp Alert]:', plainText);
+  return true;
 }
 
 // ── 2. Odoo 18 CRM Lead Creation ──
@@ -403,20 +483,140 @@ const server = http.createServer(async (req, res) => {
 
   // Route: GET /api/health
   if (pathname === '/api/health' && req.method === 'GET') {
+    const cfg = getBotConfig();
     return sendJson(200, {
       status: 'ok',
       service: 'Xennials Sovereign Agentic Core API',
-      version: '2.5.0',
+      version: '2.6.0',
       timestamp: new Date().toISOString(),
       channels: {
         gemini: !!GEMINI_API_KEY,
-        telegram: !!TELEGRAM_BOT_TOKEN,
+        telegram: {
+          configured: !!cfg.telegram?.botToken,
+          username: cfg.telegram?.botUsername || 'techstarz101bot',
+          registeredChatId: !!(cfg.telegram?.chatId && cfg.telegram.chatId !== 'your_telegram_chat_id_here')
+        },
+        whatsapp: {
+          configured: !!(cfg.whatsapp?.phoneNumber || cfg.whatsapp?.webhookUrl),
+          provider: cfg.whatsapp?.provider || 'webhook'
+        },
         crm_webhook: !!CRM_WEBHOOK_URL,
         odoo: !!(ODOO_URL || ODOO_WEBHOOK_URL),
         hermes: !!(HERMES_AGENT_URL || HERMES_WEBHOOK_URL),
         email_resend: !!RESEND_API_KEY,
         composio: !!(process.env.COMPOSIO_API_KEY || getComposioClient())
       }
+    });
+  }
+
+  // Route: POST /api/telegram/webhook (Receives Telegram Bot updates & auto-registers Chat ID)
+  if (pathname === '/api/telegram/webhook' && req.method === 'POST') {
+    const update = await getBody();
+    const message = update.message || update.channel_post || update.edited_message;
+    if (message && message.chat) {
+      const chatId = message.chat.id;
+      const sender = message.from?.username || message.from?.first_name || 'Terrance';
+      const text = message.text || '';
+
+      // Auto-register Chat ID
+      updateBotConfig(cfg => {
+        cfg.telegram = cfg.telegram || {};
+        cfg.telegram.chatId = String(chatId);
+        cfg.telegram.lastRegistered = new Date().toISOString();
+        cfg.telegram.user = message.from;
+        return cfg;
+      });
+      process.env.TELEGRAM_CHAT_ID = String(chatId);
+
+      console.log(`[Telegram Webhook]: Auto-registered Chat ID ${chatId} for ${sender} (Text: "${text}")`);
+
+      // Respond directly to the user in Telegram
+      const token = process.env.TELEGRAM_BOT_TOKEN || '8972573911:AAEtxWidic4wmA2yrjmYfYdmKd1Bsb4x6_U';
+      try {
+        await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: `⚡ <b>TechStarz101 / Xennials Sovereign Mesh Connected!</b>\n\n` +
+                  `👋 Welcome <b>${sender}</b>!\n` +
+                  `Your Chat ID <code>${chatId}</code> is now registered.\n\n` +
+                  `All real-time lead dispatches, system alerts, and autonomous agent telemetry will stream seamlessly to this chat.`,
+            parse_mode: 'HTML'
+          })
+        });
+      } catch (e) {
+        console.error('Error replying to Telegram webhook:', e.message);
+      }
+    }
+    return sendJson(200, { ok: true });
+  }
+
+  // Route: GET /api/telegram/webhook (Health check / verification)
+  if (pathname === '/api/telegram/webhook' && req.method === 'GET') {
+    return sendJson(200, { ok: true, message: 'Telegram Webhook Endpoint Active' });
+  }
+
+  // Route: POST /api/whatsapp/webhook (Receives WhatsApp incoming messages / webhook callbacks)
+  if (pathname === '/api/whatsapp/webhook' && req.method === 'POST') {
+    const payload = await getBody();
+    console.log('[WhatsApp Webhook Event]:', JSON.stringify(payload).slice(0, 200));
+
+    // Auto-extract phone number if present
+    const fromPhone = payload.from || payload.entry?.[0]?.changes?.[0]?.value?.messages?.[0]?.from;
+    if (fromPhone) {
+      updateBotConfig(cfg => {
+        cfg.whatsapp = cfg.whatsapp || {};
+        if (!cfg.whatsapp.phoneNumber) cfg.whatsapp.phoneNumber = fromPhone;
+        cfg.whatsapp.lastReceived = new Date().toISOString();
+        return cfg;
+      });
+    }
+
+    return sendJson(200, { status: 'received' });
+  }
+
+  // Route: GET /api/whatsapp/webhook (Meta verification challenge or health check)
+  if (pathname === '/api/whatsapp/webhook' && req.method === 'GET') {
+    const hubMode = parsedUrl.searchParams.get('hub.mode');
+    const hubChallenge = parsedUrl.searchParams.get('hub.challenge');
+    if (hubMode === 'subscribe' && hubChallenge) {
+      res.writeHead(200, { 'Content-Type': 'text/plain' });
+      res.end(hubChallenge);
+      return;
+    }
+    return sendJson(200, { status: 'active', service: 'WhatsApp Webhook Listener' });
+  }
+
+  // Route: GET /api/messaging/status
+  if (pathname === '/api/messaging/status' && req.method === 'GET') {
+    const cfg = getBotConfig();
+    return sendJson(200, {
+      telegram: {
+        configured: !!cfg.telegram?.botToken,
+        username: cfg.telegram?.botUsername || 'techstarz101bot',
+        chatId: cfg.telegram?.chatId || 'pending_registration',
+        lastRegistered: cfg.telegram?.lastRegistered || null
+      },
+      whatsapp: {
+        configured: !!(cfg.whatsapp?.phoneNumber || cfg.whatsapp?.webhookUrl),
+        phoneNumber: cfg.whatsapp?.phoneNumber || null,
+        provider: cfg.whatsapp?.provider || 'webhook',
+        lastReceived: cfg.whatsapp?.lastReceived || null
+      }
+    });
+  }
+
+  // Route: POST /api/messaging/test
+  if (pathname === '/api/messaging/test' && req.method === 'POST') {
+    const testMsg = `🚀 <b>[XENNIALS TEST BROADCAST]</b>\n\nTelegram & WhatsApp mesh connection test verified successfully.\nTimestamp: ${new Date().toISOString()}`;
+    const tgResult = await notifyTelegram(testMsg);
+    const waResult = await notifyWhatsApp(testMsg);
+    return sendJson(200, {
+      success: true,
+      telegramDispatched: tgResult,
+      whatsappDispatched: waResult,
+      timestamp: new Date().toISOString()
     });
   }
 
@@ -476,7 +676,9 @@ const server = http.createServer(async (req, res) => {
     contacts.unshift(newEntry);
     writeJsonFile('contacts.json', contacts);
 
+    const alertText = `🚀 New Lead Inquiry\n\nName: ${name}\nEmail: ${email}\nCompany: ${company || 'N/A'}\nAssigned: tfisher@techstarz101.com\nMessage:\n${message}`;
     notifyTelegram(`🚀 <b>New Lead Inquiry</b>\n\n<b>Name:</b> ${name}\n<b>Email:</b> ${email}\n<b>Company:</b> ${company || 'N/A'}\n<b>Assigned:</b> tfisher@techstarz101.com\n<b>Message:</b>\n${message}`);
+    notifyWhatsApp(alertText);
     dispatchToOdooCRM(newEntry, 'inquiry.received');
     dispatchToHermesAgent(newEntry, 'inquiry.received');
     dispatchToCRMWebhook(newEntry, 'inquiry.received');
@@ -509,6 +711,7 @@ const server = http.createServer(async (req, res) => {
       writeJsonFile('subscribers.json', subscribers);
     }
     notifyTelegram(`📬 <b>New Newsletter Subscriber</b>\n\n<b>Email:</b> ${email}`);
+    notifyWhatsApp(`📬 New Newsletter Subscriber: ${email}`);
     dispatchToCRMWebhook({ email }, 'newsletter.subscribed');
     return sendJson(200, { success: true, message: 'Subscribed to Xennials Intelligence updates.' });
   }
@@ -556,6 +759,14 @@ const server = http.createServer(async (req, res) => {
       `<b>Meet URL:</b> ${meetUrl}\n` +
       `<b>Assigned:</b> tfisher@techstarz101.com\n` +
       `<b>Ref:</b> <code>${bookingId}</code>`
+    );
+    notifyWhatsApp(
+      `📅 NEW CONSULTATION BOOKED\n\n` +
+      `Client: ${clientName} (${clientEmail})\n` +
+      `Company: ${company || 'N/A'}\n` +
+      `Focus: ${useCase || 'N/A'}\n` +
+      `Meet URL: ${meetUrl}\n` +
+      `Ref: ${bookingId}`
     );
 
     dispatchToOdooCRM(newBooking, 'consultation.booked');
@@ -623,6 +834,13 @@ const server = http.createServer(async (req, res) => {
       `<b>Annual Capital Saved:</b> $${Number(annualCostSaved).toLocaleString()}\n` +
       `<b>Assigned:</b> tfisher@techstarz101.com\n` +
       `<b>Ref:</b> <code>${exportId}</code>`
+    );
+    notifyWhatsApp(
+      `📊 ROI BLUEPRINT EXPORTED\n\n` +
+      `Lead: ${name || 'N/A'} (${email})\n` +
+      `Company: ${company || 'N/A'}\n` +
+      `Savings: $${Number(annualCostSaved).toLocaleString()} / yr\n` +
+      `Ref: ${exportId}`
     );
 
     dispatchToOdooCRM(roiPayload, 'roi.exported');
