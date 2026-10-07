@@ -11,7 +11,8 @@ const htmlFiles = [
 const validAppRoutes = [
   '/', '/about', '/services', '/pricing', '/faq', '/contact',
   '/agents', '/gigs', '/audit', '/roi', '/roi-calculator',
-  '/book', '/booking', '/resume', '/cv', '/founder', '/blog'
+  '/book', '/booking', '/resume', '/cv', '/founder', '/blog',
+  '/guide', '/blueprint', '/infographics'
 ];
 
 function isMatch(pathStr) {

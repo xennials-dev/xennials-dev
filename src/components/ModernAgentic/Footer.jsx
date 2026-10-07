@@ -132,6 +132,12 @@ const Footer = () => {
                   <span className="text-[9px] px-1 rounded bg-emerald-500/20 text-emerald-300">100% Credit</span>
                 </Link>
               </li>
+              <li>
+                <Link to="/guide" className="text-amber-400 hover:text-amber-300 transition-colors flex items-center gap-1.5 font-bold">
+                  <span>System Blueprint &amp; Guide</span>
+                  <span className="text-[9px] px-1 rounded bg-amber-500/20 text-amber-300">Infographics</span>
+                </Link>
+              </li>
               <li className="pt-2 border-t border-white/5">
                 <Link to="/roi-calculator" className="text-amber-400 hover:text-amber-300 transition-colors flex items-center gap-1.5 font-bold">
                   <span>Interactive ROI Calculator</span>

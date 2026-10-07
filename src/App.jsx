@@ -16,6 +16,10 @@ const AuditPage = lazy(() => import('./pages/AuditPage/AuditPage'));
 const ROIPage = lazy(() => import('./pages/ROIPage/ROIPage'));
 const BookingPage = lazy(() => import('./pages/BookingPage/BookingPage'));
 const Resume = lazy(() => import('./pages/Resume/Resume'));
+const SystemGuidePage = lazy(() => import('./pages/SystemGuidePage/SystemGuidePage'));
+
+import SystemBlueprintModal from './components/ModernAgentic/SystemBlueprintModal';
+import { Compass } from 'lucide-react';
 
 const PageLoader = () => (
   <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 text-indigo-500 bg-[#070a13]">
@@ -34,6 +38,28 @@ const BlogRouteRedirect = () => {
 };
 
 function App() {
+  const [blueprintModalOpen, setBlueprintModalOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    const handleOpen = () => setBlueprintModalOpen(true);
+    window.addEventListener('open-system-blueprint', handleOpen);
+    window.addEventListener('open-system-guide', handleOpen);
+    
+    // Keyboard shortcut '?' or Shift + / opens guide
+    const handleKeyDown = (e) => {
+      if (e.key === '?' && !['INPUT', 'TEXTAREA'].includes(e.target?.tagName)) {
+        setBlueprintModalOpen(prev => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('open-system-blueprint', handleOpen);
+      window.removeEventListener('open-system-guide', handleOpen);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
   return (
     <div className="app bg-[#070a13] min-h-screen text-slate-100 font-sans selection:bg-indigo-500 selection:text-white flex flex-col">
       {/* Global Sticky Modern Agentic Navbar */}
@@ -58,6 +84,11 @@ function App() {
             {/* Productized Paid Entry Point: $750 AI Opportunity Audit */}
             <Route path="/audit" element={<AuditPage />} />
 
+            {/* Interactive System Blueprint & Workflow Infographics Guide */}
+            <Route path="/guide" element={<SystemGuidePage />} />
+            <Route path="/blueprint" element={<SystemGuidePage />} />
+            <Route path="/infographics" element={<SystemGuidePage />} />
+
             {/* Live Blog Route Redirect to static / dynamic blog.html */}
             <Route path="/blog" element={<BlogRouteRedirect />} />
             <Route path="/blog/*" element={<BlogRouteRedirect />} />
@@ -75,6 +106,23 @@ function App() {
           </Routes>
         </Suspense>
       </main>
+
+      {/* Floating System Blueprint & Navigation Navigator Trigger */}
+      <button
+        onClick={() => setBlueprintModalOpen(true)}
+        className="fixed bottom-6 right-24 z-40 px-3.5 py-2 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-amber-500/40 hover:border-amber-400 text-amber-300 shadow-2xl backdrop-blur-xl flex items-center gap-2 text-xs font-mono transition-all group hover:scale-105"
+        title="Interactive System Blueprint & Infographics Guide (Press ?)"
+      >
+        <Compass className="w-4 h-4 text-amber-400 group-hover:rotate-45 transition-transform" />
+        <span className="hidden sm:inline font-sans font-semibold">System Blueprint</span>
+        <span className="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/20 text-amber-300 font-mono">Guide</span>
+      </button>
+
+      {/* Global Interactive System Blueprint Modal */}
+      <SystemBlueprintModal 
+        isOpen={blueprintModalOpen} 
+        onClose={() => setBlueprintModalOpen(false)} 
+      />
 
       {/* Global Modern Agentic Footer */}
       <Footer />

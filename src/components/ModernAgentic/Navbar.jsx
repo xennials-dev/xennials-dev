@@ -20,7 +20,8 @@ import {
   ChevronDown,
   Boxes,
   LayoutGrid,
-  Globe
+  Globe,
+  Compass
 } from 'lucide-react';
 
 // Social SVG Icons
@@ -120,6 +121,15 @@ export const Navbar = ({ onOpenBooking }) => {
       color: 'text-amber-400', 
       desc: '6 productized agents & autonomous fleets', 
       badge: 'Directory',
+      isExternal: false 
+    },
+    { 
+      name: 'System Blueprint Guide', 
+      path: '/guide', 
+      icon: Compass, 
+      color: 'text-amber-400', 
+      desc: 'Interactive visual workflow infographics & architecture', 
+      badge: 'Visual Guide',
       isExternal: false 
     },
   ], []);
@@ -495,6 +505,16 @@ export const Navbar = ({ onOpenBooking }) => {
               })}
             </div>
 
+            {/* Interactive System Blueprint Trigger Button */}
+            <button
+              onClick={() => window.dispatchEvent(new CustomEvent('open-system-guide'))}
+              className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 border border-amber-500/30 hover:border-amber-400 text-amber-300 text-xs font-mono transition-all hover:bg-slate-800 cursor-pointer shadow-sm"
+              title="Interactive System Blueprint & Infographics Guide (Press ?)"
+            >
+              <Compass className="w-3.5 h-3.5 text-amber-400 animate-spin-slow" />
+              <span>Blueprint Guide</span>
+            </button>
+
             {/* Primary Booking / Deploy CTA Button */}
             <button
               onClick={handleBookingClick}
@@ -622,6 +642,15 @@ export const Navbar = ({ onOpenBooking }) => {
                 >
                   <Calculator className="w-4 h-4 text-gray-400" />
                   <span>Pricing</span>
+                </Link>
+
+                <Link
+                  to="/guide"
+                  onClick={() => handleLinkClick('/guide')}
+                  className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900 border border-amber-500/30 text-xs font-semibold text-amber-300 hover:border-amber-500/60"
+                >
+                  <Compass className="w-4 h-4 text-amber-400" />
+                  <span>Blueprint</span>
                 </Link>
 
                 <Link
