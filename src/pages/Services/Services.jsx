@@ -262,7 +262,7 @@ const Services = () => {
         { label: 'Agents Included', value: 'Unlimited' },
         { label: 'Deployment SLA', value: '< 48 Hours Live' }
       ],
-      videoSrc: '/videos/002_Prompt-to-Deploy_a.mp4',
+      videoSrc: '/videos/002_Prompt-Abstract-high-tech-visual-of-an-autonomous-_a.mp4',
       ctaText: 'Get a Quote & Deploy AI Fleet'
     }
   ];

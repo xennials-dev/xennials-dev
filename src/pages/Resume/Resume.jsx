@@ -165,6 +165,7 @@ https://techstarz101.com`;
                   loop
                   muted
                   playsInline
+                  preload="metadata"
                   className="w-full h-full object-cover rounded-xl"
                 />
               </div>

@@ -12,7 +12,7 @@ const tiers = [
     monthlyPrice: 490,
     annualPrice: 390,
     popular: false,
-    videoSrc: '/videos/xennials-loop.mp4',
+    videoSrc: '/videos/xennials-router-core.mp4',
     features: [
       'Up to 3 Autonomous Agent Fleets',
       '25,000 monthly task executions',

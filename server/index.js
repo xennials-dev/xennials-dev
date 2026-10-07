@@ -750,10 +750,23 @@ const server = http.createServer(async (req, res) => {
       filePath = fs.existsSync(path.join(BUILD_DIR, 'blog.html'))
         ? path.join(BUILD_DIR, 'blog.html')
         : path.join(PUBLIC_DIR, 'blog.html');
+    } else if (pathname === '/playground' || pathname === '/playground/') {
+      filePath = fs.existsSync(path.join(BUILD_DIR, 'playground.html'))
+        ? path.join(BUILD_DIR, 'playground.html')
+        : path.join(PUBLIC_DIR, 'playground.html');
+    } else if (pathname === '/tools' || pathname === '/tools/') {
+      filePath = fs.existsSync(path.join(BUILD_DIR, 'tools.html'))
+        ? path.join(BUILD_DIR, 'tools.html')
+        : path.join(PUBLIC_DIR, 'tools.html');
     } else if (fs.existsSync(BUILD_DIR)) {
       filePath = path.join(BUILD_DIR, pathname === '/' ? 'index.html' : pathname);
       if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
         filePath = path.join(BUILD_DIR, 'index.html');
+      }
+    } else if (fs.existsSync(PUBLIC_DIR)) {
+      filePath = path.join(PUBLIC_DIR, pathname === '/' ? 'index.html' : pathname);
+      if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+        filePath = path.join(PUBLIC_DIR, 'index.html');
       }
     }
 

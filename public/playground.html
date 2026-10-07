@@ -22,7 +22,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="bg-[#0b0f19] text-gray-200 overflow-x-hidden relative min-h-screen flex flex-col">
 
@@ -184,7 +184,7 @@
 
             <!-- Video 004: 3D Isometric Illustration of Futuristic AI Suite -->
             <div class="max-w-4xl mx-auto relative rounded-3xl overflow-hidden border border-cyan-500/30 shadow-2xl group mb-8 bg-slate-950">
-                <video autoplay loop muted playsinline class="w-full h-48 sm:h-72 object-cover opacity-90 group-hover:opacity-100 transition-opacity">
+                <video autoplay loop muted playsinline preload="metadata" class="w-full h-48 sm:h-72 object-cover opacity-90 group-hover:opacity-100 transition-opacity">
                     <source src="/videos/004_Prompt-3D-isometric-illustration-of-a-futuristic-A_a.mp4" type="video/mp4">
                     <source src="public/videos/004_Prompt-3D-isometric-illustration-of-a-futuristic-A_a.mp4" type="video/mp4">
                 </video>
@@ -598,10 +598,10 @@ Output from the selected model will render here in real-time...
                         </div>
                     </div>
                     <div class="px-6 pb-6 pt-0 flex items-center justify-between border-t border-slate-800/80 pt-4">
-                        <span class="text-xs text-gray-500 font-mono">http://localhost:8787/</span>
-                        <a href="http://localhost:8787/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-cyan-600/30 hover:bg-cyan-600 border border-cyan-500/40 text-cyan-300 hover:text-white rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
-                            Open App <i class="fas fa-external-link-alt text-[10px]"></i>
-                        </a>
+                        <span class="text-xs text-gray-500 font-mono">Port :8787 Sandbox</span>
+                        <button onclick="showToast('Next.js Builder endpoint ready: Run yarn dev on port 8787', 'success')" class="px-4 py-2 bg-cyan-600/30 hover:bg-cyan-600 border border-cyan-500/40 text-cyan-300 hover:text-white rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer">
+                            Launch Info <i class="fas fa-terminal text-[10px]"></i>
+                        </button>
                     </div>
                 </div>
 
@@ -853,6 +853,6 @@ Click 'Generate Proposal Specs' to run the Xennials Monetization Engine simulato
     </button>
 
     <!-- Custom Script & Simulator Logic -->
-    <script type="module" src="script.js"></script>
+    <script type="module" src="/script.js"></script>
 </body>
 </html>

@@ -37,6 +37,20 @@ const BlogRouteRedirect = () => {
   return <PageLoader />;
 };
 
+const PlaygroundRouteRedirect = () => {
+  React.useEffect(() => {
+    window.location.replace('/playground.html');
+  }, []);
+  return <PageLoader />;
+};
+
+const ToolsRouteRedirect = () => {
+  React.useEffect(() => {
+    window.location.replace('/tools.html');
+  }, []);
+  return <PageLoader />;
+};
+
 function App() {
   const [blueprintModalOpen, setBlueprintModalOpen] = React.useState(false);
 
@@ -103,6 +117,15 @@ function App() {
             <Route path="/resume" element={<Resume />} />
             <Route path="/cv" element={<Resume />} />
             <Route path="/founder" element={<Resume />} />
+
+            {/* Standalone Playground & Tools Redirects */}
+            <Route path="/playground" element={<PlaygroundRouteRedirect />} />
+            <Route path="/playground/*" element={<PlaygroundRouteRedirect />} />
+            <Route path="/tools" element={<ToolsRouteRedirect />} />
+            <Route path="/tools/*" element={<ToolsRouteRedirect />} />
+
+            {/* Catch-all Fallback */}
+            <Route path="*" element={<Home />} />
           </Routes>
         </Suspense>
       </main>
