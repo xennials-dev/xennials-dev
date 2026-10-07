@@ -18,7 +18,10 @@
     "test": "react-scripts test --passWithNoTests",
     "eject": "react-scripts eject",
     "blog:intel": "node scripts/blog-intel-generator.js",
-    "meta:thumbnail": "python scripts/meta_thumbnail_generator.py"
+    "meta:thumbnail": "python scripts/meta_thumbnail_generator.py",
+    "voice:hook": "node scripts/voice-pipeline/wispr-hook.js",
+    "voice:test": "node scripts/voice-pipeline/test-live-cycle.js",
+    "video:produce": "node scripts/produce-video.js"
   },
   "proxy": "http://localhost:5000",
   "browserslist": {

@@ -1,0 +1,143 @@
+{
+  "name": "xennials-dev-voice-dictionary",
+  "version": "1.0.0",
+  "description": "Custom dictionary and vocabulary definitions for Wispr Flow and local speech-to-text transcription engine to eliminate transcription drift across the xennials-dev workspace.",
+  "terms": [
+    {
+      "term": "TechStarz101",
+      "spoken": ["tech stars one oh one", "tech starz 101", "tech stars 101"],
+      "category": "brands"
+    },
+    {
+      "term": "Xennials Dev",
+      "spoken": ["zenials dev", "xennials", "xennials dot dev"],
+      "category": "brands"
+    },
+    {
+      "term": "Terrance Fisher",
+      "spoken": ["terence fisher", "terrance", "terence"],
+      "category": "people"
+    },
+    {
+      "term": "Wispr Flow",
+      "spoken": ["whisper flow", "wisper flow", "wispr"],
+      "category": "tools"
+    },
+    {
+      "term": "HyperFrames",
+      "spoken": ["hyper frames", "hyper frame", "hyperframes"],
+      "category": "frameworks"
+    },
+    {
+      "term": "Remotion",
+      "spoken": ["re motion", "remote shun", "remotion"],
+      "category": "frameworks"
+    },
+    {
+      "term": "GSAP",
+      "spoken": ["g sap", "gee sap", "greensock"],
+      "category": "libraries"
+    },
+    {
+      "term": "Puppeteer",
+      "spoken": ["puppet tier", "puppeteer"],
+      "category": "libraries"
+    },
+    {
+      "term": "PaddleOCR",
+      "spoken": ["paddle ocr", "paddle o c r"],
+      "category": "ai-models"
+    },
+    {
+      "term": "Hermes Agent",
+      "spoken": ["hermes agent", "hermes ai", "nous hermes"],
+      "category": "ai-models"
+    },
+    {
+      "term": "Ollama",
+      "spoken": ["oh llama", "o llama", "ollama"],
+      "category": "infrastructure"
+    },
+    {
+      "term": "CodeGraph",
+      "spoken": ["code graph", "codegraph"],
+      "category": "tools"
+    },
+    {
+      "term": "Odoo 18",
+      "spoken": ["oh doo eighteen", "o doo 18", "odoo 18"],
+      "category": "enterprise"
+    },
+    {
+      "term": "Hostinger KVM",
+      "spoken": ["hostinger k v m", "hostinger vps"],
+      "category": "infrastructure"
+    },
+    {
+      "term": "Vercel",
+      "spoken": ["ver cell", "verse el", "vercel"],
+      "category": "cloud"
+    },
+    {
+      "term": "agent-tasks.md",
+      "spoken": ["agent tasks dot m d", "agent tasks file", "agent tasks markdown"],
+      "category": "paths"
+    },
+    {
+      "term": "blog.html",
+      "spoken": ["blog dot h t m l", "blog html"],
+      "category": "paths"
+    },
+    {
+      "term": "server/index.js",
+      "spoken": ["server index dot j s", "server index js"],
+      "category": "paths"
+    }
+  ],
+  "speechRules": [
+    {
+      "spokenPhrase": "new bullet point",
+      "replacement": "\n- "
+    },
+    {
+      "spokenPhrase": "new task",
+      "replacement": "\n- [ ] "
+    },
+    {
+      "spokenPhrase": "task completed",
+      "replacement": "\n- [x] "
+    },
+    {
+      "spokenPhrase": "code block",
+      "replacement": "\n```\n"
+    },
+    {
+      "spokenPhrase": "end code block",
+      "replacement": "\n```\n"
+    },
+    {
+      "spokenPhrase": "heading one",
+      "replacement": "\n# "
+    },
+    {
+      "spokenPhrase": "heading two",
+      "replacement": "\n## "
+    },
+    {
+      "spokenPhrase": "heading three",
+      "replacement": "\n### "
+    },
+    {
+      "spokenPhrase": "produce video",
+      "replacement": "npm run video:produce"
+    },
+    {
+      "spokenPhrase": "render video",
+      "replacement": "npx hyperframes render"
+    },
+    {
+      "spokenPhrase": "preview video",
+      "replacement": "npx hyperframes preview"
+    }
+  ]
+}

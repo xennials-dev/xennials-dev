@@ -180,7 +180,7 @@ export const Navbar = ({ onOpenBooking }) => {
     <header className="sticky top-0 z-50 w-full flex justify-center px-2 sm:px-4 md:px-6 pt-2 sm:pt-3.5 pb-2 pointer-events-none transition-all duration-300">
       {/* ── Floating Island UI Pill Container ── */}
       <div 
-        className={`pointer-events-auto w-full max-w-6xl mx-auto rounded-2xl md:rounded-full transition-all duration-300 relative border backdrop-blur-xl ${
+        className={`pointer-events-auto w-full max-w-[1400px] 2xl:max-w-[1440px] mx-auto rounded-2xl md:rounded-full transition-all duration-300 relative border backdrop-blur-xl ${
           scrolled
             ? 'bg-[#070a13]/95 border-amber-500/30 shadow-[0_12px_40px_rgba(0,0,0,0.85),0_0_24px_rgba(245,158,11,0.15)] px-3 sm:px-5 py-2'
             : 'bg-[#070a13]/85 border-slate-800/80 shadow-[0_8px_32px_rgba(0,0,0,0.6)] px-3 sm:px-6 py-2 sm:py-2.5'
@@ -189,7 +189,7 @@ export const Navbar = ({ onOpenBooking }) => {
         {/* Subtle Ambient Gold Rim Lighting Accent */}
         <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/40 to-transparent pointer-events-none" />
 
-        <div className="flex items-center justify-between gap-2 md:gap-4">
+        <div className="flex items-center justify-between gap-2 md:gap-3 lg:gap-4 min-w-0">
           
           {/* ── 1. Brand Logo & Futuristic Geometric Typography Lockup ── */}
           <Link 
@@ -217,7 +217,7 @@ export const Navbar = ({ onOpenBooking }) => {
           </Link>
 
           {/* ── 2. Streamlined Desktop Navigation Links (Unified Gold Accent) ── */}
-          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1 xl:gap-1.5">
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 flex-shrink min-w-0">
             
             {/* 1. Services Dropdown */}
             <div 
@@ -228,7 +228,7 @@ export const Navbar = ({ onOpenBooking }) => {
               <Link
                 to="/services"
                 onClick={() => handleLinkClick('/services')}
-                className={`px-3 py-1.5 rounded-full text-xs font-space font-medium transition-all duration-200 flex items-center gap-1.5 relative ${
+                className={`px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-space font-medium transition-all duration-200 flex items-center gap-1.5 relative ${
                   location.pathname === '/services'
                     ? 'text-amber-300 bg-amber-500/15 border border-amber-500/40 shadow-sm shadow-amber-500/10 font-semibold'
                     : 'text-slate-300 hover:text-amber-300 hover:bg-amber-500/10 border border-transparent'
@@ -303,7 +303,7 @@ export const Navbar = ({ onOpenBooking }) => {
               onMouseLeave={() => setEcosystemDropdownOpen(false)}
             >
               <button
-                className={`px-3 py-1.5 rounded-full text-xs font-space font-medium transition-all duration-200 flex items-center gap-1.5 cursor-pointer ${
+                className={`px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-space font-medium transition-all duration-200 flex items-center gap-1.5 cursor-pointer ${
                   ecosystemDropdownOpen
                     ? 'text-amber-300 bg-amber-500/15 border border-amber-500/40 font-semibold'
                     : 'text-slate-300 hover:text-amber-300 hover:bg-amber-500/10 border border-transparent'
@@ -383,7 +383,7 @@ export const Navbar = ({ onOpenBooking }) => {
             <Link
               to="/agents"
               onClick={() => handleLinkClick('/agents')}
-              className={`px-3 py-1.5 rounded-full text-xs font-space font-medium transition-all ${
+              className={`px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-space font-medium transition-all ${
                 location.pathname.startsWith('/agents')
                   ? 'text-amber-300 bg-amber-500/15 border border-amber-500/40 font-semibold shadow-sm'
                   : 'text-slate-300 hover:text-amber-300 hover:bg-amber-500/10'
@@ -397,7 +397,7 @@ export const Navbar = ({ onOpenBooking }) => {
             <Link
               to="/roi"
               onClick={() => handleLinkClick('/roi')}
-              className={`px-3 py-1.5 rounded-full text-xs font-space font-medium transition-all flex items-center gap-1 ${
+              className={`px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-space font-medium transition-all flex items-center gap-1 ${
                 location.pathname === '/roi' || location.pathname === '/roi-calculator'
                   ? 'text-amber-300 bg-amber-500/15 border border-amber-500/40 font-semibold shadow-sm'
                   : 'text-slate-300 hover:text-amber-300 hover:bg-amber-500/10'
@@ -412,7 +412,7 @@ export const Navbar = ({ onOpenBooking }) => {
             <Link
               to="/audit"
               onClick={() => handleLinkClick('/audit')}
-              className={`px-3 py-1.5 rounded-full text-xs font-space font-medium transition-all flex items-center gap-1 ${
+              className={`px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-space font-medium transition-all flex items-center gap-1 ${
                 location.pathname === '/audit'
                   ? 'text-amber-300 bg-amber-500/20 border border-amber-500/50 font-bold'
                   : 'text-amber-400/90 hover:text-amber-300 hover:bg-amber-500/10 border border-amber-500/30'
@@ -427,7 +427,7 @@ export const Navbar = ({ onOpenBooking }) => {
             <Link
               to="/pricing"
               onClick={() => handleLinkClick('/pricing')}
-              className={`px-3 py-1.5 rounded-full text-xs font-space font-medium transition-all ${
+              className={`px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-space font-medium transition-all ${
                 location.pathname === '/pricing'
                   ? 'text-amber-300 bg-amber-500/15 border border-amber-500/40 font-semibold shadow-sm'
                   : 'text-slate-300 hover:text-amber-300 hover:bg-amber-500/10'
@@ -440,7 +440,7 @@ export const Navbar = ({ onOpenBooking }) => {
             <Link
               to="/about"
               onClick={() => handleLinkClick('/about')}
-              className={`px-3 py-1.5 rounded-full text-xs font-space font-medium transition-all ${
+              className={`px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-space font-medium transition-all ${
                 location.pathname === '/about'
                   ? 'text-amber-300 bg-amber-500/15 border border-amber-500/40 font-semibold shadow-sm'
                   : 'text-slate-300 hover:text-amber-300 hover:bg-amber-500/10'
@@ -453,7 +453,7 @@ export const Navbar = ({ onOpenBooking }) => {
             <Link
               to="/contact"
               onClick={() => handleLinkClick('/contact')}
-              className={`px-3 py-1.5 rounded-full text-xs font-space font-medium transition-all ${
+              className={`px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-space font-medium transition-all ${
                 location.pathname === '/contact'
                   ? 'text-amber-300 bg-amber-500/15 border border-amber-500/40 font-semibold shadow-sm'
                   : 'text-slate-300 hover:text-amber-300 hover:bg-amber-500/10'
@@ -464,10 +464,10 @@ export const Navbar = ({ onOpenBooking }) => {
           </nav>
 
           {/* ── 3. Right Action Bar ── */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2 xl:gap-2.5 flex-shrink-0">
             
             {/* Social Links (GitHub, Upwork, Discord) */}
-            <div className="hidden sm:flex items-center gap-1 border-r border-slate-800 pr-2">
+            <div className="hidden xl:flex items-center gap-1 border-r border-slate-800 pr-2 flex-shrink-0">
               {socialProfiles.map((item, idx) => {
                 const IconComponent = item.icon;
                 return (
@@ -486,7 +486,7 @@ export const Navbar = ({ onOpenBooking }) => {
             </div>
 
             {/* 4-Circle Version Capsule */}
-            <div className="hidden md:flex items-center gap-1.5 bg-[#090d19]/90 backdrop-blur-md px-2.5 py-1 rounded-full border border-slate-800 shadow-inner">
+            <div className="hidden md:flex items-center gap-1.5 bg-[#090d19]/90 backdrop-blur-md px-2 xl:px-2.5 py-1 rounded-full border border-slate-800 shadow-inner flex-shrink-0">
               {versions.map((ver) => {
                 const isActive = currentTheme === ver.id;
                 return (
@@ -508,7 +508,7 @@ export const Navbar = ({ onOpenBooking }) => {
             {/* Interactive System Blueprint Trigger Button */}
             <button
               onClick={() => window.dispatchEvent(new CustomEvent('open-system-guide'))}
-              className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 border border-amber-500/30 hover:border-amber-400 text-amber-300 text-xs font-mono transition-all hover:bg-slate-800 cursor-pointer shadow-sm"
+              className="hidden xl:inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full bg-slate-900 border border-amber-500/30 hover:border-amber-400 text-amber-300 text-xs font-mono transition-all hover:bg-slate-800 cursor-pointer shadow-sm flex-shrink-0"
               title="Interactive System Blueprint & Infographics Guide (Press ?)"
             >
               <Compass className="w-3.5 h-3.5 text-amber-400 animate-spin-slow" />
@@ -518,7 +518,7 @@ export const Navbar = ({ onOpenBooking }) => {
             {/* Primary Booking / Deploy CTA Button */}
             <button
               onClick={handleBookingClick}
-              className="relative group overflow-hidden rounded-full p-px font-semibold text-xs transition-all duration-300 shadow-md shadow-amber-500/20 active:scale-95 cursor-pointer"
+              className="relative group overflow-hidden rounded-full p-px font-semibold text-xs transition-all duration-300 shadow-md shadow-amber-500/20 active:scale-95 cursor-pointer flex-shrink-0"
             >
               <span className="absolute inset-0 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 group-hover:opacity-90 transition-opacity" />
               <div className="relative px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#070a13] group-hover:bg-opacity-0 transition-all flex items-center gap-1.5">
