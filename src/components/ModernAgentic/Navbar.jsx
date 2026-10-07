@@ -21,7 +21,9 @@ import {
   Boxes,
   LayoutGrid,
   Globe,
-  Compass
+  Compass,
+  Database,
+  Workflow
 } from 'lucide-react';
 
 // Social SVG Icons
@@ -88,6 +90,24 @@ export const Navbar = ({ onOpenBooking }) => {
   // Consolidated Ecosystem Menu Items (Playground, Tools, Blog, Gigs)
   const ecosystemItems = useMemo(() => [
     { 
+      name: 'Twenty CRM', 
+      path: 'http://2.25.238.185:3000', 
+      icon: Database, 
+      color: 'text-blue-400', 
+      desc: 'Autonomous CRM system, customer ledger & pipeline', 
+      badge: 'Port 3000',
+      isExternal: true 
+    },
+    { 
+      name: 'n8n Workflow Hub', 
+      path: 'http://2.25.238.185:5678', 
+      icon: Workflow, 
+      color: 'text-rose-400', 
+      desc: 'Event-driven orchestration & multi-agent mesh pipelines', 
+      badge: 'Port 5678',
+      isExternal: true 
+    },
+    { 
       name: 'App Playground', 
       path: '/playground.html', 
       icon: Boxes, 
@@ -107,12 +127,12 @@ export const Navbar = ({ onOpenBooking }) => {
     },
     { 
       name: 'Engineering Blog', 
-      path: '/blog.html', 
+      path: '/blog', 
       icon: BookOpen, 
       color: 'text-amber-400', 
       desc: 'Sovereign agent mesh & architecture insights', 
       badge: 'Articles',
-      isExternal: true 
+      isExternal: false 
     },
     { 
       name: 'Agent Fleet Directory', 
@@ -670,6 +690,26 @@ export const Navbar = ({ onOpenBooking }) => {
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <a
+                    href="http://2.25.238.185:3000"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-slate-800 text-xs text-blue-300 hover:text-white hover:border-blue-500/40"
+                  >
+                    <Database className="w-3.5 h-3.5 text-blue-400" />
+                    <span>Twenty CRM</span>
+                  </a>
+
+                  <a
+                    href="http://2.25.238.185:5678"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-slate-800 text-xs text-rose-300 hover:text-white hover:border-rose-500/40"
+                  >
+                    <Workflow className="w-3.5 h-3.5 text-rose-400" />
+                    <span>n8n Workflows</span>
+                  </a>
+
+                  <a
                     href="/playground.html"
                     className="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-slate-800 text-xs text-slate-300 hover:text-white hover:border-amber-500/40"
                   >
@@ -685,13 +725,13 @@ export const Navbar = ({ onOpenBooking }) => {
                     <span>Tools Suite</span>
                   </a>
 
-                  <a
-                    href="/blog.html"
+                  <Link
+                    to="/blog"
                     className="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-slate-800 text-xs text-slate-300 hover:text-white hover:border-amber-500/40 col-span-2"
                   >
                     <BookOpen className="w-3.5 h-3.5 text-amber-400" />
                     <span>Engineering Blog &amp; Case Studies</span>
-                  </a>
+                  </Link>
                 </div>
               </div>
 

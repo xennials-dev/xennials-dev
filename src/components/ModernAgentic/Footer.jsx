@@ -194,16 +194,28 @@ const Footer = () => {
                 </a>
               </li>
               <li>
+                <a href="http://2.25.238.185:3000" target="_blank" rel="noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors flex items-center gap-1.5">
+                  <span>Twenty CRM System</span>
+                  <span className="text-[9px] px-1 rounded bg-blue-500/20 text-blue-300">Live</span>
+                </a>
+              </li>
+              <li>
+                <a href="http://2.25.238.185:5678" target="_blank" rel="noreferrer" className="text-rose-400 hover:text-rose-300 transition-colors flex items-center gap-1.5">
+                  <span>n8n Workflow Hub</span>
+                  <span className="text-[9px] px-1 rounded bg-rose-500/20 text-rose-300">Live</span>
+                </a>
+              </li>
+              <li>
                 <a href="https://github.com/xennials-dev/xennials-dev" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5">
                   <span>GitHub Sovereign Mesh</span>
                   <span className="text-[9px] px-1 rounded bg-slate-800 text-slate-300">OSS</span>
                 </a>
               </li>
               <li>
-                <a href="/blog.html" className="text-pink-400 hover:text-pink-300 transition-colors flex items-center gap-1.5">
+                <Link to="/blog" className="text-pink-400 hover:text-pink-300 transition-colors flex items-center gap-1.5">
                   <span>AI Engineering Blog</span>
                   <span className="text-[9px] px-1 rounded bg-pink-500/20 text-pink-300">New</span>
-                </a>
+                </Link>
               </li>
               <li>
                 <Link to="/about" className="hover:text-white transition-colors">
