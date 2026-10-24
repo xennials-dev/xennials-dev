@@ -32,7 +32,10 @@ import {
   ExternalLink,
   Lock,
   Mail,
-  BookOpen
+  BookOpen,
+  Mic,
+  PhoneCall,
+  Coins
 } from 'lucide-react';
 import BorderBeam from './BorderBeam';
 
@@ -49,6 +52,14 @@ export const AgentFleet = () => {
     'lead-generator': 'video',
     'branding-agent': 'video',
     'business-consulting-audit': 'video',
+    'listmonk-email': 'video',
+    'postiz-social': 'video',
+    'whisperx-transcription': 'video',
+    'pipecat-voice': 'video',
+    'docling-rag': 'video',
+    'comfyui-visuals': 'video',
+    'browser-use-agent': 'video',
+    'claude-finance': 'video',
   });
 
   const getViewMode = (id) => viewModes[id] || 'video';
@@ -69,9 +80,15 @@ export const AgentFleet = () => {
   };
 
   const filterTabs = [
-    { id: 'all', label: 'All 6 Core Services' },
-    { id: 'ai-employees', label: 'AI Employees (Get a Quote)' },
-    { id: 'social-marketing', label: 'Social & Marketing' },
+    { id: 'all', label: 'All 14 Core Capabilities' },
+    { id: 'ai-employees', label: 'AI Employees' },
+    { id: 'email-marketing', label: 'Email Infrastructure' },
+    { id: 'social-marketing', label: 'Social & Content' },
+    { id: 'voice-speech', label: 'Voice & Speech AI' },
+    { id: 'document-rag', label: 'Document & RAG' },
+    { id: 'creative-media', label: 'Diffusion & Media' },
+    { id: 'browser-automation', label: 'Browser Automation' },
+    { id: 'fintech-ops', label: 'Financial Workflows' },
     { id: 'leads', label: 'Lead Generation' },
     { id: 'branding', label: 'Branding & Launch' },
     { id: 'consulting', label: 'AI Business Audit' },
@@ -279,6 +296,310 @@ export const AgentFleet = () => {
         ]
       },
       ctaText: 'Request Business Audit'
+    },
+    {
+      id: 'listmonk-email',
+      category: 'email-marketing',
+      title: 'Self-Hosted Email Infrastructure & Campaign Automation',
+      subtitle: 'Self-Hosted Listmonk + Amazon SES: Zero Per-Subscriber Pricing Tax',
+      badge: 'LISTMONK • $350–$500 SETUP • $49–$79/MO',
+      badgeColor: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/30',
+      pricingBadge: { setup: '$350–$500', retainer: '$49–$79/mo' },
+      icon: Mail,
+      borderColor: 'border-indigo-500/30 hover:border-indigo-500/60',
+      accentColor: 'from-indigo-500 via-blue-500 to-cyan-500',
+      iconColor: 'text-indigo-400',
+      videoSrc: '/videos/007_Solutions-Architecture-System-Integration_a.mp4',
+      videoTag: 'ZERO-TAX EMAIL INFRASTRUCTURE',
+      description: 'Single-binary email marketing on dedicated VPS infrastructure with PostgreSQL. Replaces Mailchimp and Klaviyo per-contact head taxes with fixed $10-15/mo infrastructure and Amazon SES ($0.10 per 1,000 sends). Own 100% of your subscriber data.',
+      features: [
+        'Turnkey Binary + PostgreSQL Setup on Dedicated Cloud VPS',
+        'Amazon SES / Postmark Production Relay Integration (SPF, DKIM, DMARC)',
+        'SQL-Level Subscriber Segmentation & Dynamic Go-Template Customization',
+        'Automated Welcome, Abandoned Cart & Re-Engagement Triggers via REST API'
+      ],
+      simulation: {
+        type: 'telemetry',
+        status: 'Active Relay • 99.98% Deliverability',
+        metrics: [
+          { label: 'Subscribers Managed', val: '48,200 contacts' },
+          { label: 'Monthly SMTP Bill', val: '$4.82 (Amazon SES)' },
+          { label: 'Platform Savings', val: '$335.18 / mo vs Mailchimp' }
+        ],
+        steps: [
+          'PostgreSQL segmentation query: active in last 30 days',
+          'Dynamic Go-template render with custom product recommendations',
+          'SES transactional batch dispatched (1,250 emails/sec)',
+          'Webhook callback pushed to CRM & Slack notification channel'
+        ]
+      },
+      ctaText: 'Deploy Listmonk Engine'
+    },
+    {
+      id: 'postiz-social',
+      category: 'social-marketing',
+      title: 'AI Social Media Scheduling & Content Calendar',
+      subtitle: 'Autonomous Multi-Platform Scheduler Across 30+ Networks',
+      badge: 'POSTIZ • $400–$600 SETUP • $79–$99/MO',
+      badgeColor: 'text-pink-400 bg-pink-500/10 border-pink-500/30',
+      pricingBadge: { setup: '$400–$600', retainer: '$79–$99/mo' },
+      icon: Share2,
+      borderColor: 'border-pink-500/30 hover:border-pink-500/60',
+      accentColor: 'from-pink-500 via-rose-500 to-amber-500',
+      iconColor: 'text-pink-400',
+      videoSrc: '/videos/social-media-manager.mp4',
+      videoTag: '30+ PLATFORM CALENDAR MESH',
+      description: 'Self-hosted open-source social media management powerhouse. Manage publishing across X, LinkedIn, Instagram, Facebook, Threads, Bluesky, and TikTok without per-channel subscription fees. Integrates Claude and GPT for brand-voice generation.',
+      features: [
+        'Single Unified Calendar Dashboard Managing 30+ Social Networks',
+        'Direct OAuth App Setup for LinkedIn, Meta, X, TikTok, Bluesky & Threads',
+        'AI Copy & Media Batch Generator Built into the Queue Pipeline',
+        'MCP Endpoint & REST API for Automated Publishing from Cursor/n8n'
+      ],
+      simulation: {
+        type: 'telemetry',
+        status: 'Sync Active • 6 Networks Connected',
+        metrics: [
+          { label: 'Posts Scheduled', val: '42 posts across 5 channels' },
+          { label: 'Monthly Software Bill', val: '$18/mo VPS (Zero SaaS Fees)' },
+          { label: 'Buffer / Hootsuite Savings', val: '$180/mo Reclaimed' }
+        ],
+        steps: [
+          'AI Agent synthesizes weekly product updates from GitHub changelog',
+          'Platform-specific format variants rendered (X thread + LinkedIn PDF carousels)',
+          'BullMQ queue schedules dispatches at optimal engagement hours',
+          'Engagement webhooks monitor inbound questions & ping Slack'
+        ]
+      },
+      ctaText: 'Deploy Postiz Suite'
+    },
+    {
+      id: 'whisperx-transcription',
+      category: 'voice-speech',
+      title: 'High-Accuracy Transcription & Speaker Diarization',
+      subtitle: 'Word-Level Timestamps & Multi-Speaker Separation (70x Real-Time)',
+      badge: 'WHISPERX • $150–$300 PROJECT • $199–$349/MO',
+      badgeColor: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30',
+      pricingBadge: { setup: '$150–$300', retainer: '$199–$349/mo' },
+      icon: Mic,
+      borderColor: 'border-cyan-500/30 hover:border-cyan-500/60',
+      accentColor: 'from-cyan-500 via-sky-500 to-blue-500',
+      iconColor: 'text-cyan-400',
+      videoSrc: '/videos/xennials-neural-memory-graph.mp4',
+      videoTag: 'WHISPERX DIARIZATION STREAM',
+      description: 'Enterprise automatic speech recognition built on OpenAI Whisper with phoneme alignment and pyannote speaker diarization. Runs at 70x real-time speed on NVIDIA GPUs, outputting structured transcripts with exact timestamps and speaker labels.',
+      features: [
+        'Batched GPU Inference Delivering 70x Faster-Than-Real-Time Transcription',
+        'pyannote.audio Neural Speaker Diarization (Doctor/Patient, Host/Guest)',
+        'Phoneme-Aligned Word-Level Timestamps for Legal, Medical & Media Subtitles',
+        'On-Premise / Private Cloud GPU Deployment for Sensitive Audio'
+      ],
+      simulation: {
+        type: 'telemetry',
+        status: 'GPU Node Online • RTX 4090 (24GB)',
+        metrics: [
+          { label: 'Inference Velocity', val: '72.4x real-time' },
+          { label: 'Diarization Accuracy', val: '98.9% speaker split' },
+          { label: 'Audio Processed', val: '184 hours this billing cycle' }
+        ],
+        steps: [
+          'Inbound WAV audio ingest: 62-minute deposition recording',
+          'VAD filtering & batched Whisper large-v2 forward pass (48s total)',
+          'Pyannote diarization applied: Speaker 0 (Attorney) vs Speaker 1 (Witness)',
+          'Export formatted Word doc + timestamped SRT subtitle file'
+        ]
+      },
+      ctaText: 'Deploy WhisperX Engine'
+    },
+    {
+      id: 'pipecat-voice',
+      category: 'voice-speech',
+      title: 'Real-Time Voice AI Agent Framework',
+      subtitle: 'Sub-800ms Human-Paced Inbound & Outbound Telephony Mesh',
+      badge: 'PIPECAT • $800–$1,500 SETUP • $149–$249/MO',
+      badgeColor: 'text-amber-400 bg-amber-500/10 border-amber-500/30',
+      pricingBadge: { setup: '$800–$1,500', retainer: '$149–$249/mo' },
+      icon: PhoneCall,
+      borderColor: 'border-amber-500/30 hover:border-amber-500/60',
+      accentColor: 'from-amber-500 via-orange-500 to-rose-500',
+      iconColor: 'text-amber-400',
+      videoSrc: '/videos/008_Prompt-Isometric-3D-dark-mode-network-diagram-inte_a.mp4',
+      videoTag: '24/7 ULTRA-LOW LATENCY TELEPHONY',
+      description: 'Production-grade conversational voice agent architecture. Orchestrates Deepgram STT, Claude/GPT reasoning, and Cartesia/ElevenLabs TTS over WebRTC and Twilio telephony with sub-800ms end-to-end latency to eliminate awkward robot pauses.',
+      features: [
+        'Sub-800ms End-to-End Latency for Truly Natural Conversational Pacing',
+        'Twilio SIP Trunking & Inbound Phone Number Provisioning',
+        '24/7 Inbound Answering, FAQ Handling, Lead Qualification & Live Transfer',
+        'Autonomous Calendar Booking & Real-Time CRM Webhook Synchronization'
+      ],
+      simulation: {
+        type: 'telemetry',
+        status: 'WebRTC / Twilio Trunk Live',
+        metrics: [
+          { label: 'Round-Trip Latency', val: '540ms end-to-end' },
+          { label: 'After-Hours Recovery', val: '38 calls booked / wk' },
+          { label: 'Per-Minute Rate', val: '$0.09/min (No SaaS markup)' }
+        ],
+        steps: [
+          'Incoming telephony call received via Twilio SIP trunk',
+          'Deepgram Nova-2 audio stream converted to text in 110ms',
+          'LLM generates context-aware appointment slot response in 220ms',
+          'Cartesia sonic voice audio streamed back with zero delay'
+        ]
+      },
+      ctaText: 'Deploy Voice AI Agent'
+    },
+    {
+      id: 'docling-rag',
+      category: 'document-rag',
+      title: 'Structured Document Parsing & RAG Ingestion Pipeline',
+      subtitle: 'Layout-Aware Table & Hierarchy Extraction for Local LLMs',
+      badge: 'DOCLING • $300–$500 BATCH • $199–$349/MO',
+      badgeColor: 'text-teal-400 bg-teal-500/10 border-teal-500/30',
+      pricingBadge: { setup: '$300–$500', retainer: '$199–$349/mo' },
+      icon: FileText,
+      borderColor: 'border-teal-500/30 hover:border-teal-500/60',
+      accentColor: 'from-teal-500 via-emerald-500 to-indigo-500',
+      iconColor: 'text-teal-400',
+      videoSrc: '/videos/003_DeepTutor-Platform-Feature-Graphic_a.mp4',
+      videoTag: 'TABLEFORMER 93.6% ACCURACY',
+      description: 'IBM Research open-source document parser. Converts complex PDFs, DOCX, and scans into pristine structured Markdown and JSON while preserving multi-column reading order, hierarchical headers, and tables with 93.6% TableFormer accuracy.',
+      features: [
+        'TableFormer Deep Learning Architecture (93.6% Table Accuracy)',
+        'Full Preservation of Heading Hierarchy, Code Blocks & Reading Order',
+        'OCR Support Across 84+ Languages for Scanned Workpapers & Receipts',
+        'Fully Local & Air-Gapped Operation with Zero Third-Party API Egress'
+      ],
+      simulation: {
+        type: 'telemetry',
+        status: 'Docling-Serve Ready • FastMCP Port 8000',
+        metrics: [
+          { label: 'Parsing Throughput', val: '4,200 pages / hour' },
+          { label: 'Table Accuracy', val: '94.2% cell reconstruction' },
+          { label: 'RAG Chunk Precision', val: '100% hierarchy preserved' }
+        ],
+        steps: [
+          'PDF ingest: 84-page SEC 10-K financial report with dense tables',
+          'Layout segmentation identifies reading order & table boundaries',
+          'TableFormer extracts consolidated balance sheet directly to clean JSON',
+          'Structured Markdown emitted to vector database for RAG retrieval'
+        ]
+      },
+      ctaText: 'Deploy Docling Pipeline'
+    },
+    {
+      id: 'comfyui-visuals',
+      category: 'creative-media',
+      title: 'Programmable Diffusion & Video Generation Workflows',
+      subtitle: 'Node-Based Batch Product Photography & LoRA Ad Creatives',
+      badge: 'COMFYUI • $400–$700 SETUP • $49–$79/MO',
+      badgeColor: 'text-purple-400 bg-purple-500/10 border-purple-500/30',
+      pricingBadge: { setup: '$400–$700', retainer: '$49–$79/mo' },
+      icon: Palette,
+      borderColor: 'border-purple-500/30 hover:border-purple-500/60',
+      accentColor: 'from-purple-500 via-fuchsia-500 to-pink-500',
+      iconColor: 'text-purple-400',
+      videoSrc: '/videos/004_Prompt-3D-isometric-illustration-of-a-futuristic-A_a.mp4',
+      videoTag: 'NODE-BASED DIFFUSION ENGINE',
+      description: 'Professional visual asset creation engine. Design modular node-based workflows for automated product photography, background swaps, LoRA brand style consistency, and generative short-form video without photographer overhead.',
+      features: [
+        'Modular Node-Graph Workflows (Text-to-Image, Inpainting, ControlNet, LoRA)',
+        'Automated E-Commerce Product Staging & Background Replacements',
+        'Video Generation Integration with Wan, LTX-Video, and Hunyuan',
+        'REST API & Headless Execution for Programmatic Batch Rendering'
+      ],
+      simulation: {
+        type: 'telemetry',
+        status: 'ComfyUI Headless Cluster • SDXL + FLUX.1',
+        metrics: [
+          { label: 'Cost Per Product Scene', val: '$0.02 / image (Cloud GPU)' },
+          { label: 'Batch Generation Speed', val: '120 assets / hour' },
+          { label: 'Brand Style Consistency', val: 'LoRA Tuned (99.4% lock)' }
+        ],
+        steps: [
+          'Raw product cutout fed via automated folder watcher',
+          'ControlNet Depth & Normal maps extract 3D silhouette',
+          'Custom brand lifestyle environment rendered with FLUX.1 dev',
+          'High-resolution upscale & color grade exported for Shopify store'
+        ]
+      },
+      ctaText: 'Deploy ComfyUI Engine'
+    },
+    {
+      id: 'browser-use-agent',
+      category: 'browser-automation',
+      title: 'Autonomous Browser Agent & Web Workflow Pipeline',
+      subtitle: 'Vision-Driven Form Automation & Portal Data Extraction Without APIs',
+      badge: 'BROWSER-USE • $500–$800 SETUP • $99–$149/MO',
+      badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
+      pricingBadge: { setup: '$500–$800', retainer: '$99–$149/mo' },
+      icon: Globe,
+      borderColor: 'border-emerald-500/30 hover:border-emerald-500/60',
+      accentColor: 'from-emerald-500 via-teal-500 to-cyan-500',
+      iconColor: 'text-emerald-400',
+      videoSrc: '/videos/006_Prompt-Modern-3D-infographic-concept-showing-autom_a.mp4',
+      videoTag: 'VISION BROWSER RPA',
+      description: 'AI browser automation that operates real Chrome instances like a human. Navigates partner portals, government filing forms, supplier back-offices, and competitor catalogs without relying on fragile CSS selectors or custom APIs.',
+      features: [
+        'Vision-Guided DOM Navigation: Clicks, Types, and Uploads Files Naturally',
+        'Zero-API Workflow Automation for Legacy Supplier & Partner Portals',
+        'Cloud Browser Execution ($0.02/hr) with CAPTCHA & Proxy Handling',
+        'Structured Output Directly Emitted to CSV, Google Sheets, or CRM'
+      ],
+      simulation: {
+        type: 'telemetry',
+        status: 'Headless Chrome Agent Active',
+        metrics: [
+          { label: 'Tasks Executed', val: '450 runs / month' },
+          { label: 'Browser Run Cost', val: '$0.02 / hr execution' },
+          { label: 'Human Hours Saved', val: '32 hours / week' }
+        ],
+        steps: [
+          'Agent launches session: navigates to vendor logistics portal',
+          'Vision model identifies 2FA prompt and requests token dispatch',
+          'Downloads weekly invoice PDFs and executes line-item extraction',
+          'Reconciles total against ERP database and flags variance'
+        ]
+      },
+      ctaText: 'Deploy Browser Agent'
+    },
+    {
+      id: 'claude-finance',
+      category: 'fintech-ops',
+      title: 'Financial Workflow AI Agents & Analysis Engine',
+      subtitle: 'Anthropic Official Architecture for Pitchbooks, KYC & 10-K Guidance',
+      badge: 'CLAUDE FINANCE • $1,500–$2,500 SETUP • $199–$399/MO',
+      badgeColor: 'text-amber-400 bg-amber-500/10 border-amber-500/30',
+      pricingBadge: { setup: '$1,500–$2,500', retainer: '$199–$399/mo' },
+      icon: Coins,
+      borderColor: 'border-amber-500/30 hover:border-amber-500/60',
+      accentColor: 'from-amber-500 via-yellow-500 to-indigo-500',
+      iconColor: 'text-amber-400',
+      videoSrc: '/videos/005_AI-Automation-ROI-Analytics-Concept_a.mp4',
+      videoTag: 'ANTHROPIC FINANCIAL AGENT MESH',
+      description: 'Anthropic official financial-services reference architecture. Deploys 10 specialized agent templates across investment banking, equity research, private equity, and wealth management to compress first-draft pitchbooks and audits from days to hours.',
+      features: [
+        'Anthropic Official Agent Fleet: Pitchbooks, Earnings Review, KYC, GL Recon',
+        'Automated Comparable-Company & Valuation Table Modeling',
+        'Earnings-Call Transcript Parsing with Dynamic Guidance Delta Highlights',
+        'Full Data-Sovereignty: Agents Execute Against Controlled Local Folders'
+      ],
+      simulation: {
+        type: 'telemetry',
+        status: 'Financial Agent Engine • Claude 3.5 Sonnet',
+        metrics: [
+          { label: 'Pitchbook Draft Speed', val: '3 hours vs 2.5 days' },
+          { label: 'Guidance Extraction', val: '100% audited citations' },
+          { label: 'KYC Document Review', val: 'Sub-90s per packet' }
+        ],
+        steps: [
+          'Inbound ingest: Q3 Earnings 10-Q filing + earnings call audio transcript',
+          'Agent reconciles reported EPS against consensus model in Excel',
+          'Drafts structured equity research note highlighting guidance revision',
+          'Exports final presentation deck with verified footnote citations'
+        ]
+      },
+      ctaText: 'Deploy Claude Finance'
     }
   ];
 
@@ -401,6 +722,13 @@ export const AgentFleet = () => {
                         <div className="inline-flex items-center gap-1.5 text-xs font-mono py-1.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
                           <span className="text-emerald-400 font-bold">$750 Paid Entry Point</span>
                           <span className="text-slate-400">• 100% Credited Toward Implementation</span>
+                        </div>
+                      ) : service.pricingBadge ? (
+                        <div className="inline-flex items-center gap-1.5 text-xs font-mono py-1.5 px-3 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-indigo-300">
+                          <span className="text-amber-400 font-bold">{service.pricingBadge.setup}</span>
+                          <span className="text-slate-400">Setup /</span>
+                          <span className="text-emerald-400 font-bold">{service.pricingBadge.retainer}</span>
+                          <span className="text-slate-400">Monthly</span>
                         </div>
                       ) : (
                         <div className="inline-flex items-center gap-1.5 text-xs font-mono py-1.5 px-3 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-indigo-300">
@@ -740,6 +1068,40 @@ export const AgentFleet = () => {
                                 <div key={i} className="p-2 rounded-lg bg-slate-900/60 border border-slate-800 text-[10px] text-slate-300 flex items-center gap-2">
                                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 flex-shrink-0" />
                                   <span>{r}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Open-Source B2B Engine Telemetry Simulation */}
+                        {service.simulation.type === 'telemetry' && (
+                          <div className="space-y-3">
+                            <div className="p-3 rounded-xl bg-slate-900 border border-indigo-500/30 space-y-2">
+                              <div className="flex justify-between items-center text-[11px]">
+                                <span className="text-slate-400 font-mono">Live Engine Status:</span>
+                                <span className="text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                                  {service.simulation.status}
+                                </span>
+                              </div>
+                              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
+                                {service.simulation.metrics?.map((m, mi) => (
+                                  <div key={mi} className="p-2 rounded-lg bg-slate-950/80 border border-slate-800">
+                                    <div className="text-[10px] text-slate-400 truncate">{m.label}</div>
+                                    <div className="text-[11px] font-bold text-amber-300 truncate">{m.val}</div>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+
+                            <div className="space-y-1.5">
+                              <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">
+                                Autonomous Execution Pipeline:
+                              </span>
+                              {service.simulation.steps?.map((step, si) => (
+                                <div key={si} className="p-2 rounded-lg bg-slate-900/60 border border-slate-800 text-[10px] text-slate-300 flex items-center gap-2">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 flex-shrink-0" />
+                                  <span className="truncate">{step}</span>
                                 </div>
                               ))}
                             </div>

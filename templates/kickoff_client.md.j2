@@ -1,0 +1,90 @@
+Subject: Kickoff confirmed — {{ service_name }} engagement ({{ sow_number }})
+
+Dear {{ client.signatory_name | default('there') }},
+
+Thank you for your payment. We are pleased to confirm that your
+{{ service_name }} engagement with {{ provider_legal_name }} is now
+underway.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ENGAGEMENT SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  SOW Number:        {{ sow_number }}
+  Service:           {{ service_id }} — {{ service_name }}
+  Total fee:         {{ currency }} {{ "%.2f"|format(total) }}
+  Deposit received:  {{ currency }} {{ "%.2f"|format(deposit) }}
+  Balance due:       {{ currency }} {{ "%.2f"|format(balance) }}
+                     (invoiced on delivery per SOW Section 6)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHAT HAPPENS NEXT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Within 1 business day
+     Your designated point of contact will receive a short kickoff
+     questionnaire to confirm scope details and any constraints.
+
+  2. Within 3 business days
+     We will schedule a 30-minute kickoff call to walk through the
+     testing window, escalation path, and expectations for the
+     deliverables.
+
+  3. During the engagement
+     You will receive the deliverables listed in your SOW on or
+     before {{ delivery_date }}. Progress updates are provided at
+     agreed checkpoints.
+
+{% if retest_days %}
+  4. After delivery
+     A complimentary retest is included within {{ retest_days }} days
+     of delivery so you can confirm remediation effectiveness.
+{% endif %}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCOPE AT A GLANCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+{{ scope_summary_short }}
+
+  The full, binding scope is defined in your SOW ({{ sow_number }}),
+  which was attached to your engagement confirmation email. If you
+  need another copy, simply reply to this message.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+YOUR ENGAGEMENT CONTACT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  {{ provider_contact_name }}
+  {{ provider_contact_title | default('Engagement Lead') }}
+  {{ provider_contact_email }}
+  {{ provider_contact_phone }}
+
+  For urgent security matters during the engagement, please use the
+  escalation path documented in your SOW (Section 5).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+A NOTE ON OUR PROCESS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  We use AI-assisted analysis tools to accelerate triage and reporting.
+  Every deliverable is reviewed by a human before it reaches you, and
+  we are solely responsible for its accuracy. This is disclosed in
+  Section 9 of your SOW.
+
+  If you have any questions at any stage, reply to this email or
+  contact us directly at {{ provider_contact_email }}.
+
+We look forward to working with you.
+
+Best regards,
+
+{{ provider_signatory_name }}
+{{ provider_signatory_title }}
+{{ provider_legal_name }}
+{{ provider_email | default(provider_contact_email) }}
+
+─────────────────────────────────────────────────────────────
+This email is a service confirmation. Your SOW ({{ sow_number }})
+is the governing document for this engagement.
+─────────────────────────────────────────────────────────────

@@ -1,0 +1,12 @@
+{
+  "lead_id": "acme-corp",
+  "service_id": "VA-001",
+  "client_legal_name": "Acme Corporation",
+  "client_signatory_name": "Jane Smith",
+  "client_signatory_title": "CISO",
+  "client_email": "ciso@acme.example",
+  "args": {
+    "ips": 40,
+    "authenticated": true
+  }
+}

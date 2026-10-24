@@ -1,0 +1,6 @@
+- id: notify_provider_failure
+  name: "Alert on-call engineer on workflow failure"
+  agent: automation-agent
+  task: |
+    Execute python scripts/workflow_status.py finish --sow {{ sow_number }} --status failed --error "{{ error_message }}"
+  output: "out/service_runs/{{ sow_number }}.json"

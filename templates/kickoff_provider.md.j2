@@ -1,0 +1,118 @@
+Subject: ✅ Deposit paid — {{ sow_number }} kickoff started ({{ service_name }})
+
+Hi {{ provider_first_name | default('there') }},
+
+Deposit received. Engagement auto-kicked-off successfully.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💰 PAYMENT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  SOW:              {{ sow_number }}
+  Client:           {{ client.legal_name }}
+  Service:          {{ service_id }} — {{ service_name }}
+  Deposit paid:     {{ currency }} {{ "%.2f"|format(deposit) }} ({{ deposit_pct | default(50) }}%)
+  Balance due:      {{ currency }} {{ "%.2f"|format(balance) }}
+                    (invoiced on delivery per SOW Section 6)
+  Total fee:        {{ currency }} {{ "%.2f"|format(total) }}
+  Stripe session:   {{ kickoff_record.get('session_id', 'N/A') }}
+  Payment status:   {{ kickoff_record.get('payment_status', 'unknown') }}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 CLIENT CONTACT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  {{ client.legal_name }}
+  {{ client.signatory_name | default('(name on file)') }}{% if client.signatory_title %}, {{ client.signatory_title }}{% endif %}
+
+  {{ client.email | default(kickoff_record.get('customer_email', 'N/A')) }}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📋 SCOPE SNAPSHOT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+{% if scope_summary %}
+{% for item in scope_summary %}  - {{ item }}
+{% endfor %}
+{% else %}
+  (see SOW for full scope)
+{% endif %}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💼 CRM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Provider:         {{ crm_record.get('provider', '(not synced)') }}
+  Record ID:        {{ crm_record.get('deal_id') or crm_record.get('record_id') or 'N/A' }}
+  Action:           {{ crm_record.get('action') or ('created' if crm_record.get('deal_created') else 'updated') if crm_record.get('provider') else 'N/A' }}
+
+  {% if not crm_record.get('provider') %}
+  ⚠ CRM sync did not complete. Retry manually:
+      CRM_PROVIDER=hubspot python3 scripts/crm_sync.py
+  {% endif %}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚀 WORKFLOW SPAWNED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Workflow:         {{ dispatched_workflow.get('workflow_name', '(not dispatched)') }}
+  Spawn command:    {{ dispatched_workflow.get('spawn_command', '(see out/kickoff/)') }}
+
+  Verify it is actually running:
+    agent-company-ai workflow status {{ dispatched_workflow.get('workflow_name', service_id) }}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📎 LOCAL ARTIFACTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Quote JSON:       {{ dispatched_workflow.get('inputs', {}).get('quote_path', 'out/quotes/…') }}
+  SOW PDF:          {{ dispatched_workflow.get('inputs', {}).get('sow_path', 'out/sows/…') }}
+  Client record:    {{ dispatched_workflow.get('inputs', {}).get('client_path', 'config/clients/…') }}
+  Audit ledger:     out/stripe/ledger.jsonl
+  Kickoff record:   out/kickoff/{{ sow_number }}/kickoff_record.json
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ ACTION ITEMS (provider)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  [ ] Confirm workflow is running (see command above)
+  [ ] Verify client contact info in CRM ({{ crm_record.get('provider', 'n/a') }})
+  [ ] Review SOW PDF — legal freeze active, no edits without counsel
+  [ ] Schedule kickoff call within 3 business days
+  [ ] Send client welcome email (draft at out/leads/{{ lead_id }}/response_draft.md)
+  {% if not crm_record.get('provider') %}
+  [ ] Retry CRM sync: CRM_PROVIDER=hubspot python3 scripts/crm_sync.py
+  {% endif %}
+  {% if dispatched_workflow.get('workflow_name') and not dispatched_workflow.get('inputs', {}).get('service_run_verified') %}
+  [ ] Verify service workflow started: out/service_runs/{{ sow_number }}.json
+  {% endif %}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⏱️ SLA TIMERS START NOW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+{% if service_id == 'MSSP-006' %}
+  - Daily 1-page brief due by 08:00 local time
+  - SEV-1 alert escalation SLA: 15 minutes
+  - Weekly trend report: Mondays
+{% elif service_id == 'IR-007' %}
+  - SEV-1 response SLA: 15 minutes
+  - Containment target: 4 hours
+  - 72-hour post-IR monitoring window
+{% elif service_id == 'VA-001' %}
+  - Report delivery SLA: 5 business days
+  - 30-day retest voucher active
+{% elif service_id == 'PT-WEB-002' %}
+  - Draft report SLA: 10 business days
+  - 30-day retest active
+{% elif service_id == 'PT-NET-003' %}
+  - Debrief SLA: 15 business days
+  - Per-hop approval required for lateral movement
+{% else %}
+  - Delivery target: {{ delivery_date }}
+{% endif %}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Auto-generated by KICKOFF-AUTO at {{ now }}.
+This is a system notification — do not reply.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

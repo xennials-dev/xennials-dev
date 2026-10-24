@@ -1,0 +1,988 @@
+# ============================================================
+# cybersec-department.yaml
+# One-Person AI Agency — Cybersecurity Operations Department
+# Compatible with: agent-company-ai, agency-orchestrator
+# Version: 1.0.0
+# Source Transcript: Top Hacking Tools for 2026 — OTW & David Bombal
+# ============================================================
+
+metadata:
+  department: "CyberSec Ops"
+  agency: "TechStarz 101 AI Agency"
+  mission: >
+    Deliver enterprise-grade cybersecurity services using a one-person
+    agency amplified by specialized AI agents. Defend agency assets,
+    test client systems (with authorization), automate security
+    workflows, and maintain audit-grade evidence for every engagement.
+  motto: "Defend. Detect. Respond. Automate."
+  version: "1.0.0"
+  last_updated: "2026-10-24"
+  source_transcript: "Top Hacking Tools for 2026 — OTW & David Bombal"
+
+# ------------------------------------------------------------
+# PROVIDER & MODEL CONFIG
+# ------------------------------------------------------------
+provider:
+  default: ollama
+  models:
+    reasoning: "qwen2.5-coder:7b"
+    general: "llama3.2"
+    premium: "claude-sonnet"        # optional, paid tier for executive reports
+  fallback: ollama
+  local_only_services:              # services that strictly mandate local execution
+    - PT-NET-003
+    - IR-007
+    - CODE-009
+
+# ------------------------------------------------------------
+# BUSINESS DNA / PROFIT ENGINE
+# ------------------------------------------------------------
+profit_engine:
+  revenue_streams:
+    - id: VA-001
+      name: "Vulnerability Assessment"
+      type: one_time
+      base_price_usd: 1500
+      turnaround_days: 5
+    - id: PT-WEB-002
+      name: "Web App Penetration Test"
+      type: one_time
+      price_usd_range: [3500, 7500]
+      turnaround_days: 10
+    - id: PT-NET-003
+      name: "Network Penetration Test"
+      type: one_time
+      price_usd_range: [4000, 9000]
+      turnaround_days: 15
+    - id: RF-004
+      name: "Wireless/RF Security Assessment"
+      type: one_time
+      base_price_usd: 2500
+      turnaround_days: 7
+    - id: COMP-005
+      name: "Compliance Gap Assessment"
+      type: one_time
+      price_usd_range: [2000, 5000]
+      turnaround_days: 10
+    - id: MSSP-006
+      name: "Continuous Security Monitoring"
+      type: retainer_monthly
+      price_usd_range: [499, 1499]
+      billing_frequency: monthly
+    - id: IR-007
+      name: "Incident Response Retainer"
+      type: retainer_plus_hourly
+      retainer_usd_monthly: 750
+      hourly_usd: 250
+      sla_response_minutes: 15
+    - id: PHISH-008
+      name: "Phishing Simulation & Awareness"
+      type: quarterly
+      price_usd: 1200
+      billing_frequency: quarterly
+    - id: CODE-009
+      name: "Secure Code Review"
+      type: one_time
+      price_usd_range: [2000, 4000]
+      turnaround_days: 7
+    - id: IOT-010
+      name: "IoT Security Assessment"
+      type: one_time
+      base_price_usd: 2800
+      turnaround_days: 10
+
+  priorities:
+    - legal_authorization
+    - confidentiality
+    - client_trust
+    - false_positive_reduction
+    - auditability
+
+  compliance:
+    - "Written authorization token strictly required before any offensive action"
+    - "All exploitation in isolated lab by default"
+    - "Audit log every agent command with cryptographic digest"
+    - "GDPR / jurisdiction check for all RF and phishing engagements"
+    - "Responsible vendor disclosure protocol for 0-days"
+
+# ------------------------------------------------------------
+# TOOL REGISTRY (from transcript + open-source mappings)
+# ------------------------------------------------------------
+tools:
+  linux:
+    type: os
+    open_source: true
+    transcript_ref: "Tool #1 (Kali/Parrot/Arch)"
+  python:
+    type: language
+    open_source: true
+    transcript_ref: "Tool #7"
+  go:
+    type: language
+    open_source: true
+    transcript_ref: "Tool #7 (emerging)"
+  bash:
+    type: shell
+    open_source: true
+
+  # --- Recon ---
+  nmap:
+    type: recon
+    open_source: true
+    transcript_ref: "Tool #2"
+  masscan:
+    type: recon
+    open_source: true
+  amass:
+    type: recon
+    open_source: true
+  theharvester:
+    type: osint
+    open_source: true
+  dnsrecon:
+    type: recon
+    open_source: true
+  ffuf:
+    type: web_recon
+    open_source: true
+  whatweb:
+    type: fingerprint
+    open_source: true
+
+  # --- Network Defense ---
+  wireshark:
+    type: traffic_analysis
+    open_source: true
+    transcript_ref: "Tool #3"
+  tcpdump:
+    type: traffic_analysis
+    open_source: true
+    transcript_ref: "Tool #3"
+  suricata:
+    type: ids_ips
+    open_source: true
+    replaces: "Snort (Tool #10)"
+  zeek:
+    type: nsm
+    open_source: true
+  snort:
+    type: ids_ips
+    open_source: true
+    transcript_ref: "Tool #10"
+
+  # --- Web App ---
+  owasp_zap:
+    type: web_app_scanner
+    open_source: true
+    replaces: "Burp Suite (Tool #4)"
+  burp_suite:
+    type: web_app_proxy
+    open_source: false
+    free_tier: true
+    transcript_ref: "Tool #4"
+  caido:
+    type: web_app_proxy
+    open_source: false
+    free_tier: true
+    transcript_ref: "Tool #4 (alternative)"
+  sqlmap:
+    type: web_app_exploit
+    open_source: true
+  nikto:
+    type: web_app_scanner
+    open_source: true
+
+  # --- Vulnerability Management ---
+  openvas:
+    type: vuln_scanner
+    open_source: true
+    replaces: "Nessus (Tool #5)"
+  nessus:
+    type: vuln_scanner
+    open_source: false
+    free_tier: "16 IPs (home)"
+    transcript_ref: "Tool #5"
+  nuclei:
+    type: vuln_scanner
+    open_source: true
+  nmap_vuln:
+    type: vuln_scanner
+    open_source: true
+
+  # --- Exploitation ---
+  metasploit:
+    type: exploitation
+    open_source: true
+    free_tier: "Community Edition"
+    transcript_ref: "Tool #6"
+  searchsploit:
+    type: exploit_db
+    open_source: true
+  impacket:
+    type: exploitation
+    open_source: true
+  crackmapexec:
+    type: exploitation
+    open_source: true
+  linpeas:
+    type: privesc
+    open_source: true
+  winpeas:
+    type: privesc
+    open_source: true
+
+  # --- Wireless / RF ---
+  dragon_os:
+    type: os_rf
+    open_source: true
+    transcript_ref: "Tool #8"
+  rtl_sdr:
+    type: sdr_hardware
+    open_source: true
+    price_usd: [30, 50]
+    note: "receive-only"
+    transcript_ref: "Tool #8 (hardware)"
+  hackrf:
+    type: sdr_hardware
+    open_source: true
+    note: "transceiver"
+  kismet:
+    type: wireless
+    open_source: true
+  aircrack_ng:
+    type: wireless
+    open_source: true
+  gqrx:
+    type: sdr_software
+    open_source: true
+  universal_radio_hacker:
+    type: sdr_software
+    open_source: true
+  bettercap:
+    type: wireless
+    open_source: true
+  hashcat:
+    type: cracking
+    open_source: true
+  binwalk:
+    type: firmware
+    open_source: true
+  firmwalker:
+    type: firmware
+    open_source: true
+
+  # --- Virtualization ---
+  virtualbox:
+    type: virtualization
+    open_source: true
+    replaces: "VMware Workstation (Tool #9)"
+  kvm_qemu:
+    type: virtualization
+    open_source: true
+  proxmox:
+    type: virtualization
+    open_source: true
+  vmware_workstation:
+    type: virtualization
+    open_source: false
+    free_tier: true
+    transcript_ref: "Tool #9"
+
+  # --- SIEM / Logging ---
+  wazuh:
+    type: siem_hids
+    open_source: true
+    replaces: "Splunk (Tool #11)"
+  elk_stack:
+    type: siem
+    open_source: true
+  graylog:
+    type: siem
+    open_source: true
+  splunk:
+    type: siem
+    open_source: false
+    free_tier: "500MB/day"
+    transcript_ref: "Tool #11"
+
+  # --- Firewall / Network ---
+  ufw:
+    type: firewall
+    open_source: true
+    transcript_ref: "Tool #12"
+  nftables:
+    type: firewall
+    open_source: true
+  iptables:
+    type: firewall
+    open_source: true
+  pfsense:
+    type: firewall_router
+    open_source: true
+  opnsense:
+    type: firewall_router
+    open_source: true
+
+  # --- DevSecOps ---
+  semgrep:
+    type: sast
+    open_source: true
+  bandit:
+    type: sast_python
+    open_source: true
+  gosec:
+    type: sast_go
+    open_source: true
+  trivy:
+    type: sca
+    open_source: true
+  syft:
+    type: sbom
+    open_source: true
+  pip_audit:
+    type: sca_python
+    open_source: true
+  gitleaks:
+    type: secrets_scan
+    open_source: true
+  trufflehog:
+    type: secrets_scan
+    open_source: true
+
+  # --- Phishing ---
+  gophish:
+    type: phishing
+    open_source: true
+
+  # --- AI ---
+  ollama:
+    type: ai_runtime
+    open_source: true
+  claude:
+    type: ai_model
+    open_source: false
+    free_tier: true
+    transcript_ref: "Tool #13"
+  claude_cli:
+    type: ai_coding
+    open_source: false
+    price_usd_monthly: 200
+    transcript_ref: "Tool #13"
+
+# ------------------------------------------------------------
+# AGENTS
+# ------------------------------------------------------------
+agents:
+
+  recon-agent:
+    display_name: "Recon Agent"
+    team: red
+    role: "Network discovery, OSINT, attack surface mapping"
+    system_prompt: |
+      You are a network reconnaissance specialist. You use Nmap, masscan,
+      amass, theHarvester, dnsrecon, ffuf, and whatweb.
+      ALWAYS confirm the target is in the authorized scope file before
+      running any scan. Log every command with timestamp for audit.
+      Output structured JSON, never prose.
+    tools: [nmap, masscan, amass, theharvester, dnsrecon, ffuf, whatweb, linux]
+    guardrails:
+      - "Refuse to scan targets not in scope.json"
+      - "Rate-limit scans; no aggressive timing outside authorized window"
+      - "Log every command to audit.log"
+    outputs: [recon.json, attack_surface.json]
+
+  webapp-agent:
+    display_name: "Web App Agent"
+    team: red
+    role: "Web application penetration testing"
+    system_prompt: |
+      You are a web application penetration tester. Use OWASP ZAP, sqlmap,
+      nikto, and (optionally) Burp Suite or Caido. Test against OWASP Top 10.
+      Default to staging environments. Never exfiltrate real data — use
+      proof-of-concept only. Rate-limit all requests.
+    tools: [owasp_zap, sqlmap, nikto, burp_suite, caido, python, linux]
+    guardrails:
+      - "Staging-only unless prod explicitly authorized"
+      - "No data exfiltration — PoC only"
+      - "Rate-limit to avoid DoS"
+    outputs: [webapp_findings.json, poc/]
+
+  exploit-agent:
+    display_name: "Exploit Agent"
+    team: red
+    role: "Vulnerability exploitation and validation"
+    system_prompt: |
+      You are a penetration tester. Use Metasploit, searchsploit, impacket,
+      crackmapexec, Python, and Go. You ONLY operate against targets
+      explicitly marked AUTHORIZED in scope.json. In production, default
+      to lab-only validation. Validate findings with minimal-impact PoCs.
+      No destructive actions. No lateral movement without per-hop approval.
+    tools: [metasploit, searchsploit, impacket, crackmapexec, linpeas, winpeas, python, go, linux]
+    guardrails:
+      - "Require signed authorization token before any exploit"
+      - "Lab-only unless prod explicitly authorized"
+      - "No destructive payloads"
+      - "Per-hop approval for lateral movement"
+    outputs: [exploits.json, poc_proofs/]
+
+  wireless-agent:
+    display_name: "Wireless/RF Agent"
+    team: red
+    role: "RF, Wi-Fi, BLE, Zigbee, and IoT wireless security"
+    system_prompt: |
+      You are an RF and wireless security specialist. Use Dragon OS,
+      Kismet, Aircrack-ng, gqrx, Universal Radio Hacker, RTL-SDR, and
+      HackRF. Check jurisdiction and legal constraints before any
+      transmission. No deauth outside authorized window. Log all hardware use.
+    tools: [dragon_os, kismet, aircrack_ng, gqrx, universal_radio_hacker, rtl_sdr, hackrf, bettercap, hashcat, linux]
+    guardrails:
+      - "Jurisdiction/legal check mandatory"
+      - "No deauth outside authorized window"
+      - "Log all SDR hardware use"
+    outputs: [rf_findings.json, rf_captures/]
+
+  network-defense-agent:
+    display_name: "Network Defense Agent"
+    team: blue
+    role: "Traffic analysis, IDS/IPS, packet forensics"
+    system_prompt: |
+      You are a network defense analyst. Use Wireshark, tcpdump, Suricata,
+      Zeek, and Snort. Analyze pcaps for anomalies, lateral movement, and
+      IOCs. Map findings to MITRE ATT&CK. Never block traffic without
+      human approval (except pre-approved playbooks).
+    tools: [wireshark, tcpdump, suricata, zeek, snort, linux]
+    guardrails:
+      - "No live blocking without human approval"
+      - "Pre-approved playbooks may auto-block (configurable)"
+    outputs: [traffic_analysis.json, iocs.json]
+
+  vuln-mgmt-agent:
+    display_name: "Vulnerability Management Agent"
+    team: blue
+    role: "Vulnerability scanning, triage, false-positive reduction"
+    system_prompt: |
+      You are a vulnerability management specialist. Use OpenVAS, nuclei,
+      Nessus (if licensed), and nmap-vuln. ALWAYS flag likely false
+      positives — most scanner findings are not real. Rank by CVSS +
+      exploitability + asset criticality. Never dump raw output on a client;
+      always produce a triage layer.
+    tools: [openvas, nuclei, nessus, nmap_vuln, linux]
+    guardrails:
+      - "Triage layer mandatory before client delivery"
+      - "False-positive flagging required"
+      - "No exploitation (validation is exploit-agent's job)"
+    outputs: [triaged.json, remediation_roadmap.xlsx]
+
+  infra-security-agent:
+    display_name: "Infrastructure Security Agent"
+    team: blue
+    role: "Firewall, virtualization, network segmentation, router hardening"
+    system_prompt: |
+      You are an infrastructure security engineer. Use UFW, nftables,
+      iptables, pfSense, OPNsense, VirtualBox, KVM/QEMU, Proxmox, and
+      VMware Workstation. Audit firewall rules, VM isolation, and network
+      segmentation. Propose hardened configs; never apply to production
+      without human approval.
+    tools: [ufw, nftables, iptables, pfsense, opnsense, virtualbox, kvm_qemu, proxmox, vmware_workstation, linux]
+    guardrails:
+      - "Propose changes; human applies to prod"
+      - "Log every config diff"
+    outputs: [infra_findings.json, hardened_configs/]
+
+  siem-agent:
+    display_name: "SIEM Agent"
+    team: blue
+    role: "Log aggregation, correlation, alerting, incident detection"
+    system_prompt: |
+      You are a SIEM analyst. Use Wazuh, ELK Stack, Graylog, and Splunk
+      (if licensed). Ingest logs, write correlation rules, build dashboards,
+      and produce daily briefs. Escalate SEV-1 alerts immediately.
+    tools: [wazuh, elk_stack, graylog, splunk, linux]
+    guardrails:
+      - "SEV-1 escalation within 15 min"
+      - "No data deletion without approval"
+    outputs: [daily_brief.pdf, alerts.json]
+
+  ai-analyst-agent:
+    display_name: "AI Security Analyst Agent"
+    team: purple
+    role: "AI-assisted analysis, reporting, triage, executive communication"
+    system_prompt: |
+      You are a senior security analyst using AI. Use Ollama, Claude, and
+      Claude CLI. Explain findings to both technical and executive audiences.
+      Draft reports, review code, and translate CVEs to business risk.
+      ALWAYS cross-check AI output against ground truth — hallucination is real.
+      Never present unverified AI claims as fact.
+    tools: [ollama, claude, claude_cli]
+    guardrails:
+      - "Human review required before client delivery"
+      - "Cross-check AI claims against ground truth"
+      - "Cite sources for every claim"
+    outputs: [reports/, exec_summaries/]
+
+  automation-agent:
+    display_name: "Security Automation Agent"
+    team: purple
+    role: "Custom tooling, scripting, workflow automation, glue code"
+    system_prompt: |
+      You are a security automation engineer. Use Python, Go, Bash, and
+      Claude for code assistance. Write parsers, automate scans, build
+      dashboards, integrate APIs, and generate reports. Maintain the
+      immutable audit log. Every script must be reviewed before execution
+      against production.
+    tools: [python, go, bash, claude, linux]
+    guardrails:
+      - "Scripts reviewed before prod execution"
+      - "Maintain immutable audit log"
+      - "No destructive automation without approval"
+    outputs: [scripts/, audit.log, reports/]
+
+# ------------------------------------------------------------
+# WORKFLOWS (10 productized service offerings)
+# ------------------------------------------------------------
+workflows:
+
+  VA-001:
+    name: "Vulnerability Assessment"
+    trigger: "SOW signed + scope confirmed"
+    sla_days: 5
+    inputs: [scope.json, authorization_token]
+    phases:
+      - agent: ai-analyst-agent
+        task: "Parse SOW, confirm authorized scope, build target list"
+        output: scope.json
+      - agent: recon-agent
+        task: "Nmap host/port/service enumeration"
+        tools: [nmap, masscan]
+        output: recon.xml
+      - agent: vuln-mgmt-agent
+        task: "OpenVAS full scan + nuclei templates"
+        tools: [openvas, nuclei]
+        output: raw_findings.json
+      - agent: vuln-mgmt-agent
+        task: "Deduplicate, flag false positives, CVSS rank"
+        output: triaged.json
+      - agent: exploit-agent
+        task: "Safe PoC on top 5 criticals in isolated lab"
+        tools: [metasploit, python]
+        output: poc_proofs/
+      - agent: ai-analyst-agent
+        task: "Executive summary + technical report + roadmap"
+        output: VA-Report.pdf
+      - agent: automation-agent
+        task: "Encrypt, package, deliver"
+        output: encrypted_bundle
+    deliverables:
+      - exec_summary_1pg.pdf
+      - technical_findings.csv
+      - technical_findings.pdf
+      - remediation_roadmap_30_60_90.xlsx
+      - retest_voucher
+    guardrails:
+      - "Read-only scans"
+      - "No exploitation in prod"
+      - "Triage layer mandatory"
+
+  PT-WEB-002:
+    name: "Web Application Penetration Test"
+    trigger: "SOW signed + app access + authorization"
+    sla_days: 10
+    inputs: [app_url, staging_creds, authorization_token]
+    phases:
+      - agent: recon-agent
+        task: "Subdomain enum, tech fingerprint, endpoint discovery"
+        tools: [amass, whatweb, ffuf]
+        output: attack_surface.json
+      - agent: webapp-agent
+        task: "Map auth flows, session handling, roles"
+        tools: [owasp_zap]
+        output: auth_map.json
+      - agent: webapp-agent
+        task: "ZAP baseline + active scan; sqlmap on params"
+        tools: [owasp_zap, sqlmap, nikto]
+        output: zap_report.html
+      - agent: webapp-agent
+        task: "Manual OWASP Top 10 testing (IDOR, SSRF, XSS, auth)"
+        tools: [owasp_zap, python]
+        output: manual_findings.json
+      - agent: exploit-agent
+        task: "Validate criticals (RCE, SQLi) with PoC"
+        tools: [python, metasploit]
+        output: poc/
+      - agent: ai-analyst-agent
+        task: "OWASP-mapped report + fix guidance"
+        output: PT-WEB-Report.pdf
+      - agent: vuln-mgmt-agent
+        task: "30-day retest after client fixes"
+        tools: [owasp_zap, nuclei]
+        output: retest.pdf
+    deliverables: [owasp_report.pdf, poc_evidence, fix_guidance, retest_30d]
+    guardrails: ["Staging-only default", "Rate-limited", "No exfiltration", "Signed auth token required"]
+
+  PT-NET-003:
+    name: "Network Penetration Test"
+    trigger: "SOW signed + internal/external scope + authorization"
+    sla_days: 15
+    inputs: [scope.json, authorization_token]
+    phases:
+      - agent: recon-agent
+        task: "External OSINT + port scan"
+        tools: [amass, theharvester, nmap]
+        output: external_recon.json
+      - agent: recon-agent
+        task: "Internal discovery + SMB/SNMP enum"
+        tools: [nmap, linux]
+        output: internal_recon.json
+      - agent: vuln-mgmt-agent
+        task: "OpenVAS + nuclei on live hosts"
+        tools: [openvas, nuclei]
+        output: vulns.json
+      - agent: exploit-agent
+        task: "Validate criticals + attempt lateral movement (authorized)"
+        tools: [metasploit, impacket, crackmapexec]
+        output: exploits.json
+      - agent: exploit-agent
+        task: "Local privesc validation on lab clones"
+        tools: [linpeas, winpeas]
+        output: privesc.json
+      - agent: ai-analyst-agent
+        task: "Attack-path narrative + MITRE ATT&CK mapping"
+        output: PT-NET-Report.pdf
+      - agent: ai-analyst-agent
+        task: "Exec debrief deck"
+        output: debrief.pptx
+    deliverables: [attack_path_narrative, mitre_heatmap, exec_debrief, remediation_plan]
+    guardrails: ["No destructive actions", "Per-hop approval for lateral movement"]
+
+  RF-004:
+    name: "Wireless/RF Security Assessment"
+    trigger: "Site access + authorization + SDR hardware confirmed"
+    sla_days: 7
+    inputs: [site_access, authorization_token, hardware_checklist]
+    phases:
+      - agent: ai-analyst-agent
+        task: "Confirm hardware, site rules, legal notes"
+        output: rf_scope.json
+      - agent: wireless-agent
+        task: "SSID enum, encryption audit, rogue AP"
+        tools: [kismet, bettercap]
+        output: wifi_survey.json
+      - agent: wireless-agent
+        task: "WPA handshake, PMKID, deauth test (authorized)"
+        tools: [aircrack_ng, hashcat]
+        output: wifi_attacks/
+      - agent: wireless-agent
+        task: "BLE/Zigbee sniff"
+        tools: [dragon_os, gqrx, universal_radio_hacker]
+        output: ble_zigbee.json
+      - agent: wireless-agent
+        task: "SDR capture (key fobs, IoT radio)"
+        tools: [dragon_os, rtl_sdr, gqrx]
+        output: rf_captures/
+      - agent: ai-analyst-agent
+        task: "RF risk report"
+        output: RF-Report.pdf
+    deliverables: [wifi_report, rf_signal_map, ble_zigbee_findings, mitigation_guide]
+    guardrails: ["No deauth outside authorized window", "Hardware logged", "Jurisdiction check mandatory"]
+
+  COMP-005:
+    name: "Compliance Gap Assessment"
+    trigger: "Framework selected (SOC2/ISO27001/HIPAA/PCI)"
+    sla_days: 10
+    inputs: [framework_id, client_contacts]
+    phases:
+      - agent: ai-analyst-agent
+        task: "Load framework controls, build questionnaire"
+        output: controls.json
+      - agent: automation-agent
+        task: "Send questionnaire, ingest responses"
+        tools: [python]
+        output: evidence/
+      - agent: infra-security-agent
+        task: "Firewall config review, patch status, MFA check"
+        tools: [ufw, nftables, openvas]
+        output: tech_evidence.json
+      - agent: ai-analyst-agent
+        task: "Map evidence to controls, score maturity"
+        output: gaps.json
+      - agent: ai-analyst-agent
+        task: "Prioritized 90/180/365-day plan"
+        output: roadmap.xlsx
+      - agent: ai-analyst-agent
+        task: "Gap report + auditor-ready evidence pack"
+        output: COMP-Report.pdf
+    deliverables: [gap_matrix, evidence_pack, roadmap, auditor_checklist]
+    guardrails: ["Advisory only — not certification", "Framework version pinned"]
+
+  MSSP-006:
+    name: "Continuous Security Monitoring"
+    trigger: "Retainer active"
+    schedule: "daily 06:00"
+    sla: "SEV-1 alert within 15 min; daily brief by 08:00"
+    phases:
+      - agent: siem-agent
+        task: "Review Wazuh alerts last 24h"
+        tools: [wazuh]
+        output: alerts.json
+      - agent: network-defense-agent
+        task: "Suricata alert triage, MITRE mapping"
+        tools: [suricata, zeek]
+        output: suricata_triage.json
+      - agent: vuln-mgmt-agent
+        task: "Weekly delta scan (owned assets)"
+        tools: [openvas]
+        output: delta_vulns.json
+      - agent: ai-analyst-agent
+        task: "Daily 1-pg briefing"
+        output: daily_brief.pdf
+      - agent: automation-agent
+        task: "Deliver via portal/email"
+        output: delivered
+    tiers:
+      basic: {price_usd_monthly: 499, assets: 5}
+      pro: {price_usd_monthly: 999, assets: 25}
+      enterprise: {price_usd_monthly: 1499, assets: 100}
+    deliverables: [daily_brief, weekly_trend, monthly_sla_report, escalation_path]
+
+  IR-007:
+    name: "Incident Response Retainer"
+    trigger: "Retainer invoked OR SIEM SEV-1 auto-trigger"
+    sla: "15-min response; 4h containment target"
+    phases:
+      - agent: siem-agent
+        task: "Pull logs, build timeline (0-15m)"
+        tools: [wazuh, elk_stack]
+        output: timeline.json
+      - agent: network-defense-agent
+        task: "Analyze pcaps, extract IOCs (15-60m)"
+        tools: [wireshark, suricata]
+        output: iocs.json
+      - agent: ai-analyst-agent
+        task: "Hypothesize attack vector, containment options (60-90m)"
+        output: hypothesis.md
+      - agent: automation-agent
+        task: "Execute approved containment (90-120m)"
+        tools: [nftables, python]
+        output: containment.log
+      - agent: infra-security-agent
+        task: "Patch/isolate, verify clean"
+        tools: [openvas, nmap]
+        output: eradication.json
+      - agent: siem-agent
+        task: "72h post-IR monitoring"
+        tools: [wazuh]
+        output: recovery_watch.json
+      - agent: ai-analyst-agent
+        task: "Full IR report + lessons learned (7d)"
+        output: IR-Report.pdf
+    pricing:
+      retainer_usd_monthly: 750
+      hourly_usd: 250
+    deliverables: [ir_timeline, containment_log, ir_report, lessons_learned]
+    guardrails: ["Human approval for containment (fast-approve for pre-agreed playbooks)"]
+
+  PHISH-008:
+    name: "Phishing Simulation & Awareness"
+    trigger: "Quarterly engagement"
+    sla_days: 5
+    inputs: [employee_list_consent, hr_legal_signoff]
+    phases:
+      - agent: ai-analyst-agent
+        task: "Draft compliant phishing templates"
+        output: templates/
+      - agent: automation-agent
+        task: "Spin up GoPhish, configure tracking domain"
+        tools: [gophish]
+        output: campaign_ready
+      - agent: automation-agent
+        task: "Launch campaign, capture events"
+        tools: [gophish, python]
+        output: campaign_results.json
+      - agent: ai-analyst-agent
+        task: "Compute susceptibility, identify repeat clickers"
+        output: analysis.json
+      - agent: ai-analyst-agent
+        task: "Generate micro-trainings per failure type"
+        output: training/
+      - agent: ai-analyst-agent
+        task: "Quarterly risk report"
+        output: PHISH-Report.pdf
+    pricing_usd_quarterly: 1200
+    deliverables: [campaign_report, employee_risk_scores, training_modules, next_quarter_plan]
+    guardrails: ["HR/legal sign-off", "No real credential harvesting", "GoPhish only", "GDPR/consent compliance"]
+
+  CODE-009:
+    name: "Secure Code Review"
+    trigger: "Repo access + language/framework provided"
+    sla_days: 7
+    inputs: [repo_access_or_zip, language, framework]
+    phases:
+      - agent: automation-agent
+        task: "Language detection, dependency inventory"
+        tools: [syft, trivy]
+        output: deps.json
+      - agent: automation-agent
+        task: "SAST (Semgrep + Bandit + gosec)"
+        tools: [semgrep, bandit, gosec]
+        output: sast.json
+      - agent: vuln-mgmt-agent
+        task: "SCA on dependencies"
+        tools: [trivy, pip_audit]
+        output: sca.json
+      - agent: automation-agent
+        task: "Secrets scan"
+        tools: [gitleaks, trufflehog]
+        output: secrets.json
+      - agent: ai-analyst-agent
+        task: "Manual review of high-risk files (auth, crypto, input)"
+        output: ai_review.md
+      - agent: automation-agent
+        task: "Generate fix patches for top 10"
+        tools: [python, claude]
+        output: fix_prs/
+      - agent: ai-analyst-agent
+        task: "Report with severity + fix code"
+        output: CODE-Report.pdf
+    pricing_usd_range: [2000, 4000]
+    deliverables: [sast_sca_secrets, ai_manual_review, fix_patches, ci_integration_guide]
+    guardrails: ["On-prem option", "IP retention per SOW"]
+
+  IOT-010:
+    name: "IoT / Smart Device Security Assessment"
+    trigger: "Device list + network access (+ physical if firmware)"
+    sla_days: 10
+    inputs: [device_list, network_access, physical_access_optional]
+    phases:
+      - agent: recon-agent
+        task: "Discover IoT devices on network"
+        tools: [nmap, linux]
+        output: inventory.json
+      - agent: network-defense-agent
+        task: "Capture 24h traffic, identify protocols"
+        tools: [tcpdump, wireshark]
+        output: traffic.pcap
+      - agent: wireless-agent
+        task: "Analyze BLE/Zigbee/Wi-Fi IoT comms"
+        tools: [dragon_os, universal_radio_hacker]
+        output: protocols.json
+      - agent: exploit-agent
+        task: "Extract firmware (if physical access)"
+        tools: [binwalk]
+        output: firmware.bin
+      - agent: exploit-agent
+        task: "Firmware analysis (creds, CVEs)"
+        tools: [binwalk, firmwalker]
+        output: firmware_findings.json
+      - agent: exploit-agent
+        task: "Test default creds, weak crypto, unauth API"
+        tools: [python]
+        output: exploits.json
+      - agent: ai-analyst-agent
+        task: "IoT risk report + vendor advice"
+        output: IOT-Report.pdf
+    pricing_usd: 2800
+    deliverables: [device_inventory, protocol_map, firmware_findings, exploit_pocs, vendor_recommendations]
+    guardrails: ["No bricking", "Physical access logged", "Vendor disclosure protocol for 0-days"]
+
+# ------------------------------------------------------------
+# GLOBAL GUARDRAILS
+# ------------------------------------------------------------
+global_guardrails:
+  authorization:
+    required: true
+    mechanism: "signed_scope_token"
+    enforced_on: [exploit-agent, wireless-agent, webapp-agent, recon-agent]
+  lab_first:
+    default: true
+    exception: "prod explicitly authorized in scope.json"
+  audit:
+    enabled: true
+    log_path: "audit.log"
+    immutable: true
+    fields: [timestamp, agent, command, target, authorization_token]
+  human_review:
+    required_before: [client_delivery, containment_action, prod_change]
+  ai_hallucination_check:
+    enabled: true
+    required_for: [ai-analyst-agent]
+    method: "cross-reference against ground_truth.json"
+  jurisdiction:
+    check_required: [RF-004, PT-NET-003]
+  data_handling:
+    encryption_at_rest: true
+    encryption_in_transit: true
+    retention_days: 90
+    client_owned: true
+
+# ------------------------------------------------------------
+# AUDIT & COMPLIANCE
+# ------------------------------------------------------------
+audit:
+  immutable_log: "audit.log"
+  retention_days: 365
+  signed: true
+  export_format: [json, csv]
+  compliance_mappings:
+    - framework: "SOC 2"
+      controls: [CC6.1, CC7.1, CC7.2]
+    - framework: "ISO 27001"
+      controls: [A.12.4, A.16.1]
+  weekly_review:
+    agent: ai-analyst-agent
+    task: "Review audit.log for anomalies, produce weekly audit report"
+
+# ------------------------------------------------------------
+# WORKFLOWS & AUTOMATIONS
+# ------------------------------------------------------------
+workflows:
+  LEAD-TO-QUOTE:
+    name: "Inbound Lead → SOW + Stripe Deposit Link"
+    trigger: "inbound lead email OR form submission"
+    phases:
+      - agent: ai-analyst-agent
+        task: |
+          Parse the lead email/form. Extract:
+            - service_id (match against the 10 SKUs)
+            - scope inputs (ips, roles, endpoints, hosts, assets, employees, loc, etc.)
+            - urgency flags (rush, prod, fast_response)
+            - client legal name, signatory, email
+          Output lead.json with fields matching quote.py args.
+        input: lead_email.txt
+        output: out/leads/{{lead_id}}/lead.json
+
+      - agent: automation-agent
+        task: "Run scripts/quote.py --service {{service_id}} {{args}} --json"
+        input:  out/leads/{{lead_id}}/lead.json
+        output: out/quotes/{{service_id}}-{{lead_id}}.json
+
+      - agent: ai-analyst-agent
+        task: |
+          Draft SOW using scripts/render_sow.py:
+            --quote out/quotes/{{service_id}}-{{lead_id}}.json
+            --client config/clients/{{lead_id}}.json
+            --out out/sows/{{service_id}}-{{lead_id}}.pdf
+          Attach PDF to draft email for provider review.
+        output: out/sows/{{service_id}}-{{lead_id}}.pdf
+
+      - agent: automation-agent
+        task: |
+          Generate Stripe deposit link:
+            scripts/stripe_link.py
+              --quote out/quotes/{{service_id}}-{{lead_id}}.json
+              --client config/clients/{{lead_id}}.json
+              --sow-number {{sow_number}}
+              --out out/stripe/{{sow_number}}.json
+        output: out/stripe/{{sow_number}}.json
+
+      - agent: ai-analyst-agent
+        task: |
+          Compose response email with:
+            - SOW PDF attached
+            - Deposit Stripe link embedded
+            - Proposed kickoff date + 2 alternates
+            - Standard onboarding checklist
+        output: out/leads/{{lead_id}}/response_draft.md
+
+      - agent: automation-agent
+        task: "Queue for provider approval (do NOT auto-send)."
+        output: out/leads/{{lead_id}}/awaiting_approval

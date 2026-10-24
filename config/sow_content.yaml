@@ -1,0 +1,344 @@
+# ============================================================
+# sow_content.yaml — per-service SOW bodies
+# Rendered by render_sow.py; placeholders use {{ var }} (Jinja2)
+# ============================================================
+services:
+
+  VA-001:
+    name: "Vulnerability Assessment"
+    scope_in:
+      - "{{ ips }} IP addresses / hostnames (see Appendix 2)"
+      - "Authenticated scan: {{ 'yes' if authenticated else 'no' }}"
+      - "Standard scan policy: full & fast (default)"
+      - "Web applications in scope: {{ web_urls | default('none', true) }}"
+    scope_out:
+      - "Exploitation (this is scan + triage, not a pen test)"
+      - "Social engineering, physical, wireless"
+      - "Remediation execution (recommendations only)"
+    deliverables:
+      - "Executive Summary (1 page, business-risk language)"
+      - "Technical Findings Report (PDF + CSV)"
+      - "Triage Layer: false-positive flags, CVSS + exploitability + asset criticality"
+      - "Remediation Roadmap (30/60/90-day)"
+      - "30-day retest voucher (one retest included)"
+    timeline: |
+      Scan window: {{ window_start }} to {{ window_end }}
+      Report delivery: {{ delivery_date }} (≤5 business days)
+    assumptions:
+      - "Client provides current asset inventory"
+      - "Client provides scan credentials if authenticated"
+      - "Scans are read-only; no exploitation performed"
+      - "Client will not change firewall rules mid-engagement"
+    client_responsibilities:
+      - "Provide signed Authorization Token (Appendix 1)"
+      - "Notify Provider of any change-freeze windows"
+      - "Designate a technical POC"
+
+  PT-WEB-002:
+    name: "Web Application Penetration Test"
+    scope_in:
+      - "Application(s): {{ app_urls | default('Primary Application URL') }}"
+      - "Environment: {{ env | default('staging') }} (staging default; prod only if explicitly authorized)"
+      - "User roles tested: {{ roles | default(1) }} roles"
+      - "Test window: {{ window_start }} to {{ window_end }}"
+      - "OWASP Top 10 + business-logic flaws"
+      - "API endpoints: {{ 'included' if api else 'not included' }}"
+      - "Authentication type: {{ auth_complexity | default('standard') }}"
+    scope_out:
+      - "DoS / stress testing"
+      - "Real PII/PHI/financial data exfiltration (PoC only)"
+      - "Source code review (separate SOW CODE-009)"
+      - "Mobile app binary analysis"
+      - "Third-party integrations not owned by Client"
+    deliverables:
+      - "OWASP-mapped findings report (PDF)"
+      - "PoC evidence per finding (screenshots, request/response)"
+      - "Fix guidance with code snippets per finding"
+      - "Risk-rated executive summary"
+      - "30-day retest report (one retest included)"
+    timeline: |
+      Testing: {{ window_start }} to {{ window_end }}
+      Draft report: {{ draft_date }}
+      Final report: {{ delivery_date }} (≤10 business days)
+      Retest: within 30 days of Client fix confirmation
+    assumptions:
+      - "Client provides test accounts for each role"
+      - "Staging environment mirrors production"
+      - "Rate limits allow automated scanning"
+      - "Client has a rollback plan if testing affects staging"
+    client_responsibilities:
+      - "Signed Authorization Token"
+      - "Test credentials + MFA bypass procedure (if applicable)"
+      - "Technical POC on call during testing window"
+      - "Written approval for any prod testing"
+
+  PT-NET-003:
+    name: "Network Penetration Test"
+    scope_in:
+      - "External: {{ external_scope | default('per Appendix 2') }}"
+      - "Internal: {{ internal_scope | default('per Appendix 2') }} ({{ hosts | default(32) }} live hosts)"
+      - "Active Directory: {{ 'in scope' if ad else 'not in scope' }}"
+      - "Testing window: {{ window_start }} to {{ window_end }}"
+      - "Methodology: PTES + MITRE ATT&CK-aligned"
+    scope_out:
+      - "Destructive actions (no ransomware simulation, no wipes)"
+      - "Data exfiltration of real data (PoC only)"
+      - "Physical access"
+      - "Social engineering (separate SOW PHISH-008)"
+      - "Third-party cloud providers (unless explicitly added)"
+    deliverables:
+      - "Attack-path narrative (adversary chain)"
+      - "MITRE ATT&CK heatmap of validated techniques"
+      - "Findings report (PDF + CSV) with PoC evidence"
+      - "Executive debrief deck"
+      - "Remediation plan prioritized by risk"
+    timeline: |
+      Testing: {{ window_start }} to {{ window_end }}
+      Draft report: {{ draft_date }}
+      Final + debrief: {{ delivery_date }} (≤15 business days)
+    assumptions:
+      - "Client provides network diagram + asset inventory"
+      - "Client provides a testing jump host (or VPN) for internal"
+      - "Client provides written approval per lateral-movement hop"
+      - "Client notifies relevant teams + ISP/cloud provider if required"
+    client_responsibilities:
+      - "Signed Authorization Token (external + internal scopes)"
+      - "Written per-hop approval for lateral movement"
+      - "IR team on standby in case testing triggers alerts"
+      - "Emergency stop contact available 24/7 during window"
+
+  RF-004:
+    name: "Wireless / RF Security Assessment"
+    scope_in:
+      - "Site(s): {{ sites | default(1) }} site(s) at {{ site_addresses | default('per Appendix 2') }}"
+      - "Access points in scope: {{ aps | default(5) }}"
+      - "BLE/Zigbee: {{ 'included' if ble_zigbee else 'not included' }}"
+      - "SDR sub-GHz analysis: {{ 'included' if sdr else 'not included' }}"
+      - "On-site days: {{ onsite_days | default(1) }}"
+    scope_out:
+      - "Deauth attacks outside the authorized window"
+      - "Jamming / interference testing"
+      - "Attacking neighboring networks or third-party devices"
+      - "Cellular interception (illegal in most jurisdictions)"
+    deliverables:
+      - "Wi-Fi security survey (SSIDs, encryption, rogue APs)"
+      - "Wi-Fi attack results (WPA handshake, PMKID, deauth — authorized)"
+      - "BLE/Zigbee findings (unencrypted characteristics, pairing flaws)"
+      - "RF signal capture analysis (key fobs, IoT radio)"
+      - "Physical/RF risk narrative + mitigation guide"
+    timeline: |
+      On-site: {{ window_start }} to {{ window_end }}
+      Final report: {{ delivery_date }} (≤7 business days)
+    assumptions:
+      - "Client confirms legal right to authorize RF testing on site"
+      - "Client confirms no interference-sensitive equipment during window"
+      - "Client provides site access + escort"
+      - "Provider supplies SDR hardware (RTL-SDR, HackRF as agreed)"
+    client_responsibilities:
+      - "Signed Authorization Token"
+      - "Legal/jurisdiction confirmation for RF transmission"
+      - "Site access, parking, escort"
+      - "Facility manager contact during on-site days"
+
+  COMP-005:
+    name: "Compliance Gap Assessment"
+    scope_in:
+      - "Framework(s): {{ frameworks | default(1) }} framework(s) — {{ framework_names | default('SOC 2 / ISO 27001') }}"
+      - "Framework version pinned at engagement start"
+      - "Controls assessed: all controls in selected framework"
+      - "Evidence review: policies, configs, screenshots, interviews"
+    scope_out:
+      - "Certification or audit opinion (advisory only)"
+      - "Remediation implementation (roadmap only)"
+      - "Legal advice"
+      - "Auditor engagement (Client contracts auditor separately)"
+    deliverables:
+      - "Control-by-control gap matrix (Excel)"
+      - "Evidence pack (auditor-ready, indexed by control)"
+      - "Maturity scoring per control"
+      - "Remediation roadmap (90/180/365-day)"
+      - "Auditor prep checklist"
+    timeline: |
+      Kickoff: {{ window_start }}
+      Evidence collection: 5 business days
+      Final report: {{ delivery_date }} (≤10 business days)
+    assumptions:
+      - "Client provides policy documents + config exports"
+      - "Client provides 2-3 hours of interview time"
+      - "Framework is current version at engagement start"
+      - "This is a gap assessment, not an audit"
+    client_responsibilities:
+      - "Signed Authorization Token"
+      - "Evidence deliverables per questionnaire"
+      - "Interview availability"
+      - "Designated compliance lead"
+
+  MSSP-006:
+    name: "Continuous Security Monitoring (MSSP-Lite)"
+    scope_in:
+      - "Tier: {{ tier | default('basic') | title }} ({{ assets_allowed[tier | default('basic')] }} assets included)"
+      - "Assets monitored: {{ assets | default(5) }}"
+      - "Log sources: Wazuh agents, Suricata, firewall syslog"
+      - "Monitoring hours: 24/7 alerting, 06:00–18:00 analyst response"
+    scope_out:
+      - "24/7 live analyst response (IR-007 covers active IR)"
+      - "Remediation execution (recommendations only)"
+      - "On-prem log storage (Client owns logs)"
+      - "Threat hunting beyond alert triage (add-on available)"
+    deliverables:
+      - "Daily 1-page briefing by 08:00 local"
+      - "Weekly trend report (Mondays)"
+      - "Monthly SLA report"
+      - "SEV-1 alert escalation within 15 minutes"
+      - "On-call escalation path"
+    timeline: |
+      Onboarding: 5 business days (sensor deploy + tuning)
+      Service start: {{ window_start }}
+      Term: 12 months, auto-renew, 30-day cancellation notice
+    assumptions:
+      - "Client deploys Wazuh agent (Provider supplies installer)"
+      - "Client forwards logs per Provider's spec"
+      - "Client maintains network egress to Provider's ingest endpoint"
+      - "Client provides escalation contacts + SEV definitions"
+    client_responsibilities:
+      - "Signed Authorization Token (for read access to logs)"
+      - "Sensor deployment within 5 days of onboarding"
+      - "24/7 escalation contact list"
+      - "Participate in monthly service review"
+
+  IR-007:
+    name: "Incident Response Retainer"
+    scope_in:
+      - "Retainer active: {{ window_start }} to {{ window_end }}"
+      - "Included: 15-min SEV-1 response, 4-hour containment target"
+      - "IR playbooks pre-agreed in Appendix 3"
+      - "Fast-response tier: {{ 'yes' if fast_response else 'no' }}"
+    scope_out:
+      - "Legal advice / law enforcement liaison (coordination only)"
+      - "Forensic chain-of-custody for litigation (add-on)"
+      - "Rebuilding compromised infrastructure (recommendations)"
+      - "Public relations / crisis comms"
+    deliverables:
+      - "IR timeline (15 min)"
+      - "IOC extraction (60 min)"
+      - "Containment log (120 min)"
+      - "Eradication verification"
+      - "72-hour post-IR monitoring"
+      - "Full IR report + lessons learned (7 days)"
+    timeline: |
+      Retainer term: 12 months, auto-renew
+      Invocation: Client calls hotline OR SIEM SEV-1 auto-triggers
+      Active IR billed hourly until closed
+    assumptions:
+      - "Client provides 24/7 hotline contact"
+      - "Client grants Provider emergency read access to logs/EDR"
+      - "Client pre-agrees playbooks in Appendix 3"
+      - "Client has cyber insurance (Provider cooperates with insurer)"
+    client_responsibilities:
+      - "Signed Authorization Token"
+      - "Hotline contact list (updated quarterly)"
+      - "Pre-approved containment actions"
+      - "Incident commander designated on Client side"
+
+  PHISH-008:
+    name: "Phishing Simulation & Awareness"
+    scope_in:
+      - "Employees in scope: {{ employees | default(100) }}"
+      - "Campaign duration: {{ campaign_weeks | default(4) }} weeks"
+      - "Template themes: password reset, invoice, HR policy (customizable)"
+      - "Training modules generated per failure type"
+    scope_out:
+      - "Real credential harvesting (GoPhish captures only clicks/form submits, never passwords)"
+      - "Targeting employees outside consent list"
+      - "Attacking personal devices or personal email"
+      - "Public shaming of employees (results aggregate + manager-level only)"
+    deliverables:
+      - "Campaign report (click rate, submit rate, report rate)"
+      - "Per-employee risk scores (delivered to HR/security only)"
+      - "5-minute micro-training modules per failure type"
+      - "Next-quarter plan"
+    timeline: |
+      Launch: {{ window_start }}
+      Campaign: {{ campaign_weeks | default(4) }} weeks
+      Final report: {{ delivery_date }} (≤5 business days post-campaign)
+    assumptions:
+      - "Client provides consent-managed employee list"
+      - "Client's email security allows GoPhish sending domain"
+      - "HR + Legal sign off on campaign before launch"
+      - "Client has an awareness policy in place"
+    client_responsibilities:
+      - "Signed Authorization Token"
+      - "HR/Legal sign-off (Appendix 4)"
+      - "Consent records for all employees in scope"
+      - "Domain/SPF/DKIM/DMARC coordination for sending domain"
+
+  CODE-009:
+    name: "Secure Code Review"
+    scope_in:
+      - "Repository: {{ repo_url | default('Target Source Repository') }}"
+      - "Language(s): {{ languages | default(1) }} language(s)"
+      - "Lines of code: {{ loc | default(50000) }}"
+      - "SAST + SCA + secrets scan + AI manual review"
+      - "Focus areas: auth, crypto, input handling, access control"
+    scope_out:
+      - "Dynamic testing / runtime exploitation (separate SOW PT-WEB-002)"
+      - "Performance or functional code review"
+      - "Infrastructure-as-code review (add-on available)"
+      - "Dependency licensing review (add-on available)"
+    deliverables:
+      - "SAST / SCA / secrets findings (JSON + readable report)"
+      - "AI-assisted manual review of high-risk files"
+      - "Fix patches (PR-ready) for top 10 findings"
+      - "CI integration guide"
+      - "Severity ratings + business-risk narrative"
+    timeline: |
+      Code handoff: {{ window_start }}
+      Final report: {{ delivery_date }} (≤7 business days)
+    assumptions:
+      - "Client provides read-only repo access (or zip)"
+      - "Code is compilable / buildable"
+      - "Client provides architecture overview doc"
+      - "On-prem option available if code cannot leave Client env"
+    client_responsibilities:
+      - "Signed Authorization Token"
+      - "Repo access + architecture doc"
+      - "Designated engineering POC"
+      - "Confirmation of IP retention preference"
+
+  IOT-010:
+    name: "IoT / Smart Device Security Assessment"
+    scope_in:
+      - "Devices: {{ devices | default(10) }} (list in Appendix 5)"
+      - "Network access: {{ 'yes' if network_access else 'no' }}"
+      - "Physical access for firmware extraction: {{ 'yes' if firmware_extraction else 'no' }}"
+      - "Protocols in scope: {{ protocols | default(1) }} (Wi-Fi, BLE, Zigbee, Z-Wave, LoRaWAN, MQTT, etc.)"
+      - "Cloud/companion app: {{ 'included' if cloud_app else 'not included' }}"
+    scope_out:
+      - "Bricking devices (no destructive firmware flashing)"
+      - "Attacking vendor cloud infrastructure"
+      - "Hardware teardown requiring irreversible disassembly"
+      - "Interference with production device operation"
+    deliverables:
+      - "Device inventory + firmware version map"
+      - "24-hour traffic capture + protocol analysis"
+      - "Firmware findings (hardcoded creds, CVEs, weak crypto)"
+      - "Exploit PoCs (non-destructive)"
+      - "Vendor recommendations + coordinated disclosure plan"
+    timeline: |
+      Testing: {{ window_start }} to {{ window_end }}
+      Final report: {{ delivery_date }} (≤10 business days)
+    assumptions:
+      - "Client provides device list + network placement"
+      - "Client confirms legal right to test firmware"
+      - "Physical access to devices for firmware extraction"
+      - "Vendor disclosure protocol agreed in advance"
+    client_responsibilities:
+      - "Signed Authorization Token"
+      - "Device access (network + physical as needed)"
+      - "Vendor contact for disclosure coordination"
+      - "Designated technical POC"
+
+assets_allowed:
+  basic: 5
+  pro: 25
+  enterprise: 100

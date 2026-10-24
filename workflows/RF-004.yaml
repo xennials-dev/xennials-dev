@@ -1,0 +1,72 @@
+metadata:
+  workflow_id: RF-004
+  name: "Wireless / RF Security Assessment"
+  version: "1.0.0"
+  description: "Wi-Fi encryption audit, rogue AP detection, BLE/Zigbee inspection, and sub-GHz signal analysis."
+  source_sku: "RF-004"
+  sla_days: 7
+
+trigger:
+  manual: true
+  from_kickoff: true
+  required_inputs:
+    - quote_path
+    - client_path
+    - sow_path
+    - sow_number
+
+inputs:
+  quote_path: "out/quotes/RF-004-{{ lead_id }}.json"
+  client_path: "config/clients/{{ lead_id }}.json"
+  sow_path: "out/sows/{{ sow_number }}.pdf"
+  sow_number: "{{ sow_number }}"
+
+guardrails:
+  require_authorization_token: true
+  jurisdiction_transmission_check: true
+  prohibit_cellular_interception: true
+  prohibit_jamming_dos: true
+
+phases:
+  - id: init
+    agent: automation-agent
+    task: "python scripts/workflow_status.py init --sow {{ sow_number }} --service RF-004 --workflow RF-004"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+  - id: wifi_survey
+    name: "Site Survey & AP Enumeration"
+    agent: wireless-agent
+    task: "Capture BSSIDs, ESSIDs, encryption handshakes (WPA2/3, PMKID), and detect rogue APs."
+    tools: [aircrack-ng, kismet, bettercap]
+    output: "out/engagements/{{ sow_number }}/wifi_survey.json"
+
+  - id: rf_analysis
+    name: "BLE & Sub-GHz Protocol Analysis"
+    agent: wireless-agent
+    depends_on: [wifi_survey]
+    task: "Analyze IoT telemetry, key fob transmissions, and unencrypted peripheral communications."
+    tools: [gqrx, urh, hackrf]
+    output: "out/engagements/{{ sow_number }}/rf_findings.json"
+
+  - id: report
+    name: "Physical & RF Security Report"
+    agent: ai-analyst-agent
+    depends_on: [rf_analysis]
+    task: "Generate RF signal coverage maps, vulnerability findings, and physical mitigation guidance."
+    tools: [report_generator]
+    output: "out/engagements/{{ sow_number }}/RF_Report.pdf"
+
+  - id: finalize
+    name: "Finalize engagement run record"
+    agent: automation-agent
+    depends_on: [report]
+    task: "python scripts/workflow_status.py finish --sow {{ sow_number }} --status completed"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+deliverables:
+  - "Wi-Fi Security Survey & Rogue AP Map"
+  - "WPA Handshake & Protocol Audit"
+  - "RF Mitigation Guide (PDF)"
+
+slas:
+  delivery_days: 7

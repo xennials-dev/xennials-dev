@@ -1,0 +1,94 @@
+# {{ quote.service_id }} — Statement of Work
+**{{ quote.service_name }}**
+
+- SOW #: **{{ sow_number }}**
+- Effective: **{{ effective_date }}**
+- Provider: **{{ branding.legal_name }}** ({{ branding.email }})
+- Client: **{{ client.legal_name }}**
+
+---
+
+## 1. Parties
+| Party | Name & Details |
+|---|---|
+| **Provider** | {{ branding.legal_name }} |
+| **Client** | {{ client.legal_name }} |
+| **Client Signatory** | {{ client.signatory_name }}, {{ client.signatory_title }} |
+| **Client Contact** | {{ client.email }} |
+
+---
+
+## 2. Authorization (Critical)
+Client represents and warrants that it owns or has full legal authority to authorize testing of all Assets in Scope. Signed Authorization Token (Appendix 1) required before work begins.
+
+---
+
+## 3. Scope
+### 3.1 In-Scope
+{% for item in content.scope_in %}- {{ item }}
+{% endfor %}
+
+### 3.2 Out-of-Scope (unless added via Change Order)
+{% for item in content.scope_out %}- {{ item }}
+{% endfor %}
+
+---
+
+## 4. Deliverables & Acceptance
+{% for item in content.deliverables %}- {{ item }}
+{% endfor %}
+Client has 10 business days to review and either accept or provide written, specific rejection. Absent written rejection, Deliverables are deemed accepted. One round of revisions is included.
+
+---
+
+## 5. Timeline & Testing Window
+```text
+{{ content.timeline }}
+```
+
+---
+
+## 6. Fees & Payment Schedule ({{ quote.currency }})
+| Line Item | Scope Details | Amount ({{ quote.currency }}) |
+|---|---|---:|
+{% for line in quote.lines %}| {{ line.label }} | {{ line.note | default('Included', true) }} | {{ "%.2f"|format(line.amount) }} |
+{% endfor %}| **TOTAL** | **Net Deliverable Total** | **{{ "%.2f"|format(quote.total) }}** |
+
+**Deposit due on signature:** {{ quote.currency }} {{ "%.2f"|format(deposit_amount) }} ({{ deposit_pct }}%). Balance due on delivery. Invoices Net {{ branding_full.legal.payment_terms_days }}.
+
+{% if quote.warnings %}
+### ⚠ Important Operational Warnings:
+{% for w in quote.warnings %}- {{ w }}
+{% endfor %}
+{% endif %}
+
+{% if retest_days %}
+**Retest:** Included within {{ retest_days }} days of delivery.
+{% endif %}
+
+---
+
+## 7–14. Standard Master Terms
+- **Confidentiality:** Mutual NDA. Retention for {{ branding_full.legal.retention_days }} days followed by secure destruction.
+- **Responsible Disclosure:** 90-day standard coordinated disclosure for 0-days.
+- **AI-Assisted Analysis:** {{ branding_full.ai_disclosure }}
+- **Liability Cap:** Capped at {{ branding_full.legal.liability_cap }}.
+- **Governing Law:** Governed by {{ branding_full.legal.jurisdiction }}. Arbitration in {{ branding_full.legal.arbitration_city }}.
+
+---
+
+## 15. Signatures
+| Provider | Client |
+|---|---|
+| **{{ branding.legal_name }}** | **{{ client.legal_name }}** |
+| Name: {{ branding.signatory_name }} | Name: {{ client.signatory_name }} |
+| Title: {{ branding.signatory_title }} | Title: {{ client.signatory_title }} |
+| Date: ____________________ | Date: ____________________ |
+
+---
+
+## Appendix 1 — Scope Authorization Token
+I, **{{ client.signatory_name }}**, **{{ client.signatory_title }}**, on behalf of **{{ client.legal_name }}**, authorize **{{ branding.legal_name }}** to perform the activities in SOW **{{ sow_number }}** against the Assets in Scope during the Authorized Testing Window from **{{ window_start }}** to **{{ window_end }}**.
+
+Signature: ____________________  
+Date: ________________________

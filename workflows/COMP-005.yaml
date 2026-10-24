@@ -1,0 +1,70 @@
+metadata:
+  workflow_id: COMP-005
+  name: "Compliance Gap Assessment"
+  version: "1.0.0"
+  description: "Cross-framework gap matrix, automated evidence collection, and auditor prep package."
+  source_sku: "COMP-005"
+  sla_days: 10
+
+trigger:
+  manual: true
+  from_kickoff: true
+  required_inputs:
+    - quote_path
+    - client_path
+    - sow_path
+    - sow_number
+
+inputs:
+  quote_path: "out/quotes/COMP-005-{{ lead_id }}.json"
+  client_path: "config/clients/{{ lead_id }}.json"
+  sow_path: "out/sows/{{ sow_number }}.pdf"
+  sow_number: "{{ sow_number }}"
+
+guardrails:
+  advisory_only_opinion: true
+  confidentiality_evidence_protection: true
+
+phases:
+  - id: init
+    agent: automation-agent
+    task: "python scripts/workflow_status.py init --sow {{ sow_number }} --service COMP-005 --workflow COMP-005"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+  - id: evidence_collect
+    name: "Automated Policy & Config Evidence Gathering"
+    agent: vuln-mgmt-agent
+    task: "Collect cloud configuration posture, IAM policies, and infrastructure baselines."
+    tools: [scoutsuite, prowler, checkov]
+    output: "out/engagements/{{ sow_number }}/evidence_pack.json"
+
+  - id: gap_analysis
+    name: "Framework Control Mapping & Scoring"
+    agent: ai-analyst-agent
+    depends_on: [evidence_collect]
+    task: "Map technical evidence to target frameworks (SOC 2, ISO 27001, HIPAA, PCI-DSS) and calculate maturity scores."
+    tools: [compliance_engine]
+    output: "out/engagements/{{ sow_number }}/gap_matrix.xlsx"
+
+  - id: report
+    name: "Auditor Prep Checklist & Remediation Roadmap"
+    agent: ai-analyst-agent
+    depends_on: [gap_analysis]
+    task: "Produce auditor-ready readiness package, 90/180/365-day roadmap, and executive summary."
+    tools: [report_generator]
+    output: "out/engagements/{{ sow_number }}/Compliance_Readiness_Report.pdf"
+
+  - id: finalize
+    name: "Finalize engagement run record"
+    agent: automation-agent
+    depends_on: [report]
+    task: "python scripts/workflow_status.py finish --sow {{ sow_number }} --status completed"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+deliverables:
+  - "Control-by-Control Gap Matrix (Excel)"
+  - "Auditor-Ready Evidence Pack (ZIP)"
+  - "Compliance Readiness Roadmap (PDF)"
+
+slas:
+  delivery_days: 10

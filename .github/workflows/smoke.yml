@@ -1,0 +1,53 @@
+name: smoke
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'templates/**'
+      - 'config/**'
+      - 'workflows/**'
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: 'pip' }
+
+      - name: System deps for weasyprint
+        run: |
+          sudo apt-get update || true
+          sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 libcairo2 \
+            libgdk-pixbuf-2.0-0 make || true
+
+      - name: Install Python deps
+        run: |
+          pip install --upgrade pip
+          pip install pyyaml jinja2 stripe requests python-dateutil
+
+      - name: Verify all 10 SKUs load
+        run: python3 scripts/verify_quotes.py
+
+      - name: Lint every service workflow YAML
+        run: |
+          for f in workflows/*.yaml; do
+            if [ -f "$f" ]; then
+              echo "Validating $f"
+              python3 -c "import yaml,sys; yaml.safe_load(open('$f'))" || exit 1
+            fi
+          done
+
+      - name: End-to-end smoke
+        env:
+          CRM_PROVIDER: hubspot
+        run: bash scripts/smoke.sh
+
+      - name: Reconcile must be clean post-smoke
+        run: |
+          SINCE=$(date -d '1 day ago' +%Y-%m-%d 2>/dev/null || date -v-1d +%Y-%m-%d 2>/dev/null || echo '')
+          python3 scripts/reconcile.py --since "$SINCE" --strict

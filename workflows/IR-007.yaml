@@ -1,0 +1,64 @@
+metadata:
+  workflow_id: IR-007
+  name: "Incident Response Retainer"
+  version: "1.0.0"
+  description: "Standby 15-minute response SLA, 4-hour containment target, triage, and eradication."
+  source_sku: "IR-007"
+  sla_days: 365
+
+trigger:
+  manual: true
+  from_kickoff: true
+  required_inputs:
+    - quote_path
+    - client_path
+    - sow_path
+    - sow_number
+
+inputs:
+  quote_path: "out/quotes/IR-007-{{ lead_id }}.json"
+  client_path: "config/clients/{{ lead_id }}.json"
+  sow_path: "out/sows/{{ sow_number }}.pdf"
+  sow_number: "{{ sow_number }}"
+
+guardrails:
+  emergency_read_access_required: true
+  pre_approved_playbooks_only: true
+  sev1_15min_response: true
+
+phases:
+  - id: init
+    agent: automation-agent
+    task: "python scripts/workflow_status.py init --sow {{ sow_number }} --service IR-007 --workflow IR-007"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+  - id: retainer_setup
+    name: "Emergency Hotline & Escalation Channel Verification"
+    agent: infra-agent
+    task: "Provision encrypted messaging bridge, emergency hotline contact routing, and API credentials."
+    tools: [pagerduty, slack, signal]
+    output: "out/engagements/{{ sow_number }}/escalation_roster.json"
+
+  - id: playbook_sync
+    name: "Pre-Approved Containment Playbook Verification"
+    agent: defense-agent
+    depends_on: [retainer_setup]
+    task: "Validate Appendix 3 playbooks (host isolation, credential revocation, IP blacklisting) with client POC."
+    tools: [wazuh, edr_api]
+    output: "out/engagements/{{ sow_number }}/preapproved_actions.json"
+
+  - id: finalize
+    name: "Record standby retainer active status"
+    agent: automation-agent
+    depends_on: [playbook_sync]
+    task: "python scripts/workflow_status.py finish --sow {{ sow_number }} --status completed"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+deliverables:
+  - "Incident Response Timeline (15 min SLA)"
+  - "IOC Extraction & Host Isolation Logs"
+  - "Full Post-Incident Root Cause Analysis (RCA)"
+
+slas:
+  hotline_acknowledgement_minutes: 15
+  containment_target_hours: 4

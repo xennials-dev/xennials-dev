@@ -1,0 +1,71 @@
+metadata:
+  workflow_id: PHISH-008
+  name: "Phishing Simulation & Awareness"
+  version: "1.0.0"
+  description: "Consent-managed phishing simulation campaigns, telemetry tracking, and micro-training delivery."
+  source_sku: "PHISH-008"
+  sla_days: 45
+
+trigger:
+  manual: true
+  from_kickoff: true
+  required_inputs:
+    - quote_path
+    - client_path
+    - sow_path
+    - sow_number
+
+inputs:
+  quote_path: "out/quotes/PHISH-008-{{ lead_id }}.json"
+  client_path: "config/clients/{{ lead_id }}.json"
+  sow_path: "out/sows/{{ sow_number }}.pdf"
+  sow_number: "{{ sow_number }}"
+
+guardrails:
+  employee_consent_list_strictly_enforced: true
+  prohibit_real_credential_harvesting: true
+  prohibit_public_shaming: true
+
+phases:
+  - id: init
+    agent: automation-agent
+    task: "python scripts/workflow_status.py init --sow {{ sow_number }} --service PHISH-008 --workflow PHISH-008"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+  - id: campaign_setup
+    name: "GoPhish Campaign & Landing Page Staging"
+    agent: webapp-agent
+    task: "Configure sender domains (SPF/DKIM/DMARC), import authorized target groups, and stage awareness landing pages."
+    tools: [gophish]
+    output: "out/engagements/{{ sow_number }}/campaign_config.json"
+
+  - id: campaign_execution
+    name: "Staggered Simulation & Telemetry Collection"
+    agent: automation-agent
+    depends_on: [campaign_setup]
+    task: "Dispatch simulation emails across agreed campaign window and track clicks, form submissions, and reporting rates."
+    tools: [gophish_api]
+    output: "out/engagements/{{ sow_number }}/campaign_telemetry.json"
+
+  - id: report
+    name: "Organizational Risk Metrics & Training Delivery"
+    agent: ai-analyst-agent
+    depends_on: [campaign_execution]
+    task: "Compile aggregate risk scores, department click rates, and deliver 5-minute training modules to susceptible users."
+    tools: [report_generator]
+    output: "out/engagements/{{ sow_number }}/Phishing_Campaign_Report.pdf"
+
+  - id: finalize
+    name: "Finalize engagement run record"
+    agent: automation-agent
+    depends_on: [report]
+    task: "python scripts/workflow_status.py finish --sow {{ sow_number }} --status completed"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+deliverables:
+  - "Campaign Telemetry Report (Click, Submit, Report Rates)"
+  - "Departmental Vulnerability Index"
+  - "Targeted Micro-Training Modules"
+
+slas:
+  final_report_post_campaign_days: 5

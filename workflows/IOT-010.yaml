@@ -1,0 +1,71 @@
+metadata:
+  workflow_id: IOT-010
+  name: "IoT / Smart Device Security Assessment"
+  version: "1.0.0"
+  description: "Device network mapping, 24-hour protocol capture, firmware binary extraction, and cloud companion audit."
+  source_sku: "IOT-010"
+  sla_days: 10
+
+trigger:
+  manual: true
+  from_kickoff: true
+  required_inputs:
+    - quote_path
+    - client_path
+    - sow_path
+    - sow_number
+
+inputs:
+  quote_path: "out/quotes/IOT-010-{{ lead_id }}.json"
+  client_path: "config/clients/{{ lead_id }}.json"
+  sow_path: "out/sows/{{ sow_number }}.pdf"
+  sow_number: "{{ sow_number }}"
+
+guardrails:
+  prohibit_device_bricking: true
+  non_destructive_firmware_analysis: true
+  vendor_coordinated_disclosure_protocol: true
+
+phases:
+  - id: init
+    agent: automation-agent
+    task: "python scripts/workflow_status.py init --sow {{ sow_number }} --service IOT-010 --workflow IOT-010"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+  - id: protocol_capture
+    name: "24-Hour Traffic Capture & Protocol Inspection"
+    agent: wireless-agent
+    task: "Capture device communications (MQTT, CoAP, Zigbee, BLE) and inspect for cleartext credentials and weak encryption."
+    tools: [wireshark, tshark, hackrf]
+    output: "out/engagements/{{ sow_number }}/protocol_analysis.json"
+
+  - id: firmware_audit
+    name: "Firmware Unpacking & Vulnerability Identification"
+    agent: exploit-agent
+    depends_on: [protocol_capture]
+    task: "Unpack device firmware binaries, scan for hardcoded credentials, private keys, outdated Linux kernels, and memory corruption."
+    tools: [binwalk, ghidra, emba]
+    output: "out/engagements/{{ sow_number }}/firmware_findings.json"
+
+  - id: report
+    name: "IoT Risk Assessment & Vendor Recommendations"
+    agent: ai-analyst-agent
+    depends_on: [firmware_audit]
+    task: "Compile device vulnerability matrix, non-destructive PoC verification, and coordinated vendor remediation plan."
+    tools: [report_generator]
+    output: "out/engagements/{{ sow_number }}/IoT_Security_Report.pdf"
+
+  - id: finalize
+    name: "Finalize engagement run record"
+    agent: automation-agent
+    depends_on: [report]
+    task: "python scripts/workflow_status.py finish --sow {{ sow_number }} --status completed"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+deliverables:
+  - "Device Inventory & Firmware Version Map"
+  - "Protocol Analysis & Hardcoded Credential Log"
+  - "Vendor Disclosure Plan & Remediation Roadmap"
+
+slas:
+  delivery_days: 10

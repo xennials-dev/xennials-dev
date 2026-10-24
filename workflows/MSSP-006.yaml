@@ -1,0 +1,71 @@
+metadata:
+  workflow_id: MSSP-006
+  name: "Continuous Security Monitoring (MSSP-Lite)"
+  version: "1.0.0"
+  description: "24/7 alerting, daily intelligence briefs, sensor deployment, and SEV-1 escalation."
+  source_sku: "MSSP-006"
+  sla_days: 365
+
+trigger:
+  manual: true
+  from_kickoff: true
+  required_inputs:
+    - quote_path
+    - client_path
+    - sow_path
+    - sow_number
+
+inputs:
+  quote_path: "out/quotes/MSSP-006-{{ lead_id }}.json"
+  client_path: "config/clients/{{ lead_id }}.json"
+  sow_path: "out/sows/{{ sow_number }}.pdf"
+  sow_number: "{{ sow_number }}"
+
+guardrails:
+  read_only_sensor_telemetry: true
+  sev1_15min_escalation: true
+
+phases:
+  - id: init
+    agent: automation-agent
+    task: "python scripts/workflow_status.py init --sow {{ sow_number }} --service MSSP-006 --workflow MSSP-006"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+  - id: sensor_onboard
+    name: "EDR & Syslog Sensor Provisioning"
+    agent: infra-agent
+    task: "Generate Wazuh agent installers, configure Suricata network taps, and tune firewall forwarders."
+    tools: [wazuh_api, docker, ansible]
+    output: "out/engagements/{{ sow_number }}/sensor_status.json"
+
+  - id: rule_tuning
+    name: "Noise Baseline & Rule Suppression"
+    agent: siem-agent
+    depends_on: [sensor_onboard]
+    task: "Establish client baseline traffic, suppress high-volume false positives, and verify correlation rules."
+    tools: [wazuh, suricata]
+    output: "out/engagements/{{ sow_number }}/tuning_config.json"
+
+  - id: briefing_scheduler
+    name: "Daily Briefing & SLA Pipeline Activation"
+    agent: ai-analyst-agent
+    depends_on: [rule_tuning]
+    task: "Initialize daily 08:00 AM threat briefing automation and weekly trend rollup cron."
+    tools: [report_generator]
+    output: "out/engagements/{{ sow_number }}/monitoring_active.json"
+
+  - id: finalize
+    name: "Record active monitoring status"
+    agent: automation-agent
+    depends_on: [briefing_scheduler]
+    task: "python scripts/workflow_status.py finish --sow {{ sow_number }} --status completed"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+deliverables:
+  - "Daily 1-Page Threat Briefing (08:00 Local)"
+  - "Weekly Alert Trend Report (Mondays)"
+  - "Monthly SLA & Coverage Review"
+
+slas:
+  sensor_onboarding_days: 5
+  sev1_alert_sla_minutes: 15

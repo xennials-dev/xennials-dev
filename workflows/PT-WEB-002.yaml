@@ -1,0 +1,79 @@
+metadata:
+  workflow_id: PT-WEB-002
+  name: "Web Application Penetration Test"
+  version: "1.0.0"
+  description: "OWASP Top 10 + business logic testing across authenticated roles and API endpoints."
+  source_sku: "PT-WEB-002"
+  sla_days: 10
+
+trigger:
+  manual: true
+  from_kickoff: true
+  required_inputs:
+    - quote_path
+    - client_path
+    - sow_path
+    - sow_number
+
+inputs:
+  quote_path: "out/quotes/PT-WEB-002-{{ lead_id }}.json"
+  client_path: "config/clients/{{ lead_id }}.json"
+  sow_path: "out/sows/{{ sow_number }}.pdf"
+  sow_number: "{{ sow_number }}"
+
+guardrails:
+  require_authorization_token: true
+  lab_first_default: true
+  log_all_commands: true
+  prohibit_destructive_actions: true
+  poc_only_data_exfiltration: true
+
+phases:
+  - id: init
+    agent: automation-agent
+    task: "python scripts/workflow_status.py init --sow {{ sow_number }} --service PT-WEB-002 --workflow PT-WEB-002"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+  - id: web_recon
+    name: "Web Surface Discovery & Endpoint Mapping"
+    agent: recon-agent
+    task: |
+      Spider target URLs, extract OpenAPI schemas, discover hidden endpoints, and map auth flows.
+    tools: [katana, gau, ffuf]
+    output: "out/engagements/{{ sow_number }}/endpoints.json"
+
+  - id: web_exploit
+    name: "Vulnerability Verification & PoC Generation"
+    agent: webapp-agent
+    depends_on: [web_recon]
+    task: |
+      Test for OWASP Top 10, IDORs, broken access controls, and business logic flaws across test roles.
+    tools: [caido, zap, sqlmap]
+    output: "out/engagements/{{ sow_number }}/verified_vulnerabilities.json"
+
+  - id: report
+    name: "Technical Pentest Report with Code Patches"
+    agent: ai-analyst-agent
+    depends_on: [web_exploit]
+    task: |
+      Compile executive summary, technical reproduction steps, screenshots, and developer code fix guidance.
+    tools: [report_generator]
+    output: "out/engagements/{{ sow_number }}/PT_Web_Report.pdf"
+
+  - id: finalize
+    name: "Finalize engagement run record"
+    agent: automation-agent
+    depends_on: [report]
+    task: "python scripts/workflow_status.py finish --sow {{ sow_number }} --status completed"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+deliverables:
+  - "OWASP-Mapped Technical Findings Report (PDF)"
+  - "PoC Evidence (HTTP Request/Response Artifacts)"
+  - "Fix Guidance with Code Snippets"
+  - "30-Day Retest Report"
+
+slas:
+  draft_report_days: 7
+  final_delivery_days: 10
+  retest_window_days: 30

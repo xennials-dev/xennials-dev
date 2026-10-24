@@ -327,6 +327,14 @@ const BookingSection = () => {
                       <option value="lead-generator">Hyper-Targeted Lead Generator (Customer Acquisition)</option>
                       <option value="branding-agent">End-to-End Small Business Branding Agent (Idea to Deployment)</option>
                       <option value="business-consulting-audit">AI Business Consulting & 360° Operational Audit</option>
+                      <option value="listmonk-email">Listmonk Self-Hosted Email Marketing System (Zero Contact Tax)</option>
+                      <option value="postiz-social">Postiz AI Social Media Scheduler & Content Hub (30+ Networks)</option>
+                      <option value="whisperx-transcription">WhisperX High-Accuracy Transcription & Speaker Diarization</option>
+                      <option value="pipecat-voice">Pipecat Real-Time Voice AI Phone & Browser Agent (Sub-800ms)</option>
+                      <option value="docling-document-rag">Docling Structured Document Parsing & RAG Engine (IBM Research)</option>
+                      <option value="comfyui-visual">ComfyUI Generative Visual & Video Content Pipeline (FLUX/Wan)</option>
+                      <option value="browser-use-agent">Browser-Use Autonomous AI Web Agent & Portal RPA (Zero-API)</option>
+                      <option value="claude-finance-agents">Claude Finance: Financial Services AI Agent Suite (Anthropic Official)</option>
                       <option value="workflow-automation">Custom Autonomous Multi-Agent Mesh</option>
                       <option value="erp-odoo">Odoo 18 / ERP & Accounting Automation</option>
                       <option value="research-sandbox">DeepTutor & Enterprise Research Engine</option>

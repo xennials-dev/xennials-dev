@@ -1,0 +1,90 @@
+metadata:
+  workflow_id: VA-001
+  name: "Vulnerability Assessment"
+  version: "1.0.0"
+  description: "Network & application scan, triage, false-positive elimination, remediation roadmap."
+  source_sku: "VA-001"
+  sla_days: 5
+
+trigger:
+  manual: true
+  from_kickoff: true
+  required_inputs:
+    - quote_path
+    - client_path
+    - sow_path
+    - sow_number
+
+inputs:
+  quote_path: "out/quotes/VA-001-{{ lead_id }}.json"
+  client_path: "config/clients/{{ lead_id }}.json"
+  sow_path: "out/sows/{{ sow_number }}.pdf"
+  sow_number: "{{ sow_number }}"
+
+guardrails:
+  require_authorization_token: true
+  lab_first_default: true
+  log_all_commands: true
+  prohibit_active_exploitation: true
+
+phases:
+  - id: init
+    agent: automation-agent
+    task: "python scripts/workflow_status.py init --sow {{ sow_number }} --service VA-001 --workflow VA-001"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+  - id: recon
+    name: "Asset Discovery & Port Inventory"
+    agent: recon-agent
+    task: |
+      Parse target IPs and hostnames from quote JSON. Execute non-intrusive port discovery and service banner enumeration.
+    tools: [nmap, masscan, amass]
+    input: "{{ quote_path }}"
+    output: "out/engagements/{{ sow_number }}/recon_assets.json"
+
+  - id: scan
+    name: "Automated Vulnerability Scanning"
+    agent: vuln-mgmt-agent
+    depends_on: [recon]
+    task: |
+      Execute vulnerability checks against live discovered hosts using standard scan policies. Respect change freeze windows.
+    tools: [openvas, nuclei, zap]
+    input: "out/engagements/{{ sow_number }}/recon_assets.json"
+    output: "out/engagements/{{ sow_number }}/raw_findings.json"
+
+  - id: triage
+    name: "False Positive Reduction & Criticality Scoring"
+    agent: vuln-mgmt-agent
+    depends_on: [scan]
+    task: |
+      Filter false positives against asset context. Score findings using CVSS v3.1 and EPSS exploitability metrics.
+    tools: [triage_engine, cve_lookup]
+    input: "out/engagements/{{ sow_number }}/raw_findings.json"
+    output: "out/engagements/{{ sow_number }}/triaged_findings.json"
+
+  - id: report
+    name: "Executive Summary & Remediation Roadmap"
+    agent: ai-analyst-agent
+    depends_on: [triage]
+    task: |
+      Draft 1-page Executive Summary and 30/60/90-day prioritized remediation roadmap.
+    tools: [report_generator]
+    input: "out/engagements/{{ sow_number }}/triaged_findings.json"
+    output: "out/engagements/{{ sow_number }}/VA_Report.pdf"
+
+  - id: finalize
+    name: "Finalize engagement run record"
+    agent: automation-agent
+    depends_on: [report]
+    task: "python scripts/workflow_status.py finish --sow {{ sow_number }} --status completed"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+deliverables:
+  - "Executive Summary (1 page business risk)"
+  - "Technical Findings Report (PDF + CSV)"
+  - "30/60/90-day Remediation Roadmap"
+  - "30-day Retest Voucher"
+
+slas:
+  delivery_days: 5
+  retest_window_days: 30

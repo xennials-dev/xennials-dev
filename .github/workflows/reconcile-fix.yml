@@ -1,0 +1,65 @@
+name: reconcile-fix
+
+on:
+  schedule:
+    - cron: '0 3 * * *'          # 03:00 UTC nightly
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: 'pip' }
+
+      - run: pip install pyyaml jinja2 stripe requests python-dateutil
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            out/stripe
+            out/kickoff
+            out/service_runs
+          key: agency-state-${{ github.ref_name }}-fix
+          restore-keys: |
+            agency-state-${{ github.ref_name }}-
+
+      - name: Nightly auto-fix (7-day window)
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          HUBSPOT_ACCESS_TOKEN: ${{ secrets.HUBSPOT_ACCESS_TOKEN }}
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
+          CRM_PROVIDER: ${{ vars.CRM_PROVIDER || 'hubspot' }}
+        run: |
+          mkdir -p out/reports
+          SINCE=$(date -d '7 days ago' +%Y-%m-%d 2>/dev/null || date -v-7d +%Y-%m-%d 2>/dev/null || echo '')
+          python scripts/reconcile.py --since "$SINCE" --fix \
+            --json --out out/reports/reconcile-fix.json
+          python scripts/reconcile.py --since "$SINCE" \
+            --out out/reports/reconcile-fix.txt || true
+
+      - name: Upload fix report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reconcile-fix-${{ github.run_id }}
+          path: out/reports/
+          retention-days: 90
+
+      - name: Re-run audit post-fix
+        if: always()
+        run: |
+          mkdir -p out/reports
+          SINCE=$(date -d '7 days ago' +%Y-%m-%d 2>/dev/null || date -v-7d +%Y-%m-%d 2>/dev/null || echo '')
+          python scripts/reconcile.py --since "$SINCE" --strict || {
+            echo "::warning::Issues remain after auto-fix — see artifacts"
+          }

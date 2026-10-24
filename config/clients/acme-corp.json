@@ -1,0 +1,18 @@
+{
+  "legal_name": "Acme Corporation",
+  "signatory_name": "John Smith",
+  "signatory_title": "Chief Information Security Officer",
+  "email": "ciso@acme.example",
+  "address": "500 Industrial Way, Springfield, IL 62702",
+  "scope_notes": "10.0.0.0/24 internal subnet, acme.example external domain",
+  "scope_defaults": {
+    "ips": 40,
+    "authenticated": true,
+    "app_urls": "https://app.acme.example",
+    "env": "staging",
+    "roles": 4,
+    "hosts": 80,
+    "assets": 30,
+    "tier": "pro"
+  }
+}

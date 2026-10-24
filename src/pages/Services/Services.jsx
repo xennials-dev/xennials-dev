@@ -33,7 +33,14 @@ import {
   Mail,
   Volume2,
   VolumeX,
-  Film
+  Film,
+  Mic,
+  PhoneCall,
+  FileText,
+  Globe,
+  Coins,
+  DollarSign,
+  Image as ImageIcon
 } from 'lucide-react';
 import BorderBeam from '../../components/ModernAgentic/BorderBeam';
 
@@ -56,7 +63,15 @@ const Services = () => {
     'lead-generator': 'video',
     'branding-agent': 'video',
     'business-consulting-audit': 'video',
-    'autonomous-ai-employee': 'video'
+    'autonomous-ai-employee': 'video',
+    'listmonk-email': 'video',
+    'postiz-social': 'video',
+    'whisperx-transcription': 'video',
+    'pipecat-voice': 'video',
+    'docling-document-rag': 'video',
+    'comfyui-visual': 'video',
+    'browser-use-agent': 'video',
+    'claude-finance-agents': 'video'
   });
 
   const toggleSimulation = (id) => {
@@ -71,16 +86,22 @@ const Services = () => {
   };
 
   const filterTabs = [
-    { id: 'all', label: 'All 6 Core Services' },
-    { id: 'ai-employee', label: 'AI Employees (Get a Quote)' },
+    { id: 'all', label: 'All 14 Core Services' },
+    { id: 'email-marketing', label: 'Email Infrastructure' },
     { id: 'social-marketing', label: 'Social & Marketing' },
+    { id: 'voice-speech', label: 'Voice & Speech AI' },
+    { id: 'document-rag', label: 'Doc & RAG Processing' },
+    { id: 'creative-media', label: 'Generative Media & Video' },
+    { id: 'browser-automation', label: 'Browser RPA & Portals' },
+    { id: 'fintech-ops', label: 'Financial Workflows' },
+    { id: 'ai-employee', label: 'AI Employees & Fleet' },
     { id: 'leads', label: 'Lead Generation' },
     { id: 'branding', label: 'Branding & Launch' },
     { id: 'consulting', label: 'AI Business Audit' },
   ];
 
   const quickPlatformLinks = [
-    { name: 'Agent Gigs', href: '/agents', icon: Bot, color: 'text-amber-400 hover:text-amber-300', badge: '6 Turnkey Gigs' },
+    { name: 'Agent Gigs', href: '/agents', icon: Bot, color: 'text-amber-400 hover:text-amber-300', badge: '14 Turnkey Gigs' },
     { name: 'Blog', href: '/blog.html', isExternal: true, icon: BookOpen, color: 'text-pink-400 hover:text-pink-300', badge: 'Articles', border: 'border-pink-500/40 bg-pink-500/10' },
     { name: 'App Playground', href: '/playground.html', isExternal: true, icon: Boxes, color: 'text-cyan-400 hover:text-cyan-300', badge: 'Interactive', border: 'border-cyan-500/40 bg-cyan-500/10' },
     { name: 'Tools', href: '/tools.html', isExternal: true, icon: LayoutGrid, color: 'text-indigo-400 hover:text-indigo-300', badge: '150+ Utilities', border: 'border-indigo-500/40 bg-indigo-500/10' },
@@ -264,6 +285,246 @@ const Services = () => {
       ],
       videoSrc: '/videos/002_Prompt-Abstract-high-tech-visual-of-an-autonomous-_a.mp4',
       ctaText: 'Get a Quote & Deploy AI Fleet'
+    },
+    {
+      id: 'listmonk-email',
+      category: 'email-marketing',
+      icon: Mail,
+      badge: 'SELF-HOSTED EMAIL ENGINE',
+      badgeColor: 'border-blue-500/40 text-blue-300 bg-blue-500/10',
+      title: 'Listmonk Self-Hosted Email Marketing System',
+      subtitle: 'Zero Per-Subscriber Head Tax • 50k+ Sends for ~$12/Mo • 100% Data Ownership',
+      description: 'A single-binary high-performance email marketing and transactional delivery system. Escape Mailchimp’s contact taxes and manage 25,000 to 100,000 subscribers at roughly $10–15/month fixed infrastructure. Features drag-and-drop HTML templating, Go-template dynamic personalization, deep SQL segmentation, and real-time open/click telemetry.',
+      features: [
+        'Single-instance Listmonk VPS deployment with high-concurrency PostgreSQL store',
+        'Amazon SES / Postmark SMTP relay routing with automated IP warm-up protocols',
+        '3 Turnkey automation funnels: Welcome sequence, Abandoned cart, and Repeat purchase reminders',
+        'Complete domain authentication hardening: SPF, DKIM, and DMARC 10/10 deliverability score'
+      ],
+      simulationTitle: 'LISTMONK SES DISPATCH & ENGAGEMENT TELEMETRY',
+      simulationFeed: [
+        { time: '10:00:01', user: 'CampaignEngine', text: 'Initiated broadcast: "Q4 Partner Brief" across 48,200 active segmented subscribers.', status: 'Dispatched' },
+        { time: '10:00:04', user: 'SESRelayDaemon', text: 'Throughput stabilized at 1,400 msgs/sec via Amazon SES relay. Zero dropouts.', status: 'Relay Active', success: true },
+        { time: '10:00:15', user: 'DeliverabilityShield', text: 'SPF, DKIM, DMARC 100% verified. Spam rate: 0.01%. Reputation score: 99.8.', status: 'Authenticated', success: true },
+        { time: '10:01:20', user: 'WebhookRouter', text: 'Logged 28.4% open rate & 4.2% CTR; synchronized conversion leads into Odoo 18.', status: 'CRM Synced', success: true }
+      ],
+      specs: [
+        { label: 'Throughput', value: '1,400+ Sends / Sec' },
+        { label: 'Monthly Infra', value: '~$10–15 / Month' },
+        { label: 'Pricing Model', value: '$395 Setup + $49/mo' }
+      ],
+      videoSrc: '/videos/007_Solutions-Architecture-System-Integration_a.mp4',
+      ctaText: 'Deploy Listmonk Engine'
+    },
+    {
+      id: 'postiz-social',
+      category: 'social-marketing',
+      icon: Share2,
+      badge: 'OMNICHANNEL SOCIAL ENGINE',
+      badgeColor: 'border-pink-500/40 text-pink-300 bg-pink-500/10',
+      title: 'Postiz AI Social Scheduler & Content Hub',
+      subtitle: 'Manage Publishing to 30+ Social Networks with AI Drafting & Zero Per-Channel Pricing',
+      description: 'The self-hosted Buffer and Hootsuite alternative. Connects X, LinkedIn, Instagram, Facebook, Threads, TikTok, Bluesky, and 30+ networks to a single unified content calendar. Features AI drafting in your brand voice, multi-platform media asset processing, and team approval workflows.',
+      features: [
+        'Single dashboard managing scheduled posts across 30+ networks without seat licenses',
+        'Brand-voice calibrated AI drafting utilizing Claude 3.7 and GPT-4o models',
+        'Multi-platform asset adaptation with automated video and image formatting',
+        'Real-time publishing telemetry with failure recovery and OAuth session alerts'
+      ],
+      simulationTitle: 'POSTIZ MULTI-CHANNEL QUEUE TELEMETRY',
+      simulationFeed: [
+        { time: '09:00:00', user: 'AIPromptDaemon', text: 'Claude 3.7 synthesized 5 platform variants from core release changelog.', status: 'Generated' },
+        { time: '09:00:12', user: 'QueueWorker', text: 'Scheduled synchronized drop across LinkedIn, X, Threads, and Bluesky for peak engagement.', status: 'Queued', success: true },
+        { time: '09:00:14', user: 'TokenValidator', text: 'Verified OAuth 2.0 handshake across all 8 connected networks. Zero rate limits.', status: 'Healthy', success: true },
+        { time: '09:05:00', user: 'DispatchLogger', text: '4 posts live. Engagement streaming to Redis BullMQ worker queue.', status: 'Published', success: true }
+      ],
+      specs: [
+        { label: 'Connected Networks', value: '30+ Supported' },
+        { label: 'Infrastructure', value: 'Docker + Redis BullMQ' },
+        { label: 'Pricing Model', value: '$500 Setup + $79/mo' }
+      ],
+      videoSrc: '/videos/social-media-manager.mp4',
+      ctaText: 'Deploy Postiz Calendar'
+    },
+    {
+      id: 'whisperx-transcription',
+      category: 'voice-speech',
+      icon: Mic,
+      badge: '70X REAL-TIME SPEECH AI',
+      badgeColor: 'border-purple-500/40 text-purple-300 bg-purple-500/10',
+      title: 'WhisperX High-Accuracy Transcription & Speaker Diarization',
+      subtitle: 'Word-Level Timestamps • Multi-Speaker Pyannote Clustering • 100% Air-Gapped Privacy',
+      description: 'Converts multi-speaker legal depositions, clinical consultations, podcasts, and corporate meetings into structured, speaker-labeled text. Achieves 70x–110x real-time speed on NVIDIA GPUs with word-level phoneme alignment and pyannote speaker identification.',
+      features: [
+        'Batched Whisper large-v2 inference transcribing 1 hour of audio in ~50 seconds',
+        'Neural speaker diarization accurately clustering Doctor vs. Patient, Attorney vs. Deponent',
+        'Word-level timestamps aligned to exact milliseconds for citation cross-referencing',
+        '100% on-premise local execution ensuring absolute attorney-client and HIPAA data confidentiality'
+      ],
+      simulationTitle: 'WHISPERX PHONEME ALIGNMENT & DIARIZATION INGEST',
+      simulationFeed: [
+        { time: '11:15:02', user: 'AudioIngestNode', text: 'Received 64-minute court deposition WAV (24-bit, 48kHz). Initiated batching.', status: 'Ingested' },
+        { time: '11:15:35', user: 'WhisperXCore', text: 'Completed large-v2 ASR in 33 seconds on RTX 4090 (116x real-time speed).', status: 'Transcribed', success: true },
+        { time: '11:15:48', user: 'PyannoteCluster', text: 'Diarization converged: 3 speaker voiceprints classified [Deponent, Attorney, Judge].', status: 'Diarized', success: true },
+        { time: '11:15:52', user: 'ExportPipeline', text: 'Emitted timestamped .docx, .srt, and structured JSON with 0 bytes cloud egress.', status: 'Exported', success: true }
+      ],
+      specs: [
+        { label: 'Inference Speed', value: '70x–110x Real-Time' },
+        { label: 'Hardware Profile', value: 'NVIDIA RTX (Local/Cloud)' },
+        { label: 'Pricing Model', value: '$250 / Project or Retainer' }
+      ],
+      videoSrc: '/videos/xennials-neural-memory-graph.mp4',
+      ctaText: 'Activate WhisperX Engine'
+    },
+    {
+      id: 'pipecat-voice',
+      category: 'voice-speech',
+      icon: PhoneCall,
+      badge: 'SUB-800MS VOICE AGENT',
+      badgeColor: 'border-emerald-500/40 text-emerald-300 bg-emerald-500/10',
+      title: 'Pipecat Real-Time Voice AI Phone & Browser Agent',
+      subtitle: '24/7 AI Receptionist • Twilio Phone Stream • Instant Calendar Booking & Warm Transfer',
+      description: 'An ultra-low latency conversational voice pipeline assembling Deepgram STT, Claude/OpenAI reasoning, and Cartesia/ElevenLabs TTS. Delivers 500–800ms natural human pacing over standard telephone lines or WebRTC. Answers on ring 1, handles FAQs, qualifies leads, and books appointments.',
+      features: [
+        'Sub-800ms glass-to-glass response latency eliminating awkward robotic delays',
+        'Direct Twilio SIP & AudioStream telephony routing on your existing business number',
+        'Real-time appointment slot lookup and two-way calendar sync (Cal.com / Google Calendar)',
+        'Context-aware lead qualification with instant warm human transfer on demand'
+      ],
+      simulationTitle: 'PIPECAT REAL-TIME TELEPHONY ORCHESTRATION',
+      simulationFeed: [
+        { time: '18:42:01', user: 'TwilioBridge', text: 'Inbound call connected: +1 (512) ***-8921. WebRTC audio stream established.', status: 'Call Inbound' },
+        { time: '18:42:02', user: 'PipecatVoiceCore', text: 'Deepgram Nova-2 + Cartesia synthesized custom greeting in 480ms round-trip.', status: 'Streaming Audio', success: true },
+        { time: '18:42:15', user: 'IntentRecognizer', text: 'Recognized caller intent: "Book emergency consultation for tomorrow morning".', status: 'Intent Classified', success: true },
+        { time: '18:42:24', user: 'CalendarDaemon', text: 'Booked 09:30 AM slot; dispatched SMS verification and CRM lead alert.', status: 'Booked & Synced', success: true }
+      ],
+      specs: [
+        { label: 'Round-Trip Latency', value: '500–800ms Average' },
+        { label: 'Telephony Carrier', value: 'Twilio Media Streams' },
+        { label: 'Pricing Model', value: '$950 Web / $2,500 Phone' }
+      ],
+      videoSrc: '/videos/008_Prompt-Isometric-3D-dark-mode-network-diagram-inte_a.mp4',
+      ctaText: 'Deploy Pipecat Voice Agent'
+    },
+    {
+      id: 'docling-document-rag',
+      category: 'document-rag',
+      icon: FileText,
+      badge: 'LAYOUT-AWARE RAG PARSER',
+      badgeColor: 'border-amber-500/40 text-amber-300 bg-amber-500/10',
+      title: 'Docling Structured Document Parsing & RAG Engine',
+      subtitle: 'IBM Research TableFormer • 93.6% Table Accuracy • Air-Gapped Local OCR & Extraction',
+      description: 'Converts complex PDFs, DOCX, XLSX, and scanned documents into structured, layout-aware Markdown and JSON. Reconstructs multi-column reading order, preserves nested tables, and binds footnotes to parent items—preventing RAG hallucinations and failed enterprise audits.',
+      features: [
+        'TableFormer neural table extraction with 93.6% precision on complex financial tables',
+        'Multi-column layout reconstruction preserving precise hierarchy and heading levels',
+        'OCR support for 84+ languages with local VLM execution for total data privacy',
+        'Smart semantic chunking optimized for Qdrant, Pinecone, and enterprise vector databases'
+      ],
+      simulationTitle: 'DOCLING TABLEFORMER EXTRACTION PIPELINE',
+      simulationFeed: [
+        { time: '14:02:10', user: 'DocumentIngest', text: 'Received 84-page 10-K filing with complex financial tables and footnotes.', status: 'File Ingest' },
+        { time: '14:02:18', user: 'TableFormerModel', text: 'Detected 16 balance sheet tables; cell boundaries and column spans mapped.', status: 'Tables Mapped', success: true },
+        { time: '14:02:24', user: 'MarkdownCompiler', text: 'Reconstructed headings h1-h4; footnotes bound to parent line items.', status: 'Markdown Ready', success: true },
+        { time: '14:02:26', user: 'VectorStoreSync', text: 'Synthesized 210 semantically complete chunks; indexed into Qdrant vector database.', status: 'Vector Indexed', success: true }
+      ],
+      specs: [
+        { label: 'Table Accuracy', value: '93.6% Verified' },
+        { label: 'Language Scope', value: '84+ OCR Languages' },
+        { label: 'Pricing Model', value: '$400 / Batch or $1,400 Setup' }
+      ],
+      videoSrc: '/videos/003_DeepTutor-Platform-Feature-Graphic_a.mp4',
+      ctaText: 'Deploy Docling Pipeline'
+    },
+    {
+      id: 'comfyui-visual',
+      category: 'creative-media',
+      icon: Palette,
+      badge: 'NODE DIFFUSION PIPELINE',
+      badgeColor: 'border-cyan-500/40 text-cyan-300 bg-cyan-500/10',
+      title: 'ComfyUI Generative Visual & Video Content Pipeline',
+      subtitle: 'Automated Product Photography • Brand-Locked LoRA • Open Video (Wan & Hunyuan)',
+      description: 'A modular, node-based generative AI workflow engine. Replaces costly commercial photography with automated, brand-consistent product scene generation, model swaps, and ad video hooks using FLUX.1, SDXL, and open diffusion video architectures.',
+      features: [
+        'Custom node workflows generating photorealistic product lifestyle scenes on demand',
+        'ControlNet and IP-Adapter geometry preservation locking product packaging and logos',
+        'Custom LoRA training capturing your brand’s lighting, color palettes, and aesthetics',
+        'Open diffusion video pipelines (Wan2.1 / Hunyuan Video) generating short ad hooks'
+      ],
+      simulationTitle: 'COMFYUI GRAPH EXECUTION & FLUX DIFFUSION MESH',
+      simulationFeed: [
+        { time: '16:20:00', user: 'CatalogLoader', text: 'Loaded product asset: Insulated Coffee Tumbler with transparent alpha mask.', status: 'Asset Ingest' },
+        { time: '16:20:04', user: 'ControlNetNode', text: 'Extracted Canny edge and depth maps; locked product geometry and logo text.', status: 'Geometry Locked', success: true },
+        { time: '16:20:18', user: 'FLUXDiffusion', text: 'Synthesized 4 lifestyle variants: Nordic kitchen, modern office, mountain trail, cafe.', status: 'Batch Generated', success: true },
+        { time: '16:20:25', user: 'UpscaleNode', text: 'Ultimate SD Upscale to 4K resolution; contrast calibrated to brand palette tokens.', status: 'Polished 4K', success: true }
+      ],
+      specs: [
+        { label: 'Asset Cost', value: '~$0.02 / Image' },
+        { label: 'Generation Speed', value: '7.2s on RTX 4090' },
+        { label: 'Pricing Model', value: '$550 Setup + $49/mo' }
+      ],
+      videoSrc: '/videos/004_Prompt-3D-isometric-illustration-of-a-futuristic-A_a.mp4',
+      ctaText: 'Commission ComfyUI Studio'
+    },
+    {
+      id: 'browser-use-agent',
+      category: 'browser-automation',
+      icon: Globe,
+      badge: 'ZERO-API WEB OPERATOR',
+      badgeColor: 'border-indigo-500/40 text-indigo-300 bg-indigo-500/10',
+      title: 'Browser-Use AI Web Agent & Portal Automation',
+      subtitle: 'Human-Like Chrome Navigation • Form Filling & Invoicing • Zero Fragile CSS Selectors',
+      description: 'An AI agent that operates Chrome like a human: logs into partner portals, fills complex multi-page forms, solves CAPTCHAs via residential proxies, and downloads invoices. Operates reliably on websites that lack public APIs with zero fragile scraper code.',
+      features: [
+        'LLM-driven browser operator navigating complex enterprise portals without public APIs',
+        'Visual DOM reasoning adapting automatically when target web layouts change',
+        'Residential proxy integration & anti-detection stealth bypass for dependable execution',
+        'Bi-directional sync writing extracted records directly into Google Sheets, CRM, or ERP'
+      ],
+      simulationTitle: 'BROWSER-USE HEADLESS CDP OPERATOR TELEMETRY',
+      simulationFeed: [
+        { time: '13:00:01', user: 'Orchestrator', text: 'Task triggered: "Download Q3 vendor invoices from SupplierHub partner portal".', status: 'Dispatched' },
+        { time: '13:00:05', user: 'BrowserAgent', text: 'Authenticated via 2FA session token; residential proxy routed through US East.', status: 'Authenticated', success: true },
+        { time: '13:00:22', user: 'DOMNavigator', text: 'Identified 18 invoice PDF links across 3 paginated tables; extracted line amounts.', status: 'DOM Parsed', success: true },
+        { time: '13:00:41', user: 'DataSyncNode', text: 'Downloaded 18 PDFs to encrypted vault; synchronized summary ledger to Odoo 18.', status: 'Ledger Synced', success: true }
+      ],
+      specs: [
+        { label: 'Execution Cost', value: '$0.02 / Browser-Hour' },
+        { label: 'Operator Protocol', value: 'Headless Chrome CDP' },
+        { label: 'Pricing Model', value: '$650 Setup + $99/mo' }
+      ],
+      videoSrc: '/videos/006_Prompt-Modern-3D-infographic-concept-showing-autom_a.mp4',
+      ctaText: 'Deploy Browser Agent'
+    },
+    {
+      id: 'claude-finance-agents',
+      category: 'fintech-ops',
+      icon: Coins,
+      badge: 'ANTHROPIC OFFICIAL ARCHITECTURE',
+      badgeColor: 'border-emerald-500/40 text-emerald-300 bg-emerald-500/10',
+      title: 'Claude Finance: Financial Services AI Agent Suite',
+      subtitle: 'Anthropic Official 10-Agent Reference Architecture • IB Pitchbooks, Earnings & KYC',
+      description: 'Anthropic’s official open-source suite of 10 financial agent templates tailored to your firm’s proprietary models and compliance standards. Automates first-draft pitchbooks, extracts 10-K guidance changes, performs KYC document assembly, and executes general ledger reconciliation.',
+      features: [
+        '10 Official Anthropic agent templates tailored for IB, PE, Equity Research & Wealth Management',
+        'Automated guidance change extraction from 10-K/10-Q filings with Excel model formula updates',
+        'First-draft pitchbook assembly populating comparable companies and transaction summaries',
+        'Strict air-gapped local directory connectors via Model Context Protocol (MCP) data boundary'
+      ],
+      simulationTitle: 'CLAUDE FINANCE VALUATION & MODELING ENGINE',
+      simulationFeed: [
+        { time: '07:30:11', user: 'FilingIngestDaemon', text: 'Parsed Q3 10-Q filing & press release for Target Logistics Corp.', status: 'Filing Ingested' },
+        { time: '07:30:42', user: 'GuidanceAnalyzer', text: 'Identified revised FY26 EBITDA guidance: +$14.2M (+4.6% vs consensus).', status: 'Diff Calculated', success: true },
+        { time: '07:31:15', user: 'ExcelModelUpdater', text: 'Updated valuation workbook cell F42; recalculated 5-year DCF target price.', status: 'DCF Recalculated', success: true },
+        { time: '07:32:00', user: 'ResearchCompiler', text: 'Synthesized 2-page research note first draft formatted to firm publication standards.', status: 'Note Drafted', success: true }
+      ],
+      specs: [
+        { label: 'Draft Acceleration', value: 'Days to < 2 Hours' },
+        { label: 'Compliance Level', value: 'Air-Gapped Vault / MCP' },
+        { label: 'Pricing Model', value: '$1,950 Setup + $199/mo' }
+      ],
+      videoSrc: '/videos/005_AI-Automation-ROI-Analytics-Concept_a.mp4',
+      ctaText: 'Configure Claude Finance'
     }
   ];
 
@@ -539,6 +800,14 @@ const Services = () => {
                         <Activity className="w-3.5 h-3.5 text-indigo-400" />
                         <span>{(serviceViewModes[service.id] || 'video') === 'video' ? 'Inspect Live Telemetry' : 'Show Cinematic Video'}</span>
                       </button>
+
+                      <Link
+                        to={`/agents/${service.id}`}
+                        className="py-3 px-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-amber-300 hover:text-amber-200 border border-amber-500/30 hover:border-amber-400/60 text-xs font-mono flex items-center gap-1.5 transition-colors cursor-pointer"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5 text-amber-400" />
+                        <span>Pricing & Gig Blueprint</span>
+                      </Link>
                     </div>
                   </div>
 

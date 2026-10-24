@@ -23,7 +23,11 @@ import {
   Globe,
   Compass,
   Database,
-  Workflow
+  Workflow,
+  Mic,
+  PhoneCall,
+  FileText,
+  Coins
 } from 'lucide-react';
 
 // Social SVG Icons
@@ -77,14 +81,22 @@ export const Navbar = ({ onOpenBooking }) => {
     setEcosystemDropdownOpen(false);
   }, [location.pathname]);
 
-  // 6 Startup Core Capabilities with Direct Landing Page Routes
+  // 14 Core Capabilities: Flagship Agents & Packaged Open-Source Solutions
   const coreStartupServices = useMemo(() => [
     { name: 'Lead Generator (<60s)', path: '/agents/lead-generator', icon: Users, desc: 'Enrich 250+ ICP prospects & auto-book', color: 'text-amber-400' },
-    { name: 'Social Media Closer', path: '/agents/social-media-manager', icon: Share2, desc: 'Auto posts & 24/7 DM sales replies', color: 'text-amber-400' },
+    { name: 'Social Media Closer', path: '/agents/social-media-manager', icon: Share2, desc: 'Auto posts & 24/7 DM sales replies', color: 'text-pink-400' },
     { name: 'Marketing Campaigns', path: '/agents/marketing-campaign', icon: TrendingUp, desc: 'Autonomous growth & multi-angle A/B ads', color: 'text-amber-400' },
-    { name: 'Brand & Web Launch', path: '/agents/branding-agent', icon: Palette, desc: 'From initial idea to live deployed web', color: 'text-amber-400' },
-    { name: 'Autonomous AI Employee', path: '/agents/autonomous-ai-employee', icon: Bot, desc: 'Full-stack AI teammate & executive orchestrator', color: 'text-amber-400' },
-    { name: 'AI Opportunity Audit ($750)', path: '/audit', icon: Briefcase, desc: '360° operational audit & 100% credited', color: 'text-amber-400' },
+    { name: 'Brand & Web Launch', path: '/agents/branding-agent', icon: Palette, desc: 'From initial idea to live deployed web', color: 'text-cyan-400' },
+    { name: 'Autonomous AI Employee', path: '/agents/autonomous-ai-employee', icon: Bot, desc: 'Full-stack AI teammate & executive orchestrator', color: 'text-emerald-400' },
+    { name: 'AI Opportunity Audit ($750)', path: '/audit', icon: Briefcase, desc: '360° operational audit & 100% credited', color: 'text-emerald-400' },
+    { name: 'Listmonk Email Marketing', path: '/agents/listmonk-email', icon: Mail, desc: 'Self-hosted email engine; zero contact tax', color: 'text-blue-400' },
+    { name: 'Postiz Social Hub', path: '/agents/postiz-social', icon: Share2, desc: 'Buffer alternative for 30+ networks with AI', color: 'text-pink-400' },
+    { name: 'WhisperX Speech AI', path: '/agents/whisperx-transcription', icon: Mic, desc: '70x real-time diarization & timestamps', color: 'text-purple-400' },
+    { name: 'Pipecat 24/7 Voice AI', path: '/agents/pipecat-voice', icon: PhoneCall, desc: 'Sub-800ms phone receptionist & booking', color: 'text-emerald-400' },
+    { name: 'Docling Document RAG', path: '/agents/docling-document-rag', icon: FileText, desc: '93.6% table accuracy & layout parser', color: 'text-amber-400' },
+    { name: 'ComfyUI Creative Engine', path: '/agents/comfyui-visual', icon: Palette, desc: 'Automated product visual & video pipeline', color: 'text-cyan-400' },
+    { name: 'Browser-Use Web Agent', path: '/agents/browser-use-agent', icon: Globe, desc: 'Zero-API web automation & portal RPA', color: 'text-indigo-400' },
+    { name: 'Claude Finance Agent Suite', path: '/agents/claude-finance-agents', icon: Coins, desc: 'Official 10-agent IB, PE & KYC architecture', color: 'text-emerald-400' },
   ], []);
 
   // Consolidated Ecosystem Menu Items (Playground, Tools, Blog, Gigs)
@@ -268,37 +280,39 @@ export const Navbar = ({ onOpenBooking }) => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 8 }}
                     transition={{ duration: 0.15 }}
-                    className="absolute left-0 top-full pt-2 w-80 z-50 pointer-events-auto"
+                    className="absolute left-0 top-full pt-2 w-[340px] sm:w-[620px] z-50 pointer-events-auto"
                   >
-                    <div className="rounded-2xl bg-[#080c18] border border-slate-800 shadow-2xl p-3 space-y-1 backdrop-blur-2xl">
+                    <div className="rounded-2xl bg-[#080c18] border border-slate-800 shadow-2xl p-3 space-y-2 backdrop-blur-2xl">
                       <div className="px-3 py-1 text-[10px] font-mono text-amber-300 uppercase tracking-wider border-b border-slate-800 flex items-center justify-between">
-                        <span>Core AI Capabilities</span>
-                        <span className="text-amber-400">Production</span>
+                        <span>Core AI Capabilities (14 Active)</span>
+                        <span className="text-amber-400">Production Ready</span>
                       </div>
 
-                      {coreStartupServices.map((srv, idx) => {
-                        const SrvIcon = srv.icon;
-                        return (
-                          <Link
-                            key={idx}
-                            to={srv.path}
-                            onClick={() => handleLinkClick(srv.path)}
-                            className="flex items-start gap-2.5 p-2 rounded-xl bg-slate-900/40 hover:bg-slate-800/80 border border-transparent hover:border-amber-500/30 transition-all group/item"
-                          >
-                            <div className="p-1.5 rounded-lg bg-slate-900 border border-amber-500/20 text-amber-400 group-hover/item:scale-105 transition-transform mt-0.5">
-                              <SrvIcon className="w-3.5 h-3.5" />
-                            </div>
-                            <div className="flex flex-col">
-                              <span className="text-xs font-medium text-white group-hover/item:text-amber-300 transition-colors">
-                                {srv.name}
-                              </span>
-                              <span className="text-[10px] text-slate-400 leading-tight">
-                                {srv.desc}
-                              </span>
-                            </div>
-                          </Link>
-                        );
-                      })}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[62vh] overflow-y-auto pr-1">
+                        {coreStartupServices.map((srv, idx) => {
+                          const SrvIcon = srv.icon;
+                          return (
+                            <Link
+                              key={idx}
+                              to={srv.path}
+                              onClick={() => handleLinkClick(srv.path)}
+                              className="flex items-start gap-2.5 p-2 rounded-xl bg-slate-900/40 hover:bg-slate-800/80 border border-transparent hover:border-amber-500/30 transition-all group/item"
+                            >
+                              <div className="p-1.5 rounded-lg bg-slate-900 border border-amber-500/20 text-amber-400 group-hover/item:scale-105 transition-transform mt-0.5">
+                                <SrvIcon className="w-3.5 h-3.5" />
+                              </div>
+                              <div className="flex flex-col min-w-0">
+                                <span className="text-xs font-medium text-white group-hover/item:text-amber-300 transition-colors truncate">
+                                  {srv.name}
+                                </span>
+                                <span className="text-[10px] text-slate-400 leading-tight line-clamp-1">
+                                  {srv.desc}
+                                </span>
+                              </div>
+                            </Link>
+                          );
+                        })}
+                      </div>
 
                       <div className="pt-2 border-t border-slate-800">
                         <Link
@@ -306,7 +320,7 @@ export const Navbar = ({ onOpenBooking }) => {
                           onClick={() => handleLinkClick('/services')}
                           className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-semibold transition-colors border border-amber-500/40"
                         >
-                          <span>Explore Services Architecture</span>
+                          <span>Explore Full 14-Capability Architecture</span>
                           <ArrowRight className="w-3 h-3 text-amber-400" />
                         </Link>
                       </div>

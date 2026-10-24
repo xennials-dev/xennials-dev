@@ -1,0 +1,71 @@
+name: legal-freeze-guard
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'templates/sow.html.j2'
+      - 'templates/sow.md.j2'
+      - 'config/sow_branding.yaml'
+
+permissions:
+  pull-requests: write
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+
+      - name: Detect changes to frozen legal clauses
+        id: diff
+        run: |
+          BASE="${{ github.event.pull_request.base.sha }}"
+          HEAD="${{ github.event.pull_request.head.sha }}"
+          git show "$BASE:templates/sow.html.j2" 2>/dev/null | \
+            sed -n '/LEGAL-FROZEN-START/,/LEGAL-FROZEN-END/p' > /tmp/base.html || true
+          git show "$HEAD:templates/sow.html.j2" 2>/dev/null | \
+            sed -n '/LEGAL-FROZEN-START/,/LEGAL-FROZEN-END/p' > /tmp/head.html || true
+
+          if ! diff -q /tmp/base.html /tmp/head.html > /dev/null 2>&1; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Comment on PR if frozen clauses changed
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: [
+                '## 🛑 Legal-freeze violation',
+                '',
+                'This PR modifies **Section 7–14** of the SOW template.',
+                'These clauses are frozen at tag `legal-approved-v1` and require',
+                '**counsel re-review** before merge.',
+                '',
+                '**Required actions:**',
+                '1. Get written counsel approval for the specific changes',
+                '2. After approval: `make legal-freeze` on merge to re-tag',
+                '3. Add `legal-reapproved` label to this PR',
+                '',
+                '_This check is informational; a maintainer must approve and merge manually._'
+              ].join('\n')
+            });
+
+      - name: Fail if frozen clauses changed and no reapproval label
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          LABELS='${{ toJSON(github.event.pull_request.labels.*.name) }}'
+          if echo "$LABELS" | grep -q 'legal-reapproved'; then
+            echo "✅ Legal reapproval label present — OK."
+          else
+            echo "::error::Frozen legal clauses changed without 'legal-reapproved' label."
+            exit 1
+          fi

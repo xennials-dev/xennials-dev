@@ -1,0 +1,6 @@
+- id: finalize
+  name: "Record workflow completion in service_runs"
+  agent: automation-agent
+  task: |
+    Execute scripts/workflow_status.py finish --sow {{ sow_number }} --status completed
+  output: "out/service_runs/{{ sow_number }}.json"

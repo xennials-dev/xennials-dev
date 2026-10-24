@@ -1,0 +1,6 @@
+- id: init
+  name: "Record workflow start in service_runs"
+  agent: automation-agent
+  task: |
+    Execute scripts/workflow_status.py init --sow {{ sow_number }} --service {{ service_id }} --workflow {{ workflow_id }}
+  output: "out/service_runs/{{ sow_number }}.json"

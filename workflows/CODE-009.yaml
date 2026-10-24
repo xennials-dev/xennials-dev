@@ -1,0 +1,70 @@
+metadata:
+  workflow_id: CODE-009
+  name: "Secure Code Review"
+  version: "1.0.0"
+  description: "Static analysis, SCA dependencies, hardcoded secrets, and LLM manual code audit."
+  source_sku: "CODE-009"
+  sla_days: 7
+
+trigger:
+  manual: true
+  from_kickoff: true
+  required_inputs:
+    - quote_path
+    - client_path
+    - sow_path
+    - sow_number
+
+inputs:
+  quote_path: "out/quotes/CODE-009-{{ lead_id }}.json"
+  client_path: "config/clients/{{ lead_id }}.json"
+  sow_path: "out/sows/{{ sow_number }}.pdf"
+  sow_number: "{{ sow_number }}"
+
+guardrails:
+  read_only_repo_access: true
+  local_llm_code_privacy: true
+
+phases:
+  - id: init
+    agent: automation-agent
+    task: "python scripts/workflow_status.py init --sow {{ sow_number }} --service CODE-009 --workflow CODE-009"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+  - id: static_scan
+    name: "SAST, Secrets & SCA Ingestion"
+    agent: vuln-mgmt-agent
+    task: "Scan codebase for hardcoded secrets, known vulnerable dependencies, and CWE patterns."
+    tools: [semgrep, trivy, gitleaks]
+    output: "out/engagements/{{ sow_number }}/sast_findings.json"
+
+  - id: logic_review
+    name: "AI Manual Code Analysis & Patch Generation"
+    agent: ai-analyst-agent
+    depends_on: [static_scan]
+    task: "Review high-risk authentication, crypto, and data handling files. Draft PR-ready fixes for top findings."
+    tools: [ollama, qwen2.5-coder]
+    output: "out/engagements/{{ sow_number }}/remediation_patches.json"
+
+  - id: report
+    name: "Code Audit Report & CI Gate Policy"
+    agent: ai-analyst-agent
+    depends_on: [logic_review]
+    task: "Compile prioritized vulnerability report with proof-of-concept exploits and CI/CD security gating rules."
+    tools: [report_generator]
+    output: "out/engagements/{{ sow_number }}/Code_Review_Report.pdf"
+
+  - id: finalize
+    name: "Finalize engagement run record"
+    agent: automation-agent
+    depends_on: [report]
+    task: "python scripts/workflow_status.py finish --sow {{ sow_number }} --status completed"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+deliverables:
+  - "SAST / SCA / Secrets Finding Log (JSON + PDF)"
+  - "PR-Ready Fix Patches for Top 10 Findings"
+  - "CI/CD Pipeline Security Integration Guide"
+
+slas:
+  delivery_days: 7

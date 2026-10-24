@@ -1,0 +1,229 @@
+name: reconcile
+
+on:
+  schedule:
+    - cron: '0 * * * *'          # hourly at :00
+  workflow_dispatch:
+    inputs:
+      since:
+        description: 'Window (e.g., "7 days ago", "30 days ago")'
+        required: false
+        default: '1 day ago'
+      fix:
+        description: 'Attempt auto-remediation'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/reconcile.py'
+      - 'scripts/kickoff_*.py'
+      - 'scripts/crm_sync.py'
+      - 'scripts/workflow_status.py'
+      - 'config/cybersec-department.yaml'
+      - '.github/workflows/reconcile.yml'
+
+concurrency:
+  group: reconcile-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+env:
+  PYTHONUNBUFFERED: '1'
+  TZ: 'UTC'
+
+jobs:
+  audit:
+    name: "Audit paid vs. processed"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyyaml jinja2 stripe requests python-dateutil
+
+      - name: Restore ledger + kickoff cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            out/stripe
+            out/kickoff
+            out/service_runs
+          key: agency-state-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            agency-state-${{ github.ref_name }}-
+
+      - name: Compute since-date
+        id: since
+        run: |
+          WINDOW="${{ inputs.since || '1 day ago' }}"
+          SINCE=$(date -d "$WINDOW" +%Y-%m-%d 2>/dev/null || date -v-1d +%Y-%m-%d 2>/dev/null || echo '')
+          echo "date=$SINCE" >> "$GITHUB_OUTPUT"
+          echo "window=$WINDOW" >> "$GITHUB_OUTPUT"
+
+      - name: Run reconciliation
+        id: reconcile
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          HUBSPOT_ACCESS_TOKEN: ${{ secrets.HUBSPOT_ACCESS_TOKEN }}
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
+          CRM_PROVIDER: ${{ vars.CRM_PROVIDER || 'hubspot' }}
+        continue-on-error: true
+        run: |
+          mkdir -p out/reports
+          FIX_FLAG=""
+          if [ "${{ inputs.fix }}" = "true" ]; then FIX_FLAG="--fix"; fi
+
+          set +e
+          python scripts/reconcile.py \
+            --since "${{ steps.since.outputs.date }}" \
+            --json \
+            --out out/reports/reconcile-latest.json \
+            $FIX_FLAG
+          RC=$?
+          echo "rc=$RC" >> "$GITHUB_OUTPUT"
+
+          python scripts/reconcile.py \
+            --since "${{ steps.since.outputs.date }}" \
+            --out out/reports/reconcile-latest.txt \
+            $FIX_FLAG || true
+
+          python scripts/reconcile_md.py \
+            --json out/reports/reconcile-latest.json \
+            --out out/reports/reconcile-latest.md
+
+          exit 0
+
+      - name: Summarize in run
+        if: always()
+        run: |
+          if [ -f out/reports/reconcile-latest.md ]; then
+            cat out/reports/reconcile-latest.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "⚠ No report generated — check ledger file presence." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload report artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reconcile-report-${{ github.run_id }}
+          path: out/reports/
+          retention-days: 30
+
+      - name: Persist state cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            out/stripe
+            out/kickoff
+            out/service_runs
+          key: agency-state-${{ github.ref_name }}-${{ github.run_id }}
+
+      - name: Commit reports to 'reports' branch
+        if: always() && steps.reconcile.outputs.rc != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          STAMP=$(date -u +%Y%m%d-%H%M)
+          git config user.name "agency-reconcile-bot"
+          git config user.email "reconcile-bot@noreply.example"
+
+          git fetch origin reports 2>/dev/null || true
+          if git show-ref --quiet refs/remotes/origin/reports; then
+            git checkout reports
+            git pull --rebase origin reports || true
+          else
+            git checkout -b reports
+          fi
+
+          mkdir -p reports
+          cp out/reports/reconcile-latest.json "reports/reconcile-${STAMP}.json"
+          cp out/reports/reconcile-latest.md   "reports/reconcile-${STAMP}.md"
+          cp out/reports/reconcile-latest.json "reports/latest.json"
+          cp out/reports/reconcile-latest.md   "reports/latest.md"
+
+          find reports -name 'reconcile-*.json' -mtime +30 -delete || true
+          find reports -name 'reconcile-*.md'   -mtime +30 -delete || true
+
+          git add reports/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(reconcile): audit ${STAMP} [skip ci]
+
+            Window: ${{ steps.since.outputs.window }}
+            Since:  ${{ steps.since.outputs.date }}
+            Report: reports/reconcile-${STAMP}.md
+            Auto-generated by .github/workflows/reconcile.yml"
+            git push origin reports
+          else
+            echo "No report changes to commit."
+          fi
+
+      - name: Open issue on critical (once per day)
+        if: steps.reconcile.outputs.rc != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          TODAY=$(date -u +%Y-%m-%d)
+          TITLE="🛑 Reconciliation critical — ${TODAY}"
+
+          EXISTING=$(gh issue list --search "in:title \"${TITLE}\"" --json number --jq '.[0].number // empty' 2>/dev/null || echo "")
+          if [ -n "$EXISTING" ]; then
+            echo "Issue #${EXISTING} already exists — skipping duplicate."
+            exit 0
+          fi
+
+          CRIT=$(jq '[.issues[] | select(.severity=="critical")] | length' out/reports/reconcile-latest.json 2>/dev/null || echo 0)
+          WARN=$(jq '[.issues[] | select(.severity=="warning")] | length' out/reports/reconcile-latest.json 2>/dev/null || echo 0)
+
+          BODY_FILE=$(mktemp)
+          {
+            echo "Reconciliation detected **${CRIT} critical / ${WARN} warning** issue(s)."
+            echo ""
+            echo "## Summary"
+            echo ""
+            jq -r '.issues[] | "### \(.severity | ascii_upcase): \(.kind)\n- **SOW**: \(.sow_number)\n- **Session**: \(.session_id)\n- **Detail**: \(.detail)\n- **Fix**: \(.remediation)\n"' \
+              out/reports/reconcile-latest.json 2>/dev/null || echo "See attached report."
+            echo ""
+            echo "## Auto-remediation"
+            echo ""
+            echo "Run locally to fix most issues:"
+            echo ""
+            echo '```bash'
+            echo "make reconcile-fix SINCE=\"${{ steps.since.outputs.window }}\""
+            echo '```'
+            echo ""
+            echo "Or trigger this workflow with \`fix: true\`."
+          } > "$BODY_FILE"
+
+          gh issue create \
+            --title "$TITLE" \
+            --body-file "$BODY_FILE" \
+            --label "reconcile,critical" \
+            --assignee "${{ github.repository_owner }}" 2>/dev/null || true
+
+      - name: Fail on critical (surfaces in CI status)
+        if: steps.reconcile.outputs.rc != '0'
+        run: |
+          echo "::error::Reconciliation reported critical issues. See out/reports/reconcile-latest.md"
+          exit 1

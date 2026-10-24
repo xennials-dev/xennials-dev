@@ -1,0 +1,45 @@
+# ============================================================
+# sow_branding.yaml — TechStarz 101 AI Agency SOW Defaults
+# ============================================================
+provider:
+  legal_name: "TechStarz 101 AI Agency LLC"
+  display_name: "TechStarz 101"
+  address: "Chicago, IL, USA"
+  email: "contracts@techstarz101.com"
+  phone: "+1 (312) 555-0199"
+  website: "https://techstarz101.com"
+  tax_id: "EIN 99-1010101"
+  signatory_name: "Terrance Fisher"
+  signatory_title: "Managing Director"
+  signatory_email: "terrance@techstarz101.com"
+
+legal:
+  jurisdiction: "State of Illinois, USA"
+  arbitration_city: "Chicago, IL"
+  currency_default: "USD"
+  retention_days: 90
+  liability_cap: "total fees paid under this SOW"
+  payment_terms_days: 15
+  late_fee_pct_monthly: 1.5
+  default_payment_schedule: "50% deposit on signature, 50% on final delivery"
+
+branding:
+  primary_color: "#0f172a"
+  accent_color: "#2563eb"
+  logo_path: "assets/logo.png"
+  font_family: "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+  footer_text: |
+    Confidential & Proprietary — TechStarz 101 AI Agency LLC. This Statement of Work
+    is governed by the Master Security Services Agreement and Mutual Non-Disclosure Agreement.
+
+ai_disclosure: |
+  Provider leverages specialized autonomous AI security agents (CyberSec Ops) to accelerate
+  reconnaissance, correlation, and multi-agent false-positive triage. All findings, proof-of-concept
+  validations, and technical deliverables are human-verified by certified security specialists
+  prior to client presentation. Provider retains sole legal responsibility for the Deliverables.
+
+stripe:
+  publishable_key: "pk_live_REPLACE_ME"
+  success_url: "https://techstarz101.com/thank-you?session_id={CHECKOUT_SESSION_ID}"
+  cancel_url: "https://techstarz101.com/checkout-cancelled"
+  deposit_pct: 50

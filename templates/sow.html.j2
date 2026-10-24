@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ quote.service_id }} SOW — {{ client.legal_name }}</title>
+<style>
+  @page { size: Letter; margin: 22mm 18mm 22mm 18mm; }
+  body { font-family: {{ branding_full.branding.font_family }}; font-size: 10pt; color: #111; line-height: 1.45; }
+  h1 { color: {{ branding_full.branding.primary_color }}; font-size: 20pt; margin: 0 0 4pt 0; }
+  h2 { color: {{ branding_full.branding.primary_color }}; font-size: 12pt; margin: 16pt 0 6pt 0; border-bottom: 1.5pt solid {{ branding_full.branding.accent_color }}; padding-bottom: 2pt; }
+  h3 { color: {{ branding_full.branding.primary_color }}; font-size: 10.5pt; margin: 10pt 0 4pt 0; }
+  .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3pt solid {{ branding_full.branding.primary_color }}; padding-bottom: 8pt; margin-bottom: 14pt; }
+  .header .party { font-size: 9pt; }
+  .header .party strong { color: {{ branding_full.branding.primary_color }}; }
+  .meta { font-size: 9pt; color: #555; margin-bottom: 14pt; }
+  .meta span { display: inline-block; margin-right: 18pt; }
+  table { width: 100%; border-collapse: collapse; margin: 8pt 0; font-size: 9.5pt; }
+  th { background: {{ branding_full.branding.primary_color }}; color: white; text-align: left; padding: 5pt 6pt; }
+  td { padding: 4pt 6pt; border-bottom: 0.5pt solid #ddd; vertical-align: top; }
+  td.amount { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.total td { font-weight: bold; border-top: 1.5pt solid {{ branding_full.branding.primary_color }}; background: #f0f4ff; }
+  ul { margin: 4pt 0 4pt 0; padding-left: 18pt; }
+  ul li { margin-bottom: 2.5pt; }
+  .warnings { background: #fff8e1; border-left: 3pt solid #f59e0b; padding: 6pt 10pt; margin: 8pt 0; font-size: 9pt; }
+  .warnings strong { color: #92400e; }
+  .callout { background: #eff6ff; border-left: 3pt solid {{ branding_full.branding.accent_color }}; padding: 6pt 10pt; margin: 8pt 0; font-size: 9pt; }
+  .signature { margin-top: 24pt; display: grid; grid-template-columns: 1fr 1fr; gap: 20pt; }
+  .signature .block { border-top: 1pt solid #333; padding-top: 6pt; font-size: 9pt; }
+  .signature .block .line { height: 26pt; }
+  .footer { position: fixed; bottom: 8mm; left: 18mm; right: 18mm; font-size: 7.5pt; color: #888; border-top: 0.5pt solid #ccc; padding-top: 4pt; }
+  .appendix { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="footer">{{ branding_full.branding.footer_text }}</div>
+
+<!-- ============ COVER HEADER ============ -->
+<div class="header">
+  <div>
+    <h1>{{ quote.service_id }} — Statement of Work</h1>
+    <div><strong>{{ quote.service_name }}</strong></div>
+    <div class="meta">
+      <span>SOW #: <strong>{{ sow_number }}</strong></span>
+      <span>Effective: <strong>{{ effective_date }}</strong></span>
+      <span>Currency: <strong>{{ quote.currency }}</strong></span>
+    </div>
+  </div>
+  <div class="party" style="text-align:right;">
+    <strong>{{ branding.legal_name }}</strong><br>
+    {{ branding.address }}<br>
+    {{ branding.email }}<br>
+    {{ branding.phone }}
+  </div>
+</div>
+
+<!-- ============ 1. PARTIES ============ -->
+<h2>1. Parties</h2>
+<table>
+  <tr><th style="width:30%">Provider</th><td>{{ branding.legal_name }} ("Provider")</td></tr>
+  <tr><th>Client</th><td>{{ client.legal_name }} ("Client")</td></tr>
+  <tr><th>Client Signatory</th><td>{{ client.signatory_name }}, {{ client.signatory_title }}</td></tr>
+  <tr><th>Client Contact</th><td>{{ client.email }}</td></tr>
+  <tr><th>Effective Date</th><td>{{ effective_date }}</td></tr>
+  <tr><th>SOW Number</th><td>{{ sow_number }}</td></tr>
+</table>
+
+<!-- ============ 2. AUTHORIZATION ============ -->
+<h2>2. Authorization (Critical)</h2>
+<div class="callout">
+Client represents and warrants that it owns or has full legal authority to authorize
+testing of all Assets in Scope. Client authorizes Provider to perform the activities
+described in this SOW strictly within the Scope and Authorized Testing Window. Client
+will provide a signed Authorization Token (Appendix 1) before work begins. Provider will
+refuse any activity outside Scope. Any scope change requires a signed Change Order.
+</div>
+
+<!-- ============ 3. SCOPE ============ -->
+<h2>3. Scope</h2>
+<h3>3.1 In-Scope</h3>
+<ul>{% for item in content.scope_in %}<li>{{ item }}</li>{% endfor %}</ul>
+<h3>3.2 Out-of-Scope (unless added via Change Order)</h3>
+<ul>{% for item in content.scope_out %}<li>{{ item }}</li>{% endfor %}</ul>
+
+<!-- ============ 4. DELIVERABLES ============ -->
+<h2>4. Deliverables &amp; Acceptance</h2>
+<ul>{% for item in content.deliverables %}<li>{{ item }}</li>{% endfor %}</ul>
+<p>Client has 10 business days to review and either accept or provide written, specific
+rejection. Absent written rejection, Deliverables are deemed accepted. One round of
+revisions is included.</p>
+
+<!-- ============ 5. TIMELINE ============ -->
+<h2>5. Timeline &amp; Testing Window</h2>
+<pre style="font-family: inherit; white-space: pre-wrap; margin: 0;">{{ content.timeline }}</pre>
+
+<!-- ============ 6. FEES ============ -->
+<h2>6. Fees &amp; Payment</h2>
+<table>
+  <thead>
+    <tr><th style="width:65%">Line Item</th><th style="text-align:right">Amount ({{ quote.currency }})</th></tr>
+  </thead>
+  <tbody>
+    {% for line in quote.lines %}
+    <tr>
+      <td>{{ line.label }}{% if line.note %} <em>({{ line.note }})</em>{% endif %}</td>
+      <td class="amount">{{ "%.2f"|format(line.amount) }}</td>
+    </tr>
+    {% endfor %}
+    <tr class="total">
+      <td>TOTAL</td>
+      <td class="amount">{{ quote.currency }} {{ "%.2f"|format(quote.total) }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <strong>Deposit due on signature:</strong> {{ quote.currency }} {{ "%.2f"|format(deposit_amount) }}
+  ({{ deposit_pct }}%). Balance due on delivery. Invoices Net {{ branding_full.legal.payment_terms_days }}.
+  Late payments accrue {{ branding_full.legal.late_fee_pct_monthly }}%/month.
+</div>
+
+{% if quote.warnings %}
+<div class="warnings">
+  <strong>⚠ Important notes:</strong>
+  <ul style="margin-top:4pt;">{% for w in quote.warnings %}<li>{{ w }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+{% if retest_days %}
+<p><strong>Retest:</strong> Included within {{ retest_days }} days of delivery.</p>
+{% endif %}
+
+<!-- ============ 7–14: BOILERPLATE ============ -->
+<h2>7. Confidentiality &amp; Data Handling</h2>
+<p>Both parties treat all non-public information as confidential. Provider encrypts
+data at rest (AES-256) and in transit (TLS 1.2+). Provider retains engagement data
+for {{ branding_full.legal.retention_days }} days then securely destroys it, unless Client requests
+otherwise in writing. Provider will not exfiltrate real Client data; PoCs use synthetic
+or redacted data only.</p>
+
+<h2>8. Responsible Disclosure</h2>
+<p>Provider will not publicly disclose Findings without Client's written consent.
+If Provider discovers a critical 0-day in a third-party product, Provider will coordinate
+vendor disclosure per industry norms (typically 90 days) and keep Client informed.</p>
+
+<h2>9. AI-Assisted Analysis Disclosure</h2>
+<p>{{ branding_full.ai_disclosure }}</p>
+
+<h2>10. Limitation of Liability</h2>
+<p>Provider's total liability under this SOW is capped at {{ branding_full.legal.liability_cap }}.
+Neither party is liable for indirect, incidental, or consequential damages. Provider
+does not warrant that Assets are "secure" or "unhackable" — no assessment can guarantee that.</p>
+
+<h2>11. Indemnification</h2>
+<p>Client indemnifies Provider against claims arising from Client's breach of
+Section 2 (Authorization) or from third-party claims relating to Assets Client did
+not own or have authority to test.</p>
+
+<h2>12. Intellectual Property</h2>
+<p>Deliverables are licensed to Client for internal use. Provider retains ownership
+of its methodologies, tools, templates, and AI workflows. Custom scripts written
+specifically for Client are assigned to Client on full payment.</p>
+
+<h2>13. Termination</h2>
+<p>Either party may terminate for material breach with 10 days' written cure period.
+Client may terminate for convenience with 14 days' notice; fees for work performed
+to date are non-refundable.</p>
+
+<h2>14. Governing Law &amp; Dispute Resolution</h2>
+<p>Governed by the laws of {{ branding_full.legal.jurisdiction }}. Disputes resolved by binding
+arbitration in {{ branding_full.legal.arbitration_city }} before litigation.</p>
+
+<!-- ============ SIGNATURES ============ -->
+<h2>15. Signatures</h2>
+<div class="signature">
+  <div class="block">
+    <div class="line"></div>
+    <strong>{{ branding.legal_name }}</strong><br>
+    Name: {{ branding.signatory_name }}<br>
+    Title: {{ branding.signatory_title }}<br>
+    Date: ____________________
+  </div>
+  <div class="block">
+    <div class="line"></div>
+    <strong>{{ client.legal_name }}</strong><br>
+    Name: {{ client.signatory_name }}<br>
+    Title: {{ client.signatory_title }}<br>
+    Date: ____________________
+  </div>
+</div>
+
+<!-- ============ APPENDIX 1: AUTH TOKEN ============ -->
+<div class="appendix">
+  <h2>Appendix 1 — Authorization Token</h2>
+  <p>I, <strong>{{ client.signatory_name }}</strong>, <strong>{{ client.signatory_title }}</strong>,
+  on behalf of <strong>{{ client.legal_name }}</strong>, authorize
+  <strong>{{ branding.legal_name }}</strong> to perform the activities in
+  SOW <strong>{{ sow_number }}</strong> against the Assets in Scope during the Authorized
+  Testing Window from <strong>{{ window_start }}</strong> to <strong>{{ window_end }}</strong>.</p>
+  <p>I confirm I have legal authority to grant this authorization.</p>
+  <div class="signature">
+    <div class="block"><div class="line"></div>
+      Signature: ____________________<br>
+      Date: ____________________
+    </div>
+  </div>
+</div>
+
+<!-- ============ APPENDIX 2: SCOPE ============ -->
+<div class="appendix">
+  <h2>Appendix 2 — Asset Scope</h2>
+  <p>{{ client.scope_notes | default('Client to provide final asset list before kickoff.') }}</p>
+</div>
+
+<!-- ============ APPENDIX 3: PLAYBOOKS (IR only) ============ -->
+{% if quote.service_id == 'IR-007' %}
+<div class="appendix">
+  <h2>Appendix 3 — Pre-Approved IR Playbooks</h2>
+  <p>Provider may take the following containment actions without prior per-action approval,
+  subject to the playbook being pre-agreed in writing:</p>
+  <ul>
+    <li>Block IP addresses in Provider-curated threat intel feeds</li>
+    <li>Isolate endpoints running current EDR agent (reversible)</li>
+    <li>Disable compromised user accounts (reversible)</li>
+    <li>Block outbound traffic to known C2 domains</li>
+  </ul>
+  <p>All other containment actions require per-action approval by Client's incident commander.</p>
+</div>
+{% endif %}
+
+</body>
+</html>

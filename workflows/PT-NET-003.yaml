@@ -1,0 +1,72 @@
+metadata:
+  workflow_id: PT-NET-003
+  name: "Network Penetration Test"
+  version: "1.0.0"
+  description: "External and internal network pentesting, Active Directory auditing, and lateral movement validation."
+  source_sku: "PT-NET-003"
+  sla_days: 15
+
+trigger:
+  manual: true
+  from_kickoff: true
+  required_inputs:
+    - quote_path
+    - client_path
+    - sow_path
+    - sow_number
+
+inputs:
+  quote_path: "out/quotes/PT-NET-003-{{ lead_id }}.json"
+  client_path: "config/clients/{{ lead_id }}.json"
+  sow_path: "out/sows/{{ sow_number }}.pdf"
+  sow_number: "{{ sow_number }}"
+
+guardrails:
+  require_authorization_token: true
+  log_all_commands: true
+  require_per_hop_lateral_approval: true
+  prohibit_destructive_actions: true
+
+phases:
+  - id: init
+    agent: automation-agent
+    task: "python scripts/workflow_status.py init --sow {{ sow_number }} --service PT-NET-003 --workflow PT-NET-003"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+  - id: net_recon
+    name: "Network Mapping & Perimeter Footprinting"
+    agent: recon-agent
+    task: "Enumerate external/internal subnets, hosts, services, and ASN routes."
+    tools: [nmap, masscan, bloodhound]
+    output: "out/engagements/{{ sow_number }}/net_topology.json"
+
+  - id: net_exploit
+    name: "AD Attack Paths & Misconfiguration Audit"
+    agent: exploit-agent
+    depends_on: [net_recon]
+    task: "Test Kerberoasting, AS-REP roasting, relay attacks, and lateral movement paths."
+    tools: [impacket, netexec, responder]
+    output: "out/engagements/{{ sow_number }}/attack_chains.json"
+
+  - id: report
+    name: "Adversary Narrative & MITRE Heatmap"
+    agent: ai-analyst-agent
+    depends_on: [net_exploit]
+    task: "Generate executive debrief, MITRE ATT&CK heatmap, and remediation strategy."
+    tools: [report_generator]
+    output: "out/engagements/{{ sow_number }}/PT_Net_Report.pdf"
+
+  - id: finalize
+    name: "Finalize engagement run record"
+    agent: automation-agent
+    depends_on: [report]
+    task: "python scripts/workflow_status.py finish --sow {{ sow_number }} --status completed"
+    output: "out/service_runs/{{ sow_number }}.json"
+
+deliverables:
+  - "Attack-Path Narrative Report (PDF + CSV)"
+  - "MITRE ATT&CK Heatmap"
+  - "Executive Debrief Presentation Deck"
+
+slas:
+  delivery_days: 15
