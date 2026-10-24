@@ -1,0 +1,261 @@
+# ============================================================
+# tools/registry.yaml — how the runtime executes each tool
+# types:
+#   shell  — run command template via subprocess (real mode only)
+#   manual — requires human action; runtime writes a TODO + skips
+#   llm    — no external process; agent reasons about it
+#   stub   — always skipped, even in real mode (safety)
+# In stub mode, ALL tools are treated as stubs regardless of type.
+# ============================================================
+
+meta:
+  version: 1.0.0
+  note: |
+    Commands use Jinja. Available vars: inputs, metadata, run,
+    phase_outputs, vars. Only `shell` tools run in real mode.
+
+tools:
+
+  # ── Recon ─────────────────────────────────────────────────
+  nmap:
+    type: shell
+    command: "nmap -sV -sC -T4 -oX {{ inputs.nmap_output | default('/tmp/nmap.xml') }} {{ inputs.targets | default('127.0.0.1') }}"
+    timeout_sec: 600
+    category: recon
+
+  masscan:
+    type: shell
+    command: "masscan {{ inputs.targets | default('127.0.0.1/32') }} -p1-65535 --rate=1000"
+    timeout_sec: 600
+    category: recon
+
+  amass:
+    type: shell
+    command: "amass enum -passive -d {{ inputs.domain | default('example.com') }} -o /tmp/amass.txt"
+    timeout_sec: 900
+    category: recon
+
+  theharvester:
+    type: shell
+    command: "theHarvester -d {{ inputs.domain | default('example.com') }} -b all -l 200"
+    timeout_sec: 300
+    category: recon
+
+  dnsrecon:
+    type: shell
+    command: "dnsrecon -d {{ inputs.domain | default('example.com') }} -t std"
+    timeout_sec: 180
+    category: recon
+
+  ffuf:
+    type: shell
+    command: "ffuf -u {{ inputs.app_url | default('https://example.com') }}/FUZZ -w /usr/share/wordlists/dirb/common.txt -rate 20"
+    timeout_sec: 300
+    category: recon
+
+  whatweb:
+    type: shell
+    command: "whatweb -a 1 {{ inputs.app_url | default('https://example.com') }}"
+    timeout_sec: 120
+    category: recon
+
+  # ── Web App ───────────────────────────────────────────────
+  owasp_zap:
+    type: shell
+    command: "zap-cli quick-scan -s xss,sqli -r {{ inputs.app_url | default('https://example.com') }}"
+    timeout_sec: 600
+    category: web_app
+
+  sqlmap:
+    type: shell
+    command: "sqlmap -u '{{ inputs.app_url | default('https://example.com') }}' --batch --level=1 --risk=1"
+    timeout_sec: 600
+    category: web_app
+
+  nikto:
+    type: shell
+    command: "nikto -h {{ inputs.app_url | default('https://example.com') }}"
+    timeout_sec: 300
+    category: web_app
+
+  burp_suite: { type: manual, category: web_app,
+                note: "Proxied manual testing — required for authenticated flows." }
+  caido:      { type: manual, category: web_app }
+
+  # ── Vulnerability Management ──────────────────────────────
+  openvas:
+    type: shell
+    command: "gvm-cli --gmp-username admin --gmp-password admin socket --socketpath /run/gvmd/gvmd.sock --xml '<create_task><name>auto</name></create_task>'"
+    timeout_sec: 1800
+    category: vuln
+
+  nuclei:
+    type: shell
+    command: "nuclei -u {{ inputs.app_url | default('https://example.com') }} -severity critical,high,medium -jsonl -o /tmp/nuclei.jsonl"
+    timeout_sec: 900
+    category: vuln
+
+  nessus:   { type: manual, category: vuln,
+              note: "Nessus requires web UI or API credentials." }
+  nmap_vuln:
+    type: shell
+    command: "nmap --script vuln -oX /tmp/nmap-vuln.xml {{ inputs.targets | default('127.0.0.1') }}"
+    timeout_sec: 600
+    category: vuln
+
+  # ── Exploitation ──────────────────────────────────────────
+  metasploit:
+    type: manual
+    category: exploitation
+    note: "msfconsole requires interactive session or resource scripts."
+
+  searchsploit:
+    type: shell
+    command: "searchsploit --id {{ inputs.cve | default('smb') }}"
+    timeout_sec: 60
+    category: exploitation
+
+  impacket:
+    type: manual
+    category: exploitation
+    note: "Requires target creds + network access."
+
+  crackmapexec:
+    type: manual
+    category: exploitation
+
+  linpeas:  { type: manual, category: exploitation }
+  winpeas:  { type: manual, category: exploitation }
+
+  # ── Wireless / RF ─────────────────────────────────────────
+  kismet:   { type: manual, category: wireless,
+              note: "Requires wireless interface in monitor mode." }
+  aircrack_ng: { type: shell, category: wireless,
+                 command: "aircrack-ng {{ inputs.capture_file | default('/tmp/cap.cap') }} -w /usr/share/wordlists/rockyou.txt",
+                 timeout_sec: 900 }
+  gqrx:     { type: manual, category: wireless }
+  universal_radio_hacker: { type: manual, category: wireless }
+  rtl_sdr:  { type: manual, category: wireless,
+              note: "Requires RTL-SDR USB receiver attached." }
+  hackrf:   { type: manual, category: wireless }
+  dragon_os: { type: manual, category: wireless,
+              note: "Run in dedicated VM; not executed from runtime host." }
+  bettercap: { type: manual, category: wireless }
+  hashcat:  { type: shell, category: wireless,
+              command: "hashcat -m 22000 {{ inputs.hash_file | default('/tmp/hashes.22000') }} /usr/share/wordlists/rockyou.txt",
+              timeout_sec: 1800 }
+
+  # ── Firmware / IoT ────────────────────────────────────────
+  binwalk:
+    type: shell
+    command: "binwalk --extract {{ inputs.firmware_path | default('/tmp/firmware.bin') }}"
+    timeout_sec: 600
+    category: firmware
+
+  firmwalker:
+    type: shell
+    command: "firmwalker.sh {{ inputs.firmware_dir | default('/tmp/firmware_extracted') }}"
+    timeout_sec: 300
+    category: firmware
+
+  # ── Network Defense ───────────────────────────────────────
+  wireshark:  { type: manual, category: defense,
+                note: "GUI tool — use tshark for CLI capture." }
+  tcpdump:
+    type: shell
+    command: "tcpdump -i {{ inputs.interface | default('any') }} -w {{ inputs.pcap_path | default('/tmp/capture.pcap') }} -c 10000"
+    timeout_sec: 300
+    category: defense
+  suricata:
+    type: shell
+    command: "suricata -r {{ inputs.pcap_path | default('/tmp/capture.pcap') }} -l /tmp/suricata-logs"
+    timeout_sec: 300
+    category: defense
+  zeek:
+    type: shell
+    command: "zeek -r {{ inputs.pcap_path | default('/tmp/capture.pcap') }}"
+    timeout_sec: 300
+    category: defense
+  snort: { type: shell, category: defense,
+           command: "snort -r {{ inputs.pcap_path | default('/tmp/capture.pcap') }} -c /etc/snort/snort.conf",
+           timeout_sec: 300 }
+
+  # ── Infrastructure / Firewall ─────────────────────────────
+  ufw:      { type: shell, category: infra,
+              command: "ufw status verbose",
+              timeout_sec: 30 }
+  nftables: { type: shell, category: infra,
+              command: "nft list ruleset",
+              timeout_sec: 30 }
+  iptables: { type: shell, category: infra,
+              command: "iptables -L -n -v",
+              timeout_sec: 30 }
+  pfsense:  { type: manual, category: infra,
+              note: "Web UI / SSH access required." }
+  opnsense: { type: manual, category: infra }
+
+  # ── Virtualization ────────────────────────────────────────
+  virtualbox:        { type: manual, category: virt }
+  kvm_qemu:          { type: manual, category: virt }
+  proxmox:           { type: manual, category: virt }
+  vmware_workstation: { type: manual, category: virt }
+
+  # ── SIEM / Logging ────────────────────────────────────────
+  wazuh:    { type: manual, category: siem,
+              note: "Query Wazuh API with manager credentials." }
+  elk_stack: { type: manual, category: siem }
+  graylog:  { type: manual, category: siem }
+  splunk:   { type: manual, category: siem }
+
+  # ── Phishing ──────────────────────────────────────────────
+  gophish:  { type: manual, category: phishing,
+              note: "Requires GoPhish server + sending domain." }
+
+  # ── DevSecOps ─────────────────────────────────────────────
+  semgrep:
+    type: shell
+    command: "semgrep --config=auto --json --output /tmp/semgrep.json {{ inputs.repo_path | default('.') }}"
+    timeout_sec: 600
+    category: devsecops
+  bandit:
+    type: shell
+    command: "bandit -r {{ inputs.repo_path | default('.') }} -f json -o /tmp/bandit.json"
+    timeout_sec: 600
+    category: devsecops
+  gosec:
+    type: shell
+    command: "gosec -fmt=json -out=/tmp/gosec.json ./..."
+    timeout_sec: 600
+    category: devsecops
+  trivy:
+    type: shell
+    command: "trivy fs --format json --output /tmp/trivy.json {{ inputs.repo_path | default('.') }}"
+    timeout_sec: 900
+    category: devsecops
+  syft:
+    type: shell
+    command: "syft {{ inputs.repo_path | default('.') }} -o json > /tmp/sbom.json"
+    timeout_sec: 300
+    category: devsecops
+  pip_audit:
+    type: shell
+    command: "pip-audit --format json --output /tmp/pip-audit.json"
+    timeout_sec: 300
+    category: devsecops
+  gitleaks:
+    type: shell
+    command: "gitleaks detect --source {{ inputs.repo_path | default('.') }} --report-format json --report-path /tmp/gitleaks.json"
+    timeout_sec: 300
+    category: devsecops
+  trufflehog:
+    type: shell
+    command: "trufflehog filesystem {{ inputs.repo_path | default('.') }} --json > /tmp/trufflehog.jsonl"
+    timeout_sec: 600
+    category: devsecops
+
+  # ── Languages / AI ────────────────────────────────────────
+  python: { type: llm, category: language }
+  go:     { type: llm, category: language }
+  bash:   { type: shell, category: language, command: "bash --version" }
+  claude: { type: llm, category: ai }
+  ollama: { type: llm, category: ai }

@@ -34,14 +34,14 @@ phases:
 
   - id: retainer_setup
     name: "Emergency Hotline & Escalation Channel Verification"
-    agent: infra-agent
+    agent: infra-security-agent
     task: "Provision encrypted messaging bridge, emergency hotline contact routing, and API credentials."
     tools: [pagerduty, slack, signal]
     output: "out/engagements/{{ sow_number }}/escalation_roster.json"
 
   - id: playbook_sync
     name: "Pre-Approved Containment Playbook Verification"
-    agent: defense-agent
+    agent: network-defense-agent
     depends_on: [retainer_setup]
     task: "Validate Appendix 3 playbooks (host isolation, credential revocation, IP blacklisting) with client POC."
     tools: [wazuh, edr_api]

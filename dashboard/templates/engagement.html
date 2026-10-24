@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}{{ sow }} — Engagement{% endblock %}
+
+{% block content %}
+<nav class="back"><a href="{{ url_for('index') }}">← All engagements</a></nav>
+
+<h1>{{ data.service_id }} <code>{{ sow }}</code></h1>
+
+<section class="metrics">
+  <div class="metric">
+    <div class="label">Status</div>
+    <div class="value small">
+      <span class="badge {{ data.status | status_class }}">{{ data.status }}</span>
+    </div>
+    <div class="sub">{{ data.current_phase or '—' }}</div>
+  </div>
+  <div class="metric">
+    <div class="label">Phases</div>
+    <div class="value">{{ data.phases|length }}</div>
+    <div class="sub">
+      {{ data.phases | selectattr('finished_at') | list | length }} completed
+    </div>
+  </div>
+  <div class="metric">
+    <div class="label">Value</div>
+    <div class="value small">{{ quote.total | money(quote.currency or 'USD') }}</div>
+    <div class="sub">
+      {% if kickoff.amount_total %}
+        {{ kickoff.amount_total | money(kickoff.currency or 'USD') }} deposit
+      {% else %}no deposit{% endif %}
+    </div>
+  </div>
+  <div class="metric">
+    <div class="label">Duration</div>
+    <div class="value small">
+      {% if data.started_at and data.finished_at %}
+        {% set dur = (data.finished_at and data.started_at) %}
+        <span>—</span>
+      {% else %}running{% endif %}
+    </div>
+    <div class="sub">{{ data.started_at | short_dt }}</div>
+  </div>
+</section>
+
+{% if data.error %}
+<div class="alert err">
+  <strong>Error:</strong> {{ data.error }}
+</div>
+{% endif %}
+
+{% if data.paused_reason %}
+<div class="alert warn">
+  <strong>Paused:</strong> {{ data.paused_reason }}
+  <div class="hint">
+    Approve / reject:
+    <code>agent-company-ai resume {{ sow }} --approve</code>
+  </div>
+</div>
+{% endif %}
+
+<h2>Phase timeline</h2>
+<ol class="timeline">
+  {% for ph in data.phases %}
+    <li class="{{ 'ok' if ph.finished_at else 'active' if ph.id == data.current_phase else 'pending' }}">
+      <div class="ph-head">
+        <strong>{{ ph.id }}</strong>
+        <span class="agent">{{ ph.agent or '—' }}</span>
+      </div>
+      <div class="ph-meta">
+        <span>started {{ ph.started_at | short_dt }}</span>
+        {% if ph.finished_at %}
+          <span>· finished {{ ph.finished_at | short_dt }}</span>
+        {% endif %}
+        {% if ph.status and ph.status != 'ok' %}
+          <span class="badge err">{{ ph.status }}</span>
+        {% endif %}
+      </div>
+      {% if tool_runs.get(ph.id) %}
+        <details>
+          <summary>{{ tool_runs[ph.id]|length }} tool run{{ 's' if tool_runs[ph.id]|length != 1 }}</summary>
+          <ul>
+            {% for t in tool_runs[ph.id] %}
+              <li>
+                <code>{{ t.tool }}</code>
+                <span class="badge {{ 'ok' if t.status == 'ok' else 'warn' if t.status in ('skipped','manual_required','noop') else 'err' }}">
+                  {{ t.status }}
+                </span>
+                <span class="muted">({{ t.mode }})</span>
+                {% if t.command %}<div class="cmd"><code>{{ t.command }}</code></div>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ol>
+
+{% if approvals %}
+<h2>Approval gates</h2>
+<table class="engagements">
+  <thead><tr><th>Phase</th><th>Status</th><th>Requested</th><th>Action</th></tr></thead>
+  <tbody>
+    {% for a in approvals %}
+    <tr>
+      <td><code>{{ a.phase_id }}</code></td>
+      <td>
+        <span class="badge {{ 'ok' if a.status == 'approved' else 'err' if a.status == 'rejected' else 'warn' }}">
+          {{ a.status }}
+        </span>
+      </td>
+      <td>{{ a.requested_at | short_dt }}</td>
+      <td>
+        {% if a.status == 'pending' %}
+          <code>agent-company-ai resume {{ sow }} --approve</code>
+        {% else %}—{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if deliverables %}
+<h2>Deliverables</h2>
+<ul class="deliverables">
+  {% for d in deliverables %}
+    <li>
+      <span>{{ d.name }}</span>
+      <span class="muted">{{ d.path }} · {{ (d.size / 1024) | round(1) }} KB</span>
+    </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

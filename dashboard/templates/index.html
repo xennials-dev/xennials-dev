@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Engagements{% endblock %}
+
+{% block content %}
+<section class="metrics">
+  <div class="metric">
+    <div class="label">Engagements</div>
+    <div class="value">{{ stats.engagements_total }}</div>
+    <div class="sub">
+      {{ stats.by_status.get('running', 0) }} running ·
+      {{ stats.by_status.get('completed', 0) }} done ·
+      {{ stats.by_status.get('paused', 0) }} paused
+    </div>
+  </div>
+  <div class="metric">
+    <div class="label">Revenue (contracted)</div>
+    <div class="value">{{ stats.revenue_total | money }}</div>
+    <div class="sub">{{ stats.revenue_paid | money }} in deposits</div>
+  </div>
+  <div class="metric">
+    <div class="label">Audit issues</div>
+    <div class="value {% if stats.critical_issues %}err{% elif stats.warning_issues %}warn{% else %}ok{% endif %}">
+      {{ stats.total_issues }}
+    </div>
+    <div class="sub">
+      {{ stats.critical_issues }} critical · {{ stats.warning_issues }} warning
+    </div>
+  </div>
+  <div class="metric">
+    <div class="label">Last reconcile</div>
+    <div class="value small">{{ stats.last_reconcile | short_dt }}</div>
+    <div class="sub">{{ stats.paid_sessions }} paid sessions scanned</div>
+  </div>
+</section>
+
+{% if stats.critical_issues or stats.warning_issues %}
+<div class="alert-row">
+  {% if stats.critical_issues %}
+  <a class="alert err" href="{{ url_for('reconcile_view') }}">
+    🛑 {{ stats.critical_issues }} critical reconciliation issue{{ 's' if stats.critical_issues != 1 }}
+  </a>
+  {% endif %}
+  {% if stats.warning_issues %}
+  <a class="alert warn" href="{{ url_for('reconcile_view') }}">
+    ⚠️ {{ stats.warning_issues }} warning{{ 's' if stats.warning_issues != 1 }}
+  </a>
+  {% endif %}
+</div>
+{% endif %}
+
+<section class="filters">
+  <form method="get">
+    <select name="status" onchange="this.form.submit()">
+      <option value="">All statuses</option>
+      {% for s in ['running', 'paused', 'completed', 'failed'] %}
+        <option value="{{ s }}" {% if filters.status == s %}selected{% endif %}>{{ s|title }}</option>
+      {% endfor %}
+    </select>
+    <select name="service" onchange="this.form.submit()">
+      <option value="">All services</option>
+      {% for sid in stats.by_service.keys()|sort %}
+        <option value="{{ sid }}" {% if filters.service == sid %}selected{% endif %}>{{ sid }}</option>
+      {% endfor %}
+    </select>
+    {% if filters.status or filters.service %}
+      <a class="clear" href="{{ url_for('index') }}">Clear filters</a>
+    {% endif %}
+  </form>
+</section>
+
+{% if engagements %}
+<table class="engagements">
+  <thead>
+    <tr>
+      <th>Status</th>
+      <th>SOW</th>
+      <th>Service</th>
+      <th>Client</th>
+      <th>Value</th>
+      <th>Phases</th>
+      <th>Started</th>
+      <th>Duration</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for e in engagements %}
+    <tr class="{{ e.status | status_class }}">
+      <td><span class="badge {{ e.status | status_class }}">{{ e.status }}</span></td>
+      <td><a href="{{ url_for('engagement_detail', sow=e.sow) }}"><code>{{ e.sow }}</code></a></td>
+      <td>{{ e.service_id }}</td>
+      <td>{{ e.client or '—' }}</td>
+      <td class="num">{{ e.quote_total | money(e.currency or 'USD') }}</td>
+      <td class="num">{{ e.phase_count }}</td>
+      <td>{{ e.started_at | short_dt }}</td>
+      <td class="num">{{ e.duration_sec | duration }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty">
+  <h2>No engagements yet</h2>
+  <p>Process a lead to get started:</p>
+  <pre>make lead LEAD=fixtures/lead-va-001.json</pre>
+</div>
+{% endif %}
+{% endblock %}

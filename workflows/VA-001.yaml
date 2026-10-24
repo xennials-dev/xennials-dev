@@ -1,90 +1,164 @@
+# ============================================================
+# workflows/VA-001.yaml
+# Vulnerability Assessment (scan + triage + validate + report)
+# ============================================================
 metadata:
   workflow_id: VA-001
   name: "Vulnerability Assessment"
-  version: "1.0.0"
-  description: "Network & application scan, triage, false-positive elimination, remediation roadmap."
-  source_sku: "VA-001"
+  version: 1.0.0
+  source_sku: VA-001
   sla_days: 5
+  description: >
+    Scan authorized scope, triage findings, validate top 5 criticals
+    in isolated lab, produce executive + technical report + roadmap.
 
 trigger:
   manual: true
   from_kickoff: true
-  required_inputs:
-    - quote_path
-    - client_path
-    - sow_path
-    - sow_number
+  required_inputs: [quote_path, client_path, sow_path, sow_number]
 
 inputs:
-  quote_path: "out/quotes/VA-001-{{ lead_id }}.json"
-  client_path: "config/clients/{{ lead_id }}.json"
-  sow_path: "out/sows/{{ sow_number }}.pdf"
-  sow_number: "{{ sow_number }}"
+  quote_path:            { type: path, required: true }
+  client_path:           { type: path, required: true }
+  sow_path:              { type: path, required: true }
+  sow_number:            { type: string, required: true }
+  authorization_token_path: { type: path, required: true, validate: exists }
 
 guardrails:
-  require_authorization_token: true
-  lab_first_default: true
-  log_all_commands: true
-  prohibit_active_exploitation: true
+  - require_authorization_token: true
+  - read_only_scan: true
+  - lab_only_exploitation: true
+  - triage_layer_mandatory: true
 
 phases:
-  - id: init
-    agent: automation-agent
-    task: "python scripts/workflow_status.py init --sow {{ sow_number }} --service VA-001 --workflow VA-001"
-    output: "out/service_runs/{{ sow_number }}.json"
+  - include: [_shared/status-init.yaml]
+
+  - id: parse_scope
+    agent: ai-analyst-agent
+    task: |
+      Read {{ inputs.quote_path }} and {{ inputs.client_path }}. Extract
+      the target IP list / hostnames and any scope flags (authenticated,
+      compliance). Write scope.json with:
+        - targets: [{ip, hostname}]
+        - authenticated: bool
+        - compliance_framework: string or null
+        - authorized_by: string from client
+    input: [ "{{ inputs.quote_path }}", "{{ inputs.client_path }}" ]
+    output: out/engagements/{{ inputs.sow_number }}/scope.json
 
   - id: recon
-    name: "Asset Discovery & Port Inventory"
     agent: recon-agent
     task: |
-      Parse target IPs and hostnames from quote JSON. Execute non-intrusive port discovery and service banner enumeration.
-    tools: [nmap, masscan, amass]
-    input: "{{ quote_path }}"
-    output: "out/engagements/{{ sow_number }}/recon_assets.json"
+      Run nmap against targets in scope.json.
+      Flags: -sV -sC -T4 --max-retries 2 -oX scan.xml.
+      If authenticated: use credentialed scan policies.
+      Do NOT scan anything outside scope.json.
+    tools: [nmap, masscan]
+    input: out/engagements/{{ inputs.sow_number }}/scope.json
+    output: out/engagements/{{ inputs.sow_number }}/recon.xml
+    on_failure:
+      action: retry
+      max_retries: 2
 
   - id: scan
-    name: "Automated Vulnerability Scanning"
     agent: vuln-mgmt-agent
-    depends_on: [recon]
     task: |
-      Execute vulnerability checks against live discovered hosts using standard scan policies. Respect change freeze windows.
-    tools: [openvas, nuclei, zap]
-    input: "out/engagements/{{ sow_number }}/recon_assets.json"
-    output: "out/engagements/{{ sow_number }}/raw_findings.json"
+      Import recon.xml into OpenVAS. Run full-and-fast scan policy.
+      Also run nuclei with severity filter (critical,high,medium).
+      Emit raw_findings.json in OpenVAS JSON export format.
+    tools: [openvas, nuclei]
+    input: out/engagements/{{ inputs.sow_number }}/recon.xml
+    output: out/engagements/{{ inputs.sow_number }}/raw_findings.json
 
   - id: triage
-    name: "False Positive Reduction & Criticality Scoring"
     agent: vuln-mgmt-agent
-    depends_on: [scan]
     task: |
-      Filter false positives against asset context. Score findings using CVSS v3.1 and EPSS exploitability metrics.
-    tools: [triage_engine, cve_lookup]
-    input: "out/engagements/{{ sow_number }}/raw_findings.json"
-    output: "out/engagements/{{ sow_number }}/triaged_findings.json"
+      Read raw_findings.json. Produce triaged.json with:
+        - Deduplicated findings (same CVE + same target = one entry)
+        - false_positive_likelihood: high|medium|low (with reason)
+        - cvss_score, cvss_vector
+        - exploitability: weaponized|poc_available|theoretical|unknown
+        - asset_criticality (from scope.json)
+        - priority_rank: 1..N (CVSS × exploitability × criticality)
+      Use Nessus-style false positive heuristics: network version-match
+      flags, unauthenticated remote checks, SSL/TLS cipher overrides.
+      HARD RULE: never deliver raw_findings.json to the client.
+    input: out/engagements/{{ inputs.sow_number }}/raw_findings.json
+    output: out/engagements/{{ inputs.sow_number }}/triaged.json
 
-  - id: report
-    name: "Executive Summary & Remediation Roadmap"
+  - id: validate_top5
+    agent: exploit-agent
+    task: |
+      For the top 5 findings in triaged.json:
+      - Spin up an isolated VM that matches the target fingerprint
+      - Validate the finding is real (safe PoC, no destructive payload)
+      - Document: match confirmed / false positive / inconclusive
+      - Save screenshot + PoC command per finding
+      Write poc_proofs/ with one subdir per finding.
+      AUTHORIZATION GATE: refuse if {{ inputs.authorization_token_path }} missing.
+    tools: [metasploit, python, searchsploit]
+    input: out/engagements/{{ inputs.sow_number }}/triaged.json
+    output: out/engagements/{{ inputs.sow_number }}/poc_proofs/
+    approval:
+      required: true
+      approver_role: provider
+      timeout_hours: 24
+
+  - id: draft_report
     agent: ai-analyst-agent
-    depends_on: [triage]
     task: |
-      Draft 1-page Executive Summary and 30/60/90-day prioritized remediation roadmap.
-    tools: [report_generator]
-    input: "out/engagements/{{ sow_number }}/triaged_findings.json"
-    output: "out/engagements/{{ sow_number }}/VA_Report.pdf"
+      Produce two reports from triaged.json + poc_proofs/:
+        1. Executive summary (1 page):
+           - Business risk in plain English
+           - Count by severity
+           - Top 3 things to fix first
+        2. Technical report (PDF):
+           - Per-finding: description, CVSS, evidence, remediation
+           - Prioritized roadmap: 30/60/90-day
+      Use the SOW branding from config/sow_branding.yaml.
+      Save both to out/engagements/{{ inputs.sow_number }}/reports/.
+      HARD RULE: cross-check every claim against triaged.json; flag any
+      claim not backed by evidence with [UNVERIFIED].
+    output: out/engagements/{{ inputs.sow_number }}/reports/
 
-  - id: finalize
-    name: "Finalize engagement run record"
+  - id: human_review
+    agent: ai-analyst-agent
+    task: |
+      Notify provider that reports are ready for human review.
+      Attach: exec_summary.pdf, technical_report.pdf, triaged.json.
+      Do NOT deliver to client until provider approves.
+    output: out/engagements/{{ inputs.sow_number }}/reports/AWAITING_REVIEW
+    approval:
+      required: true
+      approver_role: provider
+      timeout_hours: 72
+
+  - id: deliver
     agent: automation-agent
-    depends_on: [report]
-    task: "python scripts/workflow_status.py finish --sow {{ sow_number }} --status completed"
-    output: "out/service_runs/{{ sow_number }}.json"
+    task: |
+      Package reports into encrypted zip (age or 7z with password).
+      Deliver to client via their preferred channel (per client_path).
+      Update out/service_runs/{{ inputs.sow_number }}.json with deliverables.
+    input: out/engagements/{{ inputs.sow_number }}/reports/
+    output: out/engagements/{{ inputs.sow_number }}/delivered/
+
+  - include: [_shared/status-finalize.yaml]
 
 deliverables:
-  - "Executive Summary (1 page business risk)"
-  - "Technical Findings Report (PDF + CSV)"
-  - "30/60/90-day Remediation Roadmap"
-  - "30-day Retest Voucher"
+  - exec_summary_1pg.pdf
+  - technical_report.pdf
+  - triaged_findings.csv
+  - remediation_roadmap_30_60_90.xlsx
+  - retest_voucher
 
 slas:
-  delivery_days: 5
-  retest_window_days: 30
+  - { milestone: recon_complete,  target: "kickoff + 1 business day" }
+  - { milestone: draft_report,    target: "kickoff + 4 business days" }
+  - { milestone: final_delivery,  target: "kickoff + 5 business days" }
+
+audit:
+  path: out/engagements/{{ inputs.sow_number }}/audit.log
+
+on_failure:
+  - include: [_shared/notify-on-call.yaml]
+  - include: [_shared/status-finalize.yaml]

@@ -33,7 +33,7 @@ phases:
 
   - id: sensor_onboard
     name: "EDR & Syslog Sensor Provisioning"
-    agent: infra-agent
+    agent: infra-security-agent
     task: "Generate Wazuh agent installers, configure Suricata network taps, and tune firewall forwarders."
     tools: [wazuh_api, docker, ansible]
     output: "out/engagements/{{ sow_number }}/sensor_status.json"

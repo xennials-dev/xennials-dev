@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="60">
+  <title>{% block title %}Agency Dashboard{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a href="{{ url_for('index') }}" class="brand">🛡️ Agency Ops</a>
+    <nav>
+      <a href="{{ url_for('index') }}">Engagements</a>
+      <a href="{{ url_for('reconcile_view') }}">Reconcile</a>
+      <a href="/api/stats" target="_blank">API</a>
+    </nav>
+    <span class="refreshed">auto-refresh 60s</span>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <span>{{ now_hint | default('') }}</span>
+    <span>One-Person AI Agency — Cybersecurity Ops</span>
+  </footer>
+</body>
+</html>

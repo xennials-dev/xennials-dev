@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Reconcile{% endblock %}
+
+{% block content %}
+<h1>Reconciliation audit</h1>
+
+{% if not rec %}
+  <div class="empty">
+    <p>No reconciliation report found.</p>
+    <pre>make reconcile</pre>
+  </div>
+{% else %}
+<section class="metrics">
+  <div class="metric">
+    <div class="label">Generated</div>
+    <div class="value small">{{ rec.generated_at | short_dt }}</div>
+    <div class="sub">since {{ rec.since or '—' }}</div>
+  </div>
+  <div class="metric">
+    <div class="label">Paid sessions</div>
+    <div class="value">{{ rec.paid_sessions or 0 }}</div>
+  </div>
+  <div class="metric">
+    <div class="label">Issues</div>
+    <div class="value {% if rec.issue_count %}err{% else %}ok{% endif %}">
+      {{ rec.issue_count or 0 }}
+    </div>
+  </div>
+</section>
+
+{% if rec.issues %}
+<table class="engagements">
+  <thead>
+    <tr>
+      <th>Severity</th>
+      <th>Kind</th>
+      <th>SOW</th>
+      <th>Session</th>
+      <th>Detail</th>
+      <th>Remediation</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for i in rec.issues %}
+    <tr class="{{ 'err' if i.severity == 'critical' else 'warn' }}">
+      <td><span class="badge {{ 'err' if i.severity == 'critical' else 'warn' }}">{{ i.severity }}</span></td>
+      <td><code>{{ i.kind }}</code></td>
+      <td><code>{{ i.sow_number }}</code></td>
+      <td><code class="muted">{{ i.session_id }}</code></td>
+      <td>{{ i.detail }}</td>
+      <td class="muted">{{ i.remediation }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty ok">
+  <h2>✅ Clean</h2>
+  <p>No reconciliation issues.</p>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}
