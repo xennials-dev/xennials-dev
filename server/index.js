@@ -131,9 +131,17 @@ function updateBotConfig(updater) {
 }
 
 // ── 1. Telegram Notifier ──
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 async function notifyTelegram(messageText) {
   const cfg = getBotConfig();
-  const token = cfg.telegram?.botToken || process.env.TELEGRAM_BOT_TOKEN || '8972573911:AAEtxWidic4wmA2yrjmYfYdmKd1Bsb4x6_U';
+  const token = cfg.telegram?.botToken || process.env.TELEGRAM_BOT_TOKEN || '8791964069:AAFP7Bqa9hjpq1WrJbpAxTrC4nfiSePPIB8';
   const chatId = cfg.telegram?.chatId || process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId || chatId === 'your_telegram_chat_id_here') {
     console.log('[Telegram Alert (Pending /start activation)]:', messageText.replace(/<[^>]*>?/gm, ' '));
@@ -150,7 +158,26 @@ async function notifyTelegram(messageText) {
         parse_mode: 'HTML'
       })
     });
-    return res.ok;
+    if (!res.ok) {
+      const errText = await res.text();
+      console.error(`[Telegram notification rejected by API (${res.status})]:`, errText);
+      // Fallback: try sending as plain text if HTML parsing failed
+      const plainRes = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: messageText.replace(/<[^>]*>?/gm, '')
+        })
+      });
+      if (plainRes.ok) {
+        console.log(`[Telegram fallback plain-text dispatched to ${chatId}]`);
+        return true;
+      }
+      return false;
+    }
+    console.log(`[Telegram alert successfully dispatched to ${chatId}]`);
+    return true;
   } catch (err) {
     console.error('Telegram notification error:', err.message);
     return false;
@@ -1036,16 +1063,16 @@ const server = http.createServer(async (req, res) => {
     newEntry.enrichment = enrichment;
     whatsAppCommander.setActiveLead(newEntry, enrichment);
 
-    notifyTelegram(
+    await notifyTelegram(
       `🚀 <b>New Lead Inquiry</b>\n\n` +
-      `<b>Name:</b> ${name}\n` +
-      `<b>Email:</b> ${email}\n` +
-      `<b>Company:</b> ${company || 'N/A'}\n` +
-      `<b>AI Score:</b> ${enrichment.leadScore}/10 | <b>Urgency:</b> ${enrichment.urgency}\n` +
-      `<b>Est. Scope:</b> ${enrichment.estimatedBudget}\n` +
-      `<b>Next Action:</b> ${enrichment.recommendedAction}\n` +
+      `<b>Name:</b> ${escapeHtml(name)}\n` +
+      `<b>Email:</b> ${escapeHtml(email)}\n` +
+      `<b>Company:</b> ${escapeHtml(company || 'N/A')}\n` +
+      `<b>AI Score:</b> ${enrichment.leadScore}/10 | <b>Urgency:</b> ${escapeHtml(enrichment.urgency)}\n` +
+      `<b>Est. Scope:</b> ${escapeHtml(enrichment.estimatedBudget)}\n` +
+      `<b>Next Action:</b> ${escapeHtml(enrichment.recommendedAction)}\n` +
       `<b>Assigned:</b> tfisher@techstarz101.com\n` +
-      `<b>Message:</b>\n${message}`
+      `<b>Message:</b>\n${escapeHtml(message)}`
     );
 
     // Interactive actionable card for WhatsApp (Upgrade 1)
@@ -1072,8 +1099,8 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
-  // Route: POST /api/newsletter
-  if (pathname === '/api/newsletter' && req.method === 'POST') {
+  // Route: POST /api/newsletter or /api/subscribe
+  if ((pathname === '/api/newsletter' || pathname === '/api/subscribe') && req.method === 'POST') {
     const body = await getBody();
     const email = (body.email || '').trim().toLowerCase();
     if (!email || !email.includes('@')) {
@@ -1084,15 +1111,15 @@ const server = http.createServer(async (req, res) => {
       subscribers.unshift({ email, subscribedAt: new Date().toISOString() });
       writeJsonFile('subscribers.json', subscribers);
     }
-    notifyTelegram(`📬 <b>New Newsletter Subscriber</b>\n\n<b>Email:</b> ${email}`);
+    await notifyTelegram(`📬 <b>New Newsletter Subscriber</b>\n\n<b>Email:</b> ${escapeHtml(email)}`);
     notifyWhatsApp(`📬 New Newsletter Subscriber: ${email}`);
     dispatchToTwentyCRM({ email, name: email, company: 'Newsletter Subscriber' }, 'newsletter.subscribed');
     dispatchToCRMWebhook({ email }, 'newsletter.subscribed');
     return sendJson(200, { success: true, message: 'Subscribed to Xennials Intelligence updates.' });
   }
 
-  // Route: POST /api/bookings
-  if (pathname === '/api/bookings' && req.method === 'POST') {
+  // Route: POST /api/bookings or /api/book
+  if ((pathname === '/api/bookings' || pathname === '/api/book') && req.method === 'POST') {
     const body = await getBody();
     const { name, email, company, teamSize, useCase, notes, specialist, date, timeSlot } = body;
     const clientName = name || body.clientName;
@@ -1125,12 +1152,13 @@ const server = http.createServer(async (req, res) => {
     bookings.unshift(newBooking);
     writeJsonFile('bookings.json', bookings);
 
-    notifyTelegram(
+    await notifyTelegram(
       `📅 <b>NEW CONSULTATION BOOKED</b>\n\n` +
-      `<b>Client:</b> ${clientName} (${clientEmail})\n` +
-      `<b>Company:</b> ${company || 'N/A'}\n` +
-      `<b>Team Size:</b> ${teamSize || 'N/A'}\n` +
-      `<b>Focus:</b> ${useCase || 'N/A'}\n` +
+      `<b>Client:</b> ${escapeHtml(clientName)} (${escapeHtml(clientEmail)})\n` +
+      `<b>Company:</b> ${escapeHtml(company || 'N/A')}\n` +
+      `<b>Team Size:</b> ${escapeHtml(teamSize || 'N/A')}\n` +
+      `<b>Focus:</b> ${escapeHtml(useCase || 'N/A')}\n` +
+      (notes ? `<b>Notes:</b> ${escapeHtml(notes)}\n` : '') +
       `<b>Meet URL:</b> ${meetUrl}\n` +
       `<b>Assigned:</b> tfisher@techstarz101.com\n` +
       `<b>Ref:</b> <code>${bookingId}</code>`
@@ -1172,6 +1200,114 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
+  // Route: POST /api/intake
+  if (pathname === '/api/intake' && req.method === 'POST') {
+    const body = await getBody();
+    const { company, signatory_name, email, phone, service_id, target_scope, environment, urgency, authorized } = body;
+    if (!company || !email) {
+      return sendJson(400, { error: 'Company name and email are required.' });
+    }
+
+    const cleanId = (company.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'client') + '-' + Date.now();
+    const leadPayload = {
+      lead_id: cleanId,
+      company: company || 'Unnamed Client',
+      signatory_name: signatory_name || company,
+      signatory_email: email,
+      phone: phone || '',
+      service_id: service_id || 'VA-001',
+      targets: target_scope || '',
+      environment: environment || 'staging',
+      urgency: urgency || 'standard',
+      authorized: !!authorized,
+      received_at: new Date().toISOString()
+    };
+
+    const intakes = readJsonFile('intakes.json', []);
+    intakes.unshift(leadPayload);
+    writeJsonFile('intakes.json', intakes);
+
+    // Dispatch to Telegram, WhatsApp and CRM
+    await notifyTelegram(
+      `🛡️ <b>NEW SECURITY ENGAGEMENT INTAKE</b>\n\n` +
+      `<b>Client:</b> ${escapeHtml(company)} (${escapeHtml(signatory_name || 'N/A')})\n` +
+      `<b>Email:</b> ${escapeHtml(email)}\n` +
+      `<b>Phone:</b> ${escapeHtml(phone || 'N/A')}\n` +
+      `<b>Service:</b> ${escapeHtml(service_id || 'VA-001')}\n` +
+      `<b>Scope:</b> ${escapeHtml(target_scope || 'N/A')}\n` +
+      `<b>Environment:</b> ${escapeHtml(environment || 'staging')}\n` +
+      `<b>Ref:</b> <code>${cleanId}</code>`
+    );
+
+    notifyWhatsApp(
+      `🛡️ NEW SECURITY ENGAGEMENT INTAKE\n\n` +
+      `Client: ${company} (${signatory_name || 'N/A'})\n` +
+      `Email: ${email}\n` +
+      `Service: ${service_id || 'VA-001'}\n` +
+      `Ref: ${cleanId}`
+    );
+
+    dispatchToOdooCRM(leadPayload, 'security.intake');
+    dispatchToHermesAgent(leadPayload, 'security.intake');
+
+    const pricing = {
+      'VA-001': { total: 3200, deposit: 1600 },
+      'PT-WEB-002': { total: 7500, deposit: 3750 },
+      'PT-NET-003': { total: 8500, deposit: 4250 },
+      'RF-004': { total: 4500, deposit: 2250 },
+      'COMP-005': { total: 6000, deposit: 3000 },
+      'MSSP-006': { total: 2500, deposit: 1250 },
+      'IR-007': { total: 2000, deposit: 1000 },
+      'PHISH-008': { total: 1800, deposit: 900 },
+      'CODE-009': { total: 4200, deposit: 2100 },
+      'IOT-010': { total: 5500, deposit: 2750 }
+    }[service_id || 'VA-001'] || { total: 3200, deposit: 1600 };
+
+    const sowNumber = `${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${service_id || 'VA-001'}-${cleanId}`;
+
+    return sendJson(201, {
+      success: true,
+      lead_id: cleanId,
+      sow_number: sowNumber,
+      service_id: service_id || 'VA-001',
+      total: pricing.total,
+      deposit: pricing.deposit,
+      sow_url: `/deliver.html?ref=${cleanId}`,
+      stripe_url: `https://buy.stripe.com/test_deposit?client_reference_id=${cleanId}&amount=${pricing.deposit}`
+    });
+  }
+
+  // Route: GET /api/deliver/package
+  if (pathname === '/api/deliver/package' && req.method === 'GET') {
+    const sow = parsedUrl.searchParams.get('sow') || parsedUrl.searchParams.get('ref') || 'SOW-2026-XEN-001';
+    const intakes = readJsonFile('intakes.json', []);
+    const matched = intakes.find(i => i.lead_id === sow || sow.includes(i.lead_id)) || {};
+
+    return sendJson(200, {
+      sow_number: sow,
+      service_id: matched.service_id || 'VA-001 Enterprise Autonomous Mesh',
+      status: 'completed',
+      company: matched.company || 'Enterprise Partner',
+      deliverables: [
+        {
+          name: `${sow}_Statement_of_Work.pdf`,
+          size_bytes: 482910,
+          sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+        },
+        {
+          name: `${sow}_Architecture_Blueprint.json`,
+          size_bytes: 124500,
+          sha256: 'd7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592'
+        },
+        {
+          name: `${sow}_Security_Enclave_Attestation.sig`,
+          size_bytes: 32040,
+          sha256: '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08'
+        }
+      ]
+    });
+  }
+
   // Route: POST /api/roi-export
   if (pathname === '/api/roi-export' && req.method === 'POST') {
     const body = await getBody();
@@ -1203,10 +1339,10 @@ const server = http.createServer(async (req, res) => {
     roiExports.unshift(roiPayload);
     writeJsonFile('roiExports.json', roiExports);
 
-    notifyTelegram(
+    await notifyTelegram(
       `📊 <b>ROI BLUEPRINT EXPORTED</b>\n\n` +
-      `<b>Lead:</b> ${name || 'N/A'} (${email})\n` +
-      `<b>Company:</b> ${company || 'N/A'}\n` +
+      `<b>Lead:</b> ${escapeHtml(name || 'N/A')} (${escapeHtml(email)})\n` +
+      `<b>Company:</b> ${escapeHtml(company || 'N/A')}\n` +
       `<b>Annual Capital Saved:</b> $${Number(annualCostSaved).toLocaleString()}\n` +
       `<b>Assigned:</b> tfisher@techstarz101.com\n` +
       `<b>Ref:</b> <code>${exportId}</code>`

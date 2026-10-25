@@ -45,9 +45,26 @@ const OnboardingWizard = ({ isOpen, onClose, defaultPlan = 'Professional Swarm' 
     if (step > 1) setStep(step - 1);
   };
 
-  const handleFinalSubmit = (e) => {
+  const handleFinalSubmit = async (e) => {
     e.preventDefault();
     if (!workEmail || !companyName) return;
+
+    try {
+      await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: companyName + ' Lead',
+          email: workEmail,
+          company: companyName,
+          budget: defaultPlan || 'Custom Workspace Sprint',
+          message: `Onboarding Wizard Blueprint: Stack [${selectedTools.join(', ')}], Swarm Goal: [${selectedGoal?.title || 'Lead Gen'}]. Plan: ${defaultPlan}`
+        })
+      });
+    } catch (err) {
+      console.warn('Onboarding dispatch non-fatal fallback:', err.message);
+    }
+
     setIsCompleted(true);
   };
 

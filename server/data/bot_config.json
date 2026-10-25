@@ -1,8 +1,9 @@
 {
   "telegram": {
-    "botToken": "8972573911:AAEtxWidic4wmA2yrjmYfYdmKd1Bsb4x6_U",
-    "botUsername": "techstarz101bot",
-    "chatId": ""
+    "botToken": "8791964069:AAFP7Bqa9hjpq1WrJbpAxTrC4nfiSePPIB8",
+    "botUsername": "techstarz101_lead_bot",
+    "chatId": "8235294152",
+    "lastUpdated": "2026-10-25T15:24:14.028Z"
   },
   "whatsapp": {
     "phoneNumber": "13143483944",

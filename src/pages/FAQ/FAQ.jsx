@@ -223,10 +223,10 @@ const FAQ = () => {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
-              to="/contact"
+              to="/book"
               className="py-3.5 px-6 rounded-xl font-medium text-sm bg-gradient-to-r from-amber-500 to-indigo-600 text-white shadow-lg shadow-indigo-600/30 hover:opacity-95 transition-all flex items-center gap-2"
             >
-              <span>Schedule Architecture Review</span>
+              <span>Schedule Architecture Consultation</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
