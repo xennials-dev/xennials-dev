@@ -21,3 +21,6 @@ Thumbs.db
 # Scratch / Temp artifacts
 scratch/
 logs/
+out/
+__pycache__/
+*.pyc

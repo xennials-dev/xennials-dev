@@ -1,0 +1,13 @@
+{
+  "legal_name": "Apex Freight Logistics",
+  "signatory_name": "Security Director",
+  "signatory_title": "Head of Security & Infrastructure",
+  "email": "security@apexfreightlogistics.com",
+  "address": "Client Headquarters",
+  "scope_notes": "Outbound prospect generated via Growth Agent and prospector.js. Quantified financial exposure calculated: {\"hosts\":25,\"criticalExposures\":7,\"potentialBreachCost\":126000,\"avgExposureCost\":18000}",
+  "scope_defaults": {
+    "domain": "apexfreightlogistics.com",
+    "hosts": 25,
+    "compliance": false
+  }
+}

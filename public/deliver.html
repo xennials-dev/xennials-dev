@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deliverables Verification Portal — TechStarz 101 AI Agency</title>
+  <style>
+    :root {
+      --bg: #080c18;
+      --card-bg: rgba(18, 26, 46, 0.9);
+      --border: #243155;
+      --accent: #06b6d4;
+      --ok: #10b981;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --mono: "JetBrains Mono", Consolas, monospace;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: rgba(11, 16, 32, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-size: 1.1rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .brand span { color: var(--accent); }
+    main { max-width: 900px; margin: 40px auto; padding: 0 20px; flex: 1; }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--ok);
+      color: var(--ok);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 2.2rem; margin: 0 0 10px; font-weight: 800; }
+    .meta-subtitle { color: var(--muted); margin-bottom: 30px; font-size: 1.05rem; }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      margin-bottom: 24px;
+    }
+    .cert-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .cert-item {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+    }
+    .cert-item .label { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
+    .cert-item .val { font-size: 1.1rem; font-weight: 700; color: #fff; margin-top: 4px; font-family: var(--mono); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+    th {
+      text-align: left;
+      padding: 10px 14px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    tr:last-child td { border-bottom: none; }
+    .file-name { font-weight: 600; color: #fff; }
+    .hash { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); }
+    .btn-download {
+      background: var(--accent);
+      color: #080c18;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.8rem;
+    }
+    .btn-download:hover { opacity: 0.9; }
+    .retest-banner {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(59, 130, 246, 0.15));
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .retest-text h3 { margin: 0 0 6px; font-size: 1.1rem; color: #fff; }
+    .retest-text p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .btn-cal {
+      background: linear-gradient(135deg, var(--accent), #3b82f6);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="brand">🛡️ <span>TechStarz 101</span> AI Agency</a>
+    <span style="font-size: 0.85rem; color: var(--muted);">Encrypted Delivery Hub</span>
+  </header>
+
+  <main id="mainContainer">
+    <div class="badge">Verified Cryptographic Delivery</div>
+    <h1 id="title">Deliverables Verification Portal</h1>
+    <div class="meta-subtitle">Download your assessment artifacts, technical reports, and verified remediation roadmap.</div>
+
+    <div class="card">
+      <div class="cert-row">
+        <div class="cert-item">
+          <div class="label">SOW Number</div>
+          <div class="val" id="sowVal">—</div>
+        </div>
+        <div class="cert-item">
+          <div class="label">Engagement</div>
+          <div class="val" id="serviceVal">—</div>
+        </div>
+        <div class="cert-item">
+          <div class="label">Delivery Status</div>
+          <div class="val" style="color: var(--ok);" id="statusVal">COMPLETED</div>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 24px; margin-bottom: 8px;">Deliverable Files & Integrity Checksums</h3>
+      <table id="filesTable">
+        <thead>
+          <tr>
+            <th>Artifact Name</th>
+            <th>Size</th>
+            <th>SHA-256 Checksum</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="filesBody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="retest-banner">
+      <div class="retest-text">
+        <h3>📅 30-Day Retest & Executive Debrief</h3>
+        <p>Your engagement includes a complimentary retest voucher valid for 30 days post-remediation.</p>
+      </div>
+      <a href="https://cal.com/techstarz101/security-review" target="_blank" class="btn-cal">Book Debrief Session &rarr;</a>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const sow = params.get('sow') || '20261024-VA-001-acme-corp';
+    const token = params.get('token') || '';
+
+    document.getElementById('sowVal').textContent = sow;
+
+    async function loadPackage() {
+      try {
+        const res = await fetch(`/api/deliver/package?sow=${encodeURIComponent(sow)}&token=${encodeURIComponent(token)}`);
+        if (!res.ok) throw new Error('Invalid or expired delivery token.');
+        const data = await res.json();
+
+        document.getElementById('serviceVal').textContent = data.service_id || 'VA-001';
+        document.getElementById('statusVal').textContent = (data.status || 'completed').toUpperCase();
+
+        const tbody = document.getElementById('filesBody');
+        tbody.innerHTML = '';
+
+        if (!data.deliverables || data.deliverables.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: var(--muted);">No artifacts loaded yet. Contact your lead architect.</td></tr>';
+          return;
+        }
+
+        data.deliverables.forEach(f => {
+          const tr = document.createElement('tr');
+          const kb = (f.size_bytes / 1024).toFixed(1);
+          tr.innerHTML = `
+            <td class="file-name">📄 ${f.name}</td>
+            <td style="color: var(--muted);">${kb} KB</td>
+            <td class="hash" title="${f.sha256}">${f.sha256.substring(0, 16)}…</td>
+            <td><a href="/api/deliver/download?sow=${encodeURIComponent(sow)}&file=${encodeURIComponent(f.name)}&token=${encodeURIComponent(token)}" class="btn-download" download>Download</a></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (err) {
+        document.getElementById('filesBody').innerHTML = `<tr><td colspan="4" style="color: #ef4444; text-align: center;">${err.message}</td></tr>`;
+      }
+    }
+
+    loadPackage();
+  </script>
+</body>
+</html>

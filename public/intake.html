@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Engagement Intake — TechStarz 101 AI Agency</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    :root {
+      --bg-dark: #080c18;
+      --card-bg: rgba(18, 26, 46, 0.85);
+      --card-border: #243155;
+      --accent-cyan: #06b6d4;
+      --accent-blue: #3b82f6;
+      --accent-green: #10b981;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .intake-header {
+      background: rgba(11, 16, 32, 0.95);
+      border-bottom: 1px solid var(--card-border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand span { color: var(--accent-cyan); }
+    .intake-container {
+      max-width: 840px;
+      margin: 40px auto;
+      padding: 0 20px 60px;
+      flex: 1;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      margin: 0 0 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 32px;
+      line-height: 1.5;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 32px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .full-width { grid-column: span 2; }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    input, select, textarea {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.2);
+    }
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .checkbox-group input {
+      margin-top: 3px;
+      cursor: pointer;
+    }
+    .checkbox-group label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: none;
+      font-weight: 400;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    .btn-submit {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 16px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 24px;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .btn-submit:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+    .btn-submit:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .result-box {
+      display: none;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--accent-green);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+    .result-box.active { display: block; }
+    .result-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent-green);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .quote-details {
+      background: #080c18;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .action-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .btn-action {
+      flex: 1;
+      text-align: center;
+      padding: 12px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .btn-stripe {
+      background: #6366f1;
+      color: #fff;
+    }
+    .btn-cal {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+    }
+    .btn-cal:hover { background: #1e293b; }
+  </style>
+</head>
+<body>
+  <header class="intake-header">
+    <a href="/" class="brand">🛡️ <span>TechStarz 101</span> AI Agency</a>
+    <a href="https://cal.com/techstarz101/security-review" target="_blank" style="color: var(--accent-cyan); font-size: 0.9rem; text-decoration: none;">Book Consultation &rarr;</a>
+  </header>
+
+  <div class="intake-container">
+    <div class="hero-badge">Autonomous Engagement Intake</div>
+    <h1>Security Operations Intake & Instant Quoting</h1>
+    <div class="subtitle">Enter your scope below to generate an immediate Statement of Work, fixed pricing calculation, and 50% reservation link.</div>
+
+    <div class="card">
+      <!-- Security Telemetry Ambient Video -->
+      <div style="margin-bottom: 24px; border-radius: 8px; overflow: hidden; border: 1px solid var(--card-border); background: #000; height: 160px; position: relative;">
+        <video autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover; opacity: 0.85;">
+          <source src="/videos/enterprise-zero-knowledge-encryption.mp4" type="video/mp4">
+        </video>
+        <div style="position: absolute; bottom: 8px; left: 12px; display: flex; align-items: center; gap: 6px; font-family: monospace; font-size: 11px; background: rgba(0,0,0,0.75); padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1);">
+          <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #10b981;"></span>
+          <span style="color: #cbd5e1;">Zero-Knowledge Cryptographic Enclave: Active</span>
+        </div>
+      </div>
+
+      <form id="intakeForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="company">Company / Organization *</label>
+            <input type="text" id="company" name="company" placeholder="Acme Technologies Inc." required>
+          </div>
+          <div class="form-group">
+            <label for="signatory_name">Contact / Signatory Name *</label>
+            <input type="text" id="signatory_name" name="signatory_name" placeholder="Jane Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Work Email *</label>
+            <input type="email" id="email" name="email" placeholder="jane@acme.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 019-2834">
+          </div>
+          <div class="form-group full-width">
+            <label for="service_id">Requested Engagement *</label>
+            <select id="service_id" name="service_id" required>
+              <option value="VA-001" selected>VA-001 — Vulnerability Assessment ($1,500 - $3,500)</option>
+              <option value="PT-WEB-002">PT-WEB-002 — Web Application Pentest (OWASP Top 10) ($3,000 - $7,500)</option>
+              <option value="PT-NET-003">PT-NET-003 — Network Penetration Test (External/Internal) ($4,500 - $9,500)</option>
+              <option value="RF-004">RF-004 — Wireless / RF Physical Security Audit ($2,500 - $5,500)</option>
+              <option value="COMP-005">COMP-005 — Compliance Gap Assessment (SOC2/ISO/HIPAA) ($4,000 - $8,000)</option>
+              <option value="MSSP-006">MSSP-006 — Continuous Security Monitoring (Monthly Retainer) ($2,000/mo+)</option>
+              <option value="IR-007">IR-007 — Incident Response Standby Retainer ($1,500/mo+)</option>
+              <option value="PHISH-008">PHISH-008 — Phishing Simulation & Employee Awareness ($1,200 - $2,800)</option>
+              <option value="CODE-009">CODE-009 — Secure Code Review & CI/CD Hardening ($2,500 - $6,000)</option>
+              <option value="IOT-010">IOT-010 — IoT & Smart Device Firmware Assessment ($3,500 - $8,000)</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label for="target_scope">In-Scope Target Domains / IP Ranges / Repos *</label>
+            <textarea id="target_scope" name="target_scope" rows="3" placeholder="e.g. app.acmecorp.com, api.acmecorp.com, 192.168.1.0/24, github.com/acme/backend" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="environment">Target Environment</label>
+            <select id="environment" name="environment">
+              <option value="staging" selected>Staging / Pre-Production (Recommended)</option>
+              <option value="production">Production (Change Freeze & ROE Mandated)</option>
+              <option value="cloud">Cloud / Multi-Tenant VPC</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="urgency">Timeline Urgency</label>
+            <select id="urgency" name="urgency">
+              <option value="standard" selected>Standard Schedule</option>
+              <option value="rush">Rush Engagement (+25% multiplier)</option>
+            </select>
+          </div>
+          <div class="form-group full-width checkbox-group">
+            <input type="checkbox" id="auth_affirmation" name="auth_affirmation" required>
+            <label for="auth_affirmation">I hereby affirm that I represent the organization above and hold full legal authority to grant permission for technical security testing of the declared scope under our Rules of Engagement (ROE).</label>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-submit">Generate Statement of Work & Instant Quote &rarr;</button>
+      </form>
+
+      <div id="resultBox" class="result-box">
+        <div class="result-header">✅ Statement of Work & Quote Ready</div>
+        <p>Your scope has been ingested and compiled into an official engagement package:</p>
+        <div class="quote-details" id="quoteDetails">
+          <!-- Injected via JavaScript -->
+        </div>
+        <div class="action-links">
+          <a href="#" id="stripePayBtn" target="_blank" class="btn-action btn-stripe">Pay 50% Deposit via Stripe &rarr;</a>
+          <a href="https://cal.com/techstarz101/security-review" target="_blank" class="btn-action btn-cal">📅 Schedule Pre-Flight Call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('intakeForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultBox = document.getElementById('resultBox');
+    const quoteDetails = document.getElementById('quoteDetails');
+    const stripePayBtn = document.getElementById('stripePayBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Analyzing scope & generating SOW...';
+
+      const payload = {
+        company: document.getElementById('company').value.trim(),
+        signatory_name: document.getElementById('signatory_name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        service_id: document.getElementById('service_id').value,
+        target_scope: document.getElementById('target_scope').value.trim(),
+        environment: document.getElementById('environment').value,
+        urgency: document.getElementById('urgency').value,
+        authorized: document.getElementById('auth_affirmation').checked
+      };
+
+      try {
+        const res = await fetch('/api/intake', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Server rejected intake submission.');
+
+        quoteDetails.innerHTML = `
+          <div><strong>SOW Number:</strong> <code>${data.sow_number}</code></div>
+          <div><strong>Service:</strong> ${data.service_id}</div>
+          <div><strong>Total Contract Value:</strong> $${Number(data.total || 3200).toLocaleString()} USD</div>
+          <div><strong>Initial 50% Deposit:</strong> <span style="color: var(--accent-green); font-weight: bold;">$${Number(data.deposit || 1600).toLocaleString()} USD</span></div>
+          <div style="margin-top: 8px;"><a href="${data.sow_url || '#'}" target="_blank" style="color: var(--accent-cyan);">📄 View Full Statement of Work (SOW)</a></div>
+        `;
+
+        if (data.stripe_url) {
+          stripePayBtn.href = data.stripe_url;
+        } else {
+          stripePayBtn.textContent = 'Deposit Invoice Emailed';
+          stripePayBtn.removeAttribute('href');
+        }
+
+        resultBox.classList.add('active');
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+      } catch (err) {
+        alert('Error: ' + err.message);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Generate Statement of Work & Instant Quote \u2192';
+      }
+    });
+  </script>
+</body>
+</html>

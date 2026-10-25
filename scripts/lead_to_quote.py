@@ -54,14 +54,29 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
 
     # Persist copy of lead inside out/leads/{lead_id}/lead.json
-    stored_lead_file = leads_dir / "lead.json"
-    if lead_path != stored_lead_file:
+    stored_lead_file = (leads_dir / "lead.json").resolve()
+    if lead_path.resolve() != stored_lead_file:
         shutil.copy2(lead_path, stored_lead_file)
 
     # Step 1: Call quote.py
     quote_out = quotes_dir / f"{service_id}-{lead_id}.json"
     cmd_quote = [sys.executable, "scripts/quote.py", "--service", service_id, "--json"]
-    for k, v in lead.get("args", {}).items():
+    
+    valid_quote_args = {
+        "ips", "authenticated", "roles", "endpoints", "api", "auth_complexity",
+        "hosts", "ad", "cloud", "aps", "sites", "ble_zigbee", "sdr",
+        "onsite_days", "frameworks", "evidence_automation", "tier", "assets",
+        "fast_response", "employees", "campaign_weeks", "loc", "languages",
+        "iac_review", "devices", "firmware_extraction", "cloud_app", "protocols"
+    }
+
+    raw_args = dict(lead.get("args", {}))
+    if service_id == "VA-001" and "hosts" in raw_args and "ips" not in raw_args:
+        raw_args["ips"] = raw_args["hosts"]
+
+    for k, v in raw_args.items():
+        if k not in valid_quote_args:
+            continue
         if v is True:
             cmd_quote.append(f"--{k}")
         elif v is not False and v is not None:

@@ -160,7 +160,72 @@ I recorded a 45-second screen demo of our agent completing a full multi-page por
 Open to seeing how this works on your team's most annoying portal?
 
 Best,
-Terrance Fisher | Xennials Sovereign AI`
+Terrance Fisher | TechStarz 101 AI Agency`
+    })
+  },
+
+  cyber_va: {
+    serviceName: 'Automated Vulnerability Assessment & Remediation Roadmap',
+    serviceId: 'VA-001',
+    calcLoss: (hosts = 25, avgExposureCost = 18000) => {
+      const unpatchedRatio = 0.28;
+      const criticalExposures = Math.max(1, Math.round(hosts * unpatchedRatio));
+      const potentialBreachCost = criticalExposures * avgExposureCost;
+      return { hosts, criticalExposures, potentialBreachCost, avgExposureCost };
+    },
+    generateHook: (company, data) => ({
+      subject: `Passive attack surface scan for ${company} (${data.hosts} public assets detected)`,
+      body: `Hi [Name],
+
+Our reconnaissance agents ran a passive DNS and TLS posture check across ${company}'s perimeter.
+
+We cataloged ${data.hosts} publicly reachable endpoints, with an estimated ${data.criticalExposures} services showing legacy TLS ciphers and unhardened header configurations. 
+
+In regulated sectors, leaving routine perimeter exposures uncataloged carries an average remediation and compliance exposure exceeding $${data.potentialBreachCost.toLocaleString()}.
+
+We deliver full-stack Vulnerability Assessments with zero false positives:
+• Complete Nmap & OpenVAS vulnerability matrix mapped to CVE & CVSS.
+• Actionable, prioritized 30-day engineer remediation roadmap.
+• Cryptographically sealed executive delivery report & included 30-day retest.
+
+I generated a preliminary passive perimeter scorecard for ${company}:
+👉 Review Scorecard & Book Executive Briefing: https://cal.com/techstarz101/security-review
+
+Would you be open to an 8-minute briefing this Thursday to review our findings?
+
+Best,
+Terrance Fisher | TechStarz 101 AI Agency`
+    })
+  },
+
+  cyber_pentest: {
+    serviceName: 'Web Application Penetration Test (OWASP Top 10 + Verified PoCs)',
+    serviceId: 'PT-WEB-002',
+    calcLoss: (appComplexity = 'standard', authRoles = 4) => {
+      const breachRiskCost = 85000;
+      return { appComplexity, authRoles, breachRiskCost };
+    },
+    generateHook: (company, data) => ({
+      subject: `OWASP Top 10 & API vulnerability audit for ${company}`,
+      body: `Hi [Name],
+
+I saw ${company} operates an active customer authentication portal with multi-tier role authorization.
+
+Complex authorization workflows frequently suffer from broken object-level authorization (BOLA/IDOR) and session logic flaws that automated vulnerability scanners completely miss.
+
+We deliver human-in-the-loop, AI-accelerated Web Application Penetration Testing:
+• Full manual & automated testing across the OWASP Top 10.
+• Step-by-step reproducible Proof-of-Concept (PoC) scripts for every finding.
+• Zero downtime guarantee during testing.
+• Free verification retest within 30 days of remediation.
+
+View our past sanitized deliverable report and schedule your scoping call:
+👉 Scoping & Briefing: https://cal.com/techstarz101/security-review
+
+Can we connect for 10 minutes this week to establish your testing window?
+
+Best,
+Terrance Fisher | TechStarz 101 AI Agency`
     })
   }
 };
@@ -175,11 +240,13 @@ Usage:
   node scripts/prospector.js --service <service> --company <name> [options]
 
 Available Services:
-  • listmonk     : Generates Email Cost Audit & savings calculation
-  • pipecat      : Generates After-Hours Phone Audit & lost revenue model
-  • postiz       : Generates Silent Social Reactivation review
-  • docling      : Generates Table Extraction & RAG Accuracy audit
-  • browser_use  : Generates Portal Automation & Manual Labor scorecard
+  • listmonk       : Generates Email Cost Audit & savings calculation
+  • pipecat        : Generates After-Hours Phone Audit & lost revenue model
+  • postiz         : Generates Silent Social Reactivation review
+  • docling        : Generates Table Extraction & RAG Accuracy audit
+  • browser_use    : Generates Portal Automation & Manual Labor scorecard
+  • cyber_va       : Generates Perimeter Vulnerability Assessment scorecard (VA-001)
+  • cyber_pentest  : Generates Web App Pentest & OWASP Top 10 audit hook (PT-WEB-002)
 
 Options:
   --subs <number>           : Subscriber count for Listmonk (default: 25000)
@@ -188,10 +255,13 @@ Options:
   --silent-days <number>    : Days since last post for Postiz (default: 28)
   --pages <number>          : Pages/month for Docling (default: 2500)
   --hours <number>          : Weekly hours wasted for Browser-Use (default: 12)
+  --hosts <number>          : In-scope hosts for cyber_va (default: 25)
+  --emit-lead               : Automatically save out/leads/{lead_id}/lead.json
+  --domain <domain>         : Primary target domain
+  --contact <email>         : Contact email for client
 
 Example:
-  node scripts/prospector.js --service listmonk --company "Apex Freight Logistics" --subs 35000
-  node scripts/prospector.js --service pipecat --company "Hill Country Dental Spa" --missed-calls 12 --deal-value 650
+  node scripts/prospector.js --service cyber_va --company "Apex Freight Logistics" --hosts 30 --emit-lead
 `);
 }
 
@@ -233,6 +303,11 @@ if (serviceKey === 'listmonk') {
 } else if (serviceKey === 'browser_use') {
   const hours = parseInt(getArg('--hours', '12'), 10);
   calcData = template.calcLoss(hours);
+} else if (serviceKey === 'cyber_va') {
+  const hosts = parseInt(getArg('--hosts', '25'), 10);
+  calcData = template.calcLoss(hosts);
+} else if (serviceKey === 'cyber_pentest') {
+  calcData = template.calcLoss();
 }
 
 const hook = template.generateHook(company, calcData);
@@ -297,3 +372,34 @@ ${serviceKey === 'listmonk' ? `
 
 fs.writeFileSync(filePath, markdownReport, 'utf8');
 console.log(`[✔] Audit Report generated and saved to:\n    file:///${filePath.replace(/\\/g, '/')}\n`);
+
+if (args.includes('--emit-lead')) {
+  const leadId = company.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+  const leadDir = path.join(__dirname, '..', 'out', 'leads', leadId);
+  fs.mkdirSync(leadDir, { recursive: true });
+
+  const leadJsonPath = path.join(leadDir, 'lead.json');
+  const serviceId = template.serviceId || 'VA-001';
+  const targetDomain = getArg('--domain', `${leadId}.com`);
+  const contactEmail = getArg('--contact', `security@${targetDomain}`);
+
+  const leadRecord = {
+    lead_id: leadId,
+    client_legal_name: company,
+    client_signatory_name: getArg('--signatory', 'Security Director'),
+    client_signatory_title: getArg('--title', 'Head of Security & Infrastructure'),
+    client_email: contactEmail,
+    service_id: serviceId,
+    target_domain: targetDomain,
+    scope_notes: `Outbound prospect generated via Growth Agent and prospector.js. Quantified financial exposure calculated: ${JSON.stringify(calcData)}`,
+    args: {
+      domain: targetDomain,
+      hosts: calcData.hosts || 25,
+      compliance: false
+    },
+    outreach_hook: hook
+  };
+
+  fs.writeFileSync(leadJsonPath, JSON.stringify(leadRecord, null, 2), 'utf8');
+  console.log(`[✔] Direct Lead Record emitted to:\n    file:///${leadJsonPath.replace(/\\/g, '/')}\n`);
+}

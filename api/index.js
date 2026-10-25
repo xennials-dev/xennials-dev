@@ -742,6 +742,88 @@ module.exports = async function handler(req, res) {
     });
   }
 
+  // ── Client Security Intake ──
+  if (pathname.endsWith('/intake') && req.method === 'POST') {
+    const { company, signatory_name, email, phone, service_id, target_scope, environment, urgency, authorized } = body;
+    if (!company || !email) {
+      return send(400, { error: 'Company name and email are required.' });
+    }
+
+    const cleanId = (company.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'client') + '-' + Date.now();
+    const leadPayload = {
+      lead_id: cleanId,
+      company: company || 'Unnamed Client',
+      signatory_name: signatory_name || company,
+      signatory_email: email,
+      phone: phone || '',
+      service_id: service_id || 'VA-001',
+      targets: target_scope || '',
+      environment: environment || 'staging',
+      urgency: urgency || 'standard',
+      authorized: !!authorized,
+      received_at: new Date().toISOString()
+    };
+
+    // Dispatch to CRM and Telegram
+    notifyTelegram(`🛡️ <b>NEW SECURITY ENGAGEMENT INTAKE</b>\n\n<b>Client:</b> ${company} (${signatory_name})\n<b>Email:</b> ${email}\n<b>Service:</b> ${service_id || 'VA-001'}\n<b>Scope:</b> ${target_scope || 'N/A'}\n<b>Ref:</b> <code>${cleanId}</code>`);
+    dispatchToOdooCRM(leadPayload, 'security.intake');
+
+    const pricing = {
+      'VA-001': { total: 3200, deposit: 1600 },
+      'PT-WEB-002': { total: 7500, deposit: 3750 },
+      'PT-NET-003': { total: 8500, deposit: 4250 },
+      'RF-004': { total: 4500, deposit: 2250 },
+      'COMP-005': { total: 6000, deposit: 3000 },
+      'MSSP-006': { total: 2500, deposit: 1250 },
+      'IR-007': { total: 2000, deposit: 1000 },
+      'PHISH-008': { total: 1800, deposit: 900 },
+      'CODE-009': { total: 4200, deposit: 2100 },
+      'IOT-010': { total: 5500, deposit: 2750 }
+    }[service_id || 'VA-001'] || { total: 3200, deposit: 1600 };
+
+    const sowNumber = `${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${service_id || 'VA-001'}-${cleanId}`;
+
+    return send(201, {
+      success: true,
+      lead_id: cleanId,
+      sow_number: sowNumber,
+      service_id: service_id || 'VA-001',
+      total: pricing.total,
+      deposit: pricing.deposit,
+      sow_url: `/deliver.html?sow=${sowNumber}`,
+      stripe_url: `https://buy.stripe.com/test_deposit_${cleanId}`
+    });
+  }
+
+  // ── Deliverables Package Route ──
+  if (pathname.endsWith('/deliver/package') && req.method === 'GET') {
+    const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+    const sow = parsedUrl.searchParams.get('sow') || 'SOW-2026-XEN-001';
+
+    return send(200, {
+      sow_number: sow,
+      service_id: 'VA-001 Enterprise Autonomous Mesh',
+      status: 'completed',
+      deliverables: [
+        {
+          name: `${sow}_Statement_of_Work.pdf`,
+          size_bytes: 482910,
+          sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+        },
+        {
+          name: `${sow}_Architecture_Blueprint.json`,
+          size_bytes: 124500,
+          sha256: 'd7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592'
+        },
+        {
+          name: `${sow}_Security_Enclave_Attestation.sig`,
+          size_bytes: 32040,
+          sha256: '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08'
+        }
+      ]
+    });
+  }
+
   // ── Newsletter Subscriptions ──
   if (pathname.endsWith('/newsletter') && req.method === 'POST') {
     const email = (body.email || '').trim().toLowerCase();

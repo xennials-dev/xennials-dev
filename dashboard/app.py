@@ -19,12 +19,16 @@ Security: bind to 127.0.0.1 by default. Set FLASK_HOST=0.0.0.0 for LAN access.
 from __future__ import annotations
 
 import functools
+import hashlib
+import hmac
 import json
 import os
+import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from flask import Flask, jsonify, render_template, request, Response
+from flask import Flask, jsonify, render_template, request, Response, send_from_directory, send_file, abort
 
 ROOT       = Path(os.environ.get("AGENCY_ROOT", Path.cwd())).resolve()
 OUT_DIR    = ROOT / "out"
@@ -33,8 +37,12 @@ KICKOFF_DIR= OUT_DIR / "kickoff"
 REPORTS_DIR= OUT_DIR / "reports"
 QUOTES_DIR = OUT_DIR / "quotes"
 ENGAGE_DIR = OUT_DIR / "engagements"
+LEADS_DIR  = OUT_DIR / "leads"
+SOWS_DIR   = OUT_DIR / "sows"
+DELIV_DIR  = OUT_DIR / "deliveries"
+PUBLIC_DIR = ROOT / "public"
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder=str(PUBLIC_DIR), static_url_path="/public")
 app.config["JSON_SORT_KEYS"] = False
 
 DASH_PASSWORD = os.environ.get("DASHBOARD_PASSWORD", "")
@@ -273,6 +281,116 @@ def api_reconcile():
 @login_required
 def api_engagement(sow: str):
     return jsonify(_read_json(RUNS_DIR / f"{sow}.json"))
+
+
+# ── Public Intake & Deliverables Endpoints ──────────────────
+
+@app.route("/intake")
+def intake_page():
+    p = ROOT / "public" / "intake.html"
+    if p.exists():
+        return p.read_text(encoding="utf-8"), 200, {"Content-Type": "text/html; charset=utf-8"}
+    return "Intake portal not found", 404
+
+
+@app.route("/sows/<path:filename>")
+def serve_sow(filename: str):
+    from flask import send_from_directory
+    return send_from_directory(str(OUT_DIR / "sows"), filename)
+
+
+@app.route("/api/intake", methods=["POST"])
+def api_intake():
+    import subprocess
+    import sys
+    data = request.get_json(force=True) or {}
+    company = data.get("company", "Unnamed Client").strip()
+    email = data.get("email", "").strip()
+    signatory = data.get("signatory_name", company).strip()
+    service_id = data.get("service_id", "VA-001").strip()
+    target_scope = data.get("target_scope", "").strip()
+    environment = data.get("environment", "staging")
+    urgency = data.get("urgency", "standard")
+
+    clean_id = "".join(c if c.isalnum() else "-" for c in company.lower()).strip("-") or "client"
+    lead_id = f"{clean_id}-{int(datetime.now(timezone.utc).timestamp())}"
+    lead_dir = OUT_DIR / "leads" / lead_id
+    lead_dir.mkdir(parents=True, exist_ok=True)
+
+    lead_payload = {
+        "lead_id": lead_id,
+        "company": company,
+        "signatory_name": signatory,
+        "signatory_email": email,
+        "service_id": service_id,
+        "targets": target_scope,
+        "environment": environment,
+        "urgency": urgency,
+        "received_at": datetime.now(timezone.utc).isoformat()
+    }
+    lead_file = lead_dir / "lead.json"
+    lead_file.write_text(json.dumps(lead_payload, indent=2), encoding="utf-8")
+
+    # Run lead_to_quote.py
+    cmd = [sys.executable, str(ROOT / "scripts" / "lead_to_quote.py"), str(lead_file)]
+    subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True)
+
+    today_str = datetime.now(timezone.utc).strftime("%Y%m%d")
+    sow_number = f"{today_str}-{service_id}-{lead_id}"
+    quote_file = OUT_DIR / "quotes" / f"{service_id}-{lead_id}.json"
+    quote_data = _read_json(quote_file) if quote_file.exists() else {}
+
+    stripe_file = OUT_DIR / "stripe" / f"{sow_number}.json"
+    stripe_data = _read_json(stripe_file) if stripe_file.exists() else {}
+
+    return jsonify({
+        "success": True,
+        "lead_id": lead_id,
+        "sow_number": sow_number,
+        "service_id": service_id,
+        "total": quote_data.get("total", 3200),
+        "deposit": quote_data.get("deposit_amount", 1600),
+        "stripe_url": stripe_data.get("url"),
+        "sow_url": f"/sows/{sow_number}.html"
+    })
+
+
+@app.route("/deliver")
+def deliver_page():
+    p = ROOT / "public" / "deliver.html"
+    if p.exists():
+        return p.read_text(encoding="utf-8"), 200, {"Content-Type": "text/html; charset=utf-8"}
+    return "Delivery portal not found", 404
+
+
+@app.route("/api/deliver/package")
+def api_deliver_package():
+    sow = request.args.get("sow", "").strip()
+    if not sow:
+        return jsonify({"error": "sow parameter required"}), 400
+    import sys
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from scripts.delivery_portal import get_delivery_package
+    pkg = get_delivery_package(sow)
+    return jsonify(pkg)
+
+
+@app.route("/api/deliver/download")
+def api_deliver_download():
+    from flask import send_from_directory
+    sow = request.args.get("sow", "").strip()
+    filename = request.args.get("file", "").strip()
+    if not sow or not filename:
+        return "Missing parameter", 400
+
+    eng_dir = ENGAGE_DIR / sow
+    for sub in ("delivered", "reports", ""):
+        cand_dir = eng_dir / sub
+        cand_file = cand_dir / filename
+        if cand_file.exists() and cand_file.is_file():
+            return send_from_directory(str(cand_dir), filename, as_attachment=True)
+    return "File not found", 404
 
 
 # ── Template filters ────────────────────────────────────────

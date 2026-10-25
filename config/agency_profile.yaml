@@ -1,0 +1,40 @@
+# ============================================================
+# config/agency_profile.yaml
+# TechStarz 101 AI Agency — Solopreneur Master Profile
+# ============================================================
+
+agency:
+  name: "TechStarz 101 AI Agency"
+  legal_name: "TechStarz 101 LLC"
+  domain: "techstarz101.com"
+  tagline: "Sovereign AI Infrastructure & Precision Cybersecurity Operations"
+  motto: "Defend. Detect. Respond. Automate."
+
+founder:
+  name: "Terrance Fisher"
+  title: "Principal Solutions Architect & Managing Director"
+  email: "tfisher@techstarz101.com"
+  phone: "+1 (800) 555-TECH"
+
+booking:
+  provider: "cal.com" # cal.com | savvycal | calendly
+  url: "https://cal.com/techstarz101/security-review"
+  label: "Book a 15-Minute Architecture Discovery Session"
+  direct_embed_enabled: true
+
+delivery:
+  portal_url: "https://techstarz101.com/deliver"
+  local_portal_url: "http://127.0.0.1:8080/deliver"
+  token_expiry_days: 90
+  encryption_algorithm: "HMAC-SHA256"
+
+payments:
+  deposit_percentage: 50
+  currency: "USD"
+  terms: "50% upfront deposit to initiate scope; 50% upon delivery of final report"
+  retest_guarantee_days: 30
+
+channels:
+  telegram_alerts: true
+  crm: "odoo"
+  support_email: "support@techstarz101.com"
