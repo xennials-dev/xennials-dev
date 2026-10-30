@@ -2,7 +2,7 @@ import React, { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/ModernAgentic/Navbar';
 import Footer from './components/ModernAgentic/Footer';
-import AIChatAssistant from './components/AIChatAssistant/AIChatAssistant';
+const AIChatAssistant = lazy(() => import('./components/AIChatAssistant/AIChatAssistant'));
 
 const Home = lazy(() => import('./pages/Home/Home'));
 const About = lazy(() => import('./pages/About/About'));
@@ -18,7 +18,7 @@ const BookingPage = lazy(() => import('./pages/BookingPage/BookingPage'));
 const Resume = lazy(() => import('./pages/Resume/Resume'));
 const SystemGuidePage = lazy(() => import('./pages/SystemGuidePage/SystemGuidePage'));
 
-import SystemBlueprintModal from './components/ModernAgentic/SystemBlueprintModal';
+const SystemBlueprintModal = lazy(() => import('./components/ModernAgentic/SystemBlueprintModal'));
 import { Compass } from 'lucide-react';
 
 const PageLoader = () => (
@@ -141,17 +141,23 @@ function App() {
         <span className="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/20 text-amber-300 font-mono">Guide</span>
       </button>
 
-      {/* Global Interactive System Blueprint Modal */}
-      <SystemBlueprintModal 
-        isOpen={blueprintModalOpen} 
-        onClose={() => setBlueprintModalOpen(false)} 
-      />
+      {/* Global Interactive System Blueprint Modal (Lazy-mounted on demand) */}
+      {blueprintModalOpen && (
+        <Suspense fallback={null}>
+          <SystemBlueprintModal 
+            isOpen={blueprintModalOpen} 
+            onClose={() => setBlueprintModalOpen(false)} 
+          />
+        </Suspense>
+      )}
 
       {/* Global Modern Agentic Footer */}
       <Footer />
 
       {/* Autonomous AI Chat Assistant */}
-      <AIChatAssistant />
+      <Suspense fallback={null}>
+        <AIChatAssistant />
+      </Suspense>
     </div>
   );
 }

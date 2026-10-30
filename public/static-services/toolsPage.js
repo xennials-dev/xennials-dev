@@ -218,6 +218,20 @@ export function initToolsPage() {
             ]
         },
         {
+            id: "osint_security",
+            title: "OSINT & Threat Intelligence Suite",
+            icon: "fa-user-secret",
+            tools: [
+                { name: "Blackbird OSINT", desc: "Username & email recon across 600+ platforms with AI profiling and PDF/CSV export (p1ngul1n0/blackbird)", icon: "fa-crow" },
+                { name: "Holehe Email Recon", desc: "Check email registration across 120+ platforms via recovery flows without alerting target (megadose/holehe)", icon: "fa-envelope-open-text" },
+                { name: "CrossLinked RedTeam", desc: "LinkedIn employee enumeration & corporate email pattern generator for authorized audits (m8r0wn/CrossLinked)", icon: "fa-sitemap" },
+                { name: "Prying Deep Crawler", desc: "Authorized Tor/.onion threat-intel crawler with phone, email, and crypto extractors (iudicium/pryingdeep)", icon: "fa-spider" },
+                { name: "SpiderFoot Recon", desc: "Automated OSINT framework with 200+ modules for domains, IPs, emails, and threat feeds (smicallef/spiderfoot)", icon: "fa-network-wired" },
+                { name: "Metagoofil Harvester", desc: "Public document harvester (PDF/DOCX/XLSX/PPTX) for corporate metadata extraction (opsdisk/metagoofil)", icon: "fa-file-shield" },
+                { name: "Social Analyzer", desc: "Analyze & correlate user profiles across 1,000+ social networks with confidence scoring (qeeqbox/social-analyzer)", icon: "fa-magnifying-glass-chart" }
+            ]
+        },
+        {
             id: "general_utilities",
             title: "Productivity & General Utilities",
             icon: "fa-toolbox",

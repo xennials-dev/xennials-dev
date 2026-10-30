@@ -59,6 +59,55 @@ tools:
     timeout_sec: 120
     category: recon
 
+  # ── OSINT & Threat Intelligence (7 Open-Source OSINT Suite) ──
+  blackbird:
+    type: shell
+    command: "python blackbird.py -u {{ inputs.username | default('target_user') }} --csv"
+    timeout_sec: 300
+    category: osint
+    repo: "https://github.com/p1ngul1n0/blackbird"
+
+  holehe:
+    type: shell
+    command: "holehe {{ inputs.email | default('test@example.com') }} --only-used"
+    timeout_sec: 180
+    category: osint
+    repo: "https://github.com/megadose/holehe"
+
+  crosslinked:
+    type: shell
+    command: "crosslinked -f '{first}.{last}@{{ inputs.domain | default(\"example.com\") }}' '{{ inputs.company | default(\"Example Corp\") }}'"
+    timeout_sec: 300
+    category: osint
+    repo: "https://github.com/m8r0wn/CrossLinked"
+
+  pryingdeep:
+    type: manual
+    category: osint
+    repo: "https://github.com/iudicium/pryingdeep"
+    note: "Requires Tor SOCKS5 proxy + PostgreSQL container; run only on authorized threat-intel engagements."
+
+  spiderfoot:
+    type: shell
+    command: "python3 sf.py -s {{ inputs.domain | default('example.com') }} -q -o json"
+    timeout_sec: 600
+    category: osint
+    repo: "https://github.com/smicallef/spiderfoot"
+
+  metagoofil:
+    type: shell
+    command: "python3 metagoofil.py -d {{ inputs.domain | default('example.com') }} -t pdf,doc,xls,ppt,docx,xlsx,pptx -l 50 -n 10 -o /tmp/metagoofil"
+    timeout_sec: 300
+    category: osint
+    repo: "https://github.com/opsdisk/metagoofil"
+
+  social_analyzer:
+    type: shell
+    command: "social-analyzer --username '{{ inputs.username | default(\"target_user\") }}' --metadata --output json"
+    timeout_sec: 300
+    category: osint
+    repo: "https://github.com/qeeqbox/social-analyzer"
+
   # ── Web App ───────────────────────────────────────────────
   owasp_zap:
     type: shell

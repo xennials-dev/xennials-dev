@@ -1,4 +1,4 @@
-import { AIModelRouter } from '../../services/aiModelRouter.js';
+import { AIModelRouter } from '../../public/static-services/aiModelRouter.js';
 
 export async function handler(event, context) {
     // Enable CORS
