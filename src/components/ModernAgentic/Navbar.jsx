@@ -103,7 +103,7 @@ export const Navbar = ({ onOpenBooking }) => {
   const ecosystemItems = useMemo(() => [
     { 
       name: 'Twenty CRM', 
-      path: 'http://2.25.238.185:3000', 
+      path: 'https://techstarz101.com:3000', 
       icon: Database, 
       color: 'text-blue-400', 
       desc: 'Autonomous CRM system, customer ledger & pipeline', 
