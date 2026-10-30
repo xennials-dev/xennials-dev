@@ -27,7 +27,8 @@ import {
   Mic,
   PhoneCall,
   FileText,
-  Coins
+  Coins,
+  ShieldCheck
 } from 'lucide-react';
 
 // Social SVG Icons
@@ -81,7 +82,7 @@ export const Navbar = ({ onOpenBooking }) => {
     setEcosystemDropdownOpen(false);
   }, [location.pathname]);
 
-  // 14 Core Capabilities: Flagship Agents & Packaged Open-Source Solutions
+  // 15 Core Capabilities: Flagship Agents & Packaged Open-Source Solutions
   const coreStartupServices = useMemo(() => [
     { name: 'Lead Generator (<60s)', path: '/agents/lead-generator', icon: Users, desc: 'Enrich 250+ ICP prospects & auto-book', color: 'text-amber-400' },
     { name: 'Social Media Closer', path: '/agents/social-media-manager', icon: Share2, desc: 'Auto posts & 24/7 DM sales replies', color: 'text-pink-400' },
@@ -97,6 +98,7 @@ export const Navbar = ({ onOpenBooking }) => {
     { name: 'ComfyUI Creative Engine', path: '/agents/comfyui-visual', icon: Palette, desc: 'Automated product visual & video pipeline', color: 'text-cyan-400' },
     { name: 'Browser-Use Web Agent', path: '/agents/browser-use-agent', icon: Globe, desc: 'Zero-API web automation & portal RPA', color: 'text-indigo-400' },
     { name: 'Claude Finance Agent Suite', path: '/agents/claude-finance-agents', icon: Coins, desc: 'Official 10-agent IB, PE & KYC architecture', color: 'text-emerald-400' },
+    { name: 'Cyber Security Package', path: '/agents/cyber-security-package', icon: ShieldCheck, desc: 'Every Offense Needs a Good Defense: 7 OSINT suites & threat armor', color: 'text-red-400' },
   ], []);
 
   // Consolidated Ecosystem Menu Items (Playground, Tools, Blog, Gigs)

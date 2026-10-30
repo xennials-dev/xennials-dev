@@ -71,7 +71,8 @@ const Services = () => {
     'docling-document-rag': 'video',
     'comfyui-visual': 'video',
     'browser-use-agent': 'video',
-    'claude-finance-agents': 'video'
+    'claude-finance-agents': 'video',
+    'cyber-security-package': 'video'
   });
 
   const toggleSimulation = (id) => {
@@ -86,7 +87,8 @@ const Services = () => {
   };
 
   const filterTabs = [
-    { id: 'all', label: 'All 14 Core Services' },
+    { id: 'all', label: 'All 15 Core Services' },
+    { id: 'cyber-security', label: 'Cyber Security & OSINT' },
     { id: 'email-marketing', label: 'Email Infrastructure' },
     { id: 'social-marketing', label: 'Social & Marketing' },
     { id: 'voice-speech', label: 'Voice & Speech AI' },
@@ -525,6 +527,36 @@ const Services = () => {
       ],
       videoSrc: '/videos/005_AI-Automation-ROI-Analytics-Concept_a.mp4',
       ctaText: 'Configure Claude Finance'
+    },
+    {
+      id: 'cyber-security-package',
+      category: 'cyber-security',
+      icon: ShieldCheck,
+      badge: 'DEFENSIVE CYBER & OSINT SUITE',
+      badgeColor: 'border-red-500/40 text-red-300 bg-red-500/10',
+      title: 'Cyber Security Package',
+      subtitle: '“Every Offense Needs a Good Defense.”',
+      description: 'Full-spectrum defensive reconnaissance and threat exposure auditing. Harnesses 7 dedicated OSINT engines, automated dark web .onion crawler daemons, network surface mapping, and reverse engineering tools to discover credential leaks, eliminate shadow assets, and harden your enterprise perimeter before malicious actors can exploit them.',
+      features: [
+        '7 Dedicated OSINT Suites: Blackbird (600+ platforms), Holehe (120+ recovery flows), CrossLinked (LinkedIn employee enumeration), Social Analyzer (1,000+ networks), SpiderFoot (200+ modules), Metagoofil (document metadata), and Prying Deep (Tor .onion crawler)',
+        'Perimeter Surface Mapping & Fuzzing: Continuous port discovery, subdomain enumeration & tech stack auditing via Nmap, Masscan, Amass, theHarvester, DNSRecon, WhatWeb, and Ffuf',
+        'Real-Time Intelligence & Deep Forensics: Social intelligence via last30days, network packet & bundle analysis via REA MCP tools, and 1,000+ API integrations via Composio',
+        'Air-Gapped Privacy & Leak Prevention: Secret detection (GitLeaks / TruffleHog), pre-commit audit hooks, and forensic logging with zero external data leak'
+      ],
+      simulationTitle: 'LIVE DEFENSIVE THREAT INTEL RADAR',
+      simulationFeed: [
+        { time: '14:22:01', user: 'Sentinel-OSINT', text: 'Checked 120+ platforms for corporate credential recovery leaks via Holehe.', status: 'Clean • 0 Breaches', success: true },
+        { time: '14:22:04', user: 'Sentinel-Surface', text: 'Nmap & Amass perimeter audit completed across 12 subdomains. All non-essential ports closed.', status: 'Hardened', success: true },
+        { time: '14:22:09', user: 'DarkWeb-Crawler', text: 'Prying Deep Tor daemon verified zero leaked database records or employee hashes.', status: 'Zero Exposure', success: true },
+        { time: '14:22:15', user: 'REA-Forensics', text: 'Web bundle and packet analysis verified zero plain-text API secrets or hardcoded tokens.', status: 'SOC2 Compliant', success: true }
+      ],
+      specs: [
+        { label: 'OSINT Engines', value: '7 Dedicated Suites' },
+        { label: 'Recon Scope', value: 'Perimeter, Dark Web & Social' },
+        { label: 'Privacy Standard', value: '100% Air-Gapped' }
+      ],
+      videoSrc: '/videos/enterprise-zero-knowledge-encryption.mp4',
+      ctaText: 'Deploy Cyber Security Armor'
     }
   ];
 
@@ -564,6 +596,15 @@ const Services = () => {
       metrics: '72hr Turnaround • 4.2x ROAS on Initial Ad Matrix',
       badge: 'Biotech & HealthTech',
       videoSrc: '/videos/project-solstice-health.mp4'
+    },
+    {
+      title: 'Sovereign Cyber Security & Threat Shield',
+      capability: 'Offensive Intelligence & Defensive OSINT Armor',
+      result: 'Zero Attack Surface Exposure & 100% Air-Gapped Defense',
+      description: '“Every Offense Needs a Good Defense.” Deployed full-spectrum OSINT scanning, automated Tor dark web monitoring, network surface mapping, and binary/packet forensics across 12 enterprise domains.',
+      metrics: '7 OSINT Suites • 120+ Platform Audit • Sub-Second Secret Leak Detection',
+      badge: 'Enterprise Cyber Security & Recon',
+      videoSrc: '/videos/enterprise-soc2-iso27001.mp4'
     }
   ];
 

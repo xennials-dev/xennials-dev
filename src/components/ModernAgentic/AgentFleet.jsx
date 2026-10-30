@@ -80,7 +80,8 @@ export const AgentFleet = () => {
   };
 
   const filterTabs = [
-    { id: 'all', label: 'All 14 Core Capabilities' },
+    { id: 'all', label: 'All 15 Core Capabilities' },
+    { id: 'cyber-security', label: 'Cyber Security & OSINT' },
     { id: 'ai-employees', label: 'AI Employees' },
     { id: 'email-marketing', label: 'Email Infrastructure' },
     { id: 'social-marketing', label: 'Social & Content' },

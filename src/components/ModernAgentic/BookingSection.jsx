@@ -335,6 +335,7 @@ const BookingSection = () => {
                       <option value="comfyui-visual">ComfyUI Generative Visual & Video Content Pipeline (FLUX/Wan)</option>
                       <option value="browser-use-agent">Browser-Use Autonomous AI Web Agent & Portal RPA (Zero-API)</option>
                       <option value="claude-finance-agents">Claude Finance: Financial Services AI Agent Suite (Anthropic Official)</option>
+                        <option value="cyber-security-package">Cyber Security Package: Every Offense Needs a Good Defense (OSINT & Threat Armor)</option>
                       <option value="workflow-automation">Custom Autonomous Multi-Agent Mesh</option>
                       <option value="erp-odoo">Odoo 18 / ERP & Accounting Automation</option>
                       <option value="research-sandbox">DeepTutor & Enterprise Research Engine</option>
