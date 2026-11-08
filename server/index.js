@@ -1555,6 +1555,106 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
+  // Route: GET /api/social/kit (Returns TechStarz101 13-platform onboarding manifest, bios & DNS records)
+  if (pathname === '/api/social/kit' && req.method === 'GET') {
+    const handle = (url.searchParams.get('handle') || 'techstarz101').replace(/[^a-z0-9_-]/gi, '').toLowerCase();
+    const kitDir = path.resolve(__dirname, '../public/brand-kit', handle);
+    try {
+      const manifest = JSON.parse(fs.readFileSync(path.join(kitDir, 'accounts-manifest.json'), 'utf8'));
+      const bios = JSON.parse(fs.readFileSync(path.join(kitDir, 'bios.json'), 'utf8'));
+      const dnsRecords = JSON.parse(fs.readFileSync(path.join(kitDir, 'dns-records.json'), 'utf8'));
+      return sendJson(200, {
+        success: true,
+        handle,
+        manifest,
+        bios,
+        dnsRecords
+      });
+    } catch (err) {
+      return sendJson(404, { error: `Brand kit for "${handle}" not found. Run npm run social:kit first.` });
+    }
+  }
+
+  // Route: POST /api/social/publish (Dispatches multi-platform post via Upload-Post / Postiz + Telegram alert)
+  if (pathname === '/api/social/publish' && req.method === 'POST') {
+    const body = await getBody();
+    const platforms = Array.isArray(body.platforms) && body.platforms.length > 0
+      ? body.platforms
+      : ['tiktok', 'instagram', 'youtube', 'linkedin', 'facebook', 'x', 'threads', 'pinterest', 'bluesky', 'reddit', 'discord', 'telegram', 'google'];
+    const content = body.content || body.text || '';
+    if (!content) {
+      return sendJson(400, { error: 'Post content is required.' });
+    }
+
+    const uploadPostKey = process.env.UPLOAD_POST_API_KEY || '';
+    const postizUrl = process.env.POSTIZ_API_URL || '';
+    const postizKey = process.env.POSTIZ_API_KEY || '';
+    const results = [];
+
+    if (uploadPostKey) {
+      try {
+        const upRes = await fetch('https://api.upload-post.com/api/upload_text', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Apikey ${uploadPostKey}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            user: body.user || 'techstarz101',
+            platforms,
+            title: body.title || 'TechStarz101 Update',
+            text: content
+          })
+        });
+        const upData = await upRes.json().catch(() => ({}));
+        results.push({ provider: 'upload-post', status: upRes.status, ok: upRes.ok, data: upData });
+      } catch (err) {
+        results.push({ provider: 'upload-post', ok: false, error: err.message });
+      }
+    }
+
+    if (postizUrl && postizKey) {
+      try {
+        const pzRes = await fetch(`${postizUrl.replace(/\/$/, '')}/api/v1/posts`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${postizKey}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            content,
+            publishAt: body.scheduledAt || new Date().toISOString(),
+            integrations: platforms
+          })
+        });
+        const pzData = await pzRes.json().catch(() => ({}));
+        results.push({ provider: 'postiz', status: pzRes.status, ok: pzRes.ok, data: pzData });
+      } catch (err) {
+        results.push({ provider: 'postiz', ok: false, error: err.message });
+      }
+    }
+
+    // Always notify Telegram @Xennials_tech_bot
+    await sendTelegramNotification({
+      name: 'TechStarz101 Social Broadcaster',
+      email: 'social@techstarz101.com',
+      company: 'TechStarz101',
+      useCase: `Multi-Platform Broadcast (${platforms.length} networks: ${platforms.join(', ')})`,
+      notes: content
+    }, 'SOCIAL_BROADCAST');
+
+    return sendJson(200, {
+      success: true,
+      dispatchedAt: new Date().toISOString(),
+      platforms,
+      hubConnected: Boolean(uploadPostKey || (postizUrl && postizKey)),
+      results,
+      message: uploadPostKey || (postizUrl && postizKey)
+        ? `Dispatched across ${platforms.length} platforms and notified @Xennials_tech_bot.`
+        : `Queued broadcast payload for ${platforms.length} platforms and forwarded to @Xennials_tech_bot (set UPLOAD_POST_API_KEY or POSTIZ_API_KEY in .env for direct OAuth dispatch).`
+    });
+  }
+
   // Static SPA & Asset Serving Fallback from /build
   const BUILD_DIR = path.resolve(__dirname, '../build');
   const PUBLIC_DIR = path.resolve(__dirname, '../public');

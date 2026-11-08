@@ -21,6 +21,7 @@ const SystemGuidePage = lazy(() => import('./pages/SystemGuidePage/SystemGuidePa
 const BlogPage = lazy(() => import('./pages/Blog/BlogPage'));
 const IntakePage = lazy(() => import('./pages/IntakePage/IntakePage'));
 const DeliverPage = lazy(() => import('./pages/DeliverPage/DeliverPage'));
+const SocialKitPage = lazy(() => import('./pages/SocialKitPage/SocialKitPage'));
 
 const SystemBlueprintModal = lazy(() => import('./components/ModernAgentic/SystemBlueprintModal'));
 
@@ -148,6 +149,7 @@ function App() {
             {/* Self-Serve SOW Intake & Client Delivery Vault */}
             <Route path="/intake" element={<IntakePage />} />
             <Route path="/deliver" element={<DeliverPage />} />
+            <Route path="/social-kit" element={<SocialKitPage />} />
 
             {/* Founder Resume & Executive Dossier */}
             <Route path="/resume" element={<Resume />} />

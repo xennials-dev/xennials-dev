@@ -24,7 +24,8 @@
     "voice:test": "node scripts/voice-pipeline/test-live-cycle.js",
     "video:produce": "node scripts/produce-video.js",
     "optimize:videos": "node scripts/optimize-videos.js",
-    "social:kit": "node scripts/social-onboarding-kit.js --sync-react"
+    "social:kit": "node scripts/social-onboarding-kit.js --sync-react",
+    "social:copilot": "node scripts/social-copilot.js"
   },
   "proxy": "http://localhost:5000",
   "eslintConfig": {
