@@ -8,7 +8,9 @@ export const SOCIAL_NETWORKS = [
   {
     id: 'tiktok',
     name: 'TikTok',
-    url: 'https://www.tiktok.com/@xennials',
+    handle: '@techstarz101',
+    emailAlias: 'social+tiktok@techstarz101.com',
+    url: 'https://www.tiktok.com/@techstarz101',
     hoverColor: 'hover:text-[#00f2fe] hover:border-[#00f2fe]/40',
     icon: (props) => (
       <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -19,7 +21,9 @@ export const SOCIAL_NETWORKS = [
   {
     id: 'instagram',
     name: 'Instagram',
-    url: 'https://www.instagram.com/xennials',
+    handle: '@techstarz101',
+    emailAlias: 'social+instagram@techstarz101.com',
+    url: 'https://www.instagram.com/techstarz101',
     hoverColor: 'hover:text-[#e1306c] hover:border-[#e1306c]/40',
     icon: (props) => (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -32,7 +36,9 @@ export const SOCIAL_NETWORKS = [
   {
     id: 'youtube',
     name: 'YouTube',
-    url: 'https://www.youtube.com/@xennials',
+    handle: '@TechStarz101',
+    emailAlias: 'social+youtube@techstarz101.com',
+    url: 'https://www.youtube.com/@TechStarz101',
     hoverColor: 'hover:text-[#ff0000] hover:border-[#ff0000]/40',
     icon: (props) => (
       <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -43,7 +49,9 @@ export const SOCIAL_NETWORKS = [
   {
     id: 'linkedin',
     name: 'LinkedIn',
-    url: 'https://www.linkedin.com/company/xennials',
+    handle: 'techstarz101',
+    emailAlias: 'social+linkedin@techstarz101.com',
+    url: 'https://www.linkedin.com/company/techstarz101',
     hoverColor: 'hover:text-[#0077b5] hover:border-[#0077b5]/40',
     icon: (props) => (
       <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -54,7 +62,9 @@ export const SOCIAL_NETWORKS = [
   {
     id: 'facebook',
     name: 'Facebook',
-    url: 'https://www.facebook.com/xennials',
+    handle: '@techstarz101',
+    emailAlias: 'social+facebook@techstarz101.com',
+    url: 'https://www.facebook.com/techstarz101',
     hoverColor: 'hover:text-[#1877f2] hover:border-[#1877f2]/40',
     icon: (props) => (
       <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -65,7 +75,9 @@ export const SOCIAL_NETWORKS = [
   {
     id: 'x',
     name: 'X (Twitter)',
-    url: 'https://x.com/xennials',
+    handle: '@techstarz101',
+    emailAlias: 'social+x@techstarz101.com',
+    url: 'https://x.com/techstarz101',
     hoverColor: 'hover:text-white hover:border-white/40',
     icon: (props) => (
       <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -76,7 +88,9 @@ export const SOCIAL_NETWORKS = [
   {
     id: 'threads',
     name: 'Threads',
-    url: 'https://www.threads.net/@xennials',
+    handle: '@techstarz101',
+    emailAlias: 'social+threads@techstarz101.com',
+    url: 'https://www.threads.net/@techstarz101',
     hoverColor: 'hover:text-white hover:border-white/40',
     icon: (props) => (
       <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -87,7 +101,9 @@ export const SOCIAL_NETWORKS = [
   {
     id: 'pinterest',
     name: 'Pinterest',
-    url: 'https://www.pinterest.com/xennials',
+    handle: '@techstarz101',
+    emailAlias: 'social+pinterest@techstarz101.com',
+    url: 'https://www.pinterest.com/techstarz101',
     hoverColor: 'hover:text-[#bd081c] hover:border-[#bd081c]/40',
     icon: (props) => (
       <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -98,7 +114,9 @@ export const SOCIAL_NETWORKS = [
   {
     id: 'bluesky',
     name: 'Bluesky',
-    url: 'https://bsky.app/profile/xennials.bsky.social',
+    handle: '@techstarz101.com',
+    emailAlias: 'social+bluesky@techstarz101.com',
+    url: 'https://bsky.app/profile/techstarz101.com',
     hoverColor: 'hover:text-[#1185fe] hover:border-[#1185fe]/40',
     icon: (props) => (
       <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -109,18 +127,22 @@ export const SOCIAL_NETWORKS = [
   {
     id: 'reddit',
     name: 'Reddit',
-    url: 'https://www.reddit.com/r/xennials',
+    handle: 'r/TechStarz101',
+    emailAlias: 'social+reddit@techstarz101.com',
+    url: 'https://www.reddit.com/r/TechStarz101',
     hoverColor: 'hover:text-[#ff4500] hover:border-[#ff4500]/40',
     icon: (props) => (
       <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-        <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.703zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.197-2.512-.73a.326.326 0 0 0-.232-.095z"/>
+        <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.703zM9.25 12C8.561 12 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.197-2.512-.73a.326.326 0 0 0-.232-.095z"/>
       </svg>
     )
   },
   {
     id: 'discord',
     name: 'Discord',
-    url: 'https://discord.gg/xennials-mesh',
+    handle: 'TechStarz101 HQ',
+    emailAlias: 'social+discord@techstarz101.com',
+    url: 'https://discord.gg/techstarz101',
     hoverColor: 'hover:text-[#5865f2] hover:border-[#5865f2]/40',
     icon: (props) => (
       <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -131,7 +153,9 @@ export const SOCIAL_NETWORKS = [
   {
     id: 'telegram',
     name: 'Telegram',
-    url: 'https://t.me/xennials_bot',
+    handle: '@techstarz101',
+    emailAlias: 'social+telegram@techstarz101.com',
+    url: 'https://t.me/techstarz101',
     hoverColor: 'hover:text-[#229ed9] hover:border-[#229ed9]/40',
     icon: (props) => (
       <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -142,7 +166,9 @@ export const SOCIAL_NETWORKS = [
   {
     id: 'google',
     name: 'Google Business',
-    url: 'https://www.google.com/search?q=Xennials+AI',
+    handle: 'TechStarz101',
+    emailAlias: 'social@techstarz101.com',
+    url: 'https://www.google.com/search?q=TechStarz101+AI+Automation',
     hoverColor: 'hover:text-[#4285f4] hover:border-[#4285f4]/40',
     icon: (props) => (
       <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -188,7 +214,7 @@ export const SupportedNetworks = ({ className = '', title = 'SUPPORTED NETWORKS'
                 href={network.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={`${network.name} (Connecting Soon)`}
+                title={`${network.name} — ${network.handle}`}
                 className={`group relative p-2.5 rounded-xl bg-slate-950/60 border border-white/5 text-slate-400 hover:text-white transition-all duration-300 hover:scale-110 hover:-translate-y-0.5 hover:shadow-lg ${network.hoverColor} flex items-center justify-center`}
                 aria-label={network.name}
               >
@@ -196,7 +222,7 @@ export const SupportedNetworks = ({ className = '', title = 'SUPPORTED NETWORKS'
                 
                 {/* Floating Tooltip */}
                 <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-slate-950 border border-white/10 text-[9px] font-mono text-slate-200 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl z-20">
-                  {network.name}
+                  {network.name} • {network.handle}
                 </span>
               </a>
             );

@@ -1,0 +1,307 @@
+{
+  "brandName": "TechStarz101",
+  "primaryHandle": "@techstarz101",
+  "domain": "techstarz101.com",
+  "baseInbox": "social@techstarz101.com",
+  "generatedAt": "2026-11-08T23:18:02.655Z",
+  "totalPlatforms": 13,
+  "platforms": [
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "cluster": "4. Standalone Networks",
+      "handle": "@techstarz101",
+      "emailAlias": "social+tiktok@techstarz101.com",
+      "url": "https://www.tiktok.com/@techstarz101",
+      "signupUrl": "https://www.tiktok.com/signup/phone-or-email/email",
+      "settingsUrl": "https://www.tiktok.com/setting",
+      "maxBioChars": 80,
+      "avatarSpec": {
+        "width": 800,
+        "height": 800,
+        "file": "avatar-800x800.svg"
+      },
+      "bannerSpec": null,
+      "oauthProvider": "Postiz / Upload-Post TikTok App",
+      "bio": "Autonomous AI Agent Fleet & Workflows. Cut ops cost 70% ⚡",
+      "utmLink": "https://techstarz101.com/services?utm_source=tiktok&utm_medium=social&utm_campaign=bio"
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "cluster": "2. Meta Ecosystem (Link with FB + Threads)",
+      "handle": "@techstarz101",
+      "emailAlias": "social+instagram@techstarz101.com",
+      "url": "https://www.instagram.com/techstarz101",
+      "signupUrl": "https://www.instagram.com/accounts/emailsignup/",
+      "settingsUrl": "https://www.instagram.com/accounts/edit/",
+      "maxBioChars": 150,
+      "avatarSpec": {
+        "width": 800,
+        "height": 800,
+        "file": "avatar-800x800.svg"
+      },
+      "bannerSpec": null,
+      "oauthProvider": "Meta Graph API (Instagram Professional)",
+      "bio": "🤖 Autonomous AI Agent Fleet & Workflow Engineering\n⚡ Cut manual ops by 70% with private local & cloud AI\n👇 Book your AI Operational Audit",
+      "utmLink": "https://techstarz101.com/audit?utm_source=instagram&utm_medium=social&utm_campaign=bio"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "cluster": "1. Google Ecosystem (Single Google Brand Account)",
+      "handle": "@TechStarz101",
+      "emailAlias": "social+youtube@techstarz101.com",
+      "url": "https://www.youtube.com/@TechStarz101",
+      "signupUrl": "https://studio.youtube.com/",
+      "settingsUrl": "https://studio.youtube.com/channel/UC/editing/profile",
+      "maxBioChars": 1000,
+      "avatarSpec": {
+        "width": 800,
+        "height": 800,
+        "file": "avatar-800x800.svg"
+      },
+      "bannerSpec": {
+        "width": 2560,
+        "height": 1440,
+        "file": "banner-youtube-2560x1440.svg"
+      },
+      "oauthProvider": "Google Cloud Console (YouTube Data API v3)",
+      "bio": "TechStarz101 engineers autonomous AI agent fleets, voice AI receptionists (Pipecat), self-hosted RAG pipelines (Docling), and end-to-end enterprise automation. Subscribe for daily architectural teardowns, live builds, and ROI benchmarks.\n\nBook an AI Operational Audit: https://techstarz101.com/audit\nExplore Live Agent Gigs: https://techstarz101.com/services",
+      "utmLink": "https://techstarz101.com?utm_source=youtube&utm_medium=social&utm_campaign=channel_links"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "cluster": "4. Standalone Networks",
+      "handle": "techstarz101",
+      "emailAlias": "social+linkedin@techstarz101.com",
+      "url": "https://www.linkedin.com/company/techstarz101",
+      "signupUrl": "https://www.linkedin.com/company/setup/new/",
+      "settingsUrl": "https://www.linkedin.com/company/techstarz101/admin/",
+      "maxBioChars": 2000,
+      "avatarSpec": {
+        "width": 800,
+        "height": 800,
+        "file": "avatar-800x800.svg"
+      },
+      "bannerSpec": {
+        "width": 1128,
+        "height": 191,
+        "file": "banner-linkedin-1128x191.svg"
+      },
+      "oauthProvider": "LinkedIn Developer Portal (Community Management API)",
+      "bio": "TechStarz101 builds production-grade autonomous AI agent fleets for high-growth operators and enterprise teams. From sub-800ms Pipecat voice agents and Browser-Use RPA swarms to self-hosted Docling RAG pipelines and n8n orchestration, we replace brittle manual workflows with auditable, deterministic AI systems that cut operational overhead by up to 70%.",
+      "tagline": "Autonomous AI Agent Fleets & Privacy-First Workflow Engineering.",
+      "utmLink": "https://techstarz101.com?utm_source=linkedin&utm_medium=social&utm_campaign=company_page"
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "cluster": "2. Meta Ecosystem (Link with IG + Threads)",
+      "handle": "@techstarz101",
+      "emailAlias": "social+facebook@techstarz101.com",
+      "url": "https://www.facebook.com/techstarz101",
+      "signupUrl": "https://www.facebook.com/pages/create/",
+      "settingsUrl": "https://business.facebook.com/latest/settings",
+      "maxBioChars": 255,
+      "avatarSpec": {
+        "width": 800,
+        "height": 800,
+        "file": "avatar-800x800.svg"
+      },
+      "bannerSpec": {
+        "width": 820,
+        "height": 312,
+        "file": "banner-facebook-820x312.svg"
+      },
+      "oauthProvider": "Meta Business Suite / Graph API",
+      "bio": "TechStarz101 — Autonomous AI Agent Fleets, Voice AI Receptionists & Custom Workflow Automation. Cut manual operations by 70%. Book an AI Audit at https://techstarz101.com",
+      "utmLink": "https://techstarz101.com?utm_source=facebook&utm_medium=social&utm_campaign=page_bio"
+    },
+    {
+      "id": "x",
+      "name": "X (Twitter)",
+      "cluster": "4. Standalone Networks",
+      "handle": "@techstarz101",
+      "emailAlias": "social+x@techstarz101.com",
+      "url": "https://x.com/techstarz101",
+      "signupUrl": "https://x.com/i/flow/signup",
+      "settingsUrl": "https://x.com/settings/profile",
+      "maxBioChars": 160,
+      "avatarSpec": {
+        "width": 800,
+        "height": 800,
+        "file": "avatar-800x800.svg"
+      },
+      "bannerSpec": {
+        "width": 1500,
+        "height": 500,
+        "file": "banner-x-1500x500.svg"
+      },
+      "oauthProvider": "X Developer Portal (OAuth 2.0 + v2 API)",
+      "bio": "Autonomous AI Agent Fleets & Self-Hosted Workflow Engineering ⚡ Voice AI • Browser RPA • RAG • Multi-Agent Swarms. Cut ops overhead 70% ↓",
+      "utmLink": "https://techstarz101.com?utm_source=x&utm_medium=social&utm_campaign=profile"
+    },
+    {
+      "id": "threads",
+      "name": "Threads",
+      "cluster": "2. Meta Ecosystem (1-Click Import from Instagram)",
+      "handle": "@techstarz101",
+      "emailAlias": "social+threads@techstarz101.com",
+      "url": "https://www.threads.net/@techstarz101",
+      "signupUrl": "https://www.threads.net/login",
+      "settingsUrl": "https://www.threads.net/settings",
+      "maxBioChars": 150,
+      "avatarSpec": {
+        "width": 800,
+        "height": 800,
+        "file": "avatar-800x800.svg"
+      },
+      "bannerSpec": null,
+      "oauthProvider": "Meta Threads API",
+      "bio": "🤖 Autonomous AI Agent Fleet & Workflow Engineering\n⚡ Privacy-first local LLMs, Voice AI & RPA swarms\n👇 Deploy your fleet in 3–7 days",
+      "utmLink": "https://techstarz101.com/services?utm_source=threads&utm_medium=social&utm_campaign=bio"
+    },
+    {
+      "id": "pinterest",
+      "name": "Pinterest",
+      "cluster": "4. Standalone Networks",
+      "handle": "@techstarz101",
+      "emailAlias": "social+pinterest@techstarz101.com",
+      "url": "https://www.pinterest.com/techstarz101",
+      "signupUrl": "https://www.pinterest.com/business/create/",
+      "settingsUrl": "https://www.pinterest.com/settings/edit-profile/",
+      "maxBioChars": 500,
+      "avatarSpec": {
+        "width": 800,
+        "height": 800,
+        "file": "avatar-800x800.svg"
+      },
+      "bannerSpec": {
+        "width": 1000,
+        "height": 1500,
+        "file": "pin-launch-1000x1500.svg"
+      },
+      "oauthProvider": "Pinterest Developers API v5",
+      "bio": "TechStarz101 | Visual System Architecture Blueprints, Autonomous AI Workflows, n8n Pipelines, and Agentic UI Dashboards. Explore turnkey AI systems at https://techstarz101.com.",
+      "utmLink": "https://techstarz101.com?utm_source=pinterest&utm_medium=social&utm_campaign=bio"
+    },
+    {
+      "id": "bluesky",
+      "name": "Bluesky",
+      "cluster": "3. API & DNS Native (Custom Domain Handle)",
+      "handle": "@techstarz101.com",
+      "emailAlias": "social+bluesky@techstarz101.com",
+      "url": "https://bsky.app/profile/techstarz101.com",
+      "signupUrl": "https://bsky.app/",
+      "settingsUrl": "https://bsky.app/settings",
+      "maxBioChars": 256,
+      "avatarSpec": {
+        "width": 800,
+        "height": 800,
+        "file": "avatar-800x800.svg"
+      },
+      "bannerSpec": {
+        "width": 1500,
+        "height": 500,
+        "file": "banner-x-1500x500.svg"
+      },
+      "oauthProvider": "AT Protocol App Password (No OAuth App Approval Needed)",
+      "bio": "Autonomous AI Agent Fleet & Privacy-First Workflow Engineering 🤖\nSelf-hosted LLMs • Pipecat Voice • Docling RAG • Browser-Use RPA.\nBook an AI Audit → https://techstarz101.com/audit",
+      "utmLink": "https://techstarz101.com/audit?utm_source=bluesky&utm_medium=social&utm_campaign=bio"
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "cluster": "4. Standalone Networks",
+      "handle": "r/TechStarz101",
+      "emailAlias": "social+reddit@techstarz101.com",
+      "url": "https://www.reddit.com/r/TechStarz101",
+      "signupUrl": "https://www.reddit.com/register/",
+      "settingsUrl": "https://www.reddit.com/settings/profile",
+      "maxBioChars": 500,
+      "avatarSpec": {
+        "width": 800,
+        "height": 800,
+        "file": "avatar-800x800.svg"
+      },
+      "bannerSpec": {
+        "width": 1920,
+        "height": 384,
+        "file": "banner-reddit-1920x384.svg"
+      },
+      "oauthProvider": "Reddit Script/Web App (reddit.com/prefs/apps)",
+      "bio": "Official community for TechStarz101 (https://techstarz101.com) — open-source AI agent engineering, local LLM benchmarks, n8n workflow blueprints, Browser-Use RPA, and autonomous business operations.",
+      "utmLink": "https://techstarz101.com?utm_source=reddit&utm_medium=social&utm_campaign=subreddit"
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "cluster": "3. API & DNS Native (Bot + Webhook Native)",
+      "handle": "TechStarz101 HQ",
+      "emailAlias": "social+discord@techstarz101.com",
+      "url": "https://discord.gg/techstarz101",
+      "signupUrl": "https://discord.com/developers/applications",
+      "settingsUrl": "https://discord.com/app",
+      "maxBioChars": 190,
+      "avatarSpec": {
+        "width": 800,
+        "height": 800,
+        "file": "avatar-800x800.svg"
+      },
+      "bannerSpec": {
+        "width": 960,
+        "height": 540,
+        "file": "banner-discord-960x540.svg"
+      },
+      "oauthProvider": "Discord Webhook + Bot Token",
+      "bio": "TechStarz101 Autonomous Agent Mesh HQ — Live telemetry, agent blueprints, and community support.",
+      "utmLink": "https://techstarz101.com?utm_source=discord&utm_medium=social&utm_campaign=server"
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "cluster": "3. API & DNS Native (BotFather Native)",
+      "handle": "@techstarz101",
+      "emailAlias": "social+telegram@techstarz101.com",
+      "url": "https://t.me/techstarz101",
+      "signupUrl": "https://t.me/BotFather",
+      "settingsUrl": "https://web.telegram.org/",
+      "maxBioChars": 255,
+      "avatarSpec": {
+        "width": 800,
+        "height": 800,
+        "file": "avatar-800x800.svg"
+      },
+      "bannerSpec": null,
+      "oauthProvider": "Telegram Bot API (@Xennials_tech_bot)",
+      "bio": "Official TechStarz101 Dispatch Channel ⚡ Daily AI agent blueprints, autonomous workflow releases & live ROI case studies. Audit: https://techstarz101.com/audit",
+      "utmLink": "https://techstarz101.com/audit?utm_source=telegram&utm_medium=social&utm_campaign=channel_bio"
+    },
+    {
+      "id": "google",
+      "name": "Google Business",
+      "cluster": "1. Google Ecosystem (Single Google Brand Account)",
+      "handle": "TechStarz101",
+      "emailAlias": "social@techstarz101.com",
+      "url": "https://www.google.com/search?q=TechStarz101%20AI%20Automation",
+      "signupUrl": "https://www.google.com/business/",
+      "settingsUrl": "https://business.google.com/locations",
+      "maxBioChars": 750,
+      "avatarSpec": {
+        "width": 800,
+        "height": 800,
+        "file": "avatar-800x800.svg"
+      },
+      "bannerSpec": {
+        "width": 1080,
+        "height": 608,
+        "file": "banner-google-1080x608.svg"
+      },
+      "oauthProvider": "Google Business Profile API",
+      "bio": "TechStarz101 is an AI automation and autonomous agent engineering consultancy. We design, deploy, and supervise production AI agent fleets—including 24/7 voice AI receptionists, automated lead-gen swarms, self-hosted document RAG systems, and custom ERP integrations—helping businesses eliminate repetitive overhead and scale operations with 100% data sovereignty.",
+      "utmLink": "https://techstarz101.com?utm_source=google_business&utm_medium=organic&utm_campaign=gbp"
+    }
+  ]
+}

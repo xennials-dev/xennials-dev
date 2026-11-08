@@ -23,7 +23,8 @@
     "voice:hook": "node scripts/voice-pipeline/wispr-hook.js",
     "voice:test": "node scripts/voice-pipeline/test-live-cycle.js",
     "video:produce": "node scripts/produce-video.js",
-    "optimize:videos": "node scripts/optimize-videos.js"
+    "optimize:videos": "node scripts/optimize-videos.js",
+    "social:kit": "node scripts/social-onboarding-kit.js --sync-react"
   },
   "proxy": "http://localhost:5000",
   "eslintConfig": {

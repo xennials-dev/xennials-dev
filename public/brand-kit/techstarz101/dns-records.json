@@ -1,0 +1,81 @@
+{
+  "domain": "techstarz101.com",
+  "instructions": "Add these records in Hostinger DNS Zone Editor (or via hostinger-dns MCP) to enable Bluesky custom domain verification and catch-all social plus-addressing.",
+  "records": [
+    {
+      "type": "TXT",
+      "name": "_atproto",
+      "fullHost": "_atproto.techstarz101.com",
+      "value": "did=did:plc:REPLACE_WITH_YOUR_BLUESKY_DID_FROM_SETTINGS",
+      "ttl": 3600,
+      "purpose": "Verifies @techstarz101.com as your official Bluesky handle (Settings -> Change Handle -> I have my own domain)"
+    }
+  ],
+  "emailAliases": [
+    {
+      "platform": "TikTok",
+      "alias": "social+tiktok@techstarz101.com",
+      "forwardsTo": "social@techstarz101.com"
+    },
+    {
+      "platform": "Instagram",
+      "alias": "social+instagram@techstarz101.com",
+      "forwardsTo": "social@techstarz101.com"
+    },
+    {
+      "platform": "YouTube",
+      "alias": "social+youtube@techstarz101.com",
+      "forwardsTo": "social@techstarz101.com"
+    },
+    {
+      "platform": "LinkedIn",
+      "alias": "social+linkedin@techstarz101.com",
+      "forwardsTo": "social@techstarz101.com"
+    },
+    {
+      "platform": "Facebook",
+      "alias": "social+facebook@techstarz101.com",
+      "forwardsTo": "social@techstarz101.com"
+    },
+    {
+      "platform": "X (Twitter)",
+      "alias": "social+x@techstarz101.com",
+      "forwardsTo": "social@techstarz101.com"
+    },
+    {
+      "platform": "Threads",
+      "alias": "social+threads@techstarz101.com",
+      "forwardsTo": "social@techstarz101.com"
+    },
+    {
+      "platform": "Pinterest",
+      "alias": "social+pinterest@techstarz101.com",
+      "forwardsTo": "social@techstarz101.com"
+    },
+    {
+      "platform": "Bluesky",
+      "alias": "social+bluesky@techstarz101.com",
+      "forwardsTo": "social@techstarz101.com"
+    },
+    {
+      "platform": "Reddit",
+      "alias": "social+reddit@techstarz101.com",
+      "forwardsTo": "social@techstarz101.com"
+    },
+    {
+      "platform": "Discord",
+      "alias": "social+discord@techstarz101.com",
+      "forwardsTo": "social@techstarz101.com"
+    },
+    {
+      "platform": "Telegram",
+      "alias": "social+telegram@techstarz101.com",
+      "forwardsTo": "social@techstarz101.com"
+    },
+    {
+      "platform": "Google Business",
+      "alias": "social@techstarz101.com",
+      "forwardsTo": "social@techstarz101.com"
+    }
+  ]
+}

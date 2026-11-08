@@ -1,0 +1,145 @@
+{
+  "tiktok": {
+    "platform": "TikTok",
+    "handle": "@techstarz101",
+    "emailAlias": "social+tiktok@techstarz101.com",
+    "bio": "Autonomous AI Agent Fleet & Workflows. Cut ops cost 70% ⚡",
+    "charCount": 57,
+    "maxBioChars": 80,
+    "withinLimit": true,
+    "websiteLink": "https://techstarz101.com/services?utm_source=tiktok&utm_medium=social&utm_campaign=bio",
+    "pinnedPost": "🚀 Welcome to the official TechStarz101 TikTok channel.\n\nWe engineer autonomous AI agent fleets (Voice AI, Browser RPA, Self-Hosted RAG & Multi-Agent Workflows) that cut manual operational overhead by up to 70%.\n\n👉 Calculate your ROI & book an AI Operational Audit: https://techstarz101.com/services?utm_source=tiktok&utm_medium=social&utm_campaign=bio"
+  },
+  "instagram": {
+    "platform": "Instagram",
+    "handle": "@techstarz101",
+    "emailAlias": "social+instagram@techstarz101.com",
+    "bio": "🤖 Autonomous AI Agent Fleet & Workflow Engineering\n⚡ Cut manual ops by 70% with private local & cloud AI\n👇 Book your AI Operational Audit",
+    "charCount": 139,
+    "maxBioChars": 150,
+    "withinLimit": true,
+    "websiteLink": "https://techstarz101.com/audit?utm_source=instagram&utm_medium=social&utm_campaign=bio",
+    "pinnedPost": "🚀 Welcome to the official TechStarz101 Instagram channel.\n\nWe engineer autonomous AI agent fleets (Voice AI, Browser RPA, Self-Hosted RAG & Multi-Agent Workflows) that cut manual operational overhead by up to 70%.\n\n👉 Calculate your ROI & book an AI Operational Audit: https://techstarz101.com/audit?utm_source=instagram&utm_medium=social&utm_campaign=bio"
+  },
+  "youtube": {
+    "platform": "YouTube",
+    "handle": "@TechStarz101",
+    "emailAlias": "social+youtube@techstarz101.com",
+    "bio": "TechStarz101 engineers autonomous AI agent fleets, voice AI receptionists (Pipecat), self-hosted RAG pipelines (Docling), and end-to-end enterprise automation. Subscribe for daily architectural teardowns, live builds, and ROI benchmarks.\n\nBook an AI Operational Audit: https://techstarz101.com/audit\nExplore Live Agent Gigs: https://techstarz101.com/services",
+    "charCount": 358,
+    "maxBioChars": 1000,
+    "withinLimit": true,
+    "websiteLink": "https://techstarz101.com?utm_source=youtube&utm_medium=social&utm_campaign=channel_links",
+    "pinnedPost": "🚀 Welcome to the official TechStarz101 YouTube channel.\n\nWe engineer autonomous AI agent fleets (Voice AI, Browser RPA, Self-Hosted RAG & Multi-Agent Workflows) that cut manual operational overhead by up to 70%.\n\n👉 Calculate your ROI & book an AI Operational Audit: https://techstarz101.com?utm_source=youtube&utm_medium=social&utm_campaign=channel_links"
+  },
+  "linkedin": {
+    "platform": "LinkedIn",
+    "handle": "techstarz101",
+    "emailAlias": "social+linkedin@techstarz101.com",
+    "bio": "TechStarz101 builds production-grade autonomous AI agent fleets for high-growth operators and enterprise teams. From sub-800ms Pipecat voice agents and Browser-Use RPA swarms to self-hosted Docling RAG pipelines and n8n orchestration, we replace brittle manual workflows with auditable, deterministic AI systems that cut operational overhead by up to 70%.",
+    "charCount": 355,
+    "maxBioChars": 2000,
+    "withinLimit": true,
+    "websiteLink": "https://techstarz101.com?utm_source=linkedin&utm_medium=social&utm_campaign=company_page",
+    "pinnedPost": "🚀 Welcome to the official TechStarz101 LinkedIn channel.\n\nWe engineer autonomous AI agent fleets (Voice AI, Browser RPA, Self-Hosted RAG & Multi-Agent Workflows) that cut manual operational overhead by up to 70%.\n\n👉 Calculate your ROI & book an AI Operational Audit: https://techstarz101.com?utm_source=linkedin&utm_medium=social&utm_campaign=company_page"
+  },
+  "facebook": {
+    "platform": "Facebook",
+    "handle": "@techstarz101",
+    "emailAlias": "social+facebook@techstarz101.com",
+    "bio": "TechStarz101 — Autonomous AI Agent Fleets, Voice AI Receptionists & Custom Workflow Automation. Cut manual operations by 70%. Book an AI Audit at https://techstarz101.com",
+    "charCount": 170,
+    "maxBioChars": 255,
+    "withinLimit": true,
+    "websiteLink": "https://techstarz101.com?utm_source=facebook&utm_medium=social&utm_campaign=page_bio",
+    "pinnedPost": "🚀 Welcome to the official TechStarz101 Facebook channel.\n\nWe engineer autonomous AI agent fleets (Voice AI, Browser RPA, Self-Hosted RAG & Multi-Agent Workflows) that cut manual operational overhead by up to 70%.\n\n👉 Calculate your ROI & book an AI Operational Audit: https://techstarz101.com?utm_source=facebook&utm_medium=social&utm_campaign=page_bio"
+  },
+  "x": {
+    "platform": "X (Twitter)",
+    "handle": "@techstarz101",
+    "emailAlias": "social+x@techstarz101.com",
+    "bio": "Autonomous AI Agent Fleets & Self-Hosted Workflow Engineering ⚡ Voice AI • Browser RPA • RAG • Multi-Agent Swarms. Cut ops overhead 70% ↓",
+    "charCount": 137,
+    "maxBioChars": 160,
+    "withinLimit": true,
+    "websiteLink": "https://techstarz101.com?utm_source=x&utm_medium=social&utm_campaign=profile",
+    "pinnedPost": "🚀 Welcome to the official TechStarz101 X (Twitter) channel.\n\nWe engineer autonomous AI agent fleets (Voice AI, Browser RPA, Self-Hosted RAG & Multi-Agent Workflows) that cut manual operational overhead by up to 70%.\n\n👉 Calculate your ROI & book an AI Operational Audit: https://techstarz101.com?utm_source=x&utm_medium=social&utm_campaign=profile"
+  },
+  "threads": {
+    "platform": "Threads",
+    "handle": "@techstarz101",
+    "emailAlias": "social+threads@techstarz101.com",
+    "bio": "🤖 Autonomous AI Agent Fleet & Workflow Engineering\n⚡ Privacy-first local LLMs, Voice AI & RPA swarms\n👇 Deploy your fleet in 3–7 days",
+    "charCount": 134,
+    "maxBioChars": 150,
+    "withinLimit": true,
+    "websiteLink": "https://techstarz101.com/services?utm_source=threads&utm_medium=social&utm_campaign=bio",
+    "pinnedPost": "🚀 Welcome to the official TechStarz101 Threads channel.\n\nWe engineer autonomous AI agent fleets (Voice AI, Browser RPA, Self-Hosted RAG & Multi-Agent Workflows) that cut manual operational overhead by up to 70%.\n\n👉 Calculate your ROI & book an AI Operational Audit: https://techstarz101.com/services?utm_source=threads&utm_medium=social&utm_campaign=bio"
+  },
+  "pinterest": {
+    "platform": "Pinterest",
+    "handle": "@techstarz101",
+    "emailAlias": "social+pinterest@techstarz101.com",
+    "bio": "TechStarz101 | Visual System Architecture Blueprints, Autonomous AI Workflows, n8n Pipelines, and Agentic UI Dashboards. Explore turnkey AI systems at https://techstarz101.com.",
+    "charCount": 176,
+    "maxBioChars": 500,
+    "withinLimit": true,
+    "websiteLink": "https://techstarz101.com?utm_source=pinterest&utm_medium=social&utm_campaign=bio",
+    "pinnedPost": "🚀 Welcome to the official TechStarz101 Pinterest channel.\n\nWe engineer autonomous AI agent fleets (Voice AI, Browser RPA, Self-Hosted RAG & Multi-Agent Workflows) that cut manual operational overhead by up to 70%.\n\n👉 Calculate your ROI & book an AI Operational Audit: https://techstarz101.com?utm_source=pinterest&utm_medium=social&utm_campaign=bio"
+  },
+  "bluesky": {
+    "platform": "Bluesky",
+    "handle": "@techstarz101.com",
+    "emailAlias": "social+bluesky@techstarz101.com",
+    "bio": "Autonomous AI Agent Fleet & Privacy-First Workflow Engineering 🤖\nSelf-hosted LLMs • Pipecat Voice • Docling RAG • Browser-Use RPA.\nBook an AI Audit → https://techstarz101.com/audit",
+    "charCount": 181,
+    "maxBioChars": 256,
+    "withinLimit": true,
+    "websiteLink": "https://techstarz101.com/audit?utm_source=bluesky&utm_medium=social&utm_campaign=bio",
+    "pinnedPost": "🚀 Welcome to the official TechStarz101 Bluesky channel.\n\nWe engineer autonomous AI agent fleets (Voice AI, Browser RPA, Self-Hosted RAG & Multi-Agent Workflows) that cut manual operational overhead by up to 70%.\n\n👉 Calculate your ROI & book an AI Operational Audit: https://techstarz101.com/audit?utm_source=bluesky&utm_medium=social&utm_campaign=bio"
+  },
+  "reddit": {
+    "platform": "Reddit",
+    "handle": "r/TechStarz101",
+    "emailAlias": "social+reddit@techstarz101.com",
+    "bio": "Official community for TechStarz101 (https://techstarz101.com) — open-source AI agent engineering, local LLM benchmarks, n8n workflow blueprints, Browser-Use RPA, and autonomous business operations.",
+    "charCount": 198,
+    "maxBioChars": 500,
+    "withinLimit": true,
+    "websiteLink": "https://techstarz101.com?utm_source=reddit&utm_medium=social&utm_campaign=subreddit",
+    "pinnedPost": "🚀 Welcome to the official TechStarz101 Reddit channel.\n\nWe engineer autonomous AI agent fleets (Voice AI, Browser RPA, Self-Hosted RAG & Multi-Agent Workflows) that cut manual operational overhead by up to 70%.\n\n👉 Calculate your ROI & book an AI Operational Audit: https://techstarz101.com?utm_source=reddit&utm_medium=social&utm_campaign=subreddit"
+  },
+  "discord": {
+    "platform": "Discord",
+    "handle": "TechStarz101 HQ",
+    "emailAlias": "social+discord@techstarz101.com",
+    "bio": "TechStarz101 Autonomous Agent Mesh HQ — Live telemetry, agent blueprints, and community support.",
+    "charCount": 96,
+    "maxBioChars": 190,
+    "withinLimit": true,
+    "websiteLink": "https://techstarz101.com?utm_source=discord&utm_medium=social&utm_campaign=server",
+    "pinnedPost": "🚀 Welcome to the official TechStarz101 Discord channel.\n\nWe engineer autonomous AI agent fleets (Voice AI, Browser RPA, Self-Hosted RAG & Multi-Agent Workflows) that cut manual operational overhead by up to 70%.\n\n👉 Calculate your ROI & book an AI Operational Audit: https://techstarz101.com?utm_source=discord&utm_medium=social&utm_campaign=server"
+  },
+  "telegram": {
+    "platform": "Telegram",
+    "handle": "@techstarz101",
+    "emailAlias": "social+telegram@techstarz101.com",
+    "bio": "Official TechStarz101 Dispatch Channel ⚡ Daily AI agent blueprints, autonomous workflow releases & live ROI case studies. Audit: https://techstarz101.com/audit",
+    "charCount": 159,
+    "maxBioChars": 255,
+    "withinLimit": true,
+    "websiteLink": "https://techstarz101.com/audit?utm_source=telegram&utm_medium=social&utm_campaign=channel_bio",
+    "pinnedPost": "🚀 Welcome to the official TechStarz101 Telegram channel.\n\nWe engineer autonomous AI agent fleets (Voice AI, Browser RPA, Self-Hosted RAG & Multi-Agent Workflows) that cut manual operational overhead by up to 70%.\n\n👉 Calculate your ROI & book an AI Operational Audit: https://techstarz101.com/audit?utm_source=telegram&utm_medium=social&utm_campaign=channel_bio"
+  },
+  "google": {
+    "platform": "Google Business",
+    "handle": "TechStarz101",
+    "emailAlias": "social@techstarz101.com",
+    "bio": "TechStarz101 is an AI automation and autonomous agent engineering consultancy. We design, deploy, and supervise production AI agent fleets—including 24/7 voice AI receptionists, automated lead-gen swarms, self-hosted document RAG systems, and custom ERP integrations—helping businesses eliminate repetitive overhead and scale operations with 100% data sovereignty.",
+    "charCount": 364,
+    "maxBioChars": 750,
+    "withinLimit": true,
+    "websiteLink": "https://techstarz101.com?utm_source=google_business&utm_medium=organic&utm_campaign=gbp",
+    "pinnedPost": "🚀 Welcome to the official TechStarz101 Google Business channel.\n\nWe engineer autonomous AI agent fleets (Voice AI, Browser RPA, Self-Hosted RAG & Multi-Agent Workflows) that cut manual operational overhead by up to 70%.\n\n👉 Calculate your ROI & book an AI Operational Audit: https://techstarz101.com?utm_source=google_business&utm_medium=organic&utm_campaign=gbp"
+  }
+}
