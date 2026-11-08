@@ -9,123 +9,37 @@ import { initToolsPage } from './static-services/toolsPage.js';
 import { initPlaygroundPage } from './static-services/playgroundPage.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-    initHeroParticles();
     initMobileMenu();
     initScrollReveal();
-    initCounterAnimations();
-    initProjectFiltering();
-    initSavingsCalculator();
-    initProjectModal();
+    initViewportVideos();
     initThemeSwitcher();
-    initContactForm();
     initBackToTop();
-    initFaqAccordion();
     initAIRouterWorkbench();
     initArtifactsStudio();
     initToolsPage();
     initPlaygroundPage();
 });
 
-/* Hero Background Ambient Canvas */
-function initHeroParticles() {
-    const canvas = document.getElementById('hero-canvas');
-    if (!canvas) return;
+/* Viewport-Aware Video Playback Optimizer */
+function initViewportVideos() {
+    if (!('IntersectionObserver' in window)) return;
+    const videos = document.querySelectorAll('video');
+    if (!videos.length) return;
 
-    const ctx = canvas.getContext('2d', { alpha: true });
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
-
-    let resizeTimeout;
-    window.addEventListener('resize', () => {
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(() => {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        }, 150);
-    }, { passive: true });
-
-    const particles = [];
-    const particleCount = Math.min(Math.floor(width / 30), 50);
-
-    for (let i = 0; i < particleCount; i++) {
-        particles.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            radius: Math.random() * 2 + 1,
-            color: Math.random() > 0.5 ? 'rgba(99, 102, 241, ' : 'rgba(236, 72, 153, ',
-            alpha: Math.random() * 0.5 + 0.2,
-            vx: (Math.random() - 0.5) * 0.35,
-            vy: (Math.random() - 0.5) * 0.35
-        });
-    }
-
-    let animationFrameId;
-    let isVisible = true;
-
-    function animate() {
-        if (!isVisible || document.hidden) return;
-        ctx.clearRect(0, 0, width, height);
-
-        for (let i = 0; i < particles.length; i++) {
-            const p = particles[i];
-            p.x += p.vx;
-            p.y += p.vy;
-
-            if (p.x < 0) p.x = width;
-            if (p.x > width) p.x = 0;
-            if (p.y < 0) p.y = height;
-            if (p.y > height) p.y = 0;
-
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fillStyle = p.color + p.alpha + ')';
-            ctx.fill();
-
-            for (let j = i + 1; j < particles.length; j++) {
-                const p2 = particles[j];
-                const dx = p.x - p2.x;
-                const dy = p.y - p2.y;
-                const distSq = dx * dx + dy * dy;
-
-                if (distSq < 14400) { // 120 * 120
-                    const dist = Math.sqrt(distSq);
-                    ctx.beginPath();
-                    ctx.moveTo(p.x, p.y);
-                    ctx.lineTo(p2.x, p2.y);
-                    ctx.strokeStyle = `rgba(139, 92, 246, ${0.12 * (1 - dist / 120)})`;
-                    ctx.lineWidth = 0.5;
-                    ctx.stroke();
-                }
-            }
-        }
-
-        animationFrameId = requestAnimationFrame(animate);
-    }
-
-    // Pause animation when canvas scrolls out of viewport (performance optimization)
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-            isVisible = entry.isIntersecting;
-            if (isVisible && !document.hidden) {
-                cancelAnimationFrame(animationFrameId);
-                animate();
-            } else {
-                cancelAnimationFrame(animationFrameId);
+            const video = entry.target;
+            if (entry.isIntersecting) {
+                if (video.paused && video.autoplay) {
+                    video.play().catch(() => {});
+                }
+            } else if (!video.paused) {
+                video.pause();
             }
         });
-    }, { threshold: 0.05 });
-    observer.observe(canvas);
+    }, { rootMargin: '200px 0px', threshold: 0.05 });
 
-    // Pause animation when tab is inactive
-    document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-            cancelAnimationFrame(animationFrameId);
-        } else if (isVisible) {
-            animate();
-        }
-    });
-
-    animate();
+    videos.forEach(v => observer.observe(v));
 }
 
 /* Mobile Navigation Menu Toggle */
@@ -177,217 +91,9 @@ function initScrollReveal() {
     revealElements.forEach(el => observer.observe(el));
 }
 
-/* Animated Number Counter for Stats */
-function initCounterAnimations() {
-    const counters = document.querySelectorAll('[data-counter]');
-    if (!counters.length) return;
-
-    const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !entry.target.getAttribute('data-done')) {
-                entry.target.setAttribute('data-done', 'true');
-                obs.unobserve(entry.target);
-
-                const targetVal = parseInt(entry.target.getAttribute('data-counter'), 10);
-                const suffix = entry.target.getAttribute('data-suffix') || '';
-                let current = 0;
-                const increment = Math.max(1, Math.floor(targetVal / 40));
-                const speed = 25;
-
-                const timer = setInterval(() => {
-                    current += increment;
-                    if (current >= targetVal) {
-                        current = targetVal;
-                        clearInterval(timer);
-                    }
-                    entry.target.textContent = current + suffix;
-                }, speed);
-            }
-        });
-    }, { threshold: 0.4 });
-
-    counters.forEach(c => observer.observe(c));
-}
-
-/* Project Category Filtering */
-function initProjectFiltering() {
-    const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.repo-card');
-    if (!buttons.length || !cards.length) return;
-
-    buttons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            buttons.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            const category = btn.getAttribute('data-filter');
-
-            cards.forEach(card => {
-                const cardCategory = card.getAttribute('data-category');
-                if (category === 'all' || cardCategory === category) {
-                    card.style.display = 'flex';
-                    requestAnimationFrame(() => {
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateY(0) scale(1)';
-                    });
-                } else {
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(20px) scale(0.95)';
-                    setTimeout(() => {
-                        if (card.style.opacity === '0') {
-                            card.style.display = 'none';
-                        }
-                    }, 300);
-                }
-            });
-        });
-    });
-}
-
-/* AI Savings & ROI Calculator */
-function initSavingsCalculator() {
-    const teamInput = document.getElementById('calc-team');
-    const hoursInput = document.getElementById('calc-hours');
-    const rateInput = document.getElementById('calc-rate');
-
-    const teamVal = document.getElementById('calc-team-val');
-    const hoursVal = document.getElementById('calc-hours-val');
-    const rateVal = document.getElementById('calc-rate-val');
-
-    const resHours = document.getElementById('res-hours-saved');
-    const resMoney = document.getElementById('res-money-saved');
-
-    if (!teamInput || !hoursInput || !rateInput) return;
-
-    function updateCalculations() {
-        const team = parseInt(teamInput.value, 10) || 0;
-        const hours = parseInt(hoursInput.value, 10) || 0;
-        const rate = parseInt(rateInput.value, 10) || 0;
-
-        if (teamVal) teamVal.textContent = `${team} members`;
-        if (hoursVal) hoursVal.textContent = `${hours} hrs/wk`;
-        if (rateVal) rateVal.textContent = `$${rate} / hr`;
-
-        const weeklyHoursSaved = Math.round(team * hours * 0.75);
-        const annualHoursSaved = weeklyHoursSaved * 52;
-        const annualMoneySaved = annualHoursSaved * rate;
-
-        if (resHours) resHours.textContent = annualHoursSaved.toLocaleString() + ' hrs';
-        if (resMoney) resMoney.textContent = '$' + annualMoneySaved.toLocaleString();
-    }
-
-    teamInput.addEventListener('input', updateCalculations, { passive: true });
-    hoursInput.addEventListener('input', updateCalculations, { passive: true });
-    rateInput.addEventListener('input', updateCalculations, { passive: true });
-
-    updateCalculations();
-}
-
-/* Project Quick View Modal Details */
-const projectData = {
-    'n8n-templates': {
-        title: '150+ n8n Automation Templates',
-        category: 'Automation & AI Workflows',
-        description: 'A comprehensive collection of 150 production-tested n8n automation blueprints. Covers lead scoring, CRM sync, autonomous web scraping, LLM RAG pipelines, and automated customer support routing.',
-        tech: ['n8n', 'Python', 'OpenAI API', 'Webhooks', 'PostgreSQL'],
-        url: 'https://github.com/teefisher2k20/150-n8n-templates'
-    },
-    'activepieces': {
-        title: 'Activepieces Open Source AI Platform',
-        category: 'Enterprise Automation Engine',
-        description: 'Open-source automation platform with 200+ native connectors. Enables teams to orchestrate autonomous AI agents and integrate core cloud services without proprietary vendor lock-in.',
-        tech: ['TypeScript', 'Node.js', 'Activepieces API', 'Docker', 'Redis'],
-        url: 'https://github.com/teefisher2k20/activepieces'
-    },
-    'ui-components': {
-        title: '21st - UI Components Design System',
-        category: 'Frontend Engineering',
-        description: 'Component marketplace for design engineers built on shadcn/ui and TailwindCSS. Offers ready-to-use micro-animations, glassmorphism cards, dynamic charts, and interactive hooks.',
-        tech: ['React', 'TailwindCSS', 'Framer Motion', 'TypeScript'],
-        url: 'https://github.com/teefisher2k20/21st'
-    },
-    'adk-python': {
-        title: 'ADK Python (AI Development Kit)',
-        category: 'Agentic AI Framework',
-        description: 'Code-first Python toolkit designed to build, evaluate, and orchestrate complex multi-agent LLM systems with custom memory management and tool routing.',
-        tech: ['Python 3.11', 'LangChain', 'FastAPI', 'Pydantic', 'AsyncIO'],
-        url: 'https://github.com/teefisher2k20/adk-python'
-    },
-    'agent-e': {
-        title: 'Agent-E Web Automation Engine',
-        category: 'Headless Browser Automation',
-        description: 'Agentic automation engine built for autonomous web navigation, DOM parsing, structured data extraction, and automated form execution.',
-        tech: ['Python', 'Playwright', 'Puppeteer', 'AI Vision'],
-        url: 'https://github.com/teefisher2k20/agent-e'
-    },
-    'vscode-tools': {
-        title: 'VS Code Developer Suite',
-        category: 'Developer Tooling',
-        description: 'Custom open-source extension pack enhancing developer velocity with AI code completion, quick syntax snippets, and automated test triggers.',
-        tech: ['TypeScript', 'VS Code API', 'JSON Schema'],
-        url: 'https://github.com/teefisher2k20/vscode'
-    }
-};
-
-function initProjectModal() {
-    const modal = document.getElementById('project-modal');
-    const closeBtn = document.getElementById('modal-close-btn');
-
-    if (!modal) return;
-
-    document.querySelectorAll('[data-project-key]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const key = btn.getAttribute('data-project-key');
-            const data = projectData[key];
-            if (!data) return;
-
-            const modalTitle = document.getElementById('modal-title');
-            const modalCategory = document.getElementById('modal-category');
-            const modalDescription = document.getElementById('modal-description');
-            const modalLink = document.getElementById('modal-link');
-            const techContainer = document.getElementById('modal-tech');
-
-            if (modalTitle) modalTitle.textContent = data.title;
-            if (modalCategory) modalCategory.textContent = data.category;
-            if (modalDescription) modalDescription.textContent = data.description;
-            if (modalLink) modalLink.href = data.url;
-
-            if (techContainer) {
-                techContainer.replaceChildren();
-                data.tech.forEach(t => {
-                    const badge = document.createElement('span');
-                    badge.className = 'px-3 py-1 bg-slate-800 border border-slate-700 text-indigo-300 rounded-full text-xs font-mono';
-                    badge.textContent = t;
-                    techContainer.appendChild(badge);
-                });
-            }
-
-            modal.classList.add('active');
-            modal.setAttribute('aria-hidden', 'false');
-        });
-    });
-
-    const closeModal = () => {
-        modal.classList.remove('active');
-        modal.setAttribute('aria-hidden', 'true');
-    };
-
-    if (closeBtn) closeBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
-            closeModal();
-        }
-    });
-}
-
 /* Theme Accent Switcher with Auto-Rotation & URL Query Support */
 function initThemeSwitcher() {
-    const ROTATION_THEMES = ['amber', 'default', 'emerald', 'purple'];
+    const ROTATION_THEMES = ['amber', 'default', 'emerald', 'purple', 'cyan'];
     
     // Check URL param first
     const params = new URLSearchParams(window.location.search);
@@ -400,6 +106,7 @@ function initThemeSwitcher() {
         else if (k === '2' || k === 'emerald' || k === 'green') activeTheme = 'emerald';
         else if (k === '3' || k === 'amber' || k === 'gold') activeTheme = 'amber';
         else if (k === '4' || k === 'purple' || k === 'violet') activeTheme = 'purple';
+        else if (k === '5' || k === 'cyan') activeTheme = 'cyan';
     } else {
         const manual = sessionStorage.getItem('xennials_manual_version');
         if (manual) {
@@ -434,37 +141,6 @@ function initThemeSwitcher() {
             window.history.replaceState({}, '', url.toString());
             showToast(`Theme switched to ${theme.toUpperCase()}`, 'success');
         });
-    });
-}
-
-/* Interactive Contact Form */
-function initContactForm() {
-    const form = document.getElementById('contact-form');
-    if (!form) return;
-
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const nameInput = document.getElementById('contact-name');
-        const emailInput = document.getElementById('contact-email');
-        const messageInput = document.getElementById('contact-message');
-
-        if (!nameInput?.value.trim() || !emailInput?.value.trim() || !messageInput?.value.trim()) {
-            showToast('Please fill out all required fields.', 'error');
-            return;
-        }
-
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const originalText = submitBtn.innerHTML;
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Sending...';
-
-        setTimeout(() => {
-            showToast('Thank you! Your message has been sent successfully.', 'success');
-            form.reset();
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalText;
-        }, 1000);
     });
 }
 
@@ -521,20 +197,6 @@ function initBackToTop() {
         window.scrollTo({
             top: 0,
             behavior: 'smooth'
-        });
-    });
-}
-
-/* Interactive FAQ Accordion */
-function initFaqAccordion() {
-    const faqItems = document.querySelectorAll('.faq-item');
-    if (!faqItems.length) return;
-
-    faqItems.forEach(item => {
-        item.addEventListener('click', () => {
-            const wasOpen = item.classList.contains('open');
-            faqItems.forEach(i => i.classList.remove('open'));
-            if (!wasOpen) item.classList.add('open');
         });
     });
 }
@@ -667,84 +329,7 @@ function initAIRouterWorkbench() {
 
 /* Claude-Style Interactive Artifacts Studio Handler */
 function initArtifactsStudio() {
-    // 1. Home Page (#workflows) Artifact Viewer
-    const indexPreviewContainer = document.getElementById('artifactPreviewContainer');
-    const indexCodeContainer = document.getElementById('artifactCodeContainer');
-    const indexCodeText = document.getElementById('artifactCodeText');
-    const indexFilename = document.getElementById('artifactFilename');
-    const indexTitle = document.getElementById('artifactTitle');
-    const indexModePreviewBtn = document.getElementById('artifactModePreviewBtn');
-    const indexModeCodeBtn = document.getElementById('artifactModeCodeBtn');
-    const indexCopyBtn = document.getElementById('copyArtifactCodeBtn');
-
-    let currentHomeArtifact = ARTIFACTS[0];
-
-    function renderHomeArtifact(artifact, mode = 'preview') {
-        if (!indexPreviewContainer) return;
-        currentHomeArtifact = artifact;
-
-        if (indexFilename) indexFilename.textContent = artifact.filename;
-        if (indexTitle) indexTitle.textContent = artifact.title;
-
-        if (indexPreviewContainer) {
-            indexPreviewContainer.innerHTML = artifact.previewHtml;
-            attachArtifactInteractiveEvents(indexPreviewContainer);
-        }
-
-        if (indexCodeText) {
-            indexCodeText.textContent = artifact.code;
-        }
-
-        setHomeArtifactMode(mode);
-    }
-
-    function setHomeArtifactMode(mode) {
-        if (mode === 'preview') {
-            indexPreviewContainer?.classList.remove('hidden');
-            indexCodeContainer?.classList.add('hidden');
-            indexModePreviewBtn?.classList.add('bg-indigo-600', 'text-white');
-            indexModePreviewBtn?.classList.remove('text-gray-400');
-            indexModeCodeBtn?.classList.remove('bg-indigo-600', 'text-white');
-            indexModeCodeBtn?.classList.add('text-gray-400');
-        } else {
-            indexPreviewContainer?.classList.add('hidden');
-            indexCodeContainer?.classList.remove('hidden');
-            indexModeCodeBtn?.classList.add('bg-indigo-600', 'text-white');
-            indexModeCodeBtn?.classList.remove('text-gray-400');
-            indexModePreviewBtn?.classList.remove('bg-indigo-600', 'text-white');
-            indexModePreviewBtn?.classList.add('text-gray-400');
-        }
-    }
-
-    indexModePreviewBtn?.addEventListener('click', () => setHomeArtifactMode('preview'));
-    indexModeCodeBtn?.addEventListener('click', () => setHomeArtifactMode('code'));
-    indexCopyBtn?.addEventListener('click', () => {
-        if (currentHomeArtifact) {
-            navigator.clipboard.writeText(currentHomeArtifact.code);
-            showToast('Artifact source code copied to clipboard!', 'success');
-        }
-    });
-
-    const workflowTabs = document.querySelectorAll('#workflowTabContainer .wf-tab');
-    workflowTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            workflowTabs.forEach(t => {
-                t.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow-lg');
-                t.classList.add('bg-slate-900', 'border', 'border-slate-700', 'text-gray-300');
-            });
-            tab.classList.add('active', 'bg-indigo-600', 'text-white', 'shadow-lg');
-            tab.classList.remove('bg-slate-900', 'border', 'border-slate-700', 'text-gray-300');
-
-            const artifact = ARTIFACTS.find(a => a.id === tab.dataset.wf) || ARTIFACTS[0];
-            renderHomeArtifact(artifact, 'preview');
-        });
-    });
-
-    if (indexPreviewContainer) {
-        renderHomeArtifact(ARTIFACTS[0], 'preview');
-    }
-
-    // 2. App Playground (#artifacts-studio) Interactive Gallery
+    // App Playground (#artifacts-studio) Interactive Gallery
     const pgGrid = document.getElementById('pgArtifactSelectorGrid');
     const pgPreviewArea = document.getElementById('pgArtifactPreviewArea');
     const pgCodeArea = document.getElementById('pgArtifactCodeArea');

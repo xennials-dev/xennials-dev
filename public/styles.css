@@ -47,6 +47,13 @@ body[data-theme="violet"] {
     --accent: #f59e0b;
 }
 
+body[data-theme="cyan"] {
+    --primary: #06b6d4;
+    --primary-hover: #0891b2;
+    --secondary: #6366f1;
+    --accent: #22d3ee;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -208,24 +215,6 @@ h1, h2, h3, h4, h5, h6, .font-space {
     transform: translateY(0);
 }
 
-/* Project Filter Tabs */
-.filter-btn.active {
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-    color: #ffffff;
-    box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
-}
-
-/* Hero Canvas Background */
-#hero-canvas {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-}
-
 /* Range Slider Customization */
 input[type=range] {
     -webkit-appearance: none;
@@ -249,46 +238,6 @@ input[type=range]::-webkit-slider-thumb {
 
 input[type=range]::-webkit-slider-thumb:hover {
     transform: scale(1.2);
-}
-
-/* Modal Window */
-.modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(11, 15, 25, 0.85);
-    backdrop-filter: blur(12px);
-    z-index: 999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-}
-
-.modal-overlay.active {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.modal-container {
-    background: #131b2e;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 1.25rem;
-    max-width: 650px;
-    width: 90%;
-    max-height: 85vh;
-    overflow-y: auto;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
-    transform: scale(0.9);
-    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.modal-overlay.active .modal-container {
-    transform: scale(1);
 }
 
 /* Toast Notifications */
@@ -375,16 +324,6 @@ input[type=range]::-webkit-slider-thumb:hover {
     box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.25);
 }
 
-.flow-line {
-    stroke-dasharray: 6;
-    animation: flowPulse 20s linear infinite;
-}
-
-@keyframes flowPulse {
-    from { stroke-dashoffset: 200; }
-    to { stroke-dashoffset: 0; }
-}
-
 .marquee-container {
     mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
     -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
@@ -423,22 +362,6 @@ input[type=range]::-webkit-slider-thumb:hover {
 
 .glow-card:hover::after {
     opacity: 1;
-}
-
-/* Accordion */
-.faq-content {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
-}
-
-.faq-item.open .faq-content {
-    max-height: 500px;
-    transition: max-height 0.35s cubic-bezier(1, 0, 1, 0);
-}
-
-.faq-item.open .faq-icon {
-    transform: rotate(45deg);
 }
 
 /* Tool & Directory Cards */

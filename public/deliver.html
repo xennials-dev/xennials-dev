@@ -183,7 +183,7 @@
 
   <script>
     const params = new URLSearchParams(window.location.search);
-    const sow = params.get('sow') || '20261024-VA-001-acme-corp';
+    const sow = params.get('sow') || params.get('ref') || '20261024-VA-001-acme-corp';
     const token = params.get('token') || '';
 
     document.getElementById('sowVal').textContent = sow;

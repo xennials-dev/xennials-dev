@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Calendar, Clock, CheckCircle2, Sparkles, Send, ShieldCheck, ArrowRight, Video, AlertCircle, RefreshCw } from 'lucide-react';
 import BorderBeam from './BorderBeam';
 import { getApiUrl } from '../../utils/api';
+import { BOOKING_USE_CASE_OPTIONS, getAgentById } from '../../data/agentGigs';
 
 const BookingSection = () => {
   const [formData, setFormData] = useState({
@@ -21,7 +22,8 @@ const BookingSection = () => {
   React.useEffect(() => {
     const handleSetService = (e) => {
       if (e.detail?.useCase) {
-        setFormData((prev) => ({ ...prev, useCase: e.detail.useCase }));
+        const resolved = getAgentById(e.detail.useCase);
+        setFormData((prev) => ({ ...prev, useCase: resolved ? resolved.id : e.detail.useCase }));
       }
     };
     window.addEventListener('select-service', handleSetService);
@@ -81,7 +83,7 @@ const BookingSection = () => {
         <BorderBeam color="from-indigo-400 via-amber-400 to-cyan-400" duration={8} />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
+
           {/* Left Column: Context & Assurances */}
           <div className="lg:col-span-6">
             <motion.div
@@ -322,25 +324,12 @@ const BookingSection = () => {
                       onChange={(e) => setFormData({ ...formData, useCase: e.target.value })}
                       className="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sm text-white focus:outline-none focus:border-indigo-500"
                     >
-                      <option value="social-media-manager">Autonomous Social Media Manager (Posts & Comment Replies)</option>
-                      <option value="marketing-campaign">Autonomous Marketing Campaign Agent (Growth & Ads)</option>
-                      <option value="lead-generator">Hyper-Targeted Lead Generator (Customer Acquisition)</option>
-                      <option value="branding-agent">End-to-End Small Business Branding Agent (Idea to Deployment)</option>
-                      <option value="business-consulting-audit">AI Business Consulting & 360° Operational Audit</option>
-                      <option value="listmonk-email">Listmonk Self-Hosted Email Marketing System (Zero Contact Tax)</option>
-                      <option value="postiz-social">Postiz AI Social Media Scheduler & Content Hub (30+ Networks)</option>
-                      <option value="whisperx-transcription">WhisperX High-Accuracy Transcription & Speaker Diarization</option>
-                      <option value="pipecat-voice">Pipecat Real-Time Voice AI Phone & Browser Agent (Sub-800ms)</option>
-                      <option value="docling-document-rag">Docling Structured Document Parsing & RAG Engine (IBM Research)</option>
-                      <option value="comfyui-visual">ComfyUI Generative Visual & Video Content Pipeline (FLUX/Wan)</option>
-                      <option value="browser-use-agent">Browser-Use Autonomous AI Web Agent & Portal RPA (Zero-API)</option>
-                      <option value="claude-finance-agents">Claude Finance: Financial Services AI Agent Suite (Anthropic Official)</option>
-                        <option value="cyber-security-package">Cyber Security Package: Every Offense Needs a Good Defense (OSINT & Threat Armor)</option>
-                      <option value="workflow-automation">Custom Autonomous Multi-Agent Mesh</option>
-                      <option value="erp-odoo">Odoo 18 / ERP & Accounting Automation</option>
-                      <option value="research-sandbox">DeepTutor & Enterprise Research Engine</option>
-                      <option value="failover-router">Multi-LLM Failover Router & Cost Reduction</option>
-                      <option value="sovereign-vpc">Air-Gapped Sovereign On-Prem Deployment</option>
+                      <option value="autonomous-ai-employee">Autonomous AI Employee Fleet (Dedicated 24/7 AI Teammates)</option>
+                      {BOOKING_USE_CASE_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
                     </select>
                   </div>
 

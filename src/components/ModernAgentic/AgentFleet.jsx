@@ -56,10 +56,11 @@ export const AgentFleet = () => {
     'postiz-social': 'video',
     'whisperx-transcription': 'video',
     'pipecat-voice': 'video',
-    'docling-rag': 'video',
-    'comfyui-visuals': 'video',
+    'docling-document-rag': 'video',
+    'comfyui-visual': 'video',
     'browser-use-agent': 'video',
-    'claude-finance': 'video',
+    'claude-finance-agents': 'video',
+    'cyber-security-package': 'video',
   });
 
   const getViewMode = (id) => viewModes[id] || 'video';
@@ -451,7 +452,7 @@ export const AgentFleet = () => {
       ctaText: 'Deploy Voice AI Agent'
     },
     {
-      id: 'docling-rag',
+      id: 'docling-document-rag',
       category: 'document-rag',
       title: 'Structured Document Parsing & RAG Ingestion Pipeline',
       subtitle: 'Layout-Aware Table & Hierarchy Extraction for Local LLMs',
@@ -489,7 +490,7 @@ export const AgentFleet = () => {
       ctaText: 'Deploy Docling Pipeline'
     },
     {
-      id: 'comfyui-visuals',
+      id: 'comfyui-visual',
       category: 'creative-media',
       title: 'Programmable Diffusion & Video Generation Workflows',
       subtitle: 'Node-Based Batch Product Photography & LoRA Ad Creatives',
@@ -565,7 +566,7 @@ export const AgentFleet = () => {
       ctaText: 'Deploy Browser Agent'
     },
     {
-      id: 'claude-finance',
+      id: 'claude-finance-agents',
       category: 'fintech-ops',
       title: 'Financial Workflow AI Agents & Analysis Engine',
       subtitle: 'Anthropic Official Architecture for Pitchbooks, KYC & 10-K Guidance',
@@ -601,6 +602,44 @@ export const AgentFleet = () => {
         ]
       },
       ctaText: 'Deploy Claude Finance'
+    },
+    {
+      id: 'cyber-security-package',
+      category: 'cyber-security',
+      title: 'Cyber Security & Defensive OSINT Armor',
+      subtitle: '“Every Offense Needs a Good Defense” — 7 OSINT Suites & Perimeter Recon',
+      badge: 'DEFENSIVE CYBER & OSINT • $750–$2,450 SETUP • $199–$499/MO',
+      badgeColor: 'text-red-400 bg-red-500/10 border-red-500/30',
+      pricingBadge: { setup: '$750–$2,450', retainer: '$199–$499/mo' },
+      icon: ShieldCheck,
+      borderColor: 'border-red-500/30 hover:border-red-500/60',
+      accentColor: 'from-red-500 via-rose-500 to-amber-500',
+      iconColor: 'text-red-400',
+      videoSrc: '/videos/enterprise-zero-knowledge-encryption.mp4',
+      videoTag: 'AIR-GAPPED SECOPS & OSINT RADAR',
+      description: 'Full-spectrum defensive reconnaissance and threat exposure auditing. Harnesses 7 dedicated OSINT engines, automated dark web .onion crawler daemons, network surface mapping, and reverse engineering tools to discover credential leaks and eliminate shadow assets.',
+      features: [
+        '7 Dedicated OSINT Suites: Blackbird, Holehe, CrossLinked, Social Analyzer, SpiderFoot, Metagoofil & Prying Deep',
+        'Perimeter Surface Mapping & Fuzzing via Nmap, Masscan, Amass, DNSRecon, WhatWeb & Ffuf',
+        'Deep Packet & Web Bundle Forensics via REA MCP Tools with Zero Cloud Egress',
+        'Automated Secret Prevention (GitLeaks / TruffleHog) & Real-Time Threat Alerts'
+      ],
+      simulation: {
+        type: 'telemetry',
+        status: 'Defensive Threat Intel Radar • 100% Air-Gapped',
+        metrics: [
+          { label: 'OSINT Engines Active', val: '7 Dedicated Suites' },
+          { label: 'Credential Leaks Found', val: '0 Breaches (Clean)' },
+          { label: 'Perimeter Compliance', val: 'SOC2 Hardened' }
+        ],
+        steps: [
+          'Checked 120+ platforms for corporate credential recovery leaks via Holehe',
+          'Nmap & Amass perimeter audit completed across 12 subdomains',
+          'Prying Deep Tor daemon verified zero leaked database records',
+          'REA web bundle analysis verified zero plain-text API secrets'
+        ]
+      },
+      ctaText: 'Deploy Cyber Security Armor'
     }
   ];
 

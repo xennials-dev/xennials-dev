@@ -15,7 +15,15 @@ import {
   ShieldCheck,
   Zap,
   Award,
-  Cpu
+  Cpu,
+  Bot,
+  Mail,
+  Mic,
+  PhoneCall,
+  FileText,
+  Globe,
+  Coins,
+  Image as ImageIcon
 } from 'lucide-react';
 import BorderBeam from '../../components/ModernAgentic/BorderBeam';
 
@@ -25,7 +33,16 @@ const ICON_MAP = {
   TrendingUp,
   Palette,
   Briefcase,
-  Cpu
+  Cpu,
+  Bot,
+  ShieldCheck,
+  Mail,
+  Mic,
+  PhoneCall,
+  FileText,
+  Globe,
+  Coins,
+  ImageIcon
 };
 
 const AgentsDirectory = () => {
@@ -83,7 +100,7 @@ const AgentsDirectory = () => {
                 filter === 'all' ? 'bg-indigo-600 text-white font-bold' : 'text-slate-400 hover:text-white'
               }`}
             >
-              All 6 Agents & Fleets
+              All {AGENT_GIGS.length} Agents & Fleets
             </button>
             <button
               onClick={() => setFilter('ai-employee')}

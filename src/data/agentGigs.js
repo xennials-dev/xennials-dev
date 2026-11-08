@@ -23,7 +23,7 @@ export const AGENT_GIGS = [
       category: 'AI Services > AI Applications & Agents',
       searchTags: ['AI Lead Gen', 'n8n Automation', 'AI Agent', 'Odoo CRM', 'Cold Outreach'],
       videoThumbnailHook: '“Watch our AI agent qualify a live lead & book a meeting in 42 seconds”',
-      url: 'https://www.fiverr.com',
+      url: 'https://www.fiverr.com/terrancefisher',
     },
     upwork: {
       projectTitle: 'Autonomous 60-Second Lead Response, ICP Enrichment & CRM Booking Agent',
@@ -133,7 +133,7 @@ export const AGENT_GIGS = [
       category: 'AI Services > AI Social Media Agents',
       searchTags: ['Social Media Bot', 'DM Closer', 'AI Content Creator', 'Auto Scheduler', 'Instagram Bot'],
       videoThumbnailHook: '“How this AI agent responds to every Instagram & X DM in your voice within 2 seconds”',
-      url: 'https://www.fiverr.com',
+      url: 'https://www.fiverr.com/terrancefisher',
     },
     upwork: {
       projectTitle: 'Autonomous Social Media Manager: Multi-Platform Post Generation, Sentiment Replies & DM Closer',
@@ -237,7 +237,7 @@ export const AGENT_GIGS = [
       category: 'AI Services > AI Advertising & Marketing',
       searchTags: ['AI Copywriting', 'Meta Ads', 'Ad Copy Generator', 'Growth Agent', 'A/B Testing'],
       videoThumbnailHook: '“Watch an AI marketing agent write 20 high-converting ad angles and cut CPA by 41%”',
-      url: 'https://www.fiverr.com',
+      url: 'https://www.fiverr.com/terrancefisher',
     },
     upwork: {
       projectTitle: 'AI Growth Marketing Agent: Automated Ad Copy Synthesis, Audience Segmentation & ROAS Optimization',
@@ -341,7 +341,7 @@ export const AGENT_GIGS = [
       category: 'AI Services > AI Website & Brand Studio',
       searchTags: ['AI Branding', 'Logo Generator', 'Website Builder', 'Turnkey Launch', 'Brand Identity'],
       videoThumbnailHook: '“Watch an AI turn a 1-sentence business idea into a full brand & live website in 4 minutes”',
-      url: 'https://www.fiverr.com',
+      url: 'https://www.fiverr.com/terrancefisher',
     },
     upwork: {
       projectTitle: 'Autonomous Business Brand & Launch Agent: Naming, Logos, Copywriting & Production Web Deployment',
@@ -445,7 +445,7 @@ export const AGENT_GIGS = [
       category: 'AI Services > AI Consultation & Strategy',
       searchTags: ['AI Audit', 'Process Automation', 'AI Strategy', 'ROI Roadmap', 'Business Consulting'],
       videoThumbnailHook: '“Why smart CEOs buy our $750 AI Opportunity Audit before spending $10k on the wrong software”',
-      url: 'https://www.fiverr.com',
+      url: 'https://www.fiverr.com/terrancefisher',
     },
     upwork: {
       projectTitle: 'Fixed-Price AI Opportunity Audit: Friction Scorecard, Process Map & Guaranteed ROI Implementation Roadmap',
@@ -550,7 +550,7 @@ export const AGENT_GIGS = [
       category: 'AI Services > AI Applications & Agents',
       searchTags: ['AI Employee', 'Hermes Agent', 'Composio MCP', 'GPT 5.5', 'Autonomous Agents'],
       videoThumbnailHook: '“Watch an AI employee triage executive inboxes & sync meeting notes to Trello in real-time”',
-      url: 'https://www.fiverr.com',
+      url: 'https://www.fiverr.com/terrancefisher',
     },
     upwork: {
       projectTitle: 'Autonomous AI Employee Fleet Deployment: Orgo Cloud VMs, Composio MCP & Dedicated Support',
@@ -668,7 +668,7 @@ export const AGENT_GIGS = [
       category: 'Digital Marketing > Email Marketing',
       searchTags: ['Listmonk', 'Self-Hosted Email', 'Amazon SES', 'Mailchimp Alternative', 'Email Automation'],
       videoThumbnailHook: '“How this business cut their $350/mo Mailchimp bill to $12/mo on Listmonk”',
-      url: 'https://www.fiverr.com',
+      url: 'https://www.fiverr.com/terrancefisher',
     },
     upwork: {
       projectTitle: 'I will set up a self-hosted email marketing system on Listmonk to cut your Mailchimp bill by 80%',
@@ -777,7 +777,7 @@ export const AGENT_GIGS = [
       category: 'AI Services > AI Social Media Scheduling',
       searchTags: ['Postiz', 'Social Media Scheduler', 'Buffer Alternative', 'AI Content Creator', 'Auto Post'],
       videoThumbnailHook: '“Manage 30+ social channels from one self-hosted dashboard with AI drafting”',
-      url: 'https://www.fiverr.com',
+      url: 'https://www.fiverr.com/terrancefisher',
     },
     upwork: {
       projectTitle: 'I will set up a self-hosted social media scheduler for 30+ platforms with AI content generation',
@@ -885,7 +885,7 @@ export const AGENT_GIGS = [
       category: 'AI Services > Audio & Speech Processing',
       searchTags: ['WhisperX', 'Speaker Diarization', 'Transcription', 'Word Timestamps', 'Subtitle SRT'],
       videoThumbnailHook: '“Accurately separate Doctor vs Patient and Lawyer vs Deponent with WhisperX”',
-      url: 'https://www.fiverr.com',
+      url: 'https://www.fiverr.com/terrancefisher',
     },
     upwork: {
       projectTitle: 'I will transcribe audio with speaker labels and word-level timestamps using WhisperX',
@@ -991,7 +991,7 @@ export const AGENT_GIGS = [
       category: 'AI Services > AI Voice Agents',
       searchTags: ['Pipecat', 'AI Phone Agent', 'Twilio Voice', 'Voicebot', 'AI Receptionist'],
       videoThumbnailHook: '“Call this live AI agent: 600ms latency, books appointments, transfers to human”',
-      url: 'https://www.fiverr.com',
+      url: 'https://www.fiverr.com/terrancefisher',
     },
     upwork: {
       projectTitle: 'I will build a 24/7 AI voice agent that answers calls, books appointments, and captures leads',
@@ -1099,7 +1099,7 @@ export const AGENT_GIGS = [
       category: 'AI Services > Data Processing & RAG',
       searchTags: ['Docling', 'PDF to Markdown', 'RAG Pipeline', 'TableFormer', 'Document OCR'],
       videoThumbnailHook: '“Why standard PDF extractors fail on tables and how Docling extracts them cleanly”',
-      url: 'https://www.fiverr.com',
+      url: 'https://www.fiverr.com/terrancefisher',
     },
     upwork: {
       projectTitle: 'I will convert your PDFs, contracts, and financial reports into structured Markdown/JSON for RAG',
@@ -1205,7 +1205,7 @@ export const AGENT_GIGS = [
       category: 'AI Services > AI Image & Video Generation',
       searchTags: ['ComfyUI', 'FLUX LoRA', 'AI Product Photography', 'Stable Diffusion', 'AI Ad Creative'],
       videoThumbnailHook: '“How this e-commerce brand generated 200 product scene photos without a camera”',
-      url: 'https://www.fiverr.com',
+      url: 'https://www.fiverr.com/terrancefisher',
     },
     upwork: {
       projectTitle: 'I will build a custom ComfyUI workflow for automated product photography and ad creatives',
@@ -1311,7 +1311,7 @@ export const AGENT_GIGS = [
       category: 'AI Services > AI Agents & Web Automation',
       searchTags: ['Browser-Use', 'Web Automation', 'AI Agent', 'No-API Scraping', 'RPA'],
       videoThumbnailHook: '“Watch an AI log into a supplier portal and download 50 invoices in 3 minutes”',
-      url: 'https://www.fiverr.com',
+      url: 'https://www.fiverr.com/terrancefisher',
     },
     upwork: {
       projectTitle: 'I will build an AI browser agent that automates repetitive web workflows without APIs',
@@ -1419,7 +1419,7 @@ export const AGENT_GIGS = [
       category: 'AI Services > Financial AI Systems',
       searchTags: ['Claude Finance', 'Pitchbook Automation', 'Earnings Review', 'KYC Screening', 'Financial Modeling'],
       videoThumbnailHook: '“How boutique PE firms use Anthropic’s financial agents to build pitchbooks in 2 hours”',
-      url: 'https://www.fiverr.com',
+      url: 'https://www.fiverr.com/terrancefisher',
     },
     upwork: {
       projectTitle: 'I will configure Anthropic’s financial-services AI agents for your investment banking, equity research, or wealth management workflow',
@@ -1844,10 +1844,255 @@ export const AGENT_GIGS = [
       { name: 'MuseTalk & LatentSync', role: 'Viseme-Phoneme Latent Diffusion Models' },
       { name: 'OpenCV & FFmpeg', role: 'Frame Extraction & Chroma Key Alpha Compositing' }
     ]
+  },
+
+  // =========================================================================
+  // AUTONOMOUS AI EMPLOYEE (UNLIMITED MULTI-AGENT FLEET)
+  // =========================================================================
+  {
+    id: 'autonomous-ai-employee',
+    slug: 'autonomous-ai-employee',
+    shortName: 'Autonomous AI Employee',
+    roleTitle: 'Dedicated Full-Stack Multi-Agent Teammate & Executive Orchestrator',
+    outcomeHeadline: 'Deploy an Unlimited Autonomous AI Employee Fleet with Zero Contact Tax & 99.8% Uptime SLA',
+    tagline: 'Replace fragmented SaaS seats and manual handoffs with a sovereign, self-improving AI workforce engineered for 24/7 execution.',
+    badge: 'Dedicated Sovereign AI Workforce',
+    badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
+    category: 'AI Employees & Fleet',
+    accentColor: 'from-emerald-500 via-teal-500 to-indigo-500',
+    borderColor: 'border-emerald-500/30 hover:border-emerald-500/60',
+    iconColor: 'text-emerald-400',
+    iconName: 'Bot',
+    videoSrc: '/videos/service-ai-employee.mp4',
+    problem: 'Scaling human operations requires expensive headcount, training overhead, and fragmented SaaS tools that leak proprietary data and stall outside business hours.',
+    outcome: 'Your dedicated Autonomous AI Employee operates 24/7 across CRM, outreach, support, analytics, and code execution—backed by a 14-day go-live guarantee and month-to-month flexibility.',
+    fiverrGig: {
+      title: 'I will deploy a dedicated autonomous AI employee and multi-agent fleet for your business',
+      category: 'AI Services > AI Agents > Autonomous Workforce',
+      searchTags: ['AI Employee', 'Autonomous Agent', 'n8n Automation', 'Private LLM', 'Multi-Agent System'],
+      url: 'https://www.fiverr.com/terrancefisher',
+      rating: '5.0 ★ (Verified Enterprise Fleet)'
+    },
+    upworkGig: {
+      title: 'Dedicated Autonomous AI Employee & Multi-Agent Operations Architect',
+      specialization: 'AI Agent Development & Enterprise Workflow Automation',
+      hourlyRate: '$125/hr or Fixed Retainer',
+      url: 'https://www.upwork.com/freelancers/~0120e0f42c1adb16f6?mp_source=share',
+      badge: 'Top Rated Plus • 100% Job Success'
+    },
+    pricing: {
+      starter: {
+        price: 1480,
+        name: 'Single Role AI Teammate',
+        deliveryDays: '7 Days',
+        revisions: 'Unlimited',
+        description: 'One dedicated autonomous AI employee role (SDR, Support Specialist, Social Manager, or Ops Analyst) deployed on your stack.',
+        deliverables: [
+          'Dedicated Role-Specific Autonomous Agent',
+          'CRM, Slack/Telegram & Email Loop Integration',
+          'Persistent Vector Memory & SOP Ingestion',
+          '30 Days Post-Launch Tuning & Telemetry'
+        ]
+      },
+      growth: {
+        price: 2950,
+        name: 'Multi-Agent Department Fleet',
+        popular: true,
+        deliveryDays: '14 Days',
+        revisions: 'Unlimited',
+        description: 'Coordinated 5-agent department swarm with supervisor routing, self-healing workflows, and real-time KPI dashboards.',
+        deliverables: [
+          '5 Coordinated Autonomous Agents + Supervisor Node',
+          'Full Twenty CRM & n8n Event-Driven Orchestration',
+          'Local / Private LLM Routing (Ollama / vLLM / Claude)',
+          '99.8% Uptime SLA & Weekly Optimization Sprints'
+        ]
+      },
+      enterprise: {
+        price: 5800,
+        name: 'Unlimited Sovereign AI Workforce',
+        deliveryDays: '14 Days',
+        revisions: 'Dedicated Principal Architect',
+        description: 'Unlimited custom agents, air-gapped VPC or on-premise GPU deployment, and executive SLA governance.',
+        deliverables: [
+          'Unlimited Custom AI Employee Roles & Workflows',
+          'Zero-Cloud-Egress Private GPU / VPC Architecture',
+          'Custom Voice, Browser RPA & Document RAG Pipelines',
+          'Dedicated Slack/Telegram War Room & 24/7 Monitoring'
+        ]
+      }
+    },
+    openSourceStack: [
+      { name: 'Hermes & LangGraph', role: 'Multi-Agent Supervisor & State Machine' },
+      { name: 'n8n & Activepieces', role: 'Deterministic Webhook & API Execution Bus' },
+      { name: 'Ollama & LiteLLM', role: 'Sovereign Local & Hybrid Model Router' },
+      { name: 'Twenty CRM & Qdrant', role: 'Persistent Customer Ledger & Vector Memory' }
+    ],
+    simulation: {
+      title: 'LIVE AI EMPLOYEE SUPERVISOR STREAM',
+      metrics: [
+        { label: 'Active Roles', value: '5 Agents' },
+        { label: 'Task Completion', value: '99.8% SLA' },
+        { label: 'Avg Cost vs Hire', value: '-84% OpEx' }
+      ],
+      logs: [
+        { time: '09:00:01', agent: 'Exec-Supervisor', action: 'Decomposed daily revenue & ops queue into 42 autonomous sub-tasks.', status: 'ROUTED' },
+        { time: '09:00:04', agent: 'SDR-Teammate', action: 'Enriched 28 inbound accounts, scored ICP fit, and dispatched personalized sequences.', status: 'SENT' },
+        { time: '09:00:09', agent: 'Ops-Reconciler', action: 'Verified 14 signed SOWs, provisioned client portals, and updated Twenty CRM ledger.', status: 'SYNCED' },
+        { time: '09:00:15', agent: 'Sentinel-QA', action: 'Audited all outbound artifacts against zero-hallucination guardrails.', status: 'VERIFIED' }
+      ]
+    },
+    faqs: [
+      {
+        q: 'How is an Autonomous AI Employee different from a standard chatbot?',
+        a: 'A chatbot waits for prompts inside a chat window. An Autonomous AI Employee wakes up on schedules and webhook events, reads your SOPs, executes actions across your CRM, email, browser portals, and databases, and reports completed outcomes to your team.'
+      },
+      {
+        q: 'Do we own the underlying workflows and prompts?',
+        a: 'Yes. 100% of the agent configurations, n8n workflows, Docker containers, and vector databases run on infrastructure you control with zero vendor lock-in.'
+      }
+    ]
+  },
+
+  // =========================================================================
+  // CYBER SECURITY & OSINT PACKAGE
+  // =========================================================================
+  {
+    id: 'cyber-security-package',
+    slug: 'cyber-security-package',
+    shortName: 'Cyber Security & OSINT Armor',
+    roleTitle: 'Autonomous Defensive Reconnaissance, Attack Surface Mapping & Leak Sentinel',
+    outcomeHeadline: '“Every Offense Needs a Good Defense” — Eliminate Shadow Assets & Credential Leaks Across 1,000+ Networks',
+    tagline: 'Full-spectrum defensive OSINT swarm combining 7 reconnaissance engines, dark web .onion crawlers, perimeter fuzzing, and binary forensics.',
+    badge: 'Defensive Cyber & OSINT Suite',
+    badgeColor: 'text-red-400 bg-red-500/10 border-red-500/30',
+    category: 'Cyber Security & OSINT',
+    accentColor: 'from-red-500 via-rose-500 to-amber-500',
+    borderColor: 'border-red-500/30 hover:border-red-500/60',
+    iconColor: 'text-red-400',
+    iconName: 'ShieldCheck',
+    videoSrc: '/videos/enterprise-zero-knowledge-encryption.mp4',
+    problem: 'Modern enterprises leak API tokens, employee credentials, document metadata, and unpatched subdomains faster than manual security audits can track.',
+    outcome: 'Deploys an air-gapped, continuous defensive reconnaissance swarm that audits your external attack surface, dark web exposure, and code repositories 24/7.',
+    fiverrGig: {
+      title: 'I will deploy an autonomous cyber security OSINT and attack surface monitoring swarm',
+      category: 'Programming & Tech > Cybersecurity & Data Protection',
+      searchTags: ['Cyber Security', 'OSINT', 'Attack Surface', 'Threat Intelligence', 'SecOps Automation'],
+      url: 'https://www.fiverr.com/terrancefisher',
+      rating: '5.0 ★ (Enterprise SecOps Verified)'
+    },
+    upworkGig: {
+      title: 'Defensive OSINT, Attack Surface Mapping & Automated SecOps Architect',
+      specialization: 'Network Security, OSINT Reconnaissance & DevSecOps',
+      hourlyRate: '$135/hr or Fixed Sprint',
+      url: 'https://www.upwork.com/freelancers/~0120e0f42c1adb16f6?mp_source=share',
+      badge: 'Top Rated Plus • 100% Air-Gapped'
+    },
+    pricing: {
+      starter: {
+        price: 750,
+        name: 'External Exposure & OSINT Audit',
+        deliveryDays: '4 Days',
+        revisions: 2,
+        description: 'Comprehensive 360-degree external OSINT footprint, credential leak check, and subdomain attack surface report.',
+        deliverables: [
+          '7-Engine OSINT Footprint Audit (Blackbird, Holehe, SpiderFoot)',
+          'Subdomain, Port & Tech Stack Enumeration (Nmap, Amass, WhatWeb)',
+          'Document Metadata & Git Secret Leak Scan (Metagoofil, TruffleHog)',
+          'Prioritized Executive Remediation Dossier'
+        ]
+      },
+      growth: {
+        price: 2450,
+        name: 'Continuous Sentinel Daemon',
+        popular: true,
+        deliveryDays: '7 Days',
+        revisions: 'Unlimited',
+        description: 'Automated 24/7 defensive reconnaissance daemon with dark web monitoring, pre-commit secret guards, and real-time Telegram/Slack alerts.',
+        deliverables: [
+          'Self-Hosted Continuous OSINT & Perimeter Recon Daemon',
+          'Prying Deep Tor (.onion) Dark Web Credential Watch',
+          'Automated CI/CD Secret Prevention (GitLeaks + Pre-Commit Hooks)',
+          'Instant Threat Dispatch to Slack, Telegram, or PagerDuty'
+        ]
+      },
+      enterprise: {
+        price: 5900,
+        name: 'Air-Gapped SecOps & Forensics Mesh',
+        deliveryDays: '14 Days',
+        revisions: 'Dedicated SecOps Engineer',
+        description: 'Full enterprise cyber defense suite with REA binary/packet forensics, zero-trust perimeter hardening, and SOC2 compliance automation.',
+        deliverables: [
+          'Full 7-Suite Air-Gapped OSINT & Network Recon Cluster',
+          'REA Packet Capture, Web Bundle & Binary Forensics Pipeline',
+          'Zero-Knowledge Encryption & Envoy Gateway Hardening',
+          'Quarterly Red/Blue Team Autonomous Penetration Drills'
+        ]
+      }
+    },
+    openSourceStack: [
+      { name: 'SpiderFoot, Blackbird & Holehe', role: 'Multi-Platform Identity & Credential OSINT' },
+      { name: 'Nmap, Masscan, Amass & Ffuf', role: 'Perimeter Surface Mapping & Fuzzing' },
+      { name: 'Prying Deep & Metagoofil', role: 'Dark Web .Onion Crawling & Metadata Extraction' },
+      { name: 'GitLeaks, TruffleHog & REA', role: 'Secret Prevention & Deep Packet/Binary Forensics' }
+    ],
+    simulation: {
+      title: 'LIVE DEFENSIVE THREAT INTEL RADAR',
+      metrics: [
+        { label: 'OSINT Engines', value: '7 Active Suites' },
+        { label: 'Exposed Secrets', value: '0 Detected' },
+        { label: 'Perimeter Status', value: 'SOC2 Hardened' }
+      ],
+      logs: [
+        { time: '14:22:01', agent: 'Sentinel-OSINT', action: 'Checked 120+ platforms for corporate credential recovery leaks via Holehe.', status: 'CLEAN' },
+        { time: '14:22:04', agent: 'Sentinel-Surface', action: 'Nmap & Amass perimeter audit completed across 12 subdomains.', status: 'HARDENED' },
+        { time: '14:22:09', agent: 'DarkWeb-Crawler', action: 'Prying Deep Tor daemon verified zero leaked database records.', status: 'ZERO EXPOSURE' },
+        { time: '14:22:15', agent: 'REA-Forensics', action: 'Web bundle and packet analysis verified zero plain-text API secrets.', status: 'COMPLIANT' }
+      ]
+    },
+    faqs: [
+      {
+        q: 'Is all reconnaissance performed defensively and legally?',
+        a: 'Yes. All scans are strictly authorized defensive audits targeting your organization’s own domains, repositories, and public footprint to identify exposures before threat actors do.'
+      },
+      {
+        q: 'Does any scan telemetry leave our environment?',
+        a: 'No. The entire OSINT and perimeter scanning suite runs inside air-gapped Docker containers on your infrastructure with zero external telemetry.'
+      }
+    ]
   }
 ];
 
+const AGENT_SLUG_ALIASES = {
+  'business-consulting-audit': 'operational-audit',
+  'docling-rag': 'docling-document-rag',
+  'comfyui-visuals': 'comfyui-visual',
+  'claude-finance': 'claude-finance-agents'
+};
+
 // Helper to look up an agent by slug or id
 export function getAgentById(id) {
-  return AGENT_GIGS.find(g => g.id === id || g.slug === id) || null;
+  if (!id) return null;
+  const resolvedId = AGENT_SLUG_ALIASES[id] || id;
+  return AGENT_GIGS.find(g => g.id === resolvedId || g.slug === resolvedId) || null;
 }
+
+// Centralized selectors so forms, menus, and SOW generators derive from one source of truth
+export const CONTACT_CAPABILITY_LABELS = AGENT_GIGS.map(
+  (g) => `${g.shortName} — ${g.roleTitle}`
+);
+
+export function getCapabilityLabelById(id) {
+  const gig = getAgentById(id);
+  return gig ? `${gig.shortName} — ${gig.roleTitle}` : CONTACT_CAPABILITY_LABELS[0];
+}
+
+export const BOOKING_USE_CASE_OPTIONS = [
+  ...AGENT_GIGS.map((g) => ({
+    value: g.id,
+    label: `${g.shortName} (${g.category})`
+  })),
+  { value: 'workflow-automation', label: 'Custom Autonomous Multi-Agent Mesh' },
+  { value: 'erp-odoo', label: 'Odoo 18 / ERP & Accounting Automation' },
+  { value: 'sovereign-vpc', label: 'Air-Gapped Sovereign On-Prem Deployment' }
+];

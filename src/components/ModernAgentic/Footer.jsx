@@ -297,10 +297,10 @@ const Footer = () => {
             <a href="https://discord.gg/xennials-mesh" target="_blank" rel="noreferrer" className="hover:text-indigo-400 transition-colors" title="Discord Community">
               <DiscordIcon className="w-4 h-4" />
             </a>
-            <a href="https://twitter.com" target="_blank" rel="noreferrer" className="hover:text-white transition-colors" title="Twitter / X">
+            <a href="https://x.com/xennials" target="_blank" rel="noreferrer" className="hover:text-white transition-colors" title="Twitter / X">
               <TwitterIcon className="w-4 h-4" />
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-white transition-colors" title="LinkedIn">
+            <a href="https://www.linkedin.com/company/xennials" target="_blank" rel="noreferrer" className="hover:text-white transition-colors" title="LinkedIn">
               <LinkedinIcon className="w-4 h-4" />
             </a>
           </div>

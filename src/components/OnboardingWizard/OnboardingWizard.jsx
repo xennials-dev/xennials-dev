@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import styles from './OnboardingWizard.module.css';
+import { getApiUrl } from '../../utils/api';
 
 const TECH_TOOLS = [
   { id: 'slack', name: 'Slack', icon: 'fab fa-slack', category: 'Communication' },
@@ -50,7 +51,7 @@ const OnboardingWizard = ({ isOpen, onClose, defaultPlan = 'Professional Swarm' 
     if (!workEmail || !companyName) return;
 
     try {
-      await fetch('/api/contact', {
+      await fetch(getApiUrl('/api/contact'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

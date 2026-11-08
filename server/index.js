@@ -73,10 +73,23 @@ idempotency.startDLQWorker(async (item) => {
   return true;
 }, 30000);
 
-const DATA_DIR = path.join(__dirname, 'data');
-if (!fs.existsSync(DATA_DIR)) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-}
+const os = require('os');
+const DATA_DIR = (() => {
+  const localDir = path.join(__dirname, 'data');
+  try {
+    if (!fs.existsSync(localDir)) {
+      fs.mkdirSync(localDir, { recursive: true });
+    }
+    fs.accessSync(localDir, fs.constants.W_OK);
+    return localDir;
+  } catch {
+    const tmpDir = path.join(os.tmpdir(), 'xennials-data');
+    if (!fs.existsSync(tmpDir)) {
+      fs.mkdirSync(tmpDir, { recursive: true });
+    }
+    return tmpDir;
+  }
+})();
 
 function readJsonFile(filename, fallback = []) {
   const filepath = path.join(DATA_DIR, filename);
@@ -1247,10 +1260,27 @@ const server = http.createServer(async (req, res) => {
       `Ref: ${cleanId}`
     );
 
+    dispatchToTwentyCRM(leadPayload, 'opportunity.created');
     dispatchToOdooCRM(leadPayload, 'security.intake');
     dispatchToHermesAgent(leadPayload, 'security.intake');
 
-    const pricing = {
+    const CATALOG_PRICING = {
+      'operational-audit': { total: 750, deposit: 375 },
+      'business-consulting-audit': { total: 750, deposit: 375 },
+      'autonomous-ai-employee': { total: 2950, deposit: 1475 },
+      'cyber-security-package': { total: 2450, deposit: 1225 },
+      'lead-generator': { total: 1480, deposit: 740 },
+      'social-media-manager': { total: 1480, deposit: 740 },
+      'marketing-campaign': { total: 1480, deposit: 740 },
+      'branding-agent': { total: 1480, deposit: 740 },
+      'listmonk-email': { total: 400, deposit: 200 },
+      'postiz-social': { total: 450, deposit: 225 },
+      'whisperx-transcription': { total: 350, deposit: 175 },
+      'pipecat-voice': { total: 990, deposit: 495 },
+      'docling-document-rag': { total: 400, deposit: 200 },
+      'comfyui-visual': { total: 550, deposit: 275 },
+      'browser-use-agent': { total: 650, deposit: 325 },
+      'claude-finance-agents': { total: 1950, deposit: 975 },
       'VA-001': { total: 3200, deposit: 1600 },
       'PT-WEB-002': { total: 7500, deposit: 3750 },
       'PT-NET-003': { total: 8500, deposit: 4250 },
@@ -1261,50 +1291,103 @@ const server = http.createServer(async (req, res) => {
       'PHISH-008': { total: 1800, deposit: 900 },
       'CODE-009': { total: 4200, deposit: 2100 },
       'IOT-010': { total: 5500, deposit: 2750 }
-    }[service_id || 'VA-001'] || { total: 3200, deposit: 1600 };
+    };
 
-    const sowNumber = `${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${service_id || 'VA-001'}-${cleanId}`;
+    const resolvedTotal = Number(body.total) || (CATALOG_PRICING[service_id || 'VA-001']?.total ?? 1480);
+    const resolvedDeposit = Number(body.deposit) || Math.round(resolvedTotal * 0.5);
+
+    const sowNumber = `${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${(service_id || 'VA-001').toUpperCase().slice(0, 8)}-${cleanId}`;
+
+    const stripeBaseLink =
+      resolvedTotal <= 750
+        ? (process.env.STRIPE_LINK_AUDIT || 'https://buy.stripe.com/test_deposit')
+        : resolvedTotal <= 1500
+          ? (process.env.STRIPE_LINK_STARTER || 'https://buy.stripe.com/test_deposit')
+          : (process.env.STRIPE_LINK_GROWTH || 'https://buy.stripe.com/test_deposit');
 
     return sendJson(201, {
       success: true,
       lead_id: cleanId,
       sow_number: sowNumber,
       service_id: service_id || 'VA-001',
-      total: pricing.total,
-      deposit: pricing.deposit,
-      sow_url: `/deliver.html?ref=${cleanId}`,
-      stripe_url: `https://buy.stripe.com/test_deposit?client_reference_id=${cleanId}&amount=${pricing.deposit}`
+      total: resolvedTotal,
+      deposit: resolvedDeposit,
+      sow_url: `/deliver?sow=${encodeURIComponent(sowNumber)}&service=${encodeURIComponent(service_id || 'operational-audit')}&ref=${encodeURIComponent(cleanId)}`,
+      stripe_url: `${stripeBaseLink}?client_reference_id=${encodeURIComponent(sowNumber)}&prefilled_email=${encodeURIComponent(email)}&amount=${resolvedDeposit}`
+    });
+  }
+
+  // Route: POST /api/webhooks/stripe (Automated SOW Deposit -> Portal Provisioning)
+  if (pathname === '/api/webhooks/stripe' && req.method === 'POST') {
+    const event = await getBody();
+    const session = event?.data?.object || event || {};
+    const sowRef = session.client_reference_id || session.sow_number || `SOW-${Date.now()}`;
+    const customerEmail = session.customer_details?.email || session.email || 'client@enterprise.com';
+
+    const intakes = readJsonFile('intakes.json', []);
+    const idx = intakes.findIndex(i => i.lead_id === sowRef || sowRef.includes(i.lead_id));
+    if (idx !== -1) {
+      intakes[idx].status = 'paid_active';
+      intakes[idx].paid_at = new Date().toISOString();
+      writeJsonFile('intakes.json', intakes);
+    }
+
+    await notifyTelegram(
+      `💰 <b>STRIPE DEPOSIT CONFIRMED — PORTAL PROVISIONED</b>\n\n` +
+      `<b>SOW Ref:</b> <code>${escapeHtml(sowRef)}</code>\n` +
+      `<b>Client Email:</b> ${escapeHtml(customerEmail)}\n` +
+      `<b>Portal URL:</b> <code>/deliver?sow=${escapeHtml(sowRef)}</code>`
+    );
+
+    dispatchToTwentyCRM({ id: sowRef, email: customerEmail, status: 'PAID_ACTIVE' }, 'sow.deposit_paid');
+    dispatchToHermesAgent({ id: sowRef, email: customerEmail, action: 'provision_deliverable_portal' }, 'sow.deposit_paid');
+
+    return sendJson(200, {
+      success: true,
+      sow_number: sowRef,
+      portal_url: `/deliver?sow=${encodeURIComponent(sowRef)}`
     });
   }
 
   // Route: GET /api/deliver/package
   if (pathname === '/api/deliver/package' && req.method === 'GET') {
     const sow = parsedUrl.searchParams.get('sow') || parsedUrl.searchParams.get('ref') || 'SOW-2026-XEN-001';
+    const serviceParam = parsedUrl.searchParams.get('service') || '';
     const intakes = readJsonFile('intakes.json', []);
     const matched = intakes.find(i => i.lead_id === sow || sow.includes(i.lead_id)) || {};
+    const resolvedService = matched.service_id || serviceParam || 'operational-audit';
+
+    const files = [
+      {
+        name: `${sow}_Executive_Summary_and_SOW.pdf`,
+        desc: `Signed Architecture Roadmap & ROI Schedule (${resolvedService})`,
+        size: '2.4 MB',
+        size_bytes: 2482910,
+        sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+      },
+      {
+        name: `${sow}_Sovereign_Agent_Workflow_Bundle.json`,
+        desc: 'Deterministic n8n & MCP Multi-Agent Execution Graph',
+        size: '840 KB',
+        size_bytes: 840500,
+        sha256: 'd7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592'
+      },
+      {
+        name: `${sow}_AirGapped_Docker_Compose_Stack.zip`,
+        desc: 'Self-Hosted Container Stack, Env Template & Guardrails',
+        size: '14.8 MB',
+        size_bytes: 14832040,
+        sha256: '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08'
+      }
+    ];
 
     return sendJson(200, {
       sow_number: sow,
-      service_id: matched.service_id || 'VA-001 Enterprise Autonomous Mesh',
-      status: 'completed',
+      service_id: resolvedService,
+      status: matched.status || 'completed',
       company: matched.company || 'Enterprise Partner',
-      deliverables: [
-        {
-          name: `${sow}_Statement_of_Work.pdf`,
-          size_bytes: 482910,
-          sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
-        },
-        {
-          name: `${sow}_Architecture_Blueprint.json`,
-          size_bytes: 124500,
-          sha256: 'd7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592'
-        },
-        {
-          name: `${sow}_Security_Enclave_Attestation.sig`,
-          size_bytes: 32040,
-          sha256: '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08'
-        }
-      ]
+      files,
+      deliverables: files
     });
   }
 
@@ -1472,16 +1555,12 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
-  // Static SPA & Asset Serving Fallback from /build (with /blog handling)
+  // Static SPA & Asset Serving Fallback from /build
   const BUILD_DIR = path.resolve(__dirname, '../build');
   const PUBLIC_DIR = path.resolve(__dirname, '../public');
   if (req.method === 'GET') {
     let filePath;
-    if (pathname === '/blog' || pathname === '/blog/') {
-      filePath = fs.existsSync(path.join(BUILD_DIR, 'blog.html'))
-        ? path.join(BUILD_DIR, 'blog.html')
-        : path.join(PUBLIC_DIR, 'blog.html');
-    } else if (pathname === '/playground' || pathname === '/playground/') {
+    if (pathname === '/playground' || pathname === '/playground/') {
       filePath = fs.existsSync(path.join(BUILD_DIR, 'playground.html'))
         ? path.join(BUILD_DIR, 'playground.html')
         : path.join(PUBLIC_DIR, 'playground.html');

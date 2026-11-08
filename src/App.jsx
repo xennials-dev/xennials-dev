@@ -17,6 +17,9 @@ const ROIPage = lazy(() => import('./pages/ROIPage/ROIPage'));
 const BookingPage = lazy(() => import('./pages/BookingPage/BookingPage'));
 const Resume = lazy(() => import('./pages/Resume/Resume'));
 const SystemGuidePage = lazy(() => import('./pages/SystemGuidePage/SystemGuidePage'));
+const BlogPage = lazy(() => import('./pages/Blog/BlogPage'));
+const IntakePage = lazy(() => import('./pages/IntakePage/IntakePage'));
+const DeliverPage = lazy(() => import('./pages/DeliverPage/DeliverPage'));
 
 const SystemBlueprintModal = lazy(() => import('./components/ModernAgentic/SystemBlueprintModal'));
 import { Compass } from 'lucide-react';
@@ -29,13 +32,6 @@ const PageLoader = () => (
     </span>
   </div>
 );
-
-const BlogRouteRedirect = () => {
-  React.useEffect(() => {
-    window.location.replace('/blog.html');
-  }, []);
-  return <PageLoader />;
-};
 
 const PlaygroundRouteRedirect = () => {
   React.useEffect(() => {
@@ -67,10 +63,46 @@ function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
 
+    // Viewport-aware video playback optimizer: pauses off-screen videos to save GPU/CPU
+    let io;
+    let mo;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const video = entry.target;
+            if (entry.isIntersecting) {
+              if (video.paused && video.autoplay) {
+                video.play().catch(() => {});
+              }
+            } else if (!video.paused) {
+              video.pause();
+            }
+          });
+        },
+        { rootMargin: '200px 0px', threshold: 0.05 }
+      );
+
+      const observeVideos = (root = document) => {
+        root.querySelectorAll?.('video').forEach((v) => {
+          if (!v.dataset.ioBound) {
+            v.dataset.ioBound = '1';
+            io.observe(v);
+          }
+        });
+      };
+
+      observeVideos();
+      mo = new MutationObserver(() => observeVideos());
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+
     return () => {
       window.removeEventListener('open-system-blueprint', handleOpen);
       window.removeEventListener('open-system-guide', handleOpen);
       window.removeEventListener('keydown', handleKeyDown);
+      io?.disconnect();
+      mo?.disconnect();
     };
   }, []);
 
@@ -103,15 +135,19 @@ function App() {
             <Route path="/blueprint" element={<SystemGuidePage />} />
             <Route path="/infographics" element={<SystemGuidePage />} />
 
-            {/* Live Blog Route Redirect to static / dynamic blog.html */}
-            <Route path="/blog" element={<BlogRouteRedirect />} />
-            <Route path="/blog/*" element={<BlogRouteRedirect />} />
+            {/* Unified Single-Pane Blog & Playbooks (Directory + Article Reader) */}
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:slug" element={<BlogPage />} />
 
             {/* High-Converting Money Pages */}
             <Route path="/roi-calculator" element={<ROIPage />} />
             <Route path="/roi" element={<ROIPage />} />
             <Route path="/book" element={<BookingPage />} />
             <Route path="/booking" element={<BookingPage />} />
+
+            {/* Self-Serve SOW Intake & Client Delivery Vault */}
+            <Route path="/intake" element={<IntakePage />} />
+            <Route path="/deliver" element={<DeliverPage />} />
 
             {/* Founder Resume & Executive Dossier */}
             <Route path="/resume" element={<Resume />} />

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
@@ -11,17 +11,11 @@ import {
   CheckCircle2, 
   ArrowRight, 
   Sparkles, 
-  MessageSquare, 
-  Send, 
   Activity, 
   Zap, 
-  Target, 
-  Clock, 
   ShieldCheck, 
-  ArrowUpRight,
   RefreshCw,
   Layers,
-  Database,
   Terminal,
   Server,
   BookOpen,
@@ -31,8 +25,6 @@ import {
   ExternalLink,
   Cpu,
   Mail,
-  Volume2,
-  VolumeX,
   Film,
   Mic,
   PhoneCall,
@@ -47,15 +39,6 @@ import BorderBeam from '../../components/ModernAgentic/BorderBeam';
 const Services = () => {
   const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState('all');
-  const [isMuted, setIsMuted] = useState(true);
-  const videoRef = useRef(null);
-
-  const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !videoRef.current.muted;
-      setIsMuted(videoRef.current.muted);
-    }
-  };
 
   const [serviceViewModes, setServiceViewModes] = useState({
     'social-media-manager': 'video',
@@ -103,7 +86,7 @@ const Services = () => {
   ];
 
   const quickPlatformLinks = [
-    { name: 'Agent Gigs', href: '/agents', icon: Bot, color: 'text-amber-400 hover:text-amber-300', badge: '14 Turnkey Gigs' },
+    { name: 'Agent Gigs', href: '/agents', icon: Bot, color: 'text-amber-400 hover:text-amber-300', badge: '18 Turnkey Gigs' },
     { name: 'Blog', href: '/blog.html', isExternal: true, icon: BookOpen, color: 'text-pink-400 hover:text-pink-300', badge: 'Articles', border: 'border-pink-500/40 bg-pink-500/10' },
     { name: 'App Playground', href: '/playground.html', isExternal: true, icon: Boxes, color: 'text-cyan-400 hover:text-cyan-300', badge: 'Interactive', border: 'border-cyan-500/40 bg-cyan-500/10' },
     { name: 'Tools', href: '/tools.html', isExternal: true, icon: LayoutGrid, color: 'text-indigo-400 hover:text-indigo-300', badge: '150+ Utilities', border: 'border-indigo-500/40 bg-indigo-500/10' },
@@ -629,7 +612,7 @@ const Services = () => {
           <div className="max-w-4xl mx-auto flex flex-col items-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-300 text-xs font-semibold shadow-lg backdrop-blur-md mb-5 font-mono">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
-              <span>6 CORE ENTERPRISE CAPABILITIES</span>
+              <span>15 CORE ENTERPRISE CAPABILITIES</span>
               <span className="text-gray-500">&bull;</span>
               <span className="text-gray-300">TURNKEY AUTONOMY</span>
             </div>
@@ -667,9 +650,9 @@ const Services = () => {
                   );
                 }
                 return (
-                  <a
+                  <Link
                     key={idx}
-                    href={item.href}
+                    to={item.href}
                     className={`px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all hover:scale-105 border border-slate-800/80 bg-slate-900/60 ${item.color}`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -679,7 +662,7 @@ const Services = () => {
                         {item.badge}
                       </span>
                     )}
-                  </a>
+                  </Link>
                 );
               })}
             </div>
@@ -690,11 +673,10 @@ const Services = () => {
             <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-indigo-500/30 shadow-[0_0_60px_rgba(99,102,241,0.25)] bg-slate-950 group">
               <BorderBeam size={450} duration={14} colorFrom="#6366f1" colorTo="#22d3ee" />
               <video
-                ref={videoRef}
                 src="/videos/projects-hero.mp4"
                 autoPlay
                 loop
-                muted={isMuted}
+                muted
                 playsInline
                 preload="metadata"
                 className="w-full h-auto aspect-video max-h-[620px] object-cover sm:object-contain bg-black"

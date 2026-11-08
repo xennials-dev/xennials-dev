@@ -36,6 +36,7 @@ import {
   Coins,
   Cpu,
   Film,
+  Bot,
   Image as ImageIcon
 } from 'lucide-react';
 import BorderBeam from '../../components/ModernAgentic/BorderBeam';
@@ -54,6 +55,8 @@ const ICON_MAP = {
   Globe,
   Coins,
   Cpu,
+  Bot,
+  ShieldCheck,
   ImageIcon
 };
 

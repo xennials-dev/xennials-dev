@@ -6,8 +6,6 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },
-    { "source": "/blog", "destination": "/blog.html" },
-    { "source": "/blog/(.*)", "destination": "/blog.html" },
     { "source": "/playground", "destination": "/playground.html" },
     { "source": "/playground/(.*)", "destination": "/playground.html" },
     { "source": "/tools", "destination": "/tools.html" },

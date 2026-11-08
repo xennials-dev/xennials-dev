@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Mail, 
@@ -20,16 +21,28 @@ import {
 import BorderBeam from '../../components/ModernAgentic/BorderBeam';
 import BookingSection from '../../components/ModernAgentic/BookingSection';
 import { getApiUrl } from '../../utils/api';
+import { CONTACT_CAPABILITY_LABELS, getCapabilityLabelById } from '../../data/agentGigs';
 
 const Contact = () => {
+  const location = useLocation();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     company: '',
-    serviceInterest: 'Social Media Manager & Comment Auto-Replies',
+    serviceInterest: getCapabilityLabelById(location.state?.selectedService),
     budget: '$5,000 - $15,000',
     message: '',
   });
+
+  useEffect(() => {
+    const incomingService = location.state?.selectedService;
+    if (incomingService) {
+      setFormData((prev) => ({
+        ...prev,
+        serviceInterest: getCapabilityLabelById(incomingService),
+      }));
+    }
+  }, [location.state]);
 
   const [status, setStatus] = useState('idle'); // 'idle' | 'loading' | 'success' | 'error'
   const [leadId, setLeadId] = useState('');
@@ -73,14 +86,7 @@ const Contact = () => {
     }
   };
 
-  const capabilities = [
-    'Social Media Manager & Comment Auto-Replies',
-    'Autonomous Marketing Campaign Swarm',
-    'Lead Generator & Customer Acquisition',
-    'Brand-to-Deploy Swarm (Concept to Live App)',
-    'AI Business Consulting & Operational Audit',
-    'Zero Cloud Egress / On-Premise GPU Cluster'
-  ];
+  const capabilities = CONTACT_CAPABILITY_LABELS;
 
   const contactChannels = [
     {
