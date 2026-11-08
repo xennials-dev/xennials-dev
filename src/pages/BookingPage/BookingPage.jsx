@@ -1,14 +1,22 @@
-import React, { useState, useEffect } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import React, { useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import BookingSection from '../../components/ModernAgentic/BookingSection';
-import { Sparkles, ShieldCheck, CheckCircle2, PhoneCall, Calendar, Clock, DollarSign, Award } from 'lucide-react';
-import BorderBeam from '../../components/ModernAgentic/BorderBeam';
+import { Calendar, Award } from 'lucide-react';
 
 const BookingPage = () => {
   const [searchParams] = useSearchParams();
   const agentParam = searchParams.get('agent');
   const tierParam = searchParams.get('tier');
+
+  useEffect(() => {
+    if (agentParam) {
+      window.dispatchEvent(
+        new CustomEvent('select-service', {
+          detail: { useCase: agentParam, tier: tierParam }
+        })
+      );
+    }
+  }, [agentParam, tierParam]);
 
   return (
     <div className="min-h-screen bg-[#070a13] text-slate-100 font-sans selection:bg-indigo-500 selection:text-white pt-24 pb-20">

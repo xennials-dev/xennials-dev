@@ -1,5 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
+import { Compass } from 'lucide-react';
 import Navbar from './components/ModernAgentic/Navbar';
 import Footer from './components/ModernAgentic/Footer';
 const AIChatAssistant = lazy(() => import('./components/AIChatAssistant/AIChatAssistant'));
@@ -22,7 +23,6 @@ const IntakePage = lazy(() => import('./pages/IntakePage/IntakePage'));
 const DeliverPage = lazy(() => import('./pages/DeliverPage/DeliverPage'));
 
 const SystemBlueprintModal = lazy(() => import('./components/ModernAgentic/SystemBlueprintModal'));
-import { Compass } from 'lucide-react';
 
 const PageLoader = () => (
   <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 text-indigo-500 bg-[#070a13]">

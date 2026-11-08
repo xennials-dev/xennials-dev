@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
   Bot, 
@@ -12,12 +12,9 @@ import {
   ArrowRight, 
   Sparkles, 
   Activity, 
-  Zap, 
   ShieldCheck, 
-  RefreshCw,
-  Layers,
+  Database,
   Terminal,
-  Server,
   BookOpen,
   Boxes,
   LayoutGrid,
@@ -25,20 +22,29 @@ import {
   ExternalLink,
   Cpu,
   Mail,
+  Volume2,
+  VolumeX,
   Film,
   Mic,
   PhoneCall,
   FileText,
   Globe,
-  Coins,
-  DollarSign,
-  Image as ImageIcon
+  Coins
 } from 'lucide-react';
 import BorderBeam from '../../components/ModernAgentic/BorderBeam';
 
 const Services = () => {
   const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState('all');
+  const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef(null);
+
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted;
+      setIsMuted(videoRef.current.muted);
+    }
+  };
 
   const [serviceViewModes, setServiceViewModes] = useState({
     'social-media-manager': 'video',
@@ -673,10 +679,11 @@ const Services = () => {
             <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-indigo-500/30 shadow-[0_0_60px_rgba(99,102,241,0.25)] bg-slate-950 group">
               <BorderBeam size={450} duration={14} colorFrom="#6366f1" colorTo="#22d3ee" />
               <video
+                ref={videoRef}
                 src="/videos/projects-hero.mp4"
                 autoPlay
                 loop
-                muted
+                muted={isMuted}
                 playsInline
                 preload="metadata"
                 className="w-full h-auto aspect-video max-h-[620px] object-cover sm:object-contain bg-black"
@@ -1024,13 +1031,13 @@ const Services = () => {
                 Read our in-depth research on sovereign AI swarms, local bare-metal Linux optimization, zero cloud egress guarantees, and ROI case studies.
               </p>
             </div>
-            <a
-              href="/blog.html"
+            <Link
+              to="/blog"
               className="w-full py-3 px-4 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 border border-pink-500/40 text-pink-200 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all"
             >
               <span>Read Architecture Articles</span>
               <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+            </Link>
           </div>
 
         </div>

@@ -26,6 +26,15 @@
     "optimize:videos": "node scripts/optimize-videos.js"
   },
   "proxy": "http://localhost:5000",
+  "eslintConfig": {
+    "extends": [
+      "react-app"
+    ],
+    "rules": {
+      "no-unused-vars": "off",
+      "no-undef": "error"
+    }
+  },
   "browserslist": {
     "production": [
       ">0.2%",
