@@ -28,13 +28,13 @@ class WebhookIdempotencyManager {
   }
 
   init() {
-    if (Redis) {
+    if (Redis && (process.env.REDIS_HOST || process.env.REDIS_URL)) {
       try {
         this.redis = new Redis({
           host: this.redisHost,
           port: this.redisPort,
           lazyConnect: true,
-          retryStrategy: (times) => Math.min(times * 1000, 5000),
+          retryStrategy: (times) => (times <= 2 ? Math.min(times * 1000, 3000) : null),
           maxRetriesPerRequest: 1
         });
 
@@ -56,7 +56,7 @@ class WebhookIdempotencyManager {
         this.isConnected = false;
       }
     } else {
-      console.log('[Idempotency / DLQ]: ioredis not installed. Operating with local memory/disk cache.');
+      console.log('[Idempotency / DLQ]: Operating with resilient local memory/disk cache.');
     }
 
     // Load disk cache on start
