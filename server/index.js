@@ -560,7 +560,7 @@ function getFallbackKnowledge(text) {
   return 'Thank you for reaching out! Xennials provides custom AI agent swarms, automated data pipelines, and enterprise open-source software running on your local server. Would you like to schedule a discovery call or calculate your ROI?';
 }
 
-const server = http.createServer(async (req, res) => {
+const requestHandler = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
@@ -1702,8 +1702,22 @@ const server = http.createServer(async (req, res) => {
 
   return sendJson(404, { error: 'Endpoint not found' });
 
-});
+};
 
+const server = http.createServer(requestHandler);
 server.listen(PORT, () => {
   console.log(`[Xennials Sovereign Core API] Running on http://localhost:${PORT}`);
 });
+
+const FRONTEND_PORT = Number(process.env.PORT || 3000);
+if (FRONTEND_PORT !== Number(PORT)) {
+  const frontendServer = http.createServer(requestHandler);
+  frontendServer.on('error', (err) => {
+    if (err.code !== 'EADDRINUSE') {
+      console.error(`[Xennials Frontend Mirror Error on ${FRONTEND_PORT}]:`, err.message);
+    }
+  });
+  frontendServer.listen(FRONTEND_PORT, () => {
+    console.log(`[Xennials Sovereign Frontend + API] Running on http://localhost:${FRONTEND_PORT}`);
+  });
+}
