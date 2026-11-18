@@ -173,7 +173,7 @@ const Footer = () => {
             <ul className="space-y-2.5 text-xs font-mono">
               <li>
                 <a 
-                  href="https://discord.gg/xennials-mesh" 
+                  href="https://discord.gg/techstarz101" 
                   target="_blank" 
                   rel="noreferrer" 
                   className="text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-1.5"
@@ -294,13 +294,13 @@ const Footer = () => {
             <a href="https://www.fiverr.com/terrancefisher" target="_blank" rel="noreferrer" className="hover:text-green-400 transition-colors" title="Fiverr Profile (@terrancefisher)">
               <FiverrIcon className="w-4 h-4" />
             </a>
-            <a href="https://discord.gg/xennials-mesh" target="_blank" rel="noreferrer" className="hover:text-indigo-400 transition-colors" title="Discord Community">
+            <a href="https://discord.gg/techstarz101" target="_blank" rel="noreferrer" className="hover:text-indigo-400 transition-colors" title="Discord Community">
               <DiscordIcon className="w-4 h-4" />
             </a>
-            <a href="https://x.com/xennials" target="_blank" rel="noreferrer" className="hover:text-white transition-colors" title="Twitter / X">
+            <a href="https://x.com/techstarz101" target="_blank" rel="noreferrer" className="hover:text-white transition-colors" title="Twitter / X (@techstarz101)">
               <TwitterIcon className="w-4 h-4" />
             </a>
-            <a href="https://www.linkedin.com/company/xennials" target="_blank" rel="noreferrer" className="hover:text-white transition-colors" title="LinkedIn">
+            <a href="https://www.linkedin.com/company/techstarz101" target="_blank" rel="noreferrer" className="hover:text-white transition-colors" title="LinkedIn (techstarz101)">
               <LinkedinIcon className="w-4 h-4" />
             </a>
           </div>

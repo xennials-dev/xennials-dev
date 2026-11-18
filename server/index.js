@@ -1668,6 +1668,10 @@ const requestHandler = async (req, res) => {
       filePath = fs.existsSync(path.join(BUILD_DIR, 'tools.html'))
         ? path.join(BUILD_DIR, 'tools.html')
         : path.join(PUBLIC_DIR, 'tools.html');
+    } else if (pathname === '/heygen' || pathname === '/heygen/') {
+      filePath = fs.existsSync(path.join(BUILD_DIR, 'heygen.html'))
+        ? path.join(BUILD_DIR, 'heygen.html')
+        : path.join(PUBLIC_DIR, 'heygen.html');
     } else if (fs.existsSync(BUILD_DIR)) {
       filePath = path.join(BUILD_DIR, pathname === '/' ? 'index.html' : pathname);
       if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {

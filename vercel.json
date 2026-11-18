@@ -10,6 +10,8 @@
     { "source": "/playground/(.*)", "destination": "/playground.html" },
     { "source": "/tools", "destination": "/tools.html" },
     { "source": "/tools/(.*)", "destination": "/tools.html" },
+    { "source": "/heygen", "destination": "/heygen.html" },
+    { "source": "/heygen/(.*)", "destination": "/heygen.html" },
     { "source": "/((?!.*\\.).*)", "destination": "/" }
   ],
   "headers": [

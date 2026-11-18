@@ -186,7 +186,7 @@ export const Navbar = ({ onOpenBooking }) => {
     },
     {
       name: 'Discord',
-      href: 'https://discord.gg/xennials-mesh',
+      href: 'https://discord.gg/techstarz101',
       title: 'Operators & Clients Vault: Gated Agent Templates & Build Teardowns',
       icon: DiscordIcon,
       hoverColor: 'hover:text-amber-300 hover:border-amber-500/50'

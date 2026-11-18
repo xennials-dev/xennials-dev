@@ -64,7 +64,7 @@ export const SOCIAL_NETWORKS = [
     name: 'Facebook',
     handle: '@techstarz101',
     emailAlias: 'social+facebook@techstarz101.com',
-    url: 'https://www.facebook.com/techstarz101',
+    url: 'https://www.facebook.com/people/techstarz101/61596716728528/',
     hoverColor: 'hover:text-[#1877f2] hover:border-[#1877f2]/40',
     icon: (props) => (
       <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -114,9 +114,9 @@ export const SOCIAL_NETWORKS = [
   {
     id: 'bluesky',
     name: 'Bluesky',
-    handle: '@techstarz101.com',
+    handle: '@techstarz101.bsky.social',
     emailAlias: 'social+bluesky@techstarz101.com',
-    url: 'https://bsky.app/profile/techstarz101.com',
+    url: 'https://bsky.app/profile/techstarz101.bsky.social',
     hoverColor: 'hover:text-[#1185fe] hover:border-[#1185fe]/40',
     icon: (props) => (
       <svg viewBox="0 0 24 24" fill="currentColor" {...props}>

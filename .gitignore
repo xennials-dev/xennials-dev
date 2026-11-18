@@ -22,5 +22,6 @@ Thumbs.db
 scratch/
 logs/
 out/
+*.log
 __pycache__/
 *.pyc

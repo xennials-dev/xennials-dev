@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HeyGen AI Studio - Next-Gen Avatar & Video Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="heygen-studio.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%237c3aed%22/><circle cx=%2240%22 cy=%2250%22 r=%2220%22 fill=%22%23a855f7%22/><path d=%22M55 35 L80 50 L55 65 Z%22 fill=%22white%22/></svg>">
+</head>
+<body class="heygen-theme">
+  <div class="heygen-app-layout">
+    <!-- Top Navigation Header -->
+    <header class="heygen-header">
+      <div class="header-left">
+        <a href="#" class="heygen-logo">
+          <div class="logo-icon">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="8" fill="url(#heygenGrad)"/>
+              <circle cx="13" cy="16" r="6" fill="white"/>
+              <polygon points="18,11 26,16 18,21" fill="#06b6d4"/>
+              <defs>
+                <linearGradient id="heygenGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#7c3aed"/>
+                  <stop offset="1" stop-color="#4f46e5"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="logo-text">HeyGen <span class="logo-badge-pro">STUDIO</span></span>
+        </a>
+
+        <div class="project-title-box">
+          <input type="text" id="projectTitle" class="title-input" value="Viral TikTok & Explainer Ad 2026" />
+          <span class="cloud-sync-status"><span class="sync-dot"></span> Cloud Synced</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div class="aspect-ratio-selector">
+          <button class="ratio-btn active" data-ratio="16:9" title="16:9 Landscape">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/></svg>
+            <span>16:9 Landscape</span>
+          </button>
+          <button class="ratio-btn" data-ratio="9:16" title="9:16 Portrait (Shorts, Reels, TikTok)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>
+            <span>9:16 TikTok / Reels</span>
+          </button>
+          <button class="ratio-btn" data-ratio="1:1" title="1:1 Square">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            <span>1:1 Square</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button id="previewSceneBtn" class="btn btn-ghost">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span>Preview</span>
+        </button>
+        <button id="submitVideoBtn" class="btn btn-gradient">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Submit Video</span>
+        </button>
+        <div class="heygen-user-chip">
+          <div class="chip-avatar">HG</div>
+          <span class="chip-credits">120 Credits</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="heygen-workspace">
+      <!-- Left Feature Navigation Bar -->
+      <nav class="feature-nav">
+        <button class="nav-item active" data-view="studio" title="Interactive Studio">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          <span>Studio</span>
+        </button>
+        <button class="nav-item" data-view="instant-avatar" title="Instant Avatar (Webcam Clone)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>Instant Avatar</span>
+        </button>
+        <button class="nav-item" data-view="translate" title="Video Translate (Lip Sync)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Translate</span>
+        </button>
+        <button class="nav-item" data-view="voice-clone" title="Voice Clone">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          <span>Voice Clone</span>
+        </button>
+        <button class="nav-item" data-view="templates" title="Template Library">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          <span>Templates</span>
+        </button>
+      </nav>
+
+      <!-- Asset / Option Drawer -->
+      <aside class="asset-drawer" id="assetDrawer">
+        <!-- Studio Drawer Section -->
+        <div class="drawer-content active" id="drawer-studio">
+          <div class="drawer-header">
+            <h3>HeyGen Avatars</h3>
+            <span class="badge-tag">Photoreal 4K</span>
+          </div>
+
+          <div class="avatar-filter-chips">
+            <button class="filter-chip active">All</button>
+            <button class="filter-chip">Business</button>
+            <button class="filter-chip">Casual</button>
+            <button class="filter-chip">Presenter</button>
+          </div>
+
+          <div class="heygen-avatar-grid" id="heygenAvatarGrid">
+            <!-- Populated via JS -->
+          </div>
+
+          <div class="drawer-header" style="margin-top: 24px;">
+            <h3>Captions & Motion Text</h3>
+          </div>
+          <div class="caption-presets">
+            <button class="caption-style-btn active" data-style="hormozi">
+              <span class="cap-sample hormozi-preview">BOLD VIRAL</span>
+              <span class="cap-name">TikTok Highlight Style</span>
+            </button>
+            <button class="caption-style-btn" data-style="minimal">
+              <span class="cap-sample minimal-preview">Minimal Clean</span>
+              <span class="cap-name">Corporate Subtitle</span>
+            </button>
+            <button class="caption-style-btn" data-style="glow">
+              <span class="cap-sample glow-preview">CYBER GLOW</span>
+              <span class="cap-name">Neon Glow Accent</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Instant Avatar View Drawer -->
+        <div class="drawer-content" id="drawer-instant-avatar">
+          <div class="drawer-header">
+            <h3>Create Instant Avatar</h3>
+          </div>
+          <p class="drawer-desc">Record a 2-minute video with your webcam or upload existing footage to generate an instant photorealistic twin.</p>
+          <div class="instant-record-box">
+            <div class="webcam-mockup">
+              <span class="webcam-icon">📹</span>
+              <p>Ready to record instant avatar</p>
+            </div>
+            <button class="btn btn-gradient full-width" id="startInstantRecordBtn">Start 2-Min Recording</button>
+          </div>
+        </div>
+
+        <!-- Video Translate Drawer -->
+        <div class="drawer-content" id="drawer-translate">
+          <div class="drawer-header">
+            <h3>AI Video Translate</h3>
+          </div>
+          <p class="drawer-desc">Translate any video into 70+ languages with synchronized voice and lip movement.</p>
+          <div class="translate-controls">
+            <label class="control-label">Target Language:</label>
+            <select class="heygen-select" id="targetLanguage">
+              <option value="es">Spanish (Español)</option>
+              <option value="fr">French (Français)</option>
+              <option value="de">German (Deutsch)</option>
+              <option value="ja">Japanese (日本語)</option>
+              <option value="zh">Mandarin (中文)</option>
+              <option value="hi">Hindi (हिन्दी)</option>
+            </select>
+            <label class="control-label" style="margin-top: 12px;">Lip-Sync Precision:</label>
+            <div class="toggle-pill-row">
+              <button class="toggle-pill active">Natural V2</button>
+              <button class="toggle-pill">Enhanced 4K</button>
+            </div>
+            <button class="btn btn-gradient full-width" style="margin-top: 16px;" id="runTranslateBtn">Translate Current Video</button>
+          </div>
+        </div>
+
+        <!-- Voice Clone Drawer -->
+        <div class="drawer-content" id="drawer-voice-clone">
+          <div class="drawer-header">
+            <h3>Voice Clone Studio</h3>
+          </div>
+          <p class="drawer-desc">Clone any voice with high emotional nuance using 30 seconds of sample audio.</p>
+          <div class="voice-clone-card">
+            <div class="audio-wave-box">
+              <div class="wave-lines">
+                <span style="height: 12px;"></span><span style="height: 24px;"></span>
+                <span style="height: 38px;"></span><span style="height: 20px;"></span>
+                <span style="height: 32px;"></span><span style="height: 16px;"></span>
+              </div>
+              <span class="sample-name">My Custom Executive Voice (Cloned)</span>
+            </div>
+            <button class="btn btn-secondary full-width" id="testVoiceBtn">Test Voice Sample</button>
+          </div>
+        </div>
+
+        <!-- Templates Drawer -->
+        <div class="drawer-content" id="drawer-templates">
+          <div class="drawer-header">
+            <h3>Template Gallery</h3>
+          </div>
+          <div class="heygen-templates-list">
+            <div class="hg-template-card" data-hg-template="saas">
+              <div class="hg-template-banner saas-bg">SaaS Demo</div>
+              <div class="hg-template-meta">B2B Software Product Tour</div>
+            </div>
+            <div class="hg-template-card" data-hg-template="tiktok">
+              <div class="hg-template-banner tiktok-bg">TikTok Hook</div>
+              <div class="hg-template-meta">Fast-paced hook with kinetic captions</div>
+            </div>
+            <div class="hg-template-card" data-hg-template="news">
+              <div class="hg-template-banner news-bg">AI News Anchor</div>
+              <div class="hg-template-meta">Professional broadcast news desk</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Studio Canvas & Timeline -->
+      <main class="heygen-canvas-workspace">
+        <div class="stage-control-bar">
+          <div class="avatar-mode-toggles">
+            <span class="mode-label">Avatar View:</span>
+            <button class="mode-btn active" data-mode="desk">Desk Anchor</button>
+            <button class="mode-btn" data-mode="circle">Round Picture-in-Picture</button>
+            <button class="mode-btn" data-mode="standing">Standing Studio</button>
+          </div>
+          <div class="bg-switch-pills">
+            <span class="mode-label">Studio Backdrop:</span>
+            <button class="bg-pill active" data-bg="neon-cyber">Cyber Violet</button>
+            <button class="bg-pill" data-bg="modern-loft">Modern Loft</button>
+            <button class="bg-pill" data-bg="gradient-mesh">Fluid Mesh</button>
+            <button class="bg-pill" data-bg="broadcast">News Studio</button>
+          </div>
+        </div>
+
+        <!-- Canvas Container -->
+        <div class="canvas-viewport">
+          <div class="heygen-stage ratio-16-9" id="heygenStage">
+            <!-- Dynamic Background -->
+            <div class="heygen-bg-layer" id="heygenBgLayer"></div>
+
+            <!-- Content & Kinetic Captions Overlay -->
+            <div class="heygen-overlay-layer">
+              <div class="kinetic-caption-box" id="kineticCaptionBox">
+                <span class="caption-word normal">Scale</span>
+                <span class="caption-word normal">your</span>
+                <span class="caption-word highlight">AI VIDEO</span>
+                <span class="caption-word normal">production</span>
+                <span class="caption-word normal">effortlessly</span>
+              </div>
+            </div>
+
+            <!-- Avatar Container with Breathing & Lip-Sync -->
+            <div class="heygen-avatar-entity desk" id="heygenAvatar">
+              <div class="avatar-energy-field" id="avatarEnergy"></div>
+              <div class="avatar-render-target" id="avatarRenderTarget">
+                <!-- SVG Vector Realistic Avatar -->
+              </div>
+              <div class="avatar-gizmo">
+                <span class="gizmo-handle"></span>
+              </div>
+            </div>
+
+            <!-- Audio Spectrum Visualizer Bar -->
+            <div class="heygen-spectrum-hud" id="spectrumHud">
+              <span class="spectrum-pulse"></span>
+              <span class="spectrum-text">NEURAL SPEECH STREAMING</span>
+              <div class="spectrum-bars">
+                <div class="s-bar"></div><div class="s-bar"></div><div class="s-bar"></div>
+                <div class="s-bar"></div><div class="s-bar"></div><div class="s-bar"></div>
+                <div class="s-bar"></div><div class="s-bar"></div><div class="s-bar"></div>
+                <div class="s-bar"></div><div class="s-bar"></div><div class="s-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Track Timeline Bar -->
+        <div class="heygen-timeline-panel">
+          <div class="timeline-tracks-header">
+            <div class="track-label-col">Tracks</div>
+            <div class="track-ruler">
+              <span>00:00</span>
+              <span>00:05</span>
+              <span>00:10</span>
+              <span>00:15</span>
+              <span>00:20</span>
+              <span>00:25</span>
+              <span>00:30</span>
+            </div>
+          </div>
+
+          <div class="tracks-container">
+            <!-- Track 1: Avatars -->
+            <div class="track-row">
+              <div class="track-meta"><span class="track-tag tag-purple">Avatar</span></div>
+              <div class="track-strip">
+                <div class="track-block block-avatar" id="avatarTrackBlock" style="width: 75%;">
+                  <span class="block-title">Avatar: Maya (Cyber Violet)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Track 2: Kinetic Captions -->
+            <div class="track-row">
+              <div class="track-meta"><span class="track-tag tag-cyan">Captions</span></div>
+              <div class="track-strip">
+                <div class="track-block block-caption" style="width: 75%;">
+                  <span class="block-title">Kinetic Subtitles (Auto-Synced)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Track 3: B-Roll & Graphics -->
+            <div class="track-row">
+              <div class="track-meta"><span class="track-tag tag-amber">B-Roll</span></div>
+              <div class="track-strip">
+                <div class="track-block block-media" style="left: 15%; width: 45%;">
+                  <span class="block-title">Product Demo Cutaway</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Track 4: Background Music -->
+            <div class="track-row">
+              <div class="track-meta"><span class="track-tag tag-emerald">BGM</span></div>
+              <div class="track-strip">
+                <div class="track-block block-music" style="width: 100%;">
+                  <span class="block-title">Synthwave Chill (Auto-Duck at speech)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Script & Voice Engine -->
+      <aside class="heygen-script-panel">
+        <div class="panel-top-tabs">
+          <button class="top-tab active">Script Generator</button>
+          <button class="top-tab">Audio & Tone</button>
+        </div>
+
+        <div class="panel-body-scroll">
+          <!-- AI Prompt to Script Generator -->
+          <div class="ai-script-generator-box">
+            <div class="generator-header">
+              <span class="sparkle-icon">✨</span>
+              <span class="box-title">HeyGen AI Writer</span>
+            </div>
+            <div class="preset-prompt-tags">
+              <button class="prompt-tag" data-prompt="viral">Viral Hook</button>
+              <button class="prompt-tag" data-prompt="saas">SaaS Pitch</button>
+              <button class="prompt-tag" data-prompt="tutorial">Tutorial</button>
+            </div>
+          </div>
+
+          <!-- Emotion & Style Selector -->
+          <div class="voice-tone-card">
+            <label class="control-label">Voice & Accent:</label>
+            <select id="heygenVoiceSelect" class="heygen-select">
+              <option value="maya-us">Maya — Vibrant American (Female)</option>
+              <option value="alex-us">Alex — Confident Tech Host (Male)</option>
+              <option value="sophia-uk">Sophia — British Conversational (Female)</option>
+              <option value="carlos-es">Carlos — Latin American Warm (Male)</option>
+              <option value="yuki-jp">Yuki — Japanese Professional (Female)</option>
+            </select>
+
+            <div class="emotion-tags-row">
+              <span class="control-label">Delivery Tone:</span>
+              <div class="emotions-group">
+                <button class="emotion-pill active" data-emotion="excited">🔥 Excited</button>
+                <button class="emotion-pill" data-emotion="friendly">😊 Friendly</button>
+                <button class="emotion-pill" data-emotion="serious">💼 Corporate</button>
+                <button class="emotion-pill" data-emotion="whisper">🤫 Whisper</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Script Textarea -->
+          <div class="heygen-editor-card">
+            <div class="editor-header">
+              <span class="control-label">Spoken Dialogue</span>
+              <span class="reading-time" id="readingTime">~12s</span>
+            </div>
+            <textarea id="heygenScript" class="heygen-textarea" placeholder="Enter your video script here..."></textarea>
+            
+            <div class="editor-footer">
+              <span id="charCount">142 characters</span>
+              <button class="quick-sample-btn" id="insertSampleBtn">Use Viral Sample</button>
+            </div>
+          </div>
+
+          <!-- Play Speech Action -->
+          <div class="playback-controls-area">
+            <button id="heygenPlaySpeechBtn" class="btn btn-heygen-play">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <span>Play Interactive Speech</span>
+            </button>
+            <button id="heygenStopSpeechBtn" class="btn btn-heygen-stop" style="display:none;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12"/></svg>
+              <span>Stop Speech</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Video Submit / Render Simulation Modal -->
+  <div class="modal-overlay" id="submitModal" style="display:none;">
+    <div class="heygen-modal-card">
+      <div class="modal-header">
+        <h3>HeyGen Video Cloud Rendering</h3>
+        <button class="modal-close" id="closeSubmitModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="render-phases">
+          <div class="render-phase done" id="hStep1">
+            <div class="phase-circle">✓</div>
+            <div class="phase-details">
+              <h4>Audio Lip-Sync Alignment</h4>
+              <p>Phoneme mapping with sub-millisecond precision</p>
+            </div>
+          </div>
+          <div class="render-phase active" id="hStep2">
+            <div class="phase-circle"><span class="hg-spinner"></span></div>
+            <div class="phase-details">
+              <h4>Neural Avatar Mesh Generation</h4>
+              <p>Realistic lighting match & micro-expression synthesis</p>
+            </div>
+          </div>
+          <div class="render-phase" id="hStep3">
+            <div class="phase-circle">○</div>
+            <div class="phase-details">
+              <h4>Kinetic Subtitles & 4K Encoding</h4>
+              <p>Compositing TikTok highlighted captions & audio mix</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hg-progress-track">
+          <div class="hg-progress-bar" id="hgProgressBar" style="width: 35%;"></div>
+        </div>
+        <div class="hg-status-text" id="hgStatusText">Rendering 4K Neural Frame 142/480 (35%)</div>
+
+        <div class="hg-ready-result" id="hgReadyResult" style="display:none;">
+          <div class="hg-success-pill">⚡ High-Definition Video Rendered</div>
+          <video id="hgPlayer" controls style="width: 100%; border-radius: 8px; margin-top: 12px;"></video>
+          <div class="hg-modal-actions">
+            <button class="btn btn-gradient" id="downloadHgBtn">Download 4K MP4</button>
+            <button class="btn btn-secondary" id="embedHgBtn">Get Embed Code</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="heygen-studio.js"></script>
+</body>
+</html>
