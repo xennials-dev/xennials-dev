@@ -1,0 +1,126 @@
+{
+  "name": "Postiz OAuth 60-Day Token Refresh Guard",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [1],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger-weekly",
+      "name": "Every Monday at 8 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "command": "python C:\\Users\\tee\\AppData\\Local\\hermes\\skills\\social-media\\postiz\\scripts\\token_refresh_daemon.py --check --notify"
+      },
+      "id": "exec-token-daemon",
+      "name": "Audit OAuth Expiration Windows",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.stdout }}",
+              "operation": "contains",
+              "value2": "CRITICAL"
+            },
+            {
+              "value1": "={{ $json.stdout }}",
+              "operation": "contains",
+              "value2": "EXPIRING_SOON"
+            }
+          ]
+        },
+        "combineOperation": "any"
+      },
+      "id": "filter-expiring-tokens",
+      "name": "Any Tokens Expiring <= 10 Days?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [660, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "-1002489291122",
+        "text": "=⚠️ *POSTIZ OAUTH TOKEN EXPIRY WARNING*\n\nOne or more social media channels are approaching their 60-day token expiration:\n\n```\n{{ $json.stdout }}\n```\n\n👉 *Re-authorize in 1 click:* http://2.25.238.185:4200/launches",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "telegram-alert",
+      "name": "Send Telegram Expiry Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [880, 240]
+    },
+    {
+      "parameters": {
+        "text": "=✅ All Postiz OAuth tokens healthy and verified for another 7 days."
+      },
+      "id": "log-healthy-state",
+      "name": "Log All Healthy",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [880, 380]
+    }
+  ],
+  "connections": {
+    "schedule-trigger-weekly": {
+      "main": [
+        [
+          {
+            "node": "exec-token-daemon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "exec-token-daemon": {
+      "main": [
+        [
+          {
+            "node": "filter-expiring-tokens",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "filter-expiring-tokens": {
+      "main": [
+        [
+          {
+            "node": "telegram-alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "log-healthy-state",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

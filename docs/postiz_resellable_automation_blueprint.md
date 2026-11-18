@@ -140,3 +140,26 @@ sequenceDiagram
 ```powershell
 & "C:\Users\tee\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\python.exe" -X utf8 "C:\Users\tee\AppData\Local\hermes\skills\social-media\postiz\scripts\postiz_cli.py" post --dry-run --platforms "mastodon,medium,slack,wordpress,skool" --content "Weekly architectural teardown: replacing $1,850/mo of SaaS bloat."
 ```
+
+
+---
+
+## 7. Advanced Infrastructure Additions (Production Hardening)
+
+### 7.1 Self-Hosted Link Shortener & Attribution Engine (Shlink)
+- **Deployment Endpoint:** `http://2.25.238.185:8090` / `https://techstarz101.com/go/`
+- **Container Name:** `techstarz101-shlink` (SQLite driver, `twenty_default` Docker network)
+- **API Key:** `eb1a3545-2bfc-435c-835e-2123704793da`
+- **Granular Attribution:** Injects `utm_source={platform}&utm_medium=social&utm_campaign={campaign}&utm_content={client}` into target URLs and returns branded short links (`go.techstarz101.com/<slug>`).
+- **CLI Tool:** `scripts/link_attribution_engine.py`
+
+### 7.2 Automated Dynamic OpenGraph / Social Card Renderer
+- **Renderer Script:** `scripts/render_social_quote_card.py`
+- **Output:** High-contrast 1080x1080 visual quote card in `< 0.4 seconds` with Pillow.
+- **Components:** Deep obsidian gradient, category pill badge, dynamic typography word-wrapping with drop shadow, client branding, circular avatar adhering to the Global Video Character Reference Doctrine, and CTA footer.
+- **Auto-Pipeline:** Automatically called by `postiz_cli.py` whenever image-mandatory networks (Instagram, Pinterest, Dribbble) lack explicit media attachments.
+
+### 7.3 60-Day OAuth Token Refresh Webhook Daemon
+- **Daemon Script:** `scripts/token_refresh_daemon.py`
+- **n8n Workflow:** `workflows/postiz_token_refresh_guard.json` (scheduled every Monday at 08:00 AM UTC).
+- **Proactive Safeguard:** Monitors OAuth expiration clocks across Meta (60 days) and LinkedIn (60 days). Triggers automated Telegram alert with a 1-click re-authorization link when any token has `<= 10 days` remaining.

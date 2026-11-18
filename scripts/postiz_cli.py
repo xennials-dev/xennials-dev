@@ -306,11 +306,38 @@ def cmd_post(args: argparse.Namespace, api_key: str, base_url: str) -> int:
 
     target_link = getattr(args, "link", None) or "https://techstarz101.com"
     default_title = getattr(args, "title", None) or "Techstarz 101 — $390 48-Hour Sovereign AI Starter Sprint"
+    client_name = getattr(args, "client", None) or "techstarz101"
     
     # Process explicit media vs text-only posts
     images = []
     if getattr(args, "media", None):
         images = [{"id": f"media_{i}", "path": u.strip()} for i, u in enumerate(args.media.split(",")) if u.strip()]
+
+    # Intelligent Auto-Quote Card Generation for image-heavy channels
+    auto_card_path = None
+    if not images and getattr(args, "auto_card", True):
+        card_script = Path(__file__).resolve().parent / "render_social_quote_card.py"
+        if card_script.is_file():
+            try:
+                import importlib.util
+                spec = importlib.util.spec_from_file_location("quote_renderer", card_script)
+                if spec and spec.loader:
+                    mod = importlib.util.module_from_spec(spec)
+                    spec.loader.exec_module(mod)
+                    slug_txt = "".join(c for c in args.content[:16] if c.isalnum()).lower()
+                    out_img = Path(r"c:\Users\tee\.gemini\antigravity-ide\scratch\xennials-dev\public\brand-kit\quote-cards") / f"auto_card_{slug_txt}.png"
+                    mod.render_quote_card(
+                        quote_text=args.content,
+                        output_path=out_img,
+                        category="⚡ SOVEREIGN AI MESH",
+                        author_name=client_name.capitalize(),
+                        author_handle=f"@{client_name}",
+                        cta_url="go.techstarz101.com/audit"
+                    )
+                    auto_card_path = str(out_img)
+                    print(f"🎨 [Auto-Card] Synthesized dynamic 1080x1080 quote card: {out_img}", file=sys.stderr)
+            except Exception as e:
+                print(f"Notice: Auto-card synthesis bypassed ({e})", file=sys.stderr)
 
     thread_list = list(args.thread or [])
 
@@ -339,15 +366,34 @@ def cmd_post(args: argparse.Namespace, api_key: str, base_url: str) -> int:
         # Determine media for this specific provider
         provider_images = list(images)
         if not provider_images and provider in _MEDIA_REQUIRED_PROVIDERS:
-            # If media is required but none provided, use client fallback asset or warn
-            fallback_media = getattr(args, "fallback_media", None) or "http://2.25.238.185:4200/uploads/output_vertical.mp4"
-            print(f"ℹ Platform '{provider}' requires visual media. Attaching default brand asset: {fallback_media}", file=sys.stderr)
-            provider_images = [{"id": "media_fallback", "path": fallback_media}]
+            if auto_card_path:
+                print(f"🎨 Attaching dynamic 1080x1080 quote card to '{provider}': {auto_card_path}", file=sys.stderr)
+                provider_images = [{"id": "media_auto_card", "path": auto_card_path}]
+            else:
+                fallback_media = getattr(args, "fallback_media", None) or "http://2.25.238.185:4200/uploads/output_vertical.mp4"
+                print(f"ℹ Platform '{provider}' requires visual media. Attaching default brand asset: {fallback_media}", file=sys.stderr)
+                provider_images = [{"id": "media_fallback", "path": fallback_media}]
+
+        # Platform-specific link attribution via Shlink & UTM Engine
+        provider_link = target_link
+        if getattr(args, "shorten_links", True) and target_link:
+            attr_script = Path(__file__).resolve().parent / "link_attribution_engine.py"
+            if attr_script.is_file():
+                try:
+                    import importlib.util
+                    spec = importlib.util.spec_from_file_location("attribution_engine", attr_script)
+                    if spec and spec.loader:
+                        mod = importlib.util.module_from_spec(spec)
+                        spec.loader.exec_module(mod)
+                        res = mod.generate_platform_shortlink(target_link, platform=provider, client=client_name)
+                        provider_link = res.get("short_url") or res.get("utm_url") or target_link
+                except Exception:
+                    pass
 
         posts_payload.append({
             "integration": {"id": ch["id"]},
             "value": _build_provider_values(provider, args.content, thread_list, provider_images),
-            "settings": _default_provider_settings(provider, default_title, target_link),
+            "settings": _default_provider_settings(provider, default_title, provider_link),
         })
 
     body = {
@@ -398,6 +444,10 @@ def main() -> int:
     p_post.add_argument("--media", help="Comma-separated public media URL(s)")
     p_post.add_argument("--fallback-media", help="Fallback media asset URL for platforms strictly requiring video/images")
     p_post.add_argument("--client", help="Client / tenant slug to load credentials from (e.g. client_slug)")
+    p_post.add_argument("--shorten-links", action="store_true", default=True, help="Automatically shorten links with Shlink & UTM attribution")
+    p_post.add_argument("--no-shorten-links", dest="shorten_links", action="store_false")
+    p_post.add_argument("--auto-card", action="store_true", default=True, help="Auto-synthesize 1080x1080 quote card for image-required channels")
+    p_post.add_argument("--no-auto-card", dest="auto_card", action="store_false")
 
     args = parser.parse_args()
     if args.command == "channels":

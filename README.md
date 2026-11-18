@@ -115,6 +115,52 @@ python C:\Users\tee\AppData\Local\hermes\skills\social-media\postiz\scripts\post
 
 ---
 
+## 🔗 Self-Hosted Link Shortener & Attribution Engine (Shlink)
+
+Eliminates unbranded raw links and unlocks per-platform granular UTM analytics for every client:
+- **Deployment**: Lightweight containerized [Shlink](https://shlink.io) instance on the VPS (`2.25.238.185:8090` / `https://techstarz101.com/go/`).
+- **Attribution Logic**: Dynamically builds `utm_source={platform}&utm_medium=social&utm_campaign={campaign}&utm_content={client}` and generates branded slugs (`go.techstarz101.com/<slug>`).
+- **Engine Script**: [`scripts/link_attribution_engine.py`](scripts/link_attribution_engine.py)
+
+```powershell
+python scripts\link_attribution_engine.py `
+  --url "https://techstarz101.com/audit" `
+  --platform "linkedin" `
+  --client "techstarz101" `
+  --campaign "sovereign_ai"
+```
+
+---
+
+## 🎨 Automated Dynamic OpenGraph & Social Quote Card Renderer
+
+When dispatching to image-mandatory networks (Instagram, Pinterest, Dribbble), the engine automatically bakes the post's core hook into a high-contrast 1080x1080 branded card in `< 0.4 seconds`:
+- **Engine Script**: [`scripts/render_social_quote_card.py`](scripts/render_social_quote_card.py)
+- **Features**: Deep obsidian glow background, category badge pill, bold wrapped typography, character-locked avatar adhering to the Global Character Reference Doctrine, and client CTA footer.
+- **Auto-Integration**: Automatically executed by `postiz_cli.py` whenever image-required channels lack explicit media attachments.
+
+```powershell
+python scripts\render_social_quote_card.py `
+  --text "Stop renting software. Replace $1,850/mo of SaaS bloat with your private sovereign AI mesh." `
+  --cta "go.techstarz101.com/audit"
+```
+
+---
+
+## 🛡️ 60-Day OAuth Token Refresh Webhook Daemon
+
+Proactively solves the 60-day token expiration cliffs for Meta (Facebook/Instagram) and LinkedIn:
+- **Daemon Script**: [`scripts/token_refresh_daemon.py`](scripts/token_refresh_daemon.py)
+- **n8n Workflow**: [`workflows/postiz_token_refresh_guard.json`](workflows/postiz_token_refresh_guard.json) (runs every Monday at 08:00 AM UTC).
+- **Proactive Alerts**: Pings Telegram (`@Xennials_tech_bot`) when any token has `<= 10 days` remaining, providing a 1-click re-authorization button before client broadcasts stall.
+
+```powershell
+# Run immediate token health audit
+python scripts\token_refresh_daemon.py --check
+```
+
+---
+
 ## 🎬 Marketing & Ad Campaign Video
 
 This repository includes an autonomous 9:16 vertical video ad generator (`scripts/render_postiz_ad_campaign.py`) adhering to the **Global Video Character Reference Doctrine**:
