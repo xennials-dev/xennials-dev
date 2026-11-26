@@ -1,0 +1,1 @@
+SELECT jsonb_path_query(content::jsonb, '$.parts[*].type') as part_type, jsonb_path_query(content::jsonb, '$.parts[*].toolInvocation.toolName') as tool_name FROM mastra_messages WHERE id = '0d82550a-df50-40d9-b60e-ce9c5d0253e0';

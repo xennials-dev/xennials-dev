@@ -1,0 +1,38 @@
+model_list:
+  - model_name: gpt-4.1
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+  - model_name: gpt-5.2
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+  - model_name: gpt-4o
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+  - model_name: gpt-4o-mini
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+  - model_name: ollama-model
+    litellm_params:
+      model: ollama/mistral-nemo
+      api_base: http://127.0.0.1:11434
+  - model_name: lmstudio-model
+    litellm_params:
+      model: openai/local-model
+      api_base: http://127.0.0.1:1234/v1
+      api_key: lm-studio
+  - model_name: chatgpt-image-latest
+    litellm_params:
+      model: gemini/imagen-3.0-generate-002
+      api_key: os.environ/GEMINI_API_KEY
+
+router_settings:
+  fallbacks:
+    - gpt-4.1: [ollama-model, lmstudio-model]
+    - gpt-5.2: [ollama-model, lmstudio-model]
+
+general_settings:
+  master_key: sk-techstarz101-litellm-proxy-key

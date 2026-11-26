@@ -1,0 +1,16 @@
+[Unit]
+Description=LiteLLM Sovereign AI Proxy and Router
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/litellm
+EnvironmentFile=-/opt/litellm/.env
+ExecStart=/opt/litellm/venv/bin/litellm --config /opt/litellm/config.yaml --port 4000 --host 0.0.0.0
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

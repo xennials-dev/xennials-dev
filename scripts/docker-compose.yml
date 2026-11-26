@@ -1,0 +1,39 @@
+services:
+  postiz:
+    image: ghcr.io/gitroomhq/postiz-app:latest
+    container_name: techstarz101-postiz
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - /opt/postiz/config:/config/
+      - /opt/postiz/uploads:/uploads/
+      - /opt/postiz/config/integration.manager.js:/app/apps/backend/dist/libraries/nestjs-libraries/src/integrations/integration.manager.js
+      - /opt/postiz/config/integration.manager.js:/app/apps/orchestrator/dist/libraries/nestjs-libraries/src/integrations/integration.manager.js
+      - /opt/postiz/config/copilot.controller.js:/app/apps/backend/dist/apps/backend/src/api/routes/copilot.controller.js
+      - /opt/postiz/config/load.tools.service.js:/app/apps/backend/dist/libraries/nestjs-libraries/src/chat/load.tools.service.js
+      - /opt/postiz/config/mastra-rf0e6giz.js:/app/node_modules/@ag-ui/mastra/dist/mastra-rf0e6giz.js
+      - /opt/postiz/config/mastra-Bw4VO09B.mjs:/app/node_modules/@ag-ui/mastra/dist/mastra-Bw4VO09B.mjs
+    ports:
+      - "4200:5000"
+    depends_on:
+      postiz-redis:
+        condition: service_healthy
+    networks:
+      - twenty_default
+
+  postiz-redis:
+    image: redis:7.2-alpine
+    container_name: techstarz101-postiz-redis
+    restart: always
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - twenty_default
+
+networks:
+  twenty_default:
+    external: true
