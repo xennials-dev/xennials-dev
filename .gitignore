@@ -25,3 +25,20 @@ out/
 *.log
 __pycache__/
 *.pyc
+
+# Security recon artifacts (never commit)
+out/
+*.egg-info/
+
+# Heavy media now hosted on Cloudflare R2 (media.techstarz101.com)
+public/videos/
+public/assets/videos/
+public/assets/images/blog/
+public/assets/images/playground/
+public/assets/images/leader_*.png
+public/assets/images/xennials_*.jpg
+public/assets/images/xennials_*.png
+public/assets/images/poster_*.jpg
+public/brand-kit/quote-cards/
+public/brand-kit/techstarz101/assets/
+

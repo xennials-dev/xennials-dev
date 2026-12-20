@@ -104,12 +104,10 @@ server {
         add_header Cache-Control "public, max-age=31536000, immutable";
     }
 
-    # Video and Media Assets with 30d caching
-    location /videos/ {
-        alias ${APP_DIR}/build/videos/;
-        expires 30d;
-        add_header Cache-Control "public, immutable";
-    }
+    # Media now served from Cloudflare R2 (repo slimmed) — keep redirects for legacy links
+    location /videos/ { return 301 https://media.techstarz101.com; }
+    location /assets/videos/ { return 301 https://media.techstarz101.com; }
+    location /assets/images/ { return 301 https://media.techstarz101.com; }
 
     # API Proxy pass to internal Node.js service
     location /api/ {

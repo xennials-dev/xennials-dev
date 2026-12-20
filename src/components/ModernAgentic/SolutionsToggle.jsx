@@ -16,6 +16,7 @@ import {
   Check
 } from 'lucide-react';
 import BorderBeam from './BorderBeam';
+import { mediaUrl } from '../../config/media';
 
 const industries = [
   {
@@ -32,7 +33,7 @@ const industries = [
       'Privileged document redacting and court deadline docket sync',
       'Sub-minute motion draft synthesis with verifiable statutory citations'
     ],
-    videoSrc: '/videos/enterprise-immutable-audit-trails.mp4',
+    videoSrc: mediaUrl('/videos/enterprise-immutable-audit-trails.mp4'),
     codeSnippet: `// 1. Ingest Bates-Stamped Discovery PDF into Air-Gapped Vault
 const discoveryDoc = await LocalLegalVault.ingest({
   file: request.files['deposition_bundle.pdf'],
@@ -69,7 +70,7 @@ const motionDraft = await LocalLegalVault.draftMotion({
       'Loss-run statement parsing with algorithmic claim severity tagging',
       'Proactive 90-day renewal book audit & automated client reach-outs'
     ],
-    videoSrc: '/videos/enterprise-soc2-iso27001.mp4',
+    videoSrc: mediaUrl('/videos/enterprise-soc2-iso27001.mp4'),
     codeSnippet: `// 1. Ingest Carrier PDF Loss Run Statements
 const lossRunAudit = await InsuranceAgent.auditLossRuns({
   carrier_pdf: request.files['travelers_loss_runs.pdf'],
@@ -106,7 +107,7 @@ await AgencyManagement.syncPolicyRenewal({
       'Automated cross-network ROAS & CAC performance rollups',
       'Zero-touch client weekly performance debrief generation'
     ],
-    videoSrc: '/videos/service-marketing-campaign.mp4',
+    videoSrc: mediaUrl('/videos/service-marketing-campaign.mp4'),
     codeSnippet: `// 1. Ingest Client Creative Brief & Tone Guardrails
 const brief = await CreativeMesh.loadBrandRules({
   client: 'OmniGrowth Corp',
@@ -143,7 +144,7 @@ await StagingPortal.createQueue({
       'Dynamic LTL freight rate comparison & automated carrier dispatch',
       'Automated stock quant adjustments & backorder notification agent'
     ],
-    videoSrc: '/videos/project-apex-logistics.mp4',
+    videoSrc: mediaUrl('/videos/project-apex-logistics.mp4'),
     codeSnippet: `// 1. Ingest Customer PO Email Attachment via Vision OCR
 const parsedPO = await Hermes.vision.extract({
   image: request.files['customer_po_9921.pdf'],
@@ -178,7 +179,7 @@ await Odoo.stock.picking.action_confirm(salesOrder.picking_ids);`,
       'Work order scheduling & machine technician work-ticket autopilot',
       'Automated scrap rate analysis & ISO 9001 quality audit trail logs'
     ],
-    videoSrc: '/videos/007_Solutions-Architecture-System-Integration_a.mp4',
+    videoSrc: mediaUrl('/videos/007_Solutions-Architecture-System-Integration_a.mp4'),
     codeSnippet: `// 1. Ingest PLC Edge Sensor Stream from Production Line 4
 IndustrialWatchdog.onTelemetry(async (packet) => {
   if (packet.vibration_rms > THRESHOLD || packet.bearing_temp_c > 88) {
@@ -209,7 +210,7 @@ IndustrialWatchdog.onTelemetry(async (packet) => {
       'Underwriting model pre-population (NOI, Cap Rate, Debt Yield)',
       'Automated tenant creditworthiness scoring & OM package generation'
     ],
-    videoSrc: '/videos/project-techstarz101-mesh.mp4',
+    videoSrc: mediaUrl('/videos/project-techstarz101-mesh.mp4'),
     codeSnippet: `// 1. Ingest 85-Page Commercial Retail Lease
 const leaseAbstract = await CREAgent.abstractLease({
   pdf: request.files['suite_400_master_lease.pdf'],

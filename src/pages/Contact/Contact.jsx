@@ -22,6 +22,7 @@ import BorderBeam from '../../components/ModernAgentic/BorderBeam';
 import BookingSection from '../../components/ModernAgentic/BookingSection';
 import { getApiUrl } from '../../utils/api';
 import { CONTACT_CAPABILITY_LABELS, getCapabilityLabelById } from '../../data/agentGigs';
+import { mediaUrl } from '../../config/media';
 
 const Contact = () => {
   const location = useLocation();
@@ -237,8 +238,8 @@ const Contact = () => {
                 </div>
                 <div className="relative rounded-2xl overflow-hidden border border-slate-800 bg-black aspect-video group">
                   <video
-                    src="/videos/xennials-mission-control-dispatch.mp4"
-                    poster="/assets/images/poster_xennials_mission_control_dispatch.jpg"
+                    src={mediaUrl('/videos/xennials-mission-control-dispatch.mp4')}
+                    poster={mediaUrl('/assets/images/poster_xennials_mission_control_dispatch.jpg')}
                     autoPlay
                     loop
                     muted

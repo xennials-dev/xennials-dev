@@ -26,6 +26,7 @@ import {
   Image as ImageIcon
 } from 'lucide-react';
 import BorderBeam from '../../components/ModernAgentic/BorderBeam';
+import { mediaUrl } from '../../config/media';
 
 const ICON_MAP = {
   Users,
@@ -161,8 +162,8 @@ const AgentsDirectory = () => {
             <div className="lg:col-span-5">
               <div className="relative rounded-2xl overflow-hidden border border-purple-500/30 shadow-2xl bg-black aspect-video group">
                 <video
-                  src="/videos/xennials-neural-memory-graph.mp4"
-                  poster="/assets/images/poster_xennials_neural_memory_graph.jpg"
+                  src={mediaUrl('/videos/xennials-neural-memory-graph.mp4')}
+                  poster={mediaUrl('/assets/images/poster_xennials_neural_memory_graph.jpg')}
                   autoPlay
                   loop
                   muted

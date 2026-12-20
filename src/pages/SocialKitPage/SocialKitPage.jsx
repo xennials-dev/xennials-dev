@@ -16,6 +16,7 @@ import {
   Image as ImageIcon
 } from 'lucide-react';
 import { SOCIAL_NETWORKS } from '../../components/ModernAgentic/SupportedNetworks';
+import { mediaUrl } from '../../config/media';
 
 const CLUSTER_INFO = [
   {
@@ -42,15 +43,15 @@ const CLUSTER_INFO = [
 ];
 
 const BRAND_ASSETS = [
-  { name: 'Universal Avatar (All 13)', dim: '800×800', png: '/brand-kit/techstarz101/assets/avatar-800x800.png', svg: '/brand-kit/techstarz101/assets/avatar-800x800.svg' },
-  { name: 'YouTube Channel Banner', dim: '2560×1440', png: '/brand-kit/techstarz101/assets/banner-youtube-2560x1440.png', svg: '/brand-kit/techstarz101/assets/banner-youtube-2560x1440.svg' },
-  { name: 'X (Twitter) & Bluesky Header', dim: '1500×500', png: '/brand-kit/techstarz101/assets/banner-x-1500x500.png', svg: '/brand-kit/techstarz101/assets/banner-x-1500x500.svg' },
-  { name: 'LinkedIn Company Cover', dim: '1128×191', png: '/brand-kit/techstarz101/assets/banner-linkedin-1128x191.png', svg: '/brand-kit/techstarz101/assets/banner-linkedin-1128x191.svg' },
-  { name: 'Facebook Page Cover', dim: '820×312', png: '/brand-kit/techstarz101/assets/banner-facebook-820x312.png', svg: '/brand-kit/techstarz101/assets/banner-facebook-820x312.svg' },
-  { name: 'Reddit Subreddit Banner', dim: '1920×384', png: '/brand-kit/techstarz101/assets/banner-reddit-1920x384.png', svg: '/brand-kit/techstarz101/assets/banner-reddit-1920x384.svg' },
-  { name: 'Discord Server Banner', dim: '960×540', png: '/brand-kit/techstarz101/assets/banner-discord-960x540.png', svg: '/brand-kit/techstarz101/assets/banner-discord-960x540.svg' },
-  { name: 'Google Business Cover', dim: '1080×608', png: '/brand-kit/techstarz101/assets/banner-google-1080x608.png', svg: '/brand-kit/techstarz101/assets/banner-google-1080x608.svg' },
-  { name: 'Pinterest Launch Pin', dim: '1000×1500', png: '/brand-kit/techstarz101/assets/pin-launch-1000x1500.png', svg: '/brand-kit/techstarz101/assets/pin-launch-1000x1500.svg' }
+  { name: 'Universal Avatar (All 13)', dim: '800×800', png: mediaUrl('/brand-kit/techstarz101/assets/avatar-800x800.png'), svg: mediaUrl('/brand-kit/techstarz101/assets/avatar-800x800.svg') },
+  { name: 'YouTube Channel Banner', dim: '2560×1440', png: mediaUrl('/brand-kit/techstarz101/assets/banner-youtube-2560x1440.png'), svg: mediaUrl('/brand-kit/techstarz101/assets/banner-youtube-2560x1440.svg') },
+  { name: 'X (Twitter) & Bluesky Header', dim: '1500×500', png: mediaUrl('/brand-kit/techstarz101/assets/banner-x-1500x500.png'), svg: mediaUrl('/brand-kit/techstarz101/assets/banner-x-1500x500.svg') },
+  { name: 'LinkedIn Company Cover', dim: '1128×191', png: mediaUrl('/brand-kit/techstarz101/assets/banner-linkedin-1128x191.png'), svg: mediaUrl('/brand-kit/techstarz101/assets/banner-linkedin-1128x191.svg') },
+  { name: 'Facebook Page Cover', dim: '820×312', png: mediaUrl('/brand-kit/techstarz101/assets/banner-facebook-820x312.png'), svg: mediaUrl('/brand-kit/techstarz101/assets/banner-facebook-820x312.svg') },
+  { name: 'Reddit Subreddit Banner', dim: '1920×384', png: mediaUrl('/brand-kit/techstarz101/assets/banner-reddit-1920x384.png'), svg: mediaUrl('/brand-kit/techstarz101/assets/banner-reddit-1920x384.svg') },
+  { name: 'Discord Server Banner', dim: '960×540', png: mediaUrl('/brand-kit/techstarz101/assets/banner-discord-960x540.png'), svg: mediaUrl('/brand-kit/techstarz101/assets/banner-discord-960x540.svg') },
+  { name: 'Google Business Cover', dim: '1080×608', png: mediaUrl('/brand-kit/techstarz101/assets/banner-google-1080x608.png'), svg: mediaUrl('/brand-kit/techstarz101/assets/banner-google-1080x608.svg') },
+  { name: 'Pinterest Launch Pin', dim: '1000×1500', png: mediaUrl('/brand-kit/techstarz101/assets/pin-launch-1000x1500.png'), svg: mediaUrl('/brand-kit/techstarz101/assets/pin-launch-1000x1500.svg') }
 ];
 
 const SocialKitPage = () => {
@@ -329,7 +330,7 @@ const SocialKitPage = () => {
 
                       {spec.bannerSpec && (
                         <a
-                          href={`/brand-kit/techstarz101/assets/${spec.bannerSpec.file.replace('.svg', '.png')}`}
+                          href={mediaUrl(`/brand-kit/techstarz101/assets/${spec.bannerSpec.file.replace('.svg', '.png')}`)}
                           download
                           className="py-2.5 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-white/10 text-slate-300 text-xs font-mono flex items-center gap-1.5"
                           title="Download Exact-Sized PNG Banner"

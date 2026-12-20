@@ -1,3 +1,4 @@
+import { mediaUrl } from '../config/media';
 // Centralized Agent Gigs & Marketplace Data Model
 // Mirroring Fiverr Gigs, Upwork Project Catalog, and Direct Xennials Retainer Funnels
 
@@ -661,7 +662,7 @@ export const AGENT_GIGS = [
     borderColor: 'border-blue-500/30 hover:border-blue-500/60',
     iconColor: 'text-blue-400',
     iconName: 'Mail',
-    videoSrc: '/videos/007_Solutions-Architecture-System-Integration_a.mp4',
+    videoSrc: mediaUrl('/videos/007_Solutions-Architecture-System-Integration_a.mp4'),
 
     fiverr: {
       gigTitle: 'I will deploy a self-hosted newsletter and email automation platform with zero per-subscriber fees',
@@ -770,7 +771,7 @@ export const AGENT_GIGS = [
     borderColor: 'border-pink-500/30 hover:border-pink-500/60',
     iconColor: 'text-pink-400',
     iconName: 'Share2',
-    videoSrc: '/videos/social-media-manager.mp4',
+    videoSrc: mediaUrl('/videos/social-media-manager.mp4'),
 
     fiverr: {
       gigTitle: 'I will deploy a Buffer alternative that posts to all your social accounts from one AI-powered calendar',
@@ -878,7 +879,7 @@ export const AGENT_GIGS = [
     borderColor: 'border-purple-500/30 hover:border-purple-500/60',
     iconColor: 'text-purple-400',
     iconName: 'Mic',
-    videoSrc: '/videos/xennials-neural-memory-graph.mp4',
+    videoSrc: mediaUrl('/videos/xennials-neural-memory-graph.mp4'),
 
     fiverr: {
       gigTitle: 'I will convert your interviews or meetings into speaker-separated transcripts with precise timestamps',
@@ -984,7 +985,7 @@ export const AGENT_GIGS = [
     borderColor: 'border-emerald-500/30 hover:border-emerald-500/60',
     iconColor: 'text-emerald-400',
     iconName: 'PhoneCall',
-    videoSrc: '/videos/008_Prompt-Isometric-3D-dark-mode-network-diagram-inte_a.mp4',
+    videoSrc: mediaUrl('/videos/008_Prompt-Isometric-3D-dark-mode-network-diagram-inte_a.mp4'),
 
     fiverr: {
       gigTitle: 'I will create a real-time AI phone agent for your business using Pipecat—never miss another call',
@@ -1092,7 +1093,7 @@ export const AGENT_GIGS = [
     borderColor: 'border-amber-500/30 hover:border-amber-500/60',
     iconColor: 'text-amber-400',
     iconName: 'FileText',
-    videoSrc: '/videos/003_DeepTutor-Platform-Feature-Graphic_a.mp4',
+    videoSrc: mediaUrl('/videos/003_DeepTutor-Platform-Feature-Graphic_a.mp4'),
 
     fiverr: {
       gigTitle: 'I will turn your unstructured documents into AI-ready structured data with layout-aware parsing',
@@ -1198,7 +1199,7 @@ export const AGENT_GIGS = [
     borderColor: 'border-cyan-500/30 hover:border-cyan-500/60',
     iconColor: 'text-cyan-400',
     iconName: 'Palette',
-    videoSrc: '/videos/004_Prompt-3D-isometric-illustration-of-a-futuristic-A_a.mp4',
+    videoSrc: mediaUrl('/videos/004_Prompt-3D-isometric-illustration-of-a-futuristic-A_a.mp4'),
 
     fiverr: {
       gigTitle: 'I will create a repeatable AI image generation pipeline for your ecommerce or social media visuals',
@@ -1304,7 +1305,7 @@ export const AGENT_GIGS = [
     borderColor: 'border-indigo-500/30 hover:border-indigo-500/60',
     iconColor: 'text-indigo-400',
     iconName: 'Users',
-    videoSrc: '/videos/006_Prompt-Modern-3D-infographic-concept-showing-autom_a.mp4',
+    videoSrc: mediaUrl('/videos/006_Prompt-Modern-3D-infographic-concept-showing-autom_a.mp4'),
 
     fiverr: {
       gigTitle: 'I will automate your data entry, form filling, and web scraping with an AI browser agent',
@@ -1412,7 +1413,7 @@ export const AGENT_GIGS = [
     borderColor: 'border-emerald-500/30 hover:border-emerald-500/60',
     iconColor: 'text-emerald-400',
     iconName: 'Briefcase',
-    videoSrc: '/videos/005_AI-Automation-ROI-Analytics-Concept_a.mp4',
+    videoSrc: mediaUrl('/videos/005_AI-Automation-ROI-Analytics-Concept_a.mp4'),
 
     fiverr: {
       gigTitle: 'I will set up Claude finance agents to automate pitchbook drafting, earnings review, and KYC screening',
@@ -1863,7 +1864,7 @@ export const AGENT_GIGS = [
     borderColor: 'border-emerald-500/30 hover:border-emerald-500/60',
     iconColor: 'text-emerald-400',
     iconName: 'Bot',
-    videoSrc: '/videos/service-ai-employee.mp4',
+    videoSrc: mediaUrl('/videos/service-ai-employee.mp4'),
     problem: 'Scaling human operations requires expensive headcount, training overhead, and fragmented SaaS tools that leak proprietary data and stall outside business hours.',
     outcome: 'Your dedicated Autonomous AI Employee operates 24/7 across CRM, outreach, support, analytics, and code execution—backed by a 14-day go-live guarantee and month-to-month flexibility.',
     fiverrGig: {
@@ -1971,7 +1972,7 @@ export const AGENT_GIGS = [
     borderColor: 'border-red-500/30 hover:border-red-500/60',
     iconColor: 'text-red-400',
     iconName: 'ShieldCheck',
-    videoSrc: '/videos/enterprise-zero-knowledge-encryption.mp4',
+    videoSrc: mediaUrl('/videos/enterprise-zero-knowledge-encryption.mp4'),
     problem: 'Modern enterprises leak API tokens, employee credentials, document metadata, and unpatched subdomains faster than manual security audits can track.',
     outcome: 'Deploys an air-gapped, continuous defensive reconnaissance swarm that audits your external attack surface, dark web exposure, and code repositories 24/7.',
     fiverrGig: {

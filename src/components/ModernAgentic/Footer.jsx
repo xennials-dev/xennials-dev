@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Sparkles, Terminal, ArrowRight, CheckCircle2, Shield, Users, Briefcase, Calculator, PhoneCall } from 'lucide-react';
 import SupportedNetworks from './SupportedNetworks';
+import { mediaUrl } from '../../config/media';
 
 const GithubIcon = ({ className }) => (
   <svg className={className} fill="currentColor" viewBox="0 0 24 24">
@@ -76,7 +77,7 @@ const Footer = () => {
           <div className="lg:col-span-2">
             <Link to="/" className="inline-flex items-center gap-3 mb-4 group" aria-label="Xennials Home">
               <img 
-                src="/assets/images/xennials_logo.png" 
+                src={mediaUrl('/assets/images/xennials_logo.png')} 
                 alt="Xennials" 
                 className="navbar-brand-logo your-logo-class h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105" 
               />

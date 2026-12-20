@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ShieldCheck, Lock, FileText, Server, Users, Award, CheckCircle2, Activity } from 'lucide-react';
 import BorderBeam from './BorderBeam';
+import { mediaUrl } from '../../config/media';
 
 const enterpriseFeatures = [
   {
@@ -10,7 +11,7 @@ const enterpriseFeatures = [
     tag: 'AES-256-GCM',
     desc: 'Customer payload data is encrypted in-transit and at-rest. Keys are managed exclusively in your dedicated KMS with zero vendor persistence.',
     color: 'emerald',
-    videoSrc: '/videos/enterprise-zero-knowledge-encryption.mp4',
+    videoSrc: mediaUrl('/videos/enterprise-zero-knowledge-encryption.mp4'),
     badge: 'ACTIVE KMS ROTATION',
   },
   {
@@ -19,7 +20,7 @@ const enterpriseFeatures = [
     tag: 'AUDITED ANNUALLY',
     desc: 'Rigorous independent third-party audits ensure bulletproof operational controls, continuous compliance monitoring, and strict data confidentiality.',
     color: 'indigo',
-    videoSrc: '/videos/enterprise-soc2-iso27001.mp4',
+    videoSrc: mediaUrl('/videos/enterprise-soc2-iso27001.mp4'),
     badge: 'CONTINUOUS TELEMETRY',
   },
   {
@@ -28,7 +29,7 @@ const enterpriseFeatures = [
     tag: 'TAMPER-PROOF',
     desc: 'Every autonomous tool execution, model decision, and human intervention is logged with SHA-256 hash chains for unalterable regulatory compliance.',
     color: 'cyan',
-    videoSrc: '/videos/enterprise-immutable-audit-trails.mp4',
+    videoSrc: mediaUrl('/videos/enterprise-immutable-audit-trails.mp4'),
     badge: 'SHA-256 HASH CHAIN',
   },
   {
@@ -37,7 +38,7 @@ const enterpriseFeatures = [
     tag: 'SELF-HOSTED / AWS / GCP',
     desc: 'Deploy full sovereign agent fleets inside your private cloud or on-premises Kubernetes infrastructure with zero external egress dependencies.',
     color: 'amber',
-    videoSrc: '/videos/enterprise-vpc-airgapped.mp4',
+    videoSrc: mediaUrl('/videos/enterprise-vpc-airgapped.mp4'),
     badge: 'ZERO EXTERNAL EGRESS',
   },
   {
@@ -46,7 +47,7 @@ const enterpriseFeatures = [
     tag: 'OIDC / SAML SSO',
     desc: 'Integrate directly with Okta, Azure AD, and Google Workspace. Configure dynamic permission gates and tiered approval hierarchies.',
     color: 'purple',
-    videoSrc: '/videos/enterprise-granular-rbac.mp4',
+    videoSrc: mediaUrl('/videos/enterprise-granular-rbac.mp4'),
     badge: 'DYNAMIC ACCESS GATES',
   },
   {
@@ -55,7 +56,7 @@ const enterpriseFeatures = [
     tag: 'MISSION-CRITICAL',
     desc: 'Multi-region mesh redundancy guarantees continuous execution with automated failover and 15-minute dedicated engineering response times.',
     color: 'rose',
-    videoSrc: '/videos/enterprise-uptime-sla.mp4',
+    videoSrc: mediaUrl('/videos/enterprise-uptime-sla.mp4'),
     badge: 'MULTI-REGION MESH',
   },
 ];

@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import BorderBeam from './BorderBeam';
 import { getApiUrl } from '../../utils/api';
+import { mediaUrl } from '../../config/media';
 
 const ROICalculator = () => {
   const [teamSize, setTeamSize] = useState(25);
@@ -436,7 +437,7 @@ const ROICalculator = () => {
           <div className="relative rounded-2xl bg-slate-900/60 backdrop-blur-xl border border-white/10 p-4 sm:p-5 overflow-hidden flex flex-col sm:flex-row items-center gap-5 shadow-xl">
             <div className="relative w-full sm:w-44 h-32 rounded-xl overflow-hidden flex-shrink-0 bg-slate-950 border border-white/10">
               <video
-                src="/videos/005_AI-Automation-ROI-Analytics-Concept_a.mp4"
+                src={mediaUrl('/videos/005_AI-Automation-ROI-Analytics-Concept_a.mp4')}
                 autoPlay
                 loop
                 muted

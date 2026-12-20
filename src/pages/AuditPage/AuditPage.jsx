@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import BorderBeam from '../../components/ModernAgentic/BorderBeam';
 import { getApiUrl } from '../../utils/api';
+import { mediaUrl } from '../../config/media';
 
 const AuditPage = () => {
   const navigate = useNavigate();
@@ -176,8 +177,8 @@ const AuditPage = () => {
                 </div>
                 <div className="relative rounded-xl overflow-hidden border border-white/5 bg-black aspect-video group">
                   <video
-                    src="/videos/xennials-router-core.mp4"
-                    poster="/assets/images/poster_xennials_router_core.jpg"
+                    src={mediaUrl('/videos/xennials-router-core.mp4')}
+                    poster={mediaUrl('/assets/images/poster_xennials_router_core.jpg')}
                     autoPlay
                     loop
                     muted

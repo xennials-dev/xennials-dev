@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Terminal, Copy, Check, Sparkles, Film, Code2 } from 'lucide-react';
 import BorderBeam from './BorderBeam';
+import { mediaUrl } from '../../config/media';
 
 const defaultSnippets = [
   {
@@ -143,7 +144,7 @@ const TerminalSnippet = ({ customSnippets }) => {
       {viewMode === 'stream' ? (
         <div className="relative aspect-video w-full bg-black overflow-hidden flex items-center justify-center group min-h-[220px]">
           <video
-            src="/videos/007_Solutions-Architecture-System-Integration_a.mp4"
+            src={mediaUrl('/videos/007_Solutions-Architecture-System-Integration_a.mp4')}
             autoPlay
             muted
             loop

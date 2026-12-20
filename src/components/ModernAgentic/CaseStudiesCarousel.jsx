@@ -12,6 +12,7 @@ import {
   Users
 } from 'lucide-react';
 import BorderBeam from './BorderBeam';
+import { mediaUrl } from '../../config/media';
 
 const caseStudies = [
   {
@@ -21,7 +22,7 @@ const caseStudies = [
     badgeColor: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
     title: 'Apex Financial Advisors',
     headline: 'High-Volume Financial Document Extraction & Tax Audit Ledgering',
-    videoSrc: '/videos/project-veritas-financial.mp4',
+    videoSrc: mediaUrl('/videos/project-veritas-financial.mp4'),
     metrics: [
       { label: 'Document Batch Parsing', before: '6 Hours', after: '49 ms/doc', change: '-99.5%' },
       { label: 'Manual Error Rate', before: '3.4%', after: '0.01%', change: '-99.7%' },
@@ -39,7 +40,7 @@ const caseStudies = [
     badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
     title: 'Xennials Inbound Autonomous Mesh',
     headline: 'Live Dogfooding: 42s Lead Response Time & 100% Hands-Free Intake On This Site',
-    videoSrc: '/videos/project-techstarz101-mesh.mp4',
+    videoSrc: mediaUrl('/videos/project-techstarz101-mesh.mp4'),
     metrics: [
       { label: 'Inbound Response Latency', before: '14 Hours', after: '42 Seconds', change: '-99.9%' },
       { label: 'Manual ICP Qualification', before: '2.5 hrs/day', after: '0 hrs/day', change: '100% Automated' },
@@ -57,7 +58,7 @@ const caseStudies = [
     badgeColor: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
     title: 'National LTL Freight Carrier',
     headline: 'Automated Bill of Lading (BOL) Extraction & Dispatcher Routing',
-    videoSrc: '/videos/project-apex-logistics.mp4',
+    videoSrc: mediaUrl('/videos/project-apex-logistics.mp4'),
     metrics: [
       { label: 'Odoo 18 Entry Latency', before: '4.2 Hours', after: '38 ms', change: '-99.9%' },
       { label: 'BOL Extraction Accuracy', before: '84.2%', after: '99.8%', change: '+15.6%' },
@@ -75,7 +76,7 @@ const caseStudies = [
     badgeColor: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
     title: 'Regional Healthcare Network',
     headline: 'HIPAA Zero-Cloud Clinical Trial Record Indexing & Patient Intake',
-    videoSrc: '/videos/project-solstice-health.mp4',
+    videoSrc: mediaUrl('/videos/project-solstice-health.mp4'),
     metrics: [
       { label: 'Intake Processing Time', before: '45 Mins', after: '42 ms', change: '-99.9%' },
       { label: 'Cloud Egress Leakage', before: 'High Risk', after: '0 Bytes', change: '100% On-Prem' },

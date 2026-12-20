@@ -260,7 +260,7 @@ async function dispatchToCRMWebhook(payload, eventType = 'lead.created') {
         : '🚀 New Lead Inquiry';
       requestBody = {
         username: 'Xennials Sovereign Agent',
-        avatar_url: 'https://techstarz101.com/assets/images/xennials_logo.jpg',
+        avatar_url: 'https://media.techstarz101.com/assets/images/xennials_logo.jpg',
         embeds: [{
           title: `${title}: ${payload.name || payload.clientName || 'Lead'}`,
           color: 0x4f46e5,

@@ -11,6 +11,7 @@ import {
   Database 
 } from 'lucide-react';
 import BorderBeam from './BorderBeam';
+import { mediaUrl } from '../../config/media';
 
 export const BentoFeatures = () => {
   return (
@@ -70,7 +71,7 @@ export const BentoFeatures = () => {
               preload="metadata"
               className="w-full h-48 sm:h-60 object-cover opacity-90 transition-opacity group-hover/vid:opacity-100"
             >
-              <source src="/videos/008_Prompt-Isometric-3D-dark-mode-network-diagram-inte_a.mp4" type="video/mp4" />
+              <source src={mediaUrl('/videos/008_Prompt-Isometric-3D-dark-mode-network-diagram-inte_a.mp4')} type="video/mp4" />
             </video>
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent pointer-events-none" />
             <span className="absolute bottom-3 left-3 text-[11px] font-mono text-indigo-300 bg-slate-950/80 px-2.5 py-1 rounded-lg border border-indigo-800/40 flex items-center gap-1.5">
@@ -155,7 +156,7 @@ export const BentoFeatures = () => {
             </div>
             <div className="relative aspect-video max-h-[140px] w-full overflow-hidden bg-black">
               <video
-                src="/videos/enterprise-zero-knowledge-encryption.mp4"
+                src={mediaUrl('/videos/enterprise-zero-knowledge-encryption.mp4')}
                 autoPlay
                 loop
                 muted
@@ -210,7 +211,7 @@ export const BentoFeatures = () => {
               preload="metadata"
               className="w-full h-48 sm:h-60 object-cover opacity-90 transition-opacity group-hover/vid:opacity-100"
             >
-              <source src="/videos/007_Solutions-Architecture-System-Integration_a.mp4" type="video/mp4" />
+              <source src={mediaUrl('/videos/007_Solutions-Architecture-System-Integration_a.mp4')} type="video/mp4" />
             </video>
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent pointer-events-none" />
             <span className="absolute bottom-3 left-3 text-[11px] font-mono text-pink-300 bg-slate-950/80 px-2.5 py-1 rounded-lg border border-pink-800/40 flex items-center gap-1.5">

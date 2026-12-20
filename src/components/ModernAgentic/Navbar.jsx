@@ -30,6 +30,7 @@ import {
   Coins,
   ShieldCheck
 } from 'lucide-react';
+import { mediaUrl } from '../../config/media';
 
 // Social SVG Icons
 const GithubIcon = ({ className = 'w-3.5 h-3.5' }) => (
@@ -234,7 +235,7 @@ export const Navbar = ({ onOpenBooking }) => {
           >
             {/* Metallic Gold Logo with Contoured Pulsing Glow */}
             <img 
-              src="/assets/images/xennials_logo.png" 
+              src={mediaUrl('/assets/images/xennials_logo.png')} 
               alt="Xennials" 
               className="navbar-brand-logo your-logo-class h-8 sm:h-10 md:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105" 
             />

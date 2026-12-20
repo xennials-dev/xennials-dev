@@ -13,6 +13,7 @@ import {
   Film
 } from 'lucide-react';
 import BorderBeam from './BorderBeam';
+import { mediaUrl } from '../../config/media';
 
 const tiers = [
   {
@@ -27,7 +28,7 @@ const tiers = [
     network: '1 Gbps Local LAN / Zero Public Ingress Required',
     software: 'Docker Desktop, Ollama Daemon, Python 3.11+, PostgreSQL 16 / Odoo 18',
     throughput: '85 - 130 tokens/sec local generation',
-    videoSrc: '/videos/xennials-airgapped-cluster.mp4',
+    videoSrc: mediaUrl('/videos/xennials-airgapped-cluster.mp4'),
     videoTitle: 'Bare-Metal Pro Workstation Architecture (Ollama + Qwen)',
     color: 'border-amber-500/40 text-amber-400'
   },
@@ -43,7 +44,7 @@ const tiers = [
     network: '2.5 Gbps / 10 Gbps Internal Subnet (WireGuard Encrypted)',
     software: 'Docker Swarm, vLLM / Ollama Backend, Activepieces, Odoo 18 ERP',
     throughput: '65 - 95 tokens/sec across multi-agent streams',
-    videoSrc: '/videos/008_Prompt-Isometric-3D-dark-mode-network-diagram-inte_a.mp4',
+    videoSrc: mediaUrl('/videos/008_Prompt-Isometric-3D-dark-mode-network-diagram-inte_a.mp4'),
     videoTitle: 'Dual-GPU High-Throughput Cluster Mesh (vLLM Engine)',
     color: 'border-indigo-500/40 text-indigo-400'
   },
@@ -59,7 +60,7 @@ const tiers = [
     network: '10 Gbps / 40 Gbps Isolated Air-Gapped Datacenter VPC',
     software: 'Kubernetes (k3s), vLLM Distributed Engine, Hardware KMS HSM Vault, Odoo 18 Multi-Instance',
     throughput: 'Sub-40ms end-to-end response latency on high-concurrency swarms',
-    videoSrc: '/videos/enterprise-vpc-airgapped.mp4',
+    videoSrc: mediaUrl('/videos/enterprise-vpc-airgapped.mp4'),
     videoTitle: 'Sovereign Air-Gapped Datacenter VPC & HSM Enclave',
     color: 'border-emerald-500/40 text-emerald-400'
   }

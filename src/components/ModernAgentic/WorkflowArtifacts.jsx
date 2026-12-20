@@ -27,7 +27,7 @@ export const WorkflowArtifacts = () => {
       title: 'Multi-Agent Lead Router & Qualification Engine',
       filename: 'LeadRouterEngine.tsx',
       icon: Sliders,
-      videoSrc: '/videos/006_Prompt-Modern-3D-infographic-concept-showing-autom_a.mp4',
+      videoSrc: mediaUrl('/videos/006_Prompt-Modern-3D-infographic-concept-showing-autom_a.mp4'),
       code: `// Multi-Agent Lead Router with Hermes & Odoo 18
 import { HermesAgent, OdooClient } from '@xennials/agent-sdk';
 
@@ -69,7 +69,7 @@ export const leadRouter = new HermesAgent({
       title: 'Autonomous Invoice OCR & Ledger Reconciler',
       filename: 'InvoiceLedgerPipeline.ts',
       icon: FileCode,
-      videoSrc: '/videos/005_AI-Automation-ROI-Analytics-Concept_a.mp4',
+      videoSrc: mediaUrl('/videos/005_AI-Automation-ROI-Analytics-Concept_a.mp4'),
       code: `// Autonomous Invoice OCR & General Ledger Reconciler
 import { PaddleOCR, OdooAccounting } from '@xennials/core';
 
@@ -108,7 +108,7 @@ export async function processInvoiceBatch(invoices: Buffer[]) {
       title: 'Enterprise Knowledge Semantic Vector RAG',
       filename: 'VectorRagEngine.py',
       icon: Sparkles,
-      videoSrc: '/videos/004_Prompt-3D-isometric-illustration-of-a-futuristic-A_a.mp4',
+      videoSrc: mediaUrl('/videos/004_Prompt-3D-isometric-illustration-of-a-futuristic-A_a.mp4'),
       code: `from xennials.rag import HybridVectorStore, Embeddings
 
 rag_engine = HybridVectorStore(
@@ -147,9 +147,10 @@ async def query_knowledge_base(user_prompt: str):
       title: 'Autonomous AI Employee & Hermes Daemon (Get a Quote)',
       filename: 'HermesAIEmployeeHarness.ts',
       icon: Bot,
-      videoSrc: '/videos/002_Prompt-Abstract-high-tech-visual-of-an-autonomous-_a.mp4',
+      videoSrc: mediaUrl('/videos/002_Prompt-Abstract-high-tech-visual-of-an-autonomous-_a.mp4'),
       code: `// Autonomous AI Employee Fleet Harness (Orgo Cloud VM + Composio MCP)
 import { HermesHarness, OrgoSandbox, ComposioMCP } from '@xennials/ai-employee';
+import { mediaUrl } from '../../config/media';
 
 export const aiEmployeeFleet = new HermesHarness({
   clientTier: 'Autonomous AI Employee Fleet (Unlimited Agents)',
@@ -197,28 +198,28 @@ export const aiEmployeeFleet = new HermesHarness({
       num: '01', 
       title: 'Define', 
       desc: 'Describe agent objectives, tools, and guardrails in plain language.',
-      video: '/assets/videos/workflow-step-01-define.mp4',
+      video: mediaUrl('/assets/videos/workflow-step-01-define.mp4'),
       badge: 'Prompt Architecture'
     },
     { 
       num: '02', 
       title: 'Compose', 
       desc: 'Wire triggers, conditions, and subagent handoffs in the visual editor.',
-      video: '/assets/videos/workflow-step-02-compose.mp4',
+      video: mediaUrl('/assets/videos/workflow-step-02-compose.mp4'),
       badge: 'Visual Subagent Graph'
     },
     { 
       num: '03', 
       title: 'Test', 
       desc: 'Execute sandboxed simulations and inspect decision traces in real-time.',
-      video: '/assets/videos/workflow-step-03-test.mp4',
+      video: mediaUrl('/assets/videos/workflow-step-03-test.mp4'),
       badge: 'Sandboxed Verification'
     },
     { 
       num: '04', 
       title: 'Deploy', 
       desc: 'Push globally in one click with auto-scaling and continuous health telemetry.',
-      video: '/assets/videos/workflow-step-04-deploy.mp4',
+      video: mediaUrl('/assets/videos/workflow-step-04-deploy.mp4'),
       badge: '1-Click Sovereign Fleet'
     },
   ];
@@ -296,7 +297,7 @@ export const aiEmployeeFleet = new HermesHarness({
             preload="metadata"
             className="w-full h-44 sm:h-64 object-cover opacity-90 group-hover:opacity-100 transition-opacity"
           >
-            <source src="/videos/006_Prompt-Modern-3D-infographic-concept-showing-autom_a.mp4" type="video/mp4" />
+            <source src={mediaUrl('/videos/006_Prompt-Modern-3D-infographic-concept-showing-autom_a.mp4')} type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent pointer-events-none" />
           <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-mono text-gray-300 pointer-events-none">

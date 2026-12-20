@@ -38,6 +38,7 @@ import {
   Coins
 } from 'lucide-react';
 import BorderBeam from './BorderBeam';
+import { mediaUrl } from '../../config/media';
 
 export const AgentFleet = () => {
   const [activeFilter, setActiveFilter] = useState('all');
@@ -108,7 +109,7 @@ export const AgentFleet = () => {
       borderColor: 'border-amber-500/40 hover:border-amber-500/70',
       accentColor: 'from-amber-500 via-orange-500 to-indigo-500',
       iconColor: 'text-amber-400',
-      videoSrc: '/videos/002_Prompt-Abstract-high-tech-visual-of-an-autonomous-_a.mp4',
+      videoSrc: mediaUrl('/videos/002_Prompt-Abstract-high-tech-visual-of-an-autonomous-_a.mp4'),
       videoTag: 'AUTONOMOUS AI EMPLOYEE SUITE',
       description: 'Deploys dedicated autonomous AI employees directly into executive teams. Powered by Hermes Agent and GPT 5.5 in sandboxed Orgo cloud VMs, integrated with Gmail, Slack, and CRM via Composio MCP, equipped with dedicated Agent Mail addresses, and grounded in a continuous Obsidian markdown second-brain vault.',
       features: [
@@ -143,7 +144,7 @@ export const AgentFleet = () => {
       borderColor: 'border-pink-500/30 hover:border-pink-500/60',
       accentColor: 'from-pink-500 to-rose-500',
       iconColor: 'text-pink-400',
-      videoSrc: '/videos/service-social-media.mp4',
+      videoSrc: mediaUrl('/videos/service-social-media.mp4'),
       videoTag: 'AUTONOMOUS SOCIAL MESH',
       description: 'Takes full command of your social channels. Autonomously drafts high-engagement posts, generates branded carousel graphics, schedules multi-platform drops, and deploys sentiment-aware AI agents to instantly reply to comments and DMs in your exact brand voice.',
       features: [
@@ -174,7 +175,7 @@ export const AgentFleet = () => {
       borderColor: 'border-amber-500/30 hover:border-amber-500/60',
       accentColor: 'from-amber-500 to-orange-500',
       iconColor: 'text-amber-400',
-      videoSrc: '/videos/service-marketing-campaign.mp4',
+      videoSrc: mediaUrl('/videos/service-marketing-campaign.mp4'),
       videoTag: 'HIGH-ROAS GROWTH ENGINE',
       description: 'Architects and scales high-performing promotional campaigns from inception to conversion. Formulates persuasive ad angles, writes targeted copy across search and paid social, runs continuous multivariate A/B testing, and dynamically reallocates budget to winning variants.',
       features: [
@@ -205,7 +206,7 @@ export const AgentFleet = () => {
       borderColor: 'border-indigo-500/30 hover:border-indigo-500/60',
       accentColor: 'from-indigo-500 to-blue-500',
       iconColor: 'text-indigo-400',
-      videoSrc: '/videos/service-lead-generator.mp4',
+      videoSrc: mediaUrl('/videos/service-lead-generator.mp4'),
       videoTag: 'ICP PROSPECT DISCOVERY',
       description: 'Transforms cold outbound prospecting into a predictable, hands-free revenue engine. Identifies verified decision-makers matching your Ideal Customer Profile, scrapes deep company intelligence, and executes hyper-personalized outreach sequences that convert cold prospects into booked discovery calls.',
       features: [
@@ -242,7 +243,7 @@ export const AgentFleet = () => {
       borderColor: 'border-cyan-500/30 hover:border-cyan-500/60',
       accentColor: 'from-cyan-500 to-teal-500',
       iconColor: 'text-cyan-400',
-      videoSrc: '/videos/service-branding-agent.mp4',
+      videoSrc: mediaUrl('/videos/service-branding-agent.mp4'),
       videoTag: 'TURNKEY BRAND ENGINE',
       description: 'Have an idea for a business? This agent takes your raw concept, napkin sketch, or problem statement and takes it all the way to deployment. It generates the business name, visual identity, vector logos, color palettes, copywriting, and directly codes and deploys a live storefront or landing page ready to transact.',
       features: [
@@ -274,7 +275,7 @@ export const AgentFleet = () => {
       borderColor: 'border-emerald-500/30 hover:border-emerald-500/60',
       accentColor: 'from-emerald-500 to-teal-500',
       iconColor: 'text-emerald-400',
-      videoSrc: '/videos/service-business-audit.mp4',
+      videoSrc: mediaUrl('/videos/service-business-audit.mp4'),
       videoTag: 'OPERATIONAL AI BLUEPRINT',
       description: 'A comprehensive, strategic evaluation of your entire business operation. We analyze your workflows, communications, customer acquisition, and software stack to uncover costly manual friction points. We then formulate a crystal-clear, step-by-step implementation blueprint to integrate autonomous AI features and drive exponential ROI.',
       features: [
@@ -311,7 +312,7 @@ export const AgentFleet = () => {
       borderColor: 'border-indigo-500/30 hover:border-indigo-500/60',
       accentColor: 'from-indigo-500 via-blue-500 to-cyan-500',
       iconColor: 'text-indigo-400',
-      videoSrc: '/videos/007_Solutions-Architecture-System-Integration_a.mp4',
+      videoSrc: mediaUrl('/videos/007_Solutions-Architecture-System-Integration_a.mp4'),
       videoTag: 'ZERO-TAX EMAIL INFRASTRUCTURE',
       description: 'Single-binary email marketing on dedicated VPS infrastructure with PostgreSQL. Replaces Mailchimp and Klaviyo per-contact head taxes with fixed $10-15/mo infrastructure and Amazon SES ($0.10 per 1,000 sends). Own 100% of your subscriber data.',
       features: [
@@ -349,7 +350,7 @@ export const AgentFleet = () => {
       borderColor: 'border-pink-500/30 hover:border-pink-500/60',
       accentColor: 'from-pink-500 via-rose-500 to-amber-500',
       iconColor: 'text-pink-400',
-      videoSrc: '/videos/social-media-manager.mp4',
+      videoSrc: mediaUrl('/videos/social-media-manager.mp4'),
       videoTag: '30+ PLATFORM CALENDAR MESH',
       description: 'Self-hosted open-source social media management powerhouse. Manage publishing across X, LinkedIn, Instagram, Facebook, Threads, Bluesky, and TikTok without per-channel subscription fees. Integrates Claude and GPT for brand-voice generation.',
       features: [
@@ -387,7 +388,7 @@ export const AgentFleet = () => {
       borderColor: 'border-cyan-500/30 hover:border-cyan-500/60',
       accentColor: 'from-cyan-500 via-sky-500 to-blue-500',
       iconColor: 'text-cyan-400',
-      videoSrc: '/videos/xennials-neural-memory-graph.mp4',
+      videoSrc: mediaUrl('/videos/xennials-neural-memory-graph.mp4'),
       videoTag: 'WHISPERX DIARIZATION STREAM',
       description: 'Enterprise automatic speech recognition built on OpenAI Whisper with phoneme alignment and pyannote speaker diarization. Runs at 70x real-time speed on NVIDIA GPUs, outputting structured transcripts with exact timestamps and speaker labels.',
       features: [
@@ -425,7 +426,7 @@ export const AgentFleet = () => {
       borderColor: 'border-amber-500/30 hover:border-amber-500/60',
       accentColor: 'from-amber-500 via-orange-500 to-rose-500',
       iconColor: 'text-amber-400',
-      videoSrc: '/videos/008_Prompt-Isometric-3D-dark-mode-network-diagram-inte_a.mp4',
+      videoSrc: mediaUrl('/videos/008_Prompt-Isometric-3D-dark-mode-network-diagram-inte_a.mp4'),
       videoTag: '24/7 ULTRA-LOW LATENCY TELEPHONY',
       description: 'Production-grade conversational voice agent architecture. Orchestrates Deepgram STT, Claude/GPT reasoning, and Cartesia/ElevenLabs TTS over WebRTC and Twilio telephony with sub-800ms end-to-end latency to eliminate awkward robot pauses.',
       features: [
@@ -463,7 +464,7 @@ export const AgentFleet = () => {
       borderColor: 'border-teal-500/30 hover:border-teal-500/60',
       accentColor: 'from-teal-500 via-emerald-500 to-indigo-500',
       iconColor: 'text-teal-400',
-      videoSrc: '/videos/003_DeepTutor-Platform-Feature-Graphic_a.mp4',
+      videoSrc: mediaUrl('/videos/003_DeepTutor-Platform-Feature-Graphic_a.mp4'),
       videoTag: 'TABLEFORMER 93.6% ACCURACY',
       description: 'IBM Research open-source document parser. Converts complex PDFs, DOCX, and scans into pristine structured Markdown and JSON while preserving multi-column reading order, hierarchical headers, and tables with 93.6% TableFormer accuracy.',
       features: [
@@ -501,7 +502,7 @@ export const AgentFleet = () => {
       borderColor: 'border-purple-500/30 hover:border-purple-500/60',
       accentColor: 'from-purple-500 via-fuchsia-500 to-pink-500',
       iconColor: 'text-purple-400',
-      videoSrc: '/videos/004_Prompt-3D-isometric-illustration-of-a-futuristic-A_a.mp4',
+      videoSrc: mediaUrl('/videos/004_Prompt-3D-isometric-illustration-of-a-futuristic-A_a.mp4'),
       videoTag: 'NODE-BASED DIFFUSION ENGINE',
       description: 'Professional visual asset creation engine. Design modular node-based workflows for automated product photography, background swaps, LoRA brand style consistency, and generative short-form video without photographer overhead.',
       features: [
@@ -539,7 +540,7 @@ export const AgentFleet = () => {
       borderColor: 'border-emerald-500/30 hover:border-emerald-500/60',
       accentColor: 'from-emerald-500 via-teal-500 to-cyan-500',
       iconColor: 'text-emerald-400',
-      videoSrc: '/videos/006_Prompt-Modern-3D-infographic-concept-showing-autom_a.mp4',
+      videoSrc: mediaUrl('/videos/006_Prompt-Modern-3D-infographic-concept-showing-autom_a.mp4'),
       videoTag: 'VISION BROWSER RPA',
       description: 'AI browser automation that operates real Chrome instances like a human. Navigates partner portals, government filing forms, supplier back-offices, and competitor catalogs without relying on fragile CSS selectors or custom APIs.',
       features: [
@@ -577,7 +578,7 @@ export const AgentFleet = () => {
       borderColor: 'border-amber-500/30 hover:border-amber-500/60',
       accentColor: 'from-amber-500 via-yellow-500 to-indigo-500',
       iconColor: 'text-amber-400',
-      videoSrc: '/videos/005_AI-Automation-ROI-Analytics-Concept_a.mp4',
+      videoSrc: mediaUrl('/videos/005_AI-Automation-ROI-Analytics-Concept_a.mp4'),
       videoTag: 'ANTHROPIC FINANCIAL AGENT MESH',
       description: 'Anthropic official financial-services reference architecture. Deploys 10 specialized agent templates across investment banking, equity research, private equity, and wealth management to compress first-draft pitchbooks and audits from days to hours.',
       features: [
@@ -615,7 +616,7 @@ export const AgentFleet = () => {
       borderColor: 'border-red-500/30 hover:border-red-500/60',
       accentColor: 'from-red-500 via-rose-500 to-amber-500',
       iconColor: 'text-red-400',
-      videoSrc: '/videos/enterprise-zero-knowledge-encryption.mp4',
+      videoSrc: mediaUrl('/videos/enterprise-zero-knowledge-encryption.mp4'),
       videoTag: 'AIR-GAPPED SECOPS & OSINT RADAR',
       description: 'Full-spectrum defensive reconnaissance and threat exposure auditing. Harnesses 7 dedicated OSINT engines, automated dark web .onion crawler daemons, network surface mapping, and reverse engineering tools to discover credential leaks and eliminate shadow assets.',
       features: [

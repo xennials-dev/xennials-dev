@@ -1,7 +1,7 @@
 # ⚡ Techstarz 101 / Xennials — Sovereign Multi-Agent Mesh & 35-Platform Social Automation Engine
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Sovereign Infrastructure](https://img.shields.io/badge/Infrastructure-Self--Hosted%20VPS-00dc82.svg)](http://2.25.238.185:4200)
+[![Sovereign Infrastructure](https://img.shields.io/badge/Infrastructure-Self--Hosted%20VPS-00dc82.svg)](https://techstarz101.com)
 [![Supported Platforms](https://img.shields.io/badge/Supported%20Networks-35%20Platforms-38bdf8.svg)](#-the-35-platform-matrix)
 [![Zero SaaS Tax](https://img.shields.io/badge/SaaS%20Tax-0%25%20Eliminated-f43f5e.svg)](#-commercialization--resellable-packaging-tiers)
 [![Autonomous AI](https://img.shields.io/badge/Autonomous%20Mesh-Hermes%20%2B%20n8n-8b5cf6.svg)](https://techstarz101.com)
@@ -20,7 +20,7 @@ sequenceDiagram
     participant Agent as 🤖 Hermes / Social Media Agent
     participant Router as 🧠 Local Model Router (Ollama/Qwen)
     participant Studio as 🎬 HyperFrames & FFmpeg Studio
-    participant Postiz as 🚀 Sovereign Postiz API (VPS :4200)
+    participant Postiz as 🚀 Sovereign Postiz API (self-hosted)
     participant Mesh as 🌐 35-Platform Social Matrix
 
     Operator->>Agent: Ingest content (Blog / Offer / Video / Markdown)
@@ -81,13 +81,13 @@ Onboard new agency clients in under 60 seconds with automated brand kits, platfo
 
 ```powershell
 # Provision a new isolated client tenant configuration
-python C:\Users\tee\AppData\Local\hermes\skills\social-media\postiz\scripts\provision_client_tenant.py `
+python <postiz-skills>/provision_client_tenant.py `
   --client-name "Precision HVAC" `
   --client-slug "precisionhvac" `
   --handle "precisionhvac_tx" `
   --website "https://precisionhvac.example.com" `
   --brand-email "contact@precisionhvac.example.com" `
-  --output "C:\Users\tee\AppData\Local\hermes\postiz\tenants\tenant_precisionhvac.json"
+  --output "<tenants>/tenant_precisionhvac.json"
 ```
 
 ### Zero-Failure CLI Dispatch (`postiz_cli.py`)
@@ -96,17 +96,17 @@ The enhanced Postiz CLI features intelligent media detection, platform character
 
 ```powershell
 # 1. Audit active channels across the fleet
-python C:\Users\tee\AppData\Local\hermes\skills\social-media\postiz\scripts\postiz_cli.py channels
+python <postiz-skills>/postiz_cli.py channels
 
 # 2. Immediate Multi-Channel Broadcast with follow-up thread
-python C:\Users\tee\AppData\Local\hermes\skills\social-media\postiz\scripts\postiz_cli.py post `
+python <postiz-skills>/postiz_cli.py post `
   --type now `
   --content "Stop renting software. Replace $1,850/mo of SaaS bloat with your private sovereign AI mesh." `
   --thread "Audit your stack in 60 seconds: https://techstarz101.com/audit" `
   --platforms "x,bluesky,linkedin,facebook,reddit,discord"
 
 # 3. Scheduled Campaign with Fallback Media
-python C:\Users\tee\AppData\Local\hermes\skills\social-media\postiz\scripts\postiz_cli.py post `
+python <postiz-skills>/postiz_cli.py post `
   --type schedule `
   --date "2026-11-20T15:00:00.000Z" `
   --content "Autonomous multi-agent workflows are here. See the complete architecture breakdown." `
@@ -118,7 +118,7 @@ python C:\Users\tee\AppData\Local\hermes\skills\social-media\postiz\scripts\post
 ## 🔗 Self-Hosted Link Shortener & Attribution Engine (Shlink)
 
 Eliminates unbranded raw links and unlocks per-platform granular UTM analytics for every client:
-- **Deployment**: Lightweight containerized [Shlink](https://shlink.io) instance on the VPS (`2.25.238.185:8090` / `https://techstarz101.com/go/`).
+- **Deployment**: Self-hosted Shlink instance on the VPS behind `https://techstarz101.com/go/`.
 - **Attribution Logic**: Dynamically builds `utm_source={platform}&utm_medium=social&utm_campaign={campaign}&utm_content={client}` and generates branded slugs (`go.techstarz101.com/<slug>`).
 - **Engine Script**: [`scripts/link_attribution_engine.py`](scripts/link_attribution_engine.py)
 

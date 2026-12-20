@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Terminal, Play, RotateCcw, Sparkles, Check, Send, Activity, Cpu, ArrowRight, Film } from 'lucide-react';
 import BorderBeam from './BorderBeam';
+import { mediaUrl } from '../../config/media';
 
 const presetPrompts = [
   {
@@ -249,7 +250,7 @@ const AgentTerminal = () => {
         {terminalViewMode === 'stream' ? (
           <div className="relative aspect-video sm:min-h-[320px] w-full bg-black overflow-hidden flex items-center justify-center group">
             <video
-              src="/videos/xennials-mission-control-dispatch.mp4"
+              src={mediaUrl('/videos/xennials-mission-control-dispatch.mp4')}
               autoPlay
               muted
               loop

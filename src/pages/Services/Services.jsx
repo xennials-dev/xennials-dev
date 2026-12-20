@@ -32,6 +32,7 @@ import {
   Coins
 } from 'lucide-react';
 import BorderBeam from '../../components/ModernAgentic/BorderBeam';
+import { mediaUrl } from '../../config/media';
 
 const Services = () => {
   const navigate = useNavigate();
@@ -127,7 +128,7 @@ const Services = () => {
         { label: 'Channels', value: 'X, LinkedIn, IG, Threads' },
         { label: 'Safety Layer', value: 'Llama-Guard-3 Filtering' }
       ],
-      videoSrc: '/videos/service-social-media.mp4',
+      videoSrc: mediaUrl('/videos/service-social-media.mp4'),
       ctaText: 'Deploy Social Media Swarm'
     },
     {
@@ -156,7 +157,7 @@ const Services = () => {
         { label: 'Integrations', value: 'Meta, Google, HubSpot' },
         { label: 'Model Core', value: 'DeepSeek R1 + Qdrant' }
       ],
-      videoSrc: '/videos/service-marketing-campaign.mp4',
+      videoSrc: mediaUrl('/videos/service-marketing-campaign.mp4'),
       ctaText: 'Launch Autonomous Marketing'
     },
     {
@@ -185,7 +186,7 @@ const Services = () => {
         { label: 'Validation Rate', value: '98.7% Verified SMTP' },
         { label: 'CRM Destination', value: 'Odoo 18, Salesforce, DB' }
       ],
-      videoSrc: '/videos/service-lead-generator.mp4',
+      videoSrc: mediaUrl('/videos/service-lead-generator.mp4'),
       ctaText: 'Activate Lead Generator Swarm'
     },
     {
@@ -214,7 +215,7 @@ const Services = () => {
         { label: 'Asset Outputs', value: 'Vectors, Fonts, Web App' },
         { label: 'Hosting Core', value: 'Air-Gapped / Docker' }
       ],
-      videoSrc: '/videos/service-branding-agent.mp4',
+      videoSrc: mediaUrl('/videos/service-branding-agent.mp4'),
       ctaText: 'Commission Branding Swarm'
     },
     {
@@ -243,7 +244,7 @@ const Services = () => {
         { label: 'Audit Deliverable', value: 'Full Executive Blueprint' },
         { label: 'Advisory Lead', value: 'Terrance Fisher' }
       ],
-      videoSrc: '/videos/service-business-audit.mp4',
+      videoSrc: mediaUrl('/videos/service-business-audit.mp4'),
       ctaText: 'Book Business Audit'
     },
     {
@@ -274,7 +275,7 @@ const Services = () => {
         { label: 'Agents Included', value: 'Unlimited' },
         { label: 'Deployment SLA', value: '< 48 Hours Live' }
       ],
-      videoSrc: '/videos/002_Prompt-Abstract-high-tech-visual-of-an-autonomous-_a.mp4',
+      videoSrc: mediaUrl('/videos/002_Prompt-Abstract-high-tech-visual-of-an-autonomous-_a.mp4'),
       ctaText: 'Get a Quote & Deploy AI Fleet'
     },
     {
@@ -304,7 +305,7 @@ const Services = () => {
         { label: 'Monthly Infra', value: '~$10–15 / Month' },
         { label: 'Pricing Model', value: '$395 Setup + $49/mo' }
       ],
-      videoSrc: '/videos/007_Solutions-Architecture-System-Integration_a.mp4',
+      videoSrc: mediaUrl('/videos/007_Solutions-Architecture-System-Integration_a.mp4'),
       ctaText: 'Deploy Listmonk Engine'
     },
     {
@@ -334,7 +335,7 @@ const Services = () => {
         { label: 'Infrastructure', value: 'Docker + Redis BullMQ' },
         { label: 'Pricing Model', value: '$500 Setup + $79/mo' }
       ],
-      videoSrc: '/videos/social-media-manager.mp4',
+      videoSrc: mediaUrl('/videos/social-media-manager.mp4'),
       ctaText: 'Deploy Postiz Calendar'
     },
     {
@@ -364,7 +365,7 @@ const Services = () => {
         { label: 'Hardware Profile', value: 'NVIDIA RTX (Local/Cloud)' },
         { label: 'Pricing Model', value: '$250 / Project or Retainer' }
       ],
-      videoSrc: '/videos/xennials-neural-memory-graph.mp4',
+      videoSrc: mediaUrl('/videos/xennials-neural-memory-graph.mp4'),
       ctaText: 'Activate WhisperX Engine'
     },
     {
@@ -394,7 +395,7 @@ const Services = () => {
         { label: 'Telephony Carrier', value: 'Twilio Media Streams' },
         { label: 'Pricing Model', value: '$950 Web / $2,500 Phone' }
       ],
-      videoSrc: '/videos/008_Prompt-Isometric-3D-dark-mode-network-diagram-inte_a.mp4',
+      videoSrc: mediaUrl('/videos/008_Prompt-Isometric-3D-dark-mode-network-diagram-inte_a.mp4'),
       ctaText: 'Deploy Pipecat Voice Agent'
     },
     {
@@ -424,7 +425,7 @@ const Services = () => {
         { label: 'Language Scope', value: '84+ OCR Languages' },
         { label: 'Pricing Model', value: '$400 / Batch or $1,400 Setup' }
       ],
-      videoSrc: '/videos/003_DeepTutor-Platform-Feature-Graphic_a.mp4',
+      videoSrc: mediaUrl('/videos/003_DeepTutor-Platform-Feature-Graphic_a.mp4'),
       ctaText: 'Deploy Docling Pipeline'
     },
     {
@@ -454,7 +455,7 @@ const Services = () => {
         { label: 'Generation Speed', value: '7.2s on RTX 4090' },
         { label: 'Pricing Model', value: '$550 Setup + $49/mo' }
       ],
-      videoSrc: '/videos/004_Prompt-3D-isometric-illustration-of-a-futuristic-A_a.mp4',
+      videoSrc: mediaUrl('/videos/004_Prompt-3D-isometric-illustration-of-a-futuristic-A_a.mp4'),
       ctaText: 'Commission ComfyUI Studio'
     },
     {
@@ -484,7 +485,7 @@ const Services = () => {
         { label: 'Operator Protocol', value: 'Headless Chrome CDP' },
         { label: 'Pricing Model', value: '$650 Setup + $99/mo' }
       ],
-      videoSrc: '/videos/006_Prompt-Modern-3D-infographic-concept-showing-autom_a.mp4',
+      videoSrc: mediaUrl('/videos/006_Prompt-Modern-3D-infographic-concept-showing-autom_a.mp4'),
       ctaText: 'Deploy Browser Agent'
     },
     {
@@ -514,7 +515,7 @@ const Services = () => {
         { label: 'Compliance Level', value: 'Air-Gapped Vault / MCP' },
         { label: 'Pricing Model', value: '$1,950 Setup + $199/mo' }
       ],
-      videoSrc: '/videos/005_AI-Automation-ROI-Analytics-Concept_a.mp4',
+      videoSrc: mediaUrl('/videos/005_AI-Automation-ROI-Analytics-Concept_a.mp4'),
       ctaText: 'Configure Claude Finance'
     },
     {
@@ -544,7 +545,7 @@ const Services = () => {
         { label: 'Recon Scope', value: 'Perimeter, Dark Web & Social' },
         { label: 'Privacy Standard', value: '100% Air-Gapped' }
       ],
-      videoSrc: '/videos/enterprise-zero-knowledge-encryption.mp4',
+      videoSrc: mediaUrl('/videos/enterprise-zero-knowledge-encryption.mp4'),
       ctaText: 'Deploy Cyber Security Armor'
     }
   ];
@@ -557,7 +558,7 @@ const Services = () => {
       description: 'Deployed an autonomous lead extraction swarm and multi-channel social sentinel. Captured 420+ qualified enterprise accounts in 60 days with zero manual entry.',
       metrics: '340% Pipeline Growth • $92,000 Saved in SaaS Subscriptions',
       badge: 'Case Study #1 • Enterprise Lead Gen',
-      videoSrc: '/videos/project-apex-logistics.mp4'
+      videoSrc: mediaUrl('/videos/project-apex-logistics.mp4')
     },
     {
       title: 'TechStarz101 Sovereign Mesh',
@@ -566,7 +567,7 @@ const Services = () => {
       description: 'Our flagship dogfooding deployment. Runs autonomous 24/7 lead capture, Discord community gatekeeping, and sovereign Ollama execution directly on techstarz101.com.',
       metrics: 'Zero Cloud Egress • Sub-Second Auto-Response • Live Production',
       badge: 'Case Study #2 • Official Dogfooding',
-      videoSrc: '/videos/project-techstarz101-mesh.mp4'
+      videoSrc: mediaUrl('/videos/project-techstarz101-mesh.mp4')
     },
     {
       title: 'Veritas Financial Partners',
@@ -575,7 +576,7 @@ const Services = () => {
       description: 'Implemented on-premise Ollama & Hermes daemons processing 85,000 confidential financial disclosures with strict SOC2 Type II compliance.',
       metrics: '0.8s Average Ingest • 100% Private Local Execution',
       badge: 'Private Equity & Banking',
-      videoSrc: '/videos/project-veritas-financial.mp4'
+      videoSrc: mediaUrl('/videos/project-veritas-financial.mp4')
     },
     {
       title: 'Solstice Health Sciences',
@@ -584,7 +585,7 @@ const Services = () => {
       description: 'Created complete brand identity, visual style guide, medical-grade copy deck, and live patient booking platform running on private servers.',
       metrics: '72hr Turnaround • 4.2x ROAS on Initial Ad Matrix',
       badge: 'Biotech & HealthTech',
-      videoSrc: '/videos/project-solstice-health.mp4'
+      videoSrc: mediaUrl('/videos/project-solstice-health.mp4')
     },
     {
       title: 'Sovereign Cyber Security & Threat Shield',
@@ -593,7 +594,7 @@ const Services = () => {
       description: '“Every Offense Needs a Good Defense.” Deployed full-spectrum OSINT scanning, automated Tor dark web monitoring, network surface mapping, and binary/packet forensics across 12 enterprise domains.',
       metrics: '7 OSINT Suites • 120+ Platform Audit • Sub-Second Secret Leak Detection',
       badge: 'Enterprise Cyber Security & Recon',
-      videoSrc: '/videos/enterprise-soc2-iso27001.mp4'
+      videoSrc: mediaUrl('/videos/enterprise-soc2-iso27001.mp4')
     }
   ];
 
@@ -679,7 +680,7 @@ const Services = () => {
               <BorderBeam size={450} duration={14} colorFrom="#6366f1" colorTo="#22d3ee" />
               <video
                 ref={videoRef}
-                src="/videos/projects-hero.mp4"
+                src={mediaUrl('/videos/projects-hero.mp4')}
                 autoPlay
                 loop
                 muted={isMuted}

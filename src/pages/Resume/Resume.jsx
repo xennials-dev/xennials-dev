@@ -20,6 +20,7 @@ import {
   GraduationCap
 } from 'lucide-react';
 import BorderBeam from '../../components/ModernAgentic/BorderBeam';
+import { mediaUrl } from '../../config/media';
 
 const Resume = () => {
   const [copied, setCopied] = useState(false);
@@ -159,8 +160,8 @@ https://techstarz101.com`;
             <div className="flex items-center gap-6">
               <div className="relative w-24 h-24 rounded-2xl overflow-hidden border-2 border-amber-500/40 p-1 bg-slate-950 flex-shrink-0 shadow-lg shadow-amber-500/10">
                 <video
-                  src="/videos/leader-terrance-fisher-v2.mp4"
-                  poster="/assets/images/leader_engineering.png"
+                  src={mediaUrl('/videos/leader-terrance-fisher-v2.mp4')}
+                  poster={mediaUrl('/assets/images/leader_engineering.png')}
                   autoPlay
                   loop
                   muted

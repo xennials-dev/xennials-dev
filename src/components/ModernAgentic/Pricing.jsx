@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Sparkles, Zap, ArrowRight, ShieldCheck } from 'lucide-react';
 import BorderBeam from './BorderBeam';
+import { mediaUrl } from '../../config/media';
 
 const tiers = [
   {
@@ -12,7 +13,7 @@ const tiers = [
     monthlyPrice: 490,
     annualPrice: 390,
     popular: false,
-    videoSrc: '/videos/xennials-router-core.mp4',
+    videoSrc: mediaUrl('/videos/xennials-router-core.mp4'),
     features: [
       'Up to 3 Autonomous Agent Fleets',
       '25,000 monthly task executions',
@@ -32,7 +33,7 @@ const tiers = [
     monthlyPrice: 1850,
     annualPrice: 1480,
     popular: true,
-    videoSrc: '/videos/008_Prompt-Isometric-3D-dark-mode-network-diagram-inte_a.mp4',
+    videoSrc: mediaUrl('/videos/008_Prompt-Isometric-3D-dark-mode-network-diagram-inte_a.mp4'),
     features: [
       'Unlimited Autonomous Agent Fleets',
       '250,000 monthly task executions',
@@ -54,7 +55,7 @@ const tiers = [
     monthlyPrice: 4500,
     annualPrice: 3600,
     popular: false,
-    videoSrc: '/videos/007_Solutions-Architecture-System-Integration_a.mp4',
+    videoSrc: mediaUrl('/videos/007_Solutions-Architecture-System-Integration_a.mp4'),
     features: [
       'Unlimited Fleets across Multi-Region VPCs',
       'Custom monthly task execution volume',

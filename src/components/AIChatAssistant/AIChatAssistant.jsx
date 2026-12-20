@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { getApiUrl } from '../../utils/api';
 import styles from './AIChatAssistant.module.css';
+import { mediaUrl } from '../../config/media';
 
 const INITIAL_MESSAGES = [
   {
@@ -117,7 +118,7 @@ const AIChatAssistant = () => {
           <div className={styles.chatHeader}>
             <div className={styles.headerInfo}>
               <div className={styles.avatarBox}>
-                <img src="/assets/images/xennials_logo_gold.png" alt="Xennials" className={styles.botAvatarImg} />
+                <img src={mediaUrl('/assets/images/xennials_logo_gold.png')} alt="Xennials" className={styles.botAvatarImg} />
                 <span className={styles.statusDot}></span>
               </div>
               <div>

@@ -115,7 +115,9 @@ Back on your VPS terminal:
 
 3. **Clone the repository using the SSH URL:**
    ```bash
-   git clone git@github.com:<your-username>/<your-repo>.git
+   git clone --depth 1 git@github.com:<your-username>/<your-repo>.git
+
+   > **Note:** Videos/images are hosted on Cloudflare R2 (https://media.techstarz101.com) and are not in this repo. Do NOT rsync or upload public/videos or public/assets/images from old deployments — the build serves no local media.
    ```
 
 ---

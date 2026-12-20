@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Cpu, Zap, ShieldAlert, ArrowRight, CheckCircle, RefreshCw, Layers, Terminal, Sparkles } from 'lucide-react';
 import BorderBeam from './BorderBeam';
+import { mediaUrl } from '../../config/media';
 
 const taskPresets = [
   {
@@ -278,7 +279,7 @@ const ModelRouterDemo = () => {
 
             <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-950 border border-white/10 mb-6">
               <video
-                src="/videos/004_Prompt-3D-isometric-illustration-of-a-futuristic-A_a.mp4"
+                src={mediaUrl('/videos/004_Prompt-3D-isometric-illustration-of-a-futuristic-A_a.mp4')}
                 autoPlay
                 loop
                 muted

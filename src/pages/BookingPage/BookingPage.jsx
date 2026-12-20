@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import BookingSection from '../../components/ModernAgentic/BookingSection';
 import { Calendar, Award } from 'lucide-react';
+import { mediaUrl } from '../../config/media';
 
 const BookingPage = () => {
   const [searchParams] = useSearchParams();
@@ -104,8 +105,8 @@ const BookingPage = () => {
             </div>
             <div className="relative rounded-xl overflow-hidden border border-white/5 bg-black aspect-video group">
               <video
-                src="/videos/xennials-airgapped-cluster.mp4"
-                poster="/assets/images/poster_xennials_airgapped_cluster.jpg"
+                src={mediaUrl('/videos/xennials-airgapped-cluster.mp4')}
+                poster={mediaUrl('/assets/images/poster_xennials_airgapped_cluster.jpg')}
                 autoPlay
                 loop
                 muted

@@ -88,7 +88,7 @@ const THEMES = {
  */
 function formatBlogCardHtml(post) {
   const theme = THEMES[post.themeColor || 'indigo'] || THEMES.indigo;
-  const imagePath = post.imagePath || `assets/images/blog/${post.slug}.jpg`;
+  const imagePath = post.imagePath || `https://media.techstarz101.com/assets/images/blog/${post.slug}.jpg`;
   const bulletsHtml = (post.bullets || [])
     .map(b => `                            <div class="flex items-center gap-2"><i class="fas fa-check ${theme.checkIcon}"></i> ${b}</div>`)
     .join('\n');

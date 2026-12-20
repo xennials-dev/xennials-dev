@@ -16,6 +16,7 @@ import {
   Briefcase
 } from 'lucide-react';
 import BorderBeam from './BorderBeam';
+import { mediaUrl } from '../../config/media';
 
 export const Hero = ({ onOpenBooking }) => {
   const containerVariants = {
@@ -89,7 +90,7 @@ export const Hero = ({ onOpenBooking }) => {
               preload="metadata"
               className="w-full h-full object-cover opacity-50 sm:opacity-65 scale-105"
             >
-              <source src="/videos/002_Prompt-Abstract-high-tech-visual-of-an-autonomous-_a.mp4" type="video/mp4" />
+              <source src={mediaUrl('/videos/002_Prompt-Abstract-high-tech-visual-of-an-autonomous-_a.mp4')} type="video/mp4" />
             </video>
             
             {/* Cinematic Gradient Overlays for Crystal-Clear Text Readability */}

@@ -163,7 +163,7 @@ function injectPostIntoBlogHtml(post) {
     ],
     actionLabel: 'Read Article',
     actionUrl: `/blog/${post.slug}`,
-    imagePath: post.image || `assets/images/blog/${post.slug}.jpg`
+    imagePath: post.image || `https://media.techstarz101.com/assets/images/blog/${post.slug}.jpg`
   });
 }
 
@@ -244,7 +244,7 @@ category: "${post.category || 'AI'}"
 tags: ${JSON.stringify(post.tags || ['AI', 'Tech'])}
 themeColor: "${post.themeColor || 'indigo'}"
 readTime: "${post.readTime || '5 min read'}"
-image: "${post.image || 'assets/images/blog/default.jpg'}"
+image: "${post.image || 'https://media.techstarz101.com/assets/images/blog/default.jpg'}"
 status: "${post.status || 'published'}"
 crm_sync_id: "${post.crmId || ''}"
 bullets:
@@ -345,7 +345,7 @@ async function handleGitHubWebhook(body, headers = {}) {
             tags: frontmatter.tags || ['AI', 'Tech'],
             themeColor: frontmatter.themeColor || 'indigo',
             readTime: frontmatter.readTime || '5 min read',
-            image: frontmatter.image || 'assets/images/blog/default.jpg',
+            image: frontmatter.image || 'https://media.techstarz101.com/assets/images/blog/default.jpg',
             bullets: frontmatter.bullets || ['Published via GitHub', 'Git-backed CMS'],
             datePublished: frontmatter.date || new Date().toISOString().split('T')[0],
             content,
@@ -412,7 +412,7 @@ async function handleCRMPublish(postData) {
     datePublished,
     themeColor: postData.themeColor || 'indigo',
     readTime: postData.readTime || '5 min read',
-    image: postData.image || `assets/images/blog/${slug}.jpg`,
+    image: postData.image || `https://media.techstarz101.com/assets/images/blog/${slug}.jpg`,
     tags: postData.tags || ['AI', 'CRM'],
     bullets: postData.bullets || [
       'Authored in CRM / Odoo 18',

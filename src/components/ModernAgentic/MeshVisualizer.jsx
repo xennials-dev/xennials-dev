@@ -17,6 +17,7 @@ import {
   Play
 } from 'lucide-react';
 import BorderBeam from './BorderBeam';
+import { mediaUrl } from '../../config/media';
 
 const nodes = [
   {
@@ -185,7 +186,7 @@ const MeshVisualizer = () => {
 
                 {/* Infographic MP4 Loop */}
                 <video
-                  src="/assets/videos/mesh-topology-interactive.mp4"
+                  src={mediaUrl('/assets/videos/mesh-topology-interactive.mp4')}
                   autoPlay
                   loop
                   muted
@@ -281,7 +282,7 @@ const MeshVisualizer = () => {
                     <span>TELEMETRY HUD MP4 • ACTIVE MESH</span>
                   </div>
                   <video
-                    src="/assets/videos/mesh-telemetry-inspector.mp4"
+                    src={mediaUrl('/assets/videos/mesh-telemetry-inspector.mp4')}
                     autoPlay
                     loop
                     muted
@@ -337,7 +338,7 @@ const MeshVisualizer = () => {
                     <span>REAL-TIME EVENTS MP4 • NOC BEACON</span>
                   </div>
                   <video
-                    src="/assets/videos/mesh-realtime-events.mp4"
+                    src={mediaUrl('/assets/videos/mesh-realtime-events.mp4')}
                     autoPlay
                     loop
                     muted
